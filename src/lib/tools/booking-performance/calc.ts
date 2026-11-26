@@ -333,3 +333,20 @@ export function portfolio(list: { id: string; name: string; kpis: Kpis }[]) {
   const rows = [...list].sort((a, b) => b.kpis.revpar - a.kpis.revpar);
   return { rows, total: list.length ? fromSums(list.map((x) => x.kpis)) : null };
 }
+
+/** Stay mix for the cleaning fee calculator: % of bookings (check-in inside the period) by length 1–6 and 7+, and the average stay. */
+export function stayMixFromBookings(bookings: Booking[], period: Period): { mix: number[]; averageStay: number; count: number } | null {
+  const inside = bookings.filter((b) => b.checkIn >= period.start && b.checkIn < period.end && dayNumber(b.checkOut) > dayNumber(b.checkIn));
+  if (!inside.length) return null;
+  const counts = [0, 0, 0, 0, 0, 0, 0];
+  let nights = 0;
+  for (const b of inside) {
+    const n = dayNumber(b.checkOut) - dayNumber(b.checkIn);
+    nights += n;
+    counts[Math.min(n, 7) - 1] += 1;
+  }
+  const raw = counts.map((x) => (x / inside.length) * 100);
+  const mix = raw.map((x) => Math.round(x * 10) / 10);
+  mix[6] = Math.round((100 - mix.slice(0, 6).reduce((t, x) => t + x, 0)) * 10) / 10;
+  return { mix, averageStay: nights / inside.length, count: inside.length };
+}

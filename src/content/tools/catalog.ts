@@ -17,6 +17,7 @@ import { toolPath as profitPath, toolSlug as profitSlug } from "./profitId";
 import { toolPath as directPath, toolSlug as directSlug } from "./directBookingId";
 import { toolPath as perfPath, toolSlug as perfSlug } from "./bookingPerformanceId";
 import { toolPath as svlPath, toolSlug as svlSlug } from "./shortVsLongId";
+import { toolPath as cleaningPath, toolSlug as cleaningSlug } from "./cleaningFeeId";
 
 /**
  * Every free tool. Used by the tools hub, tool pages and the links into tools
@@ -112,7 +113,7 @@ export const tools: Tool[] = [
     status: "live",
     badge: "Popular",
     kit: ["new-host", "growing"],
-    related: ["direct-booking-savings", "long-stay-discount-calculator", "short-let-vs-long-let", "booking-performance"],
+    related: ["direct-booking-savings", "long-stay-discount-calculator", "short-let-vs-long-let", "booking-performance", "cleaning-fee-calculator"],
     nextStep: { label: "Finance check", href: "/services/finance-check" },
   },
   {
@@ -176,7 +177,14 @@ export const tools: Tool[] = [
     related: ["short-let-profit-calculator", "hosting-time-calculator", "long-stay-discount-calculator"],
     nextStep: { label: "Finance check", href: "/services/finance-check" },
   },
-  { ...T("numbers", "Cleaning fee calculator", "What should my cleaning fee be?", 1, "Result", "All UK", 3, "cleaning fee turnover"), related: ["visitor-levy-calculator"] },
+  {
+    ...T("numbers", "Cleaning fee calculator", "What should my cleaning fee be?", 1, "Result", "All UK", 3, "cleaning fee turnover cost laundry cost changeover cleaner"),
+    slug: cleaningSlug,
+    href: cleaningPath,
+    status: "coming-soon",
+    related: ["short-let-profit-calculator", "linen-and-supplies-calculator", "cleaning-checklist-generator"],
+    nextStep: { label: "Cleaning coordination", href: "/services/cleaning-coordination" },
+  },
   {
     ...T("legal", "Visitor levy calculator", "How much visitor levy do I charge?", 1, "Result + CSV", "Scotland · Wales", 3, "tourist tax visitor levy edinburgh glasgow aberdeen stirling west dunbartonshire cardiff"),
     slug: levySlug,

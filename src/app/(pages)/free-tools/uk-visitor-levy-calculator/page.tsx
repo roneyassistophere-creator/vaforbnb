@@ -163,6 +163,7 @@ export default async function VisitorLevyPage() {
               <Link
                 key={t.id}
                 href={toolLink(t)}
+                data-related={t.id}
                 className="flex min-h-[150px] flex-col gap-2 rounded-[18px] border border-line bg-white p-5 text-ink no-underline hover:border-ink hover:text-ink"
               >
                 <span className={`pill self-start ${isLive(t) ? "bg-green-100 text-green" : "bg-fog text-muted"}`}>{isLive(t) ? "Free" : "Coming soon"}</span>

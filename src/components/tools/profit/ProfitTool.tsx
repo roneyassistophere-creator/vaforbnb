@@ -92,6 +92,14 @@ export function ProfitTool({ figures }: { figures: Figures }) {
       next = { ...next, feeMode: "channels", shares: m.shares, bookingFee: m.bookingFee, otherFee: m.otherFee, directFee: m.directFee, directFixed: m.directFixed };
       at = mix.createdAt;
     }
+    // From the Cleaning fee calculator: turnover cost (less consumables), consumables and the cleaning fee charged.
+    const clean = readHandoffData("cleaning-fee", (x) => x);
+    const cd = clean && clean.createdAt > at ? (clean.data as { turnoverCost?: unknown; consumables?: unknown; cleaningFee?: unknown }) : null;
+    if (clean && cd && typeof cd.turnoverCost === "number" && cd.turnoverCost >= 0 && typeof cd.consumables === "number" && cd.consumables >= 0 && typeof cd.cleaningFee === "number" && cd.cleaningFee >= 0) {
+      setMixImport({ prev: next, text: `Imported from Cleaning fee calculator: turnover cost £${cd.turnoverCost.toFixed(2)}, consumables £${cd.consumables.toFixed(2)} and a £${cd.cleaningFee.toFixed(2)} cleaning fee charged per stay.` });
+      next = { ...next, turnover: cd.turnoverCost, consumables: cd.consumables, cleaningFee: cd.cleaningFee };
+      at = clean.createdAt;
+    }
     // From the Booking performance calculator: ADR as the nightly rate, and the occupancy.
     const perf = readHandoffData("booking-performance", (x) => x);
     const pd = perf && perf.createdAt !== at && perf.createdAt > at ? (perf.data as { nightlyRate?: unknown; occupancyPercent?: unknown }) : null;

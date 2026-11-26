@@ -21,6 +21,7 @@ import {
   adrText,
   compare,
   fromBookings,
+  stayMixFromBookings,
   fromSums,
   insights as buildInsights,
   kpiCsv,
@@ -273,6 +274,22 @@ export function PerfTool({ figures }: { figures: Figures }) {
             <button type="button" className="btn btn-coral min-h-11" onClick={() => setModal(true)} data-pdf>
               Download PDF report
             </button>
+            {mode === "list" && isLive(toolById("cleaning-fee-calculator")) && stayMixFromBookings(p.list.bookings, { start: p.list.start, end: p.list.end }) && (
+              <button
+                type="button"
+                className="btn btn-outline min-h-11"
+                onClick={() => {
+                  const m = stayMixFromBookings(p.list.bookings, { start: p.list.start, end: p.list.end });
+                  if (!m) return;
+                  writeHandoff(makeHandoff("stay-mix", toolSlug, { mix: m.mix, averageStay: Math.round(m.averageStay * 100) / 100 }));
+                  track("handoff_clicked", toolSlug, { type: "cleaning-fee-calculator" });
+                  router.push(toolLink(toolById("cleaning-fee-calculator")!));
+                }}
+                data-to-cleaning
+              >
+                Send my stay mix to the cleaning fee calculator →
+              </button>
+            )}
             {profitLive && k.adr !== null && (
               <button type="button" className="btn btn-outline min-h-11" onClick={toProfit} data-to-profit>
                 Open in Profit calculator →

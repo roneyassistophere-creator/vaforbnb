@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { brand } from "@/config/brand";
 import { cn } from "@/lib/cn";
+import { isToolLive } from "@/content/tools/catalog";
+import { toolPath as cleaningToolPath, toolSlug as cleaningToolSlug } from "@/content/tools/cleaningFeeId";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { MailtoForm } from "@/components/ui/MailtoForm";
 import { SmartLink } from "@/components/ui/SmartLink";
@@ -95,6 +97,11 @@ export default function CleaningCoordinationPage() {
               <SmartLink href={brand.links.bookCall} className="btn btn-coral min-h-[52px] rounded-2xl">
                 Book a 20-minute call
               </SmartLink>
+              {isToolLive(cleaningToolSlug) && (
+                <SmartLink href={cleaningToolPath} className="btn btn-outline min-h-[52px] rounded-2xl border-[1.5px] border-ink" data-cleaning-tool-link>
+                  Work out your cleaning fee
+                </SmartLink>
+              )}
               <a href="#checklist" className="btn btn-outline min-h-[52px] rounded-2xl border-[1.5px] border-[#D5DADF]">
                 Get the free checklist
               </a>

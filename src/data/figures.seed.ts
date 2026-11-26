@@ -11,6 +11,7 @@ import * as pc from "./profitCalculator";
 import * as dbk from "./directBooking";
 import * as bp from "./bookingPerformance";
 import * as svl from "./shortVsLong";
+import * as cf from "./cleaningFee";
 
 /**
  * Seed values for figures and dates used by the tools. The live values are in
@@ -142,6 +143,7 @@ export const figuresSeed: Figure[] = [
   ...directBooking(),
   ...bookingPerformance(),
   ...shortVsLong(),
+  ...cleaningFee(),
 ];
 
 /** AI-readiness listing scorer: scoring model v2, listing limits and the background source (structured content). */
@@ -594,5 +596,21 @@ function shortVsLong(): Figure[] {
     { key: "shortVsLong.content", value: { json: { model: svl.model, defaults: svl.defaults, example: svl.example, whoPays: svl.whoPays, weigh: svl.weigh, wording: svl.wording } }, unit: null, label: `Short-let vs long-let: model v${svl.model.version} (defaults, “about the same” line, who pays what, things to weigh, wording)`, ...ours, lastChecked: d, verify: false },
     { key: "longLet.eicrMonths", value: 60, unit: "months", label: "Long lets: EICR (electrical safety report) interval, used to spread the cost. VERIFY per nation.", sourceTitle: "GOV.UK: Electrical safety standards in the private rented sector", sourceUrl: "https://www.gov.uk/government/publications/electrical-safety-standards-in-the-private-rented-sector-guidance-for-landlords-tenants-and-local-authorities", lastChecked: d, verify: true },
     { key: "longLet.epcMonths", value: 120, unit: "months", label: "Long lets: EPC validity, used to spread the cost. VERIFY per nation.", sourceTitle: "GOV.UK: Energy Performance Certificates", sourceUrl: "https://www.gov.uk/buy-sell-your-home/energy-performance-certificates", lastChecked: d, verify: true },
+  ];
+}
+
+/** Cleaning fee calculator: rounding, stay-mix assumptions, short-stay note (VERIFY), wording and the example. */
+function cleaningFee(): Figure[] {
+  return [
+    {
+      key: "cleaningFee.content",
+      value: { json: { model: cf.model, defaults: cf.defaults, example: cf.example, notes: cf.notes, wording: cf.wording } },
+      unit: null,
+      label: `Cleaning fee calculator: model v${cf.model.version} (rounding options, 7+ nights counted as ${cf.model.sevenPlusNights}, short-stay line, short-stay fee note: VERIFY platform support, wording)`,
+      sourceTitle: "VA for BnB assumption (editable)",
+      sourceUrl: null,
+      lastChecked: "2026-11-26",
+      verify: true,
+    },
   ];
 }

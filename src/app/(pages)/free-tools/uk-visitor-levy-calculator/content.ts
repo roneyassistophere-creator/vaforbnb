@@ -32,7 +32,7 @@ export const limits = {
   disclaimer: "General information, not tax advice. Exemptions, refunds and how you pay vary by area. Check your council’s levy page.",
 };
 
-export const related = { title: "Related tools", ids: ["short-let-profit-calculator", "uk-compliance-checker"] };
+export const related = { title: "Related tools", ids: ["short-let-profit-calculator", "uk-compliance-checker", "cleaning-fee-calculator"] };
 
 /** Rate and date changes are logged here. */
 export const changelog: { date: string; note: string }[] = [

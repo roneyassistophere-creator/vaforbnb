@@ -16,6 +16,7 @@ import {
   previewBookingCsv,
   readContent,
   revparBreakdown,
+  stayMixFromBookings,
   summarySentence,
   validateBookings,
   validateQuick,
@@ -198,6 +199,15 @@ describe("15. CSV import", () => {
     expect(p[1].errors).toEqual(["Check-out must be after check-in."]);
     expect(p[2].errors).toEqual(["Revenue is missing."]);
     expect(p.map((x) => x.line)).toEqual([2, 3, 4]);
+  });
+});
+
+describe("stay mix for the cleaning fee calculator", () => {
+  it("check-ins inside March: B (3 nights), C (2), D (3)", () => {
+    const m = stayMixFromBookings(test5, MARCH)!;
+    expect(m.mix).toEqual([0, 33.3, 66.7, 0, 0, 0, 0]);
+    expect(Math.round(m.averageStay * 100) / 100).toBe(2.67);
+    expect(m.count).toBe(3);
   });
 });
 

@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { isLive, toolById, toolLink } from "@/content/tools/catalog";
 import { SliderField } from "@/components/tools/SliderField";
 import { Toggle } from "@/components/tools/Toggle";
 import { cn } from "@/lib/cn";
@@ -80,7 +82,7 @@ export function ProfitInputs({ inp, set, errors, r, c }: { inp: Inputs; set: Set
 
       <Section id="costs" title="Costs per stay and per night" subtotal={perMonth(r.monthly.variable)} complete={!has(errors, "turnover", "consumables", "running")} open={open.costs} onToggle={toggle("costs")}>
         <div className="grid gap-4 sm:grid-cols-3">
-          <Num id="c-turn" label="Turnover cost per stay" prefix="£" value={inp.turnover} onChange={(turnover) => set({ turnover })} hint="Cleaning and laundry." error={err("turnover")} />
+          <Num id="c-turn" label="Turnover cost per stay" prefix="£" value={inp.turnover} onChange={(turnover) => set({ turnover })} hint={<>Cleaning and laundry.{isLive(toolById("cleaning-fee-calculator")) && <> <Link href={toolLink(toolById("cleaning-fee-calculator")!)} className="font-bold text-brand" data-turnover-link>Work out my real turnover cost</Link></>}</>} error={err("turnover")} />
           <Num id="c-cons" label="Consumables per stay" prefix="£" value={inp.consumables} onChange={(consumables) => set({ consumables })} hint="Toiletries, tea and coffee, toilet roll." error={err("consumables")} />
           <Num id="c-run" label="Running cost per occupied night" prefix="£" value={inp.running} onChange={(running) => set({ running })} hint="Extra energy and water when guests are in. Standing charges go in bills." error={err("running")} />
         </div>

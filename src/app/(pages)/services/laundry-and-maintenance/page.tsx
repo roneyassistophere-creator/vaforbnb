@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { brand } from "@/config/brand";
 import { isToolLive, toolBySlug } from "@/content/tools/catalog";
+import { toolPath as cleaningToolPath, toolSlug as cleaningToolSlug } from "@/content/tools/cleaningFeeId";
 import { toolSlug as certSlug } from "@/content/tools/certificateRemindersId";
 import { cn } from "@/lib/cn";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -90,6 +91,11 @@ export default function LaundryMaintenancePage() {
                 <SmartLink href={checklistHref} className={btnOutline}>
                   Free maintenance checklist
                 </SmartLink>
+                {isToolLive(cleaningToolSlug) && (
+                  <Link href={cleaningToolPath} className="w-full text-sm font-bold text-ink underline underline-offset-2" data-cleaning-tool-link>
+                    What should your cleaning fee be? (free tool) →
+                  </Link>
+                )}
               </div>
             </div>
           </div>
