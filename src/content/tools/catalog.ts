@@ -181,7 +181,7 @@ export const tools: Tool[] = [
     ...T("numbers", "Cleaning fee calculator", "What should my cleaning fee be?", 1, "Result", "All UK", 3, "cleaning fee turnover cost laundry cost changeover cleaner"),
     slug: cleaningSlug,
     href: cleaningPath,
-    status: "coming-soon",
+    status: "live",
     related: ["short-let-profit-calculator", "linen-and-supplies-calculator", "cleaning-checklist-generator"],
     nextStep: { label: "Cleaning coordination", href: "/services/cleaning-coordination" },
   },

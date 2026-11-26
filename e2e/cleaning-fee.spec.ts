@@ -154,3 +154,33 @@ test.describe("phone (390px)", () => {
     expect(small).toEqual([]);
   });
 });
+
+test("live: 5th in Know my numbers; linked from Cleaning coordination, Laundry, the profit calculator, Booking performance, Visitor levy and the sitemap", async ({ page, request }) => {
+  await page.goto("/free-tools?job=know-my-numbers");
+  const hub = page.locator("#cleaning-fee-calculator");
+  await expect(hub).toHaveAttribute("href", PATH);
+  await expect(hub).not.toContainText("Coming soon");
+  await expect.poll(async () => (await page.locator("#all [id] p.font-extrabold").allTextContents()).slice(0, 5)).toEqual(["Short-let profit calculator", "Direct booking savings", "Booking performance", "Short-let vs long-let", "Cleaning fee calculator"]);
+  await page.goto("/services/cleaning-coordination");
+  await expect(page.locator("[data-cleaning-tool-link]")).toHaveText("Work out your cleaning fee");
+  await page.goto("/services/laundry-and-maintenance");
+  await expect(page.locator("[data-cleaning-tool-link]")).toHaveAttribute("href", PATH);
+  await page.goto("/free-tools/uk-visitor-levy-calculator");
+  await expect(page.locator("[data-related='cleaning-fee-calculator']")).toHaveAttribute("href", PATH);
+  await page.goto("/free-tools/short-let-profit-calculator");
+  const profit = page.locator("[data-tool='short-let-profit-calculator'][data-ready]");
+  await expect(profit.locator("[data-turnover-link]")).toHaveAttribute("href", PATH);
+  await expect(page.locator("[data-related='cleaning-fee-calculator']")).toHaveAttribute("href", PATH);
+  // Booking performance sends its stay mix here.
+  await page.goto("/free-tools/occupancy-adr-revpar-calculator");
+  const perf = page.locator("[data-tool='occupancy-adr-revpar-calculator'][data-ready]");
+  await expect(perf).toBeVisible();
+  await perf.locator("[data-mode='list']").click();
+  await perf.locator("[data-example]").click();
+  await perf.locator("[data-to-cleaning]").click();
+  await expect(page).toHaveURL(new RegExp(PATH));
+  await expect(page.locator(`[data-tool='airbnb-cleaning-fee-calculator'][data-ready] [data-imported]`)).toContainText("Imported from Booking performance: stay mix");
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain(`${PATH}</loc>`);
+  expect(await (await request.get(PATH)).text()).not.toMatch(/<meta name="robots" content="noindex/);
+});
