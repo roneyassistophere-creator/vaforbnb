@@ -164,7 +164,7 @@ export const tools: Tool[] = [
     ...T("time", "Hosting time calculator", "How many hours does my listing take?", 2, "Result", "All UK", 3, "time hours workload burnout how long does hosting take va delegate"),
     slug: hostingSlug,
     href: hostingPath,
-    status: "coming-soon",
+    status: "live",
     kit: "growing",
     related: ["guest-message-generator", "welcome-guide-builder", "short-let-vs-long-let"],
     nextStep: { label: "Run package", href: "/pricing#packages" },

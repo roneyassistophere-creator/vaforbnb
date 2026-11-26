@@ -147,3 +147,30 @@ test.describe("phone (390px)", () => {
     expect(small).toEqual([]);
   });
 });
+
+test("live: 1st in Save time; linked from Home, Services, Pricing, Guest communication, Cleaning coordination, Who we help, the long-let tool and the sitemap", async ({ page, request }) => {
+  await page.goto("/free-tools?job=save-time");
+  const hub = page.locator("#hosting-time-calculator");
+  await expect(hub).toHaveAttribute("href", PATH);
+  await expect(hub).not.toContainText("Coming soon");
+  await expect.poll(async () => (await page.locator("#all [id] p.font-extrabold").allTextContents())[0]).toBe("Hosting time calculator");
+  for (const url of ["/services", "/pricing", "/services/guest-communication", "/services/cleaning-coordination"]) {
+    await page.goto(url);
+    await expect(page.locator("[data-hosting-link]").first()).toHaveAttribute("href", PATH);
+  }
+  await page.goto("/");
+  await expect(page.locator("[data-hosting-link]").first()).toHaveAttribute("href", PATH);
+  await page.goto("/who-we-help");
+  for (const tab of ["tab-side", "tab-pm"]) {
+    await page.locator(`#${tab}`).click();
+    await expect(page.locator(`#persona-panel a[href="${PATH}"]`)).toBeVisible();
+  }
+  await page.goto("/free-tools/short-let-vs-long-let-calculator");
+  await page.locator("[data-tool='short-let-vs-long-let-calculator'][data-ready]").waitFor();
+  await page.locator("[data-example]").click();
+  await page.locator("[data-tab='time']").click();
+  await expect(page.locator("[data-hours-prompt] a")).toHaveAttribute("href", PATH);
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain(`${PATH}</loc>`);
+  expect(await (await request.get(PATH)).text()).not.toMatch(/<meta name="robots" content="noindex/);
+});
