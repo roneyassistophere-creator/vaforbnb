@@ -41,6 +41,8 @@ export const today = {
 
 export type Pain = {
   id: string;
+  /** Show “How many hours does it really take?” (the Hosting time calculator, once live). */
+  timeTool?: boolean;
   label: string;
   cost: string;
   fix: string;
@@ -50,8 +52,8 @@ export type Pain = {
 };
 
 export const pains: Pain[] = [
-  { id: "msgs", label: "Guest messages at all hours", cost: "Your evenings and your focus", fix: "Every guest message answered, from enquiry to review", services: ["Guest communication"], pack: "run", freeTool: "Guest message templates" },
-  { id: "clean", label: "Chasing cleaners", cost: "Stress, refunds and bad reviews", fix: "Turnovers booked, confirmed and photographed", services: ["Cleaning coordination", "Laundry and maintenance"], pack: "run", freeTool: "Cleaning checklist" },
+  { id: "msgs", timeTool: true, label: "Guest messages at all hours", cost: "Your evenings and your focus", fix: "Every guest message answered, from enquiry to review", services: ["Guest communication"], pack: "run", freeTool: "Guest message templates" },
+  { id: "clean", timeTool: true, label: "Chasing cleaners", cost: "Stress, refunds and bad reviews", fix: "Turnovers booked, confirmed and photographed", services: ["Cleaning coordination", "Laundry and maintenance"], pack: "run", freeTool: "Cleaning checklist" },
   { id: "empty", label: "Empty nights", cost: "Lost income every week", fix: "A listing built for search and AI search, plus long-stay pricing", services: ["Listing optimisation", "Pricing optimisation"], pack: "run", freeTool: "AI-readiness listing scorer" },
   { id: "price", label: "Guessing my prices", cost: "Money left on the table", fix: "Human-led pricing checked weekly, aimed at profit", services: ["Pricing optimisation"], pack: "run", freeTool: "Short-let profit calculator" },
   { id: "reviews", label: "Reviews slipping", cost: "Fewer bookings and lower rank", fix: "Quick answers, problems fixed fast, calm review replies", services: ["Review management", "Guest communication"], pack: "run", freeTool: "Guest message templates" },

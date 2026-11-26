@@ -7,6 +7,7 @@ import { serviceByName } from "@/content/services";
 import { cn } from "@/lib/cn";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { defaultPains, freeToolLinks, pains } from "../content";
+import { isLive, toolById, toolLink } from "@/content/tools/catalog";
 
 const PACK_NAMES = [
   ["run", "Run"],
@@ -26,6 +27,8 @@ export function PainPicker() {
   const fit: string[] = [];
   sel.forEach((p) => p.services.forEach((s) => !fit.includes(s) && fit.push(s)));
   const freeTool = sel[0]?.freeTool ?? "";
+  const hosting = toolById("hosting-time-calculator");
+  const showTime = !!hosting && isLive(hosting) && sel.some((p) => p.timeTool);
 
   return (
     <div className="grid grid-cols-1 items-start gap-14 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
@@ -108,6 +111,14 @@ export function PainPicker() {
                 <SmartLink href={freeToolLinks[freeTool] ?? anchors.tool("")} className="link-brand">
                   {freeTool}
                 </SmartLink>
+                {showTime && hosting && (
+                  <>
+                    {" · "}
+                    <SmartLink href={toolLink(hosting)} className="link-brand" data-hosting-link>
+                      How many hours does it really take?
+                    </SmartLink>
+                  </>
+                )}
               </span>
               <SmartLink href={brand.links.freeAudit} className="btn btn-coral min-h-[44px]">
                 Get my free audit

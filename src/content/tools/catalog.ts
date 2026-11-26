@@ -18,6 +18,7 @@ import { toolPath as directPath, toolSlug as directSlug } from "./directBookingI
 import { toolPath as perfPath, toolSlug as perfSlug } from "./bookingPerformanceId";
 import { toolPath as svlPath, toolSlug as svlSlug } from "./shortVsLongId";
 import { toolPath as cleaningPath, toolSlug as cleaningSlug } from "./cleaningFeeId";
+import { toolPath as hostingPath, toolSlug as hostingSlug } from "./hostingTimeId";
 
 /**
  * Every free tool. Used by the tools hub, tool pages and the links into tools
@@ -159,7 +160,15 @@ export const tools: Tool[] = [
     related: ["short-let-profit-calculator", "direct-booking-savings", "long-stay-discount-calculator"],
     nextStep: { label: "Pricing optimisation", href: "/services/pricing-optimisation" },
   },
-  T("time", "Hosting time calculator", "How many hours does my listing take?", 2, "Result", "All UK", 3, "hours time workload"),
+  {
+    ...T("time", "Hosting time calculator", "How many hours does my listing take?", 2, "Result", "All UK", 3, "time hours workload burnout how long does hosting take va delegate"),
+    slug: hostingSlug,
+    href: hostingPath,
+    status: "coming-soon",
+    kit: "growing",
+    related: ["guest-message-generator", "welcome-guide-builder", "short-let-vs-long-let"],
+    nextStep: { label: "Run package", href: "/pricing#packages" },
+  },
   {
     ...T("bookings", "Airbnb title checker", "Is my title good enough?", 1, "Result + title ideas", "All UK", 3, "title listing title headline 50 characters airbnb name"),
     slug: titleCheckerSlug,

@@ -2,6 +2,8 @@ import { brand } from "@/config/brand";
 import { prices, showPrice } from "@/config/pricing";
 import { packages, services } from "@/content/services";
 import { cn } from "@/lib/cn";
+import { isToolLive } from "@/content/tools/catalog";
+import { toolPath as hostingToolPath, toolSlug as hostingToolSlug } from "@/content/tools/hostingTimeId";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Faq } from "@/components/ui/Faq";
 import { Icon } from "@/components/ui/Icon";
@@ -42,6 +44,11 @@ export default function ServicesPage() {
                 </div>
               ))}
             </div>
+            {isToolLive(hostingToolSlug) && (
+              <SmartLink href={hostingToolPath} className="mt-4 inline-block text-sm font-bold text-ink underline underline-offset-2" data-hosting-link>
+                See how much time we’d save you (free tool) →
+              </SmartLink>
+            )}
           </div>
           <div className="card overflow-x-auto">
             <table className="w-full min-w-[560px] border-collapse text-sm">

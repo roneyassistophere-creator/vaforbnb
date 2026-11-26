@@ -12,6 +12,7 @@ import * as dbk from "./directBooking";
 import * as bp from "./bookingPerformance";
 import * as svl from "./shortVsLong";
 import * as cf from "./cleaningFee";
+import * as ht from "./hostingTime";
 
 /**
  * Seed values for figures and dates used by the tools. The live values are in
@@ -144,6 +145,7 @@ export const figuresSeed: Figure[] = [
   ...bookingPerformance(),
   ...shortVsLong(),
   ...cleaningFee(),
+  ...hostingTime(),
 ];
 
 /** AI-readiness listing scorer: scoring model v2, listing limits and the background source (structured content). */
@@ -612,5 +614,14 @@ function cleaningFee(): Figure[] {
       lastChecked: "2026-11-26",
       verify: true,
     },
+  ];
+}
+
+/** Hosting time calculator: task defaults and handover shares (ASSUMPTIONS), constants, tips, wording; and the National Living Wage (VERIFY). */
+function hostingTime(): Figure[] {
+  const d = "2026-11-26";
+  return [
+    { key: "hostingTime.content", value: { json: { model: ht.model, tasks: ht.tasks, quick: ht.quick, tips: ht.tips, wording: ht.wording, example: ht.example } }, unit: null, label: `Hosting time calculator: model v${ht.model.version} (default minutes and handover shares are starting assumptions, constants, tips, wording)`, sourceTitle: "VA for BnB starting assumptions (editable)", sourceUrl: null, lastChecked: d, verify: false },
+    { key: "wage.nationalLivingWage", value: { json: { rate: 12.71, from: "2026-04-01" } }, unit: "£/hour", label: "National Living Wage (age 21 and over): hourly rate and the date it applies from", sourceTitle: "GOV.UK: National Minimum Wage and National Living Wage rates", sourceUrl: "https://www.gov.uk/national-minimum-wage-rates", lastChecked: d, verify: true },
   ];
 }

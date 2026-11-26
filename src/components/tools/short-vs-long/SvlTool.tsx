@@ -26,6 +26,7 @@ import {
   exampleInputs,
   fiveYear,
   importFromProfit,
+  importHostingHours,
   readContent,
   removeScenario,
   renameScenario,
@@ -39,7 +40,7 @@ import {
 import { useSvl } from "./Context";
 import { downloadSvlPdf } from "./exports";
 
-type Saved = { v: 1; inputs: Inputs; example: boolean; importedAt: string };
+type Saved = { v: 1; inputs: Inputs; example: boolean; importedAt: string; hostingAt?: string };
 type Tab = "overview" | "five" | "time" | "tax";
 const TAB_LABEL: Record<Tab, string> = { overview: "Overview", five: "5-year view", time: "Your time", tax: "After tax (estimate)" };
 const WIN_CLS = { short: "bg-green-100 text-green", long: "bg-ink text-white", same: "bg-fog text-ink-copy" } as const;
@@ -61,6 +62,7 @@ export function SvlTool({ figures }: { figures: Figures }) {
   const [example, setExample] = useState(false);
   const [ready, setReady] = useState(false);
   const [importedAt, setImportedAt] = useState("");
+  const [hostingAt, setHostingAt] = useState("");
   const [imported, setImported] = useState<{ summary: string; prev: Inputs } | null>(null);
   const [tab, setTab] = useState<Tab>("overview");
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
@@ -82,10 +84,25 @@ export function SvlTool({ figures }: { figures: Figures }) {
   useEffect(() => {
     const s = deviceStorage.read<Saved>(storageKey);
     const base = s?.v === 1 && s.inputs && typeof s.inputs.rent === "number" ? { ...defaultInputs(c), ...s.inputs, shared: { ...defaultInputs(c).shared, ...s.inputs.shared } } : defaultInputs(c);
-    const { next, at, imp } = applyImport(base, typeof s?.importedAt === "string" ? s.importedAt : "");
+    const first = applyImport(base, typeof s?.importedAt === "string" ? s.importedAt : "");
+    let { next, imp } = first;
+    const at = first.at;
+    // Hosting hours (and profit) from the Hosting time calculator.
+    let hAt = typeof s?.hostingAt === "string" ? s.hostingAt : "";
+    const hh = readHandoffData("hosting-time", (x) => x);
+    if (hh && hh.createdAt !== hAt) {
+      const r = importHostingHours(next, hh.data);
+      hAt = hh.createdAt;
+      if (r) {
+        imp = { summary: imp ? `${imp.summary} ${r.summary}` : r.summary, prev: imp?.prev ?? next };
+        next = r.inputs;
+        track("imported_from", toolSlug, { type: "hosting-time" });
+      }
+    }
     /* eslint-disable react-hooks/set-state-in-effect -- one-time restore from device storage after hydration */
     setInp(next);
     setImportedAt(at);
+    setHostingAt(hAt);
     setImported(imp);
     setExample(s?.example === true && !imp);
     setScenarios(cleanScenarios(deviceStorage.read(scenariosKey), c.model.maxScenarios));
@@ -95,8 +112,8 @@ export function SvlTool({ figures }: { figures: Figures }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [c]);
   useEffect(() => {
-    if (ready) deviceStorage.write(storageKey, { v: 1, inputs: inp, example, importedAt } satisfies Saved);
-  }, [ready, inp, example, importedAt]);
+    if (ready) deviceStorage.write(storageKey, { v: 1, inputs: inp, example, importedAt, hostingAt } satisfies Saved);
+  }, [ready, inp, example, importedAt, hostingAt]);
   useEffect(() => {
     if (ready) deviceStorage.write(scenariosKey, scenarios);
   }, [ready, scenarios]);

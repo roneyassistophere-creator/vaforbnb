@@ -312,3 +312,22 @@ export function importFromProfit(inp: Inputs, data: unknown, c: Content): { inpu
   const money = (n: number) => `£${Math.round(n).toLocaleString("en-GB")}`;
   return { inputs: next, fields, summary: `Imported: profit ${money(next.shortProfit)}/month (includes mortgage interest ${money(next.shared.interest)}, service charge ${money(next.shared.serviceCharge)})` };
 }
+
+/** From the Hosting time calculator ("hosting-time"): hosting hours a month (and profit, if sent). Never overwrites. */
+export function importHostingHours(inp: Inputs, data: unknown): { inputs: Inputs; fields: string[]; summary: string } | null {
+  if (!data || typeof data !== "object") return null;
+  const d = data as { hoursPerMonth?: unknown; monthlyProfit?: unknown };
+  if (typeof d.hoursPerMonth !== "number" || !Number.isFinite(d.hoursPerMonth) || d.hoursPerMonth < 0) return null;
+  const next = { ...inp };
+  const fields: string[] = [];
+  if (!inp.shortHours) {
+    next.shortHours = d.hoursPerMonth;
+    fields.push("hosting hours");
+  }
+  if (typeof d.monthlyProfit === "number" && Number.isFinite(d.monthlyProfit) && !inp.shortProfit) {
+    next.shortProfit = d.monthlyProfit;
+    next.includesShared = true;
+    fields.push("short-let profit");
+  }
+  return fields.length ? { inputs: next, fields, summary: `Imported from Hosting time calculator: ${fields.join(" and ")} (${d.hoursPerMonth} hours a month).` } : null;
+}

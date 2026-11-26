@@ -1,5 +1,6 @@
 import { brand } from "@/config/brand";
 import { isToolLive, toolBySlug } from "@/content/tools/catalog";
+import { toolPath as hostingToolPath, toolSlug as hostingToolSlug } from "@/content/tools/hostingTimeId";
 import { toolSlug as registerSlug } from "@/content/tools/guestRegisterId";
 import { cn } from "@/lib/cn";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -72,6 +73,11 @@ export default function GuestCommunicationPage() {
             <a href="#templates" className="btn btn-outline border-[1.5px] border-[#D5DADF]">
               {hero.secondary}
             </a>
+            {isToolLive(hostingToolSlug) && (
+              <SmartLink href={hostingToolPath} className="w-full text-center text-sm font-bold text-ink underline underline-offset-2" data-hosting-link>
+                How many hours do your guest messages take? (free tool) →
+              </SmartLink>
+            )}
           </div>
 
           <div className="mx-auto box-border max-w-[980px] rounded-t-[28px] bg-sand px-4 pt-4 md:px-7 md:pt-7">
