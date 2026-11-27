@@ -201,3 +201,27 @@ test.describe("phone (390px)", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   });
 });
+
+test("live: 4th in Save time; linked from Cleaning coordination, Hosting time, Photo shot list, Certificate reminders, Cleaning fee and the sitemap", async ({ page, request }) => {
+  await page.goto("/free-tools?job=save-time");
+  const hub = page.locator("#cleaning-checklist-generator");
+  await expect(hub).toHaveAttribute("href", PATH);
+  await expect(hub).not.toContainText("Coming soon");
+  await expect.poll(async () => (await page.locator("#all [id] p.font-extrabold").allTextContents()).slice(0, 4)).toEqual(["Hosting time calculator", "Guest message generator", "Welcome guide builder", "Cleaning checklist generator"]);
+  await page.goto("/services/cleaning-coordination");
+  await expect(page.locator("[data-checklist-link='hero']")).toHaveAttribute("href", PATH);
+  await expect(page.locator("[data-checklist-link='checklist']")).toHaveAttribute("href", PATH);
+  for (const url of ["/free-tools/holiday-let-certificate-reminders", "/free-tools/airbnb-cleaning-fee-calculator", "/free-tools/airbnb-photo-shot-list"]) {
+    await page.goto(url);
+    await expect(page.locator("[data-related='cleaning-checklist-generator']:visible").first()).toHaveAttribute("href", PATH);
+  }
+  // Hosting time: the "turnovers" tip.
+  await page.goto("/free-tools/airbnb-hosting-time-calculator");
+  const ht = page.locator("[data-tool='airbnb-hosting-time-calculator'][data-ready]");
+  await ht.waitFor();
+  await ht.locator("[data-example]").click();
+  await expect(ht.locator(`[data-tip='turnovers'] a[href="${PATH}"]`)).toBeAttached();
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain(`${PATH}</loc>`);
+  expect(await (await request.get(PATH)).text()).not.toMatch(/<meta name="robots" content="noindex/);
+});

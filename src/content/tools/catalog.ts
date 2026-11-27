@@ -270,7 +270,7 @@ export const tools: Tool[] = [
     ...T("time", "Cleaning checklist generator", "What should my cleaner check?", 2, "Printable PDF + phone checklist", "All UK", 4, "cleaning checklist turnover checklist changeover cleaner housekeeping photo evidence"),
     slug: checklistSlug,
     href: checklistPath,
-    status: "coming-soon",
+    status: "live",
     related: ["linen-and-supplies-calculator", "cleaning-fee-calculator", "certificate-reminders"],
     nextStep: { label: "Cleaning coordination", href: "/services/cleaning-coordination" },
   },
