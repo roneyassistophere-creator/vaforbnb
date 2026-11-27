@@ -4,6 +4,7 @@ import { brand } from "@/config/brand";
 import { isToolLive, toolBySlug } from "@/content/tools/catalog";
 import { toolPath as cleaningToolPath, toolSlug as cleaningToolSlug } from "@/content/tools/cleaningFeeId";
 import { toolSlug as certSlug } from "@/content/tools/certificateRemindersId";
+import { toolPath as linenToolPath, toolSlug as linenToolSlug } from "@/content/tools/linenSuppliesId";
 import { cn } from "@/lib/cn";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SmartLink } from "@/components/ui/SmartLink";
@@ -91,6 +92,11 @@ export default function LaundryMaintenancePage() {
                 <SmartLink href={checklistHref} className={btnOutline}>
                   Free maintenance checklist
                 </SmartLink>
+                {isToolLive(linenToolSlug) && (
+                  <Link href={linenToolPath} className={btnOutline} data-linen-link>
+                    Work out your linen and stock
+                  </Link>
+                )}
                 {isToolLive(cleaningToolSlug) && (
                   <Link href={cleaningToolPath} className="w-full text-sm font-bold text-ink underline underline-offset-2" data-cleaning-tool-link>
                     What should your cleaning fee be? (free tool) →

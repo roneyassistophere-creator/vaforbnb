@@ -16,6 +16,7 @@ import * as ht from "./hostingTime";
 import * as gm from "./guestMessages";
 import * as wg from "./welcomeGuide";
 import * as cc from "./cleaningChecklist";
+import * as lin from "./linenSupplies";
 
 /**
  * Seed values for figures and dates used by the tools. The live values are in
@@ -152,6 +153,7 @@ export const figuresSeed: Figure[] = [
   ...guestMessages(),
   ...welcomeGuide(),
   ...cleaningChecklist(),
+  ...linenSupplies(),
 ];
 
 /** AI-readiness listing scorer: scoring model v2, listing limits and the background source (structured content). */
@@ -652,5 +654,12 @@ function welcomeGuide(): Figure[] {
 function cleaningChecklist(): Figure[] {
   return [
     { key: "cleaningChecklist.library", value: { json: { library: cc.library, cleanTypes: cc.cleanTypes, areas: cc.areas, conditionKeys: cc.conditionKeys, bedTypes: cc.bedTypes, rooms: cc.rooms, appliances: cc.appliances, hobTypes: cc.hobTypes, extras: cc.extras, items: cc.items, languages: cc.languages, labels: cc.labels, rules: cc.rules, defaultRestock: cc.defaultRestock, example: cc.example } }, unit: null, label: `Cleaning checklist generator: library v${cc.library.version} (items, areas, clean types, minutes, translations, photo naming, pre-arrival threshold)`, sourceTitle: "VA for BnB cleaning standards (editable); HSE legionella guidance (L8) for the pre-arrival threshold", sourceUrl: "https://www.hse.gov.uk/legionnaires/", lastChecked: "2026-11-27", verify: true },
+  ];
+}
+
+/** Linen and supplies calculator: par constants, counts per bed/guest/room, lifespans and the supplies library (all ASSUMPTIONS). */
+function linenSupplies(): Figure[] {
+  return [
+    { key: "linenSupplies.content", value: { json: { model: lin.model, bedSizes: lin.bedSizes, figures: lin.figures, units: lin.units, supplies: lin.supplies, wording: lin.wording, example: lin.example } }, unit: null, label: `Linen and supplies calculator: model v${lin.model.version} (par constants, counts, lifespans and the supplies library are starting assumptions)`, sourceTitle: "VA for BnB starting assumptions (editable)", sourceUrl: null, lastChecked: "2026-11-27", verify: false },
   ];
 }

@@ -32,6 +32,7 @@ import {
   removeItem,
   resetOrder,
   restoreRemoved,
+  roomsHandoffData,
   type HostEdits,
   type ImportSource,
   type Photo,
@@ -170,7 +171,8 @@ export function ChecklistTool({ figures }: { figures: Figures }) {
     setFound(
       SOURCES.flatMap((s) => {
         const h = readHandoffData(s.kind, anyData);
-        return h ? [{ kind: s.kind, source: h.source, data: h.data, label: s.label }] : [];
+        // Skip what this tool shared itself.
+        return h && h.source !== toolSlug ? [{ kind: s.kind, source: h.source, data: h.data, label: s.label }] : [];
       }),
     );
     setReady(true);
@@ -181,6 +183,9 @@ export function ChecklistTool({ figures }: { figures: Figures }) {
     if (!ready) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setStorageOk(deviceStorage.write(storageKey, { v: 1, activeId, properties: props, example }));
+    // Share beds and rooms for the Linen and supplies calculator (not tasks or notes).
+    const active = props.find((x) => x.id === activeId) ?? props[0];
+    if (!example) writeHandoff(makeHandoff("property-rooms", toolSlug, roomsHandoffData(active.setup)));
   }, [ready, props, activeId, example]);
   useEffect(() => {
     if (ready) deviceStorage.write(runKey, runs);
@@ -608,7 +613,14 @@ export function ChecklistTool({ figures }: { figures: Figures }) {
                 <ul className="m-0 list-none p-0">{sec.items.map((it, i) => row(sec, it, i))}</ul>
                 {sec.area === "restock" && (
                   <div className="mt-2 grid gap-2" data-restock>
-                    <p className="m-0 text-[13px] font-bold">Restock list{linen && isLive(linen) ? "" : " (simple par levels)"}</p>
+                    <p className="m-0 flex flex-wrap items-baseline gap-x-3 text-[13px] font-bold">
+                      Restock list{linen && isLive(linen) ? "" : " (simple par levels)"}
+                      {linen && isLive(linen) && (
+                        <Link href={toolLink(linen)} className="text-violet underline" data-linen-link>
+                          Work out my stock levels
+                        </Link>
+                      )}
+                    </p>
                     {setup.restock.map((r, i) => (
                       <div key={i} className="flex items-center gap-2">
                         <input aria-label={`Restock item ${i + 1}`} className="field min-h-11 min-w-0 flex-1" value={r.name} onChange={(e) => set({ restock: setup.restock.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)) })} />

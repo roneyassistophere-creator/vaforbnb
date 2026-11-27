@@ -471,3 +471,17 @@ export function validateLibrary(lib: Library): string[] {
   if (!(lib.rules.prearrival.emptyDays > 0)) e.push("The pre-arrival threshold must be more than 0 days.");
   return e;
 }
+
+/** "property-rooms": beds, bathrooms, appliances and extras for the Linen and supplies calculator. */
+export function roomsHandoffData(s: Setup) {
+  return {
+    propertyName: s.propertyName.trim(),
+    bedrooms: s.bedrooms.length,
+    beds: s.bedrooms.map((b) => b.bed),
+    ensuites: s.bedrooms.map((b) => b.ensuite),
+    bathrooms: s.bathrooms + s.bedrooms.filter((b) => b.ensuite).length,
+    rooms: s.rooms,
+    appliances: s.appliances,
+    extras: s.extras,
+  };
+}

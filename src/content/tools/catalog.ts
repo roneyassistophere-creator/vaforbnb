@@ -22,6 +22,7 @@ import { toolPath as hostingPath, toolSlug as hostingSlug } from "./hostingTimeI
 import { toolPath as messagesPath, toolSlug as messagesSlug } from "./guestMessagesId";
 import { toolPath as guidePath, toolSlug as guideSlug } from "./welcomeGuideId";
 import { toolPath as checklistPath, toolSlug as checklistSlug } from "./cleaningChecklistId";
+import { toolPath as linenPath, toolSlug as linenSlug } from "./linenSuppliesId";
 
 /**
  * Every free tool. Used by the tools hub, tool pages and the links into tools
@@ -274,7 +275,15 @@ export const tools: Tool[] = [
     related: ["linen-and-supplies-calculator", "cleaning-fee-calculator", "certificate-reminders"],
     nextStep: { label: "Cleaning coordination", href: "/services/cleaning-coordination" },
   },
-  T("time", "Linen and supplies calculator", "How much linen and stock do I need?", 2, "Result + spreadsheet", "All UK", 4, "linen towels supplies restock"),
+  {
+    ...T("time", "Linen and supplies calculator", "How much linen and stock do I need?", 2, "Lists + spreadsheet", "All UK", 4, "linen sheets towels par level restock supplies toilet roll consumables shopping list"),
+    slug: linenSlug,
+    href: linenPath,
+    status: "coming-soon",
+    kit: "growing",
+    related: ["cleaning-checklist-generator", "cleaning-fee-calculator", "hosting-time-calculator"],
+    nextStep: { label: "Laundry and maintenance", href: "/services/laundry-and-maintenance" },
+  },
   {
     ...T("bookings", "UK event calendar", "What events are coming near me?", 1, "Calendar + list", "All UK", 5, "events festivals concerts football graduation christmas markets bank holidays demand"),
     slug: eventCalendarSlug,

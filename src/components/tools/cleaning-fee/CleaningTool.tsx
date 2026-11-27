@@ -267,12 +267,9 @@ export function CleaningTool({ figures }: { figures: Figures }) {
                 error={errors.laundryFlat}
                 hint={
                   linen ? (
-                    <>
-                      Or work it out in the{" "}
-                      <Link href={toolLink(linen)} className="font-bold text-brand">
-                        Linen and supplies calculator
-                      </Link>
-                    </>
+                    <Link href={toolLink(linen)} className="font-bold text-brand" data-linen-link>
+                      Work out my laundry cost{isLive(linen) ? "" : " (Linen and supplies calculator, coming soon)"}
+                    </Link>
                   ) : undefined
                 }
                 className="sm:max-w-[320px]"

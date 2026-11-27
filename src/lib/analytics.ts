@@ -72,7 +72,8 @@ export type ToolEvent =
   | "checklist_built"
   | "phone_mode_started"
   | "phone_mode_finished"
-  | "language_used";
+  | "language_used"
+  | "reminders_downloaded";
 
 /** Item categories for item_added (never names or dates). `type` elsewhere is a short category like "csv" or "listing". */
 export type ItemType = "gas" | "eicr" | "fra" | "pat" | "legionella" | "licence" | "niCert" | "insurance" | "custom";
