@@ -279,7 +279,7 @@ export const tools: Tool[] = [
     ...T("time", "Linen and supplies calculator", "How much linen and stock do I need?", 2, "Lists + spreadsheet", "All UK", 4, "linen sheets towels par level restock supplies toilet roll consumables shopping list"),
     slug: linenSlug,
     href: linenPath,
-    status: "coming-soon",
+    status: "live",
     kit: "growing",
     related: ["cleaning-checklist-generator", "cleaning-fee-calculator", "hosting-time-calculator"],
     nextStep: { label: "Laundry and maintenance", href: "/services/laundry-and-maintenance" },

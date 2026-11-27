@@ -192,3 +192,37 @@ test.describe("phone (390px)", () => {
     expect(small).toEqual([]);
   });
 });
+
+test("live: 5th in Save time; linked from Laundry and maintenance, Cleaning fee, Cleaning checklist, Direct booking kit, related tools and the sitemap", async ({ page, request }) => {
+  await page.goto("/free-tools?job=save-time");
+  const hub = page.locator("#linen-and-supplies-calculator");
+  await expect(hub).toHaveAttribute("href", PATH);
+  await expect(hub).not.toContainText("Coming soon");
+  await expect.poll(async () => (await page.locator("#all [id] p.font-extrabold").allTextContents()).slice(0, 5)).toEqual(["Hosting time calculator", "Guest message generator", "Welcome guide builder", "Cleaning checklist generator", "Linen and supplies calculator"]);
+  // Service page: a secondary button, after the service's own call to action.
+  await page.goto("/services/laundry-and-maintenance");
+  await expect(page.locator("[data-linen-link]")).toHaveAttribute("href", PATH);
+  await expect(page.locator("[data-linen-link]")).toHaveText("Work out your linen and stock");
+  // Cleaning fee: the laundry hint, and related tools.
+  await page.goto("/free-tools/airbnb-cleaning-fee-calculator");
+  const cf = page.locator("[data-tool='airbnb-cleaning-fee-calculator'][data-ready]");
+  await cf.waitFor();
+  await expect(cf.locator("[data-linen-link]")).toHaveAttribute("href", PATH);
+  await expect(cf.locator("[data-linen-link]")).toHaveText("Work out my laundry cost");
+  await expect(page.locator("[data-related='linen-and-supplies-calculator']:visible").first()).toHaveAttribute("href", PATH);
+  // Cleaning checklist: the restock section link, and related tools.
+  await page.goto("/free-tools/cleaning-checklist-generator");
+  const cl = page.locator("[data-tool='cleaning-checklist-generator'][data-ready]");
+  await cl.waitFor();
+  await expect(page.locator("[data-related='linen-and-supplies-calculator']:visible").first()).toHaveAttribute("href", PATH);
+  const opt = cl.locator("[data-option='restock']");
+  if (!(await opt.isChecked())) await opt.check();
+  await expect(cl.locator("[data-restock] [data-linen-link]").first()).toHaveAttribute("href", PATH);
+  // Direct booking kit: the next step goes to this tool, with the kit flag.
+  await page.goto("/free-tools/direct-booking-savings-calculator?kit=growing");
+  await page.locator("[data-tool='direct-booking-savings-calculator'][data-ready]").waitFor();
+  await expect(page.locator("[data-kit-next]")).toHaveAttribute("href", `${PATH}?kit=growing`);
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain(`${PATH}</loc>`);
+  expect(await (await request.get(PATH)).text()).not.toMatch(/<meta name="robots" content="noindex/);
+});
