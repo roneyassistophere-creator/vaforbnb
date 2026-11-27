@@ -218,3 +218,28 @@ test.describe("phone (390px)", () => {
     expect(small).toEqual([]);
   });
 });
+
+test("live: 3rd in Save time; linked from Guest communication, the compliance checker, Guest messages, related tools and the sitemap", async ({ page, request }) => {
+  await page.goto("/free-tools?job=save-time");
+  const hub = page.locator("#welcome-guide-builder");
+  await expect(hub).toHaveAttribute("href", PATH);
+  await expect(hub).not.toContainText("Coming soon");
+  await expect.poll(async () => (await page.locator("#all [id] p.font-extrabold").allTextContents()).slice(0, 3)).toEqual(["Hosting time calculator", "Guest message generator", "Welcome guide builder"]);
+  await page.goto("/services/guest-communication");
+  await expect(page.locator("[data-guide-link]")).toHaveAttribute("href", PATH);
+  await page.goto("/free-tools/uk-short-let-compliance-checker");
+  await page.getByRole("button", { name: "Try an example" }).click();
+  await expect(page.locator("[data-extra-link='fire-risk-assessment']")).toHaveAttribute("href", PATH);
+  await page.goto("/free-tools/guest-message-generator");
+  const gm = page.locator("[data-tool='guest-message-generator'][data-ready]");
+  await gm.waitFor();
+  await gm.locator("[data-situation='check-in-day']").click();
+  await expect(gm.locator("[data-guide-link]")).toHaveAttribute("href", PATH);
+  for (const url of ["/free-tools/house-rules-generator", "/free-tools/guest-register-template", "/free-tools/guest-message-generator"]) {
+    await page.goto(url);
+    await expect(page.locator("[data-related='welcome-guide-builder']:visible").first()).toHaveAttribute("href", PATH);
+  }
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain(`${PATH}</loc>`);
+  expect(await (await request.get(PATH)).text()).not.toMatch(/<meta name="robots" content="noindex/);
+});

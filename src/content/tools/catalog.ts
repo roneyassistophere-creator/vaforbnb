@@ -260,7 +260,7 @@ export const tools: Tool[] = [
     ...T("time", "Welcome guide builder", "What goes in my welcome guide?", 5, "Printable PDF", "All UK", 4, "welcome book welcome guide house manual guest guide welcome pack wi-fi card wifi card house guide"),
     slug: guideSlug,
     href: guidePath,
-    status: "coming-soon",
+    status: "live",
     kit: "new-host",
     related: ["house-rules-generator", "guest-message-generator", "cleaning-checklist-generator"],
     nextStep: { label: "Guest communication", href: "/services/guest-communication" },
