@@ -311,6 +311,20 @@ export function importLinen(inp: Inputs, data: unknown, c: Content): Imported {
   return { inputs: next, fields };
 }
 
+/** From the Cleaning checklist generator ("cleaning-checklist"): the estimated hours per clean, into an untouched hourly cleaner. */
+export function importChecklist(inp: Inputs, data: unknown, c: Content): Imported {
+  const base = defaultInputs(c);
+  const d = (data ?? {}) as { hours?: unknown };
+  const next = { ...inp };
+  const fields: string[] = [];
+  if (typeof d.hours === "number" && d.hours > 0 && d.hours <= 24 && inp.hours === base.hours && inp.cleanerKind === base.cleanerKind && inp.cleanerFlat === base.cleanerFlat) {
+    next.cleanerKind = "hourly";
+    next.hours = Math.round(d.hours * 100) / 100;
+    fields.push("cleaner hours");
+  }
+  return { inputs: next, fields };
+}
+
 /** "Use this turnover cost in the profit calculator" ("cleaning-fee"). */
 export function profitHandoff(r: Result) {
   const consumables = r.cost.lines.find((l) => l.id === "consumables")!.value;

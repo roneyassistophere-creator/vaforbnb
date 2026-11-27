@@ -4,6 +4,9 @@ import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { toolSlug } from "@/content/tools/photoShotList";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
+import Link from "next/link";
+import { isToolLive } from "@/content/tools/catalog";
+import { toolPath as checklistPath, toolSlug as checklistSlug } from "@/content/tools/cleaningChecklistId";
 import { captionsText, LIST_LIMITS, photographerBrief, prepSections, seasonNotes, type Content, type Item, type ListState, type Setup, type Shot } from "@/lib/tools/photo-shot-list";
 import { CopyButton } from "../CopyButton";
 import { CaptionField, ShotCard, type CardActions } from "./ShotCard";
@@ -158,6 +161,14 @@ function PrepTab({ items, content, st, setSt }: Props) {
       <p className="m-0 text-[15px] font-extrabold text-ink" aria-live="polite">
         {done} of {total} ready
       </p>
+      {isToolLive(checklistSlug) && (
+        <p className="m-0 text-sm">
+          <Link href={checklistPath} className="font-bold" data-checklist-link>
+            Make a cleaning checklist for every turnover
+          </Link>{" "}
+          (uses the rooms you&apos;ve set up here).
+        </p>
+      )}
       <div className="grid gap-4 md:grid-cols-2">
         {sections.map((sec) => (
           <fieldset key={sec.key} className={cn("m-0 min-w-0 rounded-[16px] border border-line p-4", sec.key === "whole" && "md:col-span-2")} data-prep={sec.key}>

@@ -232,3 +232,17 @@ export function mergeImport(setup: Setup, facts: SharedFacts, force = false): { 
   }
   return { setup: sizeBedrooms(next, next.bedrooms), filled, kept };
 }
+
+/** "property-rooms": rooms, beds, appliances and extras for the Cleaning checklist generator (shared device format; no captions or notes). */
+export function roomsHandoffData(s: Setup) {
+  const rooms = [s.living && "living", s.kitchenDiner ? "kitchenDiner" : s.kitchen && "kitchen", !s.kitchenDiner && s.dining && "dining", s.workspace !== "none" && "workspace", s.stairs && "hallway"].filter((x): x is string => !!x);
+  return {
+    bedrooms: s.bedrooms,
+    beds: s.beds.slice(0, s.bedrooms),
+    ensuites: s.ensuites.slice(0, s.bedrooms),
+    bathrooms: s.bathrooms,
+    rooms,
+    appliances: [...s.kitchenItems, ...s.laundry],
+    extras: [...s.outdoor, ...s.extras],
+  };
+}

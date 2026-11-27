@@ -25,6 +25,7 @@ import {
   defaultInputs,
   exampleInputs,
   importFromProfit,
+  importChecklist,
   importLinen,
   importStayMix,
   OPTION_LABEL,
@@ -102,6 +103,7 @@ export function CleaningTool({ figures }: { figures: Figures }) {
       ["profit-inputs", "Profit calculator", importFromProfit],
       ["stay-mix", "Booking performance", importStayMix],
       ["linen-costs", "Linen and supplies calculator", importLinen],
+      ["cleaning-checklist", "Cleaning checklist generator", importChecklist],
     ] as const) {
       const h = readHandoffData(kind, (x) => x);
       if (!h || h.createdAt === at[kind]) continue;

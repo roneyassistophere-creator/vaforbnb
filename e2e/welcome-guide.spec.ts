@@ -48,6 +48,8 @@ test("complete the core sections: the preview paginates live, strength and quest
   expect(Number((await page.locator("[data-strength]").innerText()).replace("%", ""))).toBeGreaterThan(before);
   await expect(page.locator("[data-missing]")).toHaveCount(0);
   await expect(page.locator("[data-download='print']")).toBeEnabled();
+  // Opening a section jumps the preview to its page: the cover is page 1.
+  await section(page, "cover");
   await expect(page.locator("[data-page-count]")).toHaveText(/^Page 1 of (\d+)$/);
   const pages = Number((await page.locator("[data-page-count]").innerText()).split(" of ")[1]);
   expect(pages).toBeGreaterThan(5);

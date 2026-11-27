@@ -25,6 +25,7 @@ import { seo as cleaningFee } from "@/app/(pages)/free-tools/airbnb-cleaning-fee
 import { seo as hostingTime } from "@/app/(pages)/free-tools/airbnb-hosting-time-calculator/seo";
 import { seo as guestMessages } from "@/app/(pages)/free-tools/guest-message-generator/seo";
 import { seo as welcomeGuide } from "@/app/(pages)/free-tools/welcome-guide-builder/seo";
+import { seo as cleaningChecklist } from "@/app/(pages)/free-tools/cleaning-checklist-generator/seo";
 import { seo as ukRules } from "@/app/(pages)/uk-short-let-rules/seo";
 import { seo as guestCommunication } from "@/app/(pages)/services/guest-communication/seo";
 import { seo as listingOptimisation } from "@/app/(pages)/services/listing-optimisation/seo";
@@ -66,6 +67,7 @@ export const allPages: PageSeo[] = [
   hostingTime,
   guestMessages,
   welcomeGuide,
+  cleaningChecklist,
   ukRules,
   // Service pages
   guestCommunication,

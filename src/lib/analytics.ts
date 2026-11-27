@@ -68,7 +68,11 @@ export type ToolEvent =
   | "plan_downloaded"
   | "saved_message_created"
   | "section_completed"
-  | "guide_strength_band";
+  | "guide_strength_band"
+  | "checklist_built"
+  | "phone_mode_started"
+  | "phone_mode_finished"
+  | "language_used";
 
 /** Item categories for item_added (never names or dates). `type` elsewhere is a short category like "csv" or "listing". */
 export type ItemType = "gas" | "eicr" | "fra" | "pat" | "legionella" | "licence" | "niCert" | "insurance" | "custom";

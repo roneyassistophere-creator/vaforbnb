@@ -703,7 +703,8 @@ export function guideHandoffData(d: GuideData) {
     parking: d.arrival.noParking ? "" : d.arrival.parking,
     station: d.around.station,
   };
-  return { profile: Object.fromEntries(Object.entries(profile).map(([k, v]) => [k, (v ?? "").trim()]).filter(([, v]) => v)), hasGuide: true };
+  const appliances = Object.entries(d.kitchen.appliances).filter(([, a]) => a.on).map(([id]) => id);
+  return { profile: Object.fromEntries(Object.entries(profile).map(([k, v]) => [k, (v ?? "").trim()]).filter(([, v]) => v)), appliances, hasGuide: true };
 }
 
 /* ------------------------------------------------------------ properties and the project file */

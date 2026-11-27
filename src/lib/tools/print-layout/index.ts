@@ -38,10 +38,24 @@ export type Doc = { size: PageSize; pages: Page[] };
 /** Splits text into lines that fit a width, using a font's metrics. */
 export type Measure = { lines: (text: string, font: Font, style: Style, size: number, width: number) => string[]; width: (text: string, font: Font, style: Style, size: number) => number };
 
+/** Logical font → the font registered in the PDF (for example "helvetica" → "NotoSans" for Polish). */
+export type FontAlias = Partial<Record<Font, string>>;
+
+/** Text needs a Unicode font when it has characters the standard PDF fonts can't draw (beyond Latin-1). */
+export const needsUnicode = (text: string) => /[^\u0000-\u00ff]/.test(safePdfText(text));
+
+/** Register a Unicode TTF (regular and bold, base64) under `name`; then pass { helvetica: name } as the alias. */
+export function registerFont(pdf: Pdf, name: string, regular: string, bold: string) {
+  pdf.addFileToVFS(`${name}-Regular.ttf`, regular);
+  pdf.addFont(`${name}-Regular.ttf`, name, "normal");
+  pdf.addFileToVFS(`${name}-Bold.ttf`, bold);
+  pdf.addFont(`${name}-Bold.ttf`, name, "bold");
+}
+
 /** A measurer backed by a jsPDF document (works in the browser and in tests). */
-export function pdfMeasure(pdf: Pdf): Measure {
+export function pdfMeasure(pdf: Pdf, alias: FontAlias = {}): Measure {
   const set = (font: Font, style: Style, size: number) => {
-    pdf.setFont(font, style);
+    pdf.setFont(alias[font] ?? font, style);
     pdf.setFontSize(size);
   };
   return {
@@ -122,17 +136,17 @@ export class Flow {
 }
 
 /** Draw a laid-out document into a jsPDF document (one PDF page per page). */
-export function renderPdf(pdf: Pdf, doc: Doc) {
+export function renderPdf(pdf: Pdf, doc: Doc, alias: FontAlias = {}) {
   doc.pages.forEach((page, i) => {
     if (i > 0) pdf.addPage([doc.size.w, doc.size.h], doc.size.w > doc.size.h ? "landscape" : "portrait");
-    for (const it of page.items) drawItem(pdf, it);
+    for (const it of page.items) drawItem(pdf, it, alias);
   });
 }
 
-function drawItem(pdf: Pdf, it: Item) {
+function drawItem(pdf: Pdf, it: Item, alias: FontAlias) {
   switch (it.k) {
     case "text":
-      pdf.setFont(it.font, it.style);
+      pdf.setFont(alias[it.font] ?? it.font, it.style);
       pdf.setFontSize(it.size);
       pdf.setTextColor(...it.color);
       pdf.text(safePdfText(it.text), it.x, it.y, { align: it.align ?? "left", baseline: "alphabetic" });

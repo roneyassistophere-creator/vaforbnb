@@ -8,7 +8,8 @@ import { deviceStorage } from "@/lib/tools/deviceStorage";
 import { downloadText } from "@/lib/tools/download";
 import type { Figures } from "@/lib/tools/figures";
 import { londonToday } from "@/lib/tools/figures";
-import { readHandoffData } from "@/lib/tools/handoff";
+import { makeHandoff, readHandoffData, writeHandoff } from "@/lib/tools/handoff";
+import { roomsHandoffData } from "@/lib/tools/photo-shot-list/setup";
 import {
   addCustomShot,
   applyListState,
@@ -108,6 +109,8 @@ export function PhotoShotListTool({ figures, vague }: { figures: Figures; vague:
     // Reports whether saving to this device's storage worked (an external system).
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSaveFailed(!deviceStorage.write(storageKey, value));
+    // Share the rooms (not captions or notes) for the Cleaning checklist generator.
+    if (!example) writeHandoff(makeHandoff("property-rooms", toolSlug, roomsHandoffData(setup)));
   }, [ready, setup, example, visited, importedAt, imported]);
 
   // Taken ticks, order and edits save instantly.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { figuresSeed } from "@/data/figures.seed";
 import type { Figures } from "../figures";
-import { byStayLength, calculate, compareSummary, defaultInputs, exampleInputs, importFromProfit, importLinen, importStayMix, profitHandoff, readContent, stayMix, turnoverCost, validate, whatThisMeans, type Inputs } from ".";
+import { byStayLength, calculate, compareSummary, defaultInputs, exampleInputs, importChecklist, importFromProfit, importLinen, importStayMix, profitHandoff, readContent, stayMix, turnoverCost, validate, whatThisMeans, type Inputs } from ".";
 
 const figures: Figures = Object.fromEntries(figuresSeed.map((f) => [f.key, f]));
 const content = readContent(figures);
@@ -152,5 +152,13 @@ describe("15. imports and the profit hand-off", () => {
   });
   it("the example is test 1 with the host-only fee", () => {
     expect(r2(run(exampleInputs(content)).a.required)).toBe(65.09);
+  });
+});
+
+describe("hours from the Cleaning checklist generator", () => {
+  it("fills an untouched cleaner as hourly with the estimated hours, never overwriting", () => {
+    const r = importChecklist(defaultInputs(content), { hours: 2.47, minutes: 148 }, content);
+    expect([r.inputs.cleanerKind, r.inputs.hours, r.fields]).toEqual(["hourly", 2.47, ["cleaner hours"]]);
+    expect(importChecklist({ ...defaultInputs(content), hours: 3.5 }, { hours: 2.47 }, content).fields).toEqual([]);
   });
 });

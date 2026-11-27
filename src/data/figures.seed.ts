@@ -15,6 +15,7 @@ import * as cf from "./cleaningFee";
 import * as ht from "./hostingTime";
 import * as gm from "./guestMessages";
 import * as wg from "./welcomeGuide";
+import * as cc from "./cleaningChecklist";
 
 /**
  * Seed values for figures and dates used by the tools. The live values are in
@@ -150,6 +151,7 @@ export const figuresSeed: Figure[] = [
   ...hostingTime(),
   ...guestMessages(),
   ...welcomeGuide(),
+  ...cleaningChecklist(),
 ];
 
 /** AI-readiness listing scorer: scoring model v2, listing limits and the background source (structured content). */
@@ -643,5 +645,12 @@ function welcomeGuide(): Figure[] {
   return [
     { key: "welcomeGuide.content", value: { json: { model: wg.model, nations: wg.nations, sections: wg.sections, starter: wg.starter, appliances: wg.appliances, hobTypes: wg.hobTypes, accessMethods: wg.accessMethods, securityTypes: wg.securityTypes, heatingTypes: wg.heatingTypes, placeCategories: wg.placeCategories, modes: wg.modes, weights: wg.weights, questions: wg.questions, themes: wg.themes, swatches: wg.swatches, checks: wg.checks, limits: wg.limits, wording: wg.wording, example: wg.example } }, unit: null, label: `Welcome guide builder: model v${wg.model.version} (sections, starter text, themes, strength weights, the 12 questions, codes guard and checks)`, sourceTitle: "VA for BnB welcome guide standards (editable)", sourceUrl: null, lastChecked: d, verify: false },
     { key: "welcomeGuide.emergency", value: { json: wg.emergency }, unit: null, label: "Welcome guide builder: emergency numbers by nation and “If you smell gas” steps", sourceTitle: "GOV.UK, NHS (England, Wales, Scotland), nidirect, National Gas, NI Gas Emergency Service", sourceUrl: "https://www.gov.uk/", lastChecked: d, verify: true },
+  ];
+}
+
+/** Cleaning checklist generator: the checklist library (items, areas, clean types, minutes as ASSUMPTIONS, translations), photo naming and pre-arrival thresholds (VERIFY). */
+function cleaningChecklist(): Figure[] {
+  return [
+    { key: "cleaningChecklist.library", value: { json: { library: cc.library, cleanTypes: cc.cleanTypes, areas: cc.areas, conditionKeys: cc.conditionKeys, bedTypes: cc.bedTypes, rooms: cc.rooms, appliances: cc.appliances, hobTypes: cc.hobTypes, extras: cc.extras, items: cc.items, languages: cc.languages, labels: cc.labels, rules: cc.rules, defaultRestock: cc.defaultRestock, example: cc.example } }, unit: null, label: `Cleaning checklist generator: library v${cc.library.version} (items, areas, clean types, minutes, translations, photo naming, pre-arrival threshold)`, sourceTitle: "VA for BnB cleaning standards (editable); HSE legionella guidance (L8) for the pre-arrival threshold", sourceUrl: "https://www.hse.gov.uk/legionnaires/", lastChecked: "2026-11-27", verify: true },
   ];
 }

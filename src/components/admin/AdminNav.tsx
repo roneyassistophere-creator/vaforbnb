@@ -10,6 +10,7 @@ const LINKS = [
   { href: "/admin/import", label: "Import / export", admin: false },
   { href: "/admin/suggestions", label: "Suggestions", admin: false },
   { href: "/admin/message-templates", label: "Message templates", admin: false },
+  { href: "/admin/cleaning-checklist", label: "Cleaning checklist", admin: false },
   { href: "/admin/cities", label: "Cities", admin: true },
   { href: "/admin/categories", label: "Categories", admin: true },
   { href: "/admin/bank-holidays", label: "Bank holidays", admin: true },

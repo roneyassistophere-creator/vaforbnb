@@ -4,6 +4,7 @@ import { cn } from "@/lib/cn";
 import { isToolLive } from "@/content/tools/catalog";
 import { toolPath as cleaningToolPath, toolSlug as cleaningToolSlug } from "@/content/tools/cleaningFeeId";
 import { toolPath as hostingToolPath, toolSlug as hostingToolSlug } from "@/content/tools/hostingTimeId";
+import { toolPath as checklistToolPath, toolSlug as checklistToolSlug } from "@/content/tools/cleaningChecklistId";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { MailtoForm } from "@/components/ui/MailtoForm";
 import { SmartLink } from "@/components/ui/SmartLink";
@@ -101,6 +102,11 @@ export default function CleaningCoordinationPage() {
               {isToolLive(cleaningToolSlug) && (
                 <SmartLink href={cleaningToolPath} className="btn btn-outline min-h-[52px] rounded-2xl border-[1.5px] border-ink" data-cleaning-tool-link>
                   Work out your cleaning fee
+                </SmartLink>
+              )}
+              {isToolLive(checklistToolSlug) && (
+                <SmartLink href={checklistToolPath} className="btn btn-outline min-h-[52px] rounded-2xl border-[1.5px] border-ink" data-checklist-link="hero">
+                  Make your cleaning checklist
                 </SmartLink>
               )}
               {isToolLive(hostingToolSlug) && (
@@ -388,6 +394,13 @@ export default function CleaningCoordinationPage() {
                   </li>
                 ))}
               </ul>
+              {isToolLive(checklistToolSlug) && (
+                <p className="m-0 mb-4 text-[15px]">
+                  <SmartLink href={checklistToolPath} className="font-bold text-ink underline underline-offset-2" data-checklist-link="checklist">
+                    Make one for your property (free tool) →
+                  </SmartLink>
+                </p>
+              )}
               <p className="m-0 text-[15px] leading-[1.6] text-ink-copy">
                 Airbnb also suggests a deep clean every two or three months. We schedule it and remind you when it’s due.
               </p>
