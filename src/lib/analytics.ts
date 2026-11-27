@@ -66,7 +66,9 @@ export type ToolEvent =
   | "checker_issue_shown"
   | "plan_copied"
   | "plan_downloaded"
-  | "saved_message_created";
+  | "saved_message_created"
+  | "section_completed"
+  | "guide_strength_band";
 
 /** Item categories for item_added (never names or dates). `type` elsewhere is a short category like "csv" or "listing". */
 export type ItemType = "gas" | "eicr" | "fra" | "pat" | "legionella" | "licence" | "niCert" | "insurance" | "custom";

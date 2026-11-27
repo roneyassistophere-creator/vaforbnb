@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { brand } from "@/config/brand";
 import { routes } from "@/config/navigation";
-import { checkerCopy as C, exampleAnswers, ruleTools, storageKey, toolSlug } from "@/content/tools/complianceChecker";
+import { checkerCopy as C, exampleAnswers, ruleExtraLinks, ruleTools, storageKey, toolSlug } from "@/content/tools/complianceChecker";
 import { isToolLive, toolBySlug } from "@/content/tools/catalog";
 import { track } from "@/lib/analytics";
 import { deviceStorage } from "@/lib/tools/deviceStorage";
@@ -268,6 +268,7 @@ export function ComplianceChecker({ rules, figures, today }: Props) {
                     detailsHref: `${routes.ukRules}#${r.rulesHubAnchor}`,
                     detailsLabel: C.detailsLabel,
                     action: ruleTools[r.ruleId] && isToolLive(ruleTools[r.ruleId].slug) ? { label: ruleTools[r.ruleId].label, href: toolBySlug(ruleTools[r.ruleId].slug)!.href! + toolQuery(ruleTools[r.ruleId].query, answers.area) } : undefined,
+                    extraLink: ruleExtraLinks[r.ruleId] && isToolLive(ruleExtraLinks[r.ruleId].slug) ? { label: ruleExtraLinks[r.ruleId].label, href: toolBySlug(ruleExtraLinks[r.ruleId].slug)!.href! } : undefined,
                   }}
                 />
               ))}

@@ -18,6 +18,8 @@ export type RuleCardData = {
   detailsLabel?: string;
   /** Optional button to a tool that helps with this rule (e.g. "Count my nights"). */
   action?: { label: string; href: string };
+  /** Optional second, text-style link to another tool. */
+  extraLink?: { label: string; href: string };
 };
 
 /**
@@ -70,6 +72,11 @@ export function RuleCard({ rule, stepsLabel = "What to do" }: { rule: RuleCardDa
       {rule.action && (
         <Link href={rule.action.href} className="btn btn-ink mt-3" data-print-hide>
           {rule.action.label} →
+        </Link>
+      )}
+      {rule.extraLink && (
+        <Link href={rule.extraLink.href} className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-ink underline underline-offset-2" data-print-hide data-extra-link={rule.id}>
+          {rule.extraLink.label} →
         </Link>
       )}
 

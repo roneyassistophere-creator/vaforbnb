@@ -14,6 +14,7 @@ import * as svl from "./shortVsLong";
 import * as cf from "./cleaningFee";
 import * as ht from "./hostingTime";
 import * as gm from "./guestMessages";
+import * as wg from "./welcomeGuide";
 
 /**
  * Seed values for figures and dates used by the tools. The live values are in
@@ -148,6 +149,7 @@ export const figuresSeed: Figure[] = [
   ...cleaningFee(),
   ...hostingTime(),
   ...guestMessages(),
+  ...welcomeGuide(),
 ];
 
 /** AI-readiness listing scorer: scoring model v2, listing limits and the background source (structured content). */
@@ -632,5 +634,14 @@ function hostingTime(): Figure[] {
 function guestMessages(): Figure[] {
   return [
     { key: "guestMessages.library", value: { json: { library: gm.library, groups: gm.groups, fields: gm.fields, situations: gm.situations, templates: gm.templates, rules: gm.rules, plan: gm.plan, example: gm.example } }, unit: null, label: `Guest message generator: template library v${gm.library.version} (situations, templates, safety word lists, plan timings)`, sourceTitle: "VA for BnB message templates (editable)", sourceUrl: null, lastChecked: "2026-11-26", verify: true },
+  ];
+}
+
+/** Welcome guide builder: sections, starter text, themes, weights, questions, checks; and emergency numbers by nation (VERIFY). */
+function welcomeGuide(): Figure[] {
+  const d = "2026-11-27";
+  return [
+    { key: "welcomeGuide.content", value: { json: { model: wg.model, nations: wg.nations, sections: wg.sections, starter: wg.starter, appliances: wg.appliances, hobTypes: wg.hobTypes, accessMethods: wg.accessMethods, securityTypes: wg.securityTypes, heatingTypes: wg.heatingTypes, placeCategories: wg.placeCategories, modes: wg.modes, weights: wg.weights, questions: wg.questions, themes: wg.themes, swatches: wg.swatches, checks: wg.checks, limits: wg.limits, wording: wg.wording, example: wg.example } }, unit: null, label: `Welcome guide builder: model v${wg.model.version} (sections, starter text, themes, strength weights, the 12 questions, codes guard and checks)`, sourceTitle: "VA for BnB welcome guide standards (editable)", sourceUrl: null, lastChecked: d, verify: false },
+    { key: "welcomeGuide.emergency", value: { json: wg.emergency }, unit: null, label: "Welcome guide builder: emergency numbers by nation and “If you smell gas” steps", sourceTitle: "GOV.UK, NHS (England, Wales, Scotland), nidirect, National Gas, NI Gas Emergency Service", sourceUrl: "https://www.gov.uk/", lastChecked: d, verify: true },
   ];
 }

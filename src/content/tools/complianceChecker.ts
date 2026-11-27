@@ -44,6 +44,11 @@ export const checkerCopy = {
   },
 };
 
+/** A second, text-style link on a rule card, shown once that tool is live. */
+export const ruleExtraLinks: Record<string, { slug: string; label: string }> = {
+  "fire-risk-assessment": { slug: "welcome-guide-builder", label: "Add your fire escape plan to a welcome guide" },
+};
+
 /** Rules with a helper tool: a button on the rule card, shown once the tool is live. */
 /** `query` opens the tool with one item highlighted, e.g. ?item=gas. "{area}" is replaced with the host’s council area. */
 export const ruleTools: Record<string, { slug: string; label: string; query?: string }> = {

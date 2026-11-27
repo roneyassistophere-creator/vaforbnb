@@ -30,6 +30,8 @@ export type Rules = {
   highlights: { checkin: string; checkout: string; pets: Answers["pets"]; maxPets: number | null; parties: boolean };
   /** My property details for the Guest message generator (shared device format; only filled answers). */
   profile: Record<string, string>;
+  /** The check-out tasks as written (for the Welcome guide builder). */
+  checkoutTasks: string[];
 };
 
 /** Which templates apply to these answers (keys), plus host text that becomes rules. */
@@ -128,7 +130,7 @@ export function buildRules(a: Answers, content: Content): Rules {
   const pets = a.pets === "yes" ? `Up to ${a.maxPets} ${a.maxPets === 1 ? "pet" : "pets"}${a.petFee ? ", a pet fee applies" : ""}.` : a.pets === "ask" ? "Please ask before bringing a pet." : "";
   const raw: Record<string, string> = { propertyName: a.propertyName, checkInTime: a.checkin, checkOutTime: a.checkout, quietFrom: a.quietFrom, quietTo: a.quietTo, parking: a.parking, rubbish: a.rubbish, pets, supportHours: a.contactHours };
   const profile = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, (v ?? "").trim()]).filter(([, v]) => v));
-  return { title: a.propertyName.trim() ? `House rules – ${a.propertyName.trim()}` : "House rules", sections, warnings, notes, lineCount, highlights, profile };
+  return { title: a.propertyName.trim() ? `House rules – ${a.propertyName.trim()}` : "House rules", sections, warnings, notes, lineCount, highlights, profile, checkoutTasks: a.checkoutTasks.filter((t, i) => t.trim() && !isExcluded(warnings, `task-${i}`)).map((t) => t.trim()) };
 }
 
 /** Plain text with headings (Copy, .txt download). */
@@ -176,7 +178,7 @@ export function signRules(r: Rules): Line[] {
 /** The rules in the shared "send to another tool" format. */
 export function rulesHandoff(r: Rules, now?: Date): Handoff {
   const sections: HandoffSection[] = r.sections.map((s) => ({ key: s.key, heading: s.heading, lines: s.lines.map((l) => l.text) }));
-  return makeHandoff("house-rules", "house-rules-generator", { title: r.title, sections, highlights: r.highlights, profile: r.profile }, now);
+  return makeHandoff("house-rules", "house-rules-generator", { title: r.title, sections, highlights: r.highlights, profile: r.profile, checkoutTasks: r.checkoutTasks }, now);
 }
 
 /** Distinct rules flagged (for "What this means"). */

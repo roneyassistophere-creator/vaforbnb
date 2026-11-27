@@ -27,3 +27,9 @@ export async function newPdf() {
 }
 
 export type Pdf = Awaited<ReturnType<typeof newPdf>>;
+
+/** A PDF with a custom first page size, in points. */
+export async function newPdfSized(w: number, h: number) {
+  const { jsPDF } = await import("jspdf");
+  return new jsPDF({ unit: "pt", format: [w, h], orientation: w > h ? "landscape" : "portrait" });
+}

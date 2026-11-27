@@ -8,7 +8,9 @@ import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { deviceStorage } from "@/lib/tools/deviceStorage";
 import type { Figures } from "@/lib/tools/figures";
-import { readHandoffData } from "@/lib/tools/handoff";
+import { makeHandoff, readHandoffData, writeHandoff } from "@/lib/tools/handoff";
+import { isToolLive } from "@/content/tools/catalog";
+import { toolPath as guidePath, toolSlug as guideSlug } from "@/content/tools/welcomeGuideId";
 import {
   buildMessage,
   channels,
@@ -96,6 +98,11 @@ export function MessagesTool({ figures }: { figures: Figures }) {
     const ok = deviceStorage.write(propertiesKey, properties) && deviceStorage.write(storageKey, { activeId, current: cur }) && deviceStorage.write(savedKey, saved);
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setStorageOk(ok);
+    // Share My property with the Welcome guide builder (never the access code).
+    const active = properties.find((p) => p.id === activeId) ?? properties[0];
+    const { accessCode: _code, ...shareable } = active.profile;
+    void _code;
+    if (Object.values(shareable).some((v) => v && v.trim())) writeHandoff(makeHandoff("my-property", toolSlug, { profile: shareable }));
   }, [ready, properties, activeId, cur, saved]);
 
   const active = properties.find((p) => p.id === activeId) ?? properties[0];
@@ -401,6 +408,14 @@ export function MessagesTool({ figures }: { figures: Figures }) {
                   {s.link.label}
                 </Link>
               )}
+            </p>
+          )}
+          {(s.id === "check-in-day" || s.id === "pre-arrival") && isToolLive(guideSlug) && (
+            <p className="m-0 text-sm">
+              <Link href={guidePath} className="font-bold" data-guide-link>
+                Point guests to your welcome guide
+              </Link>{" "}
+              (build one free, with a phone version to send before arrival).
             </p>
           )}
           {s.id === "guest-details" && (

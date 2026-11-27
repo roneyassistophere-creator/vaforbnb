@@ -60,6 +60,20 @@ export function plannerFacts(f: Facts): Record<string, unknown> {
   return out;
 }
 
+const GUIDE_CATEGORY: Record<string, string> = { station: "transport", tram: "transport", bus: "transport", airport: "transport", supermarket: "supermarket", park: "park", beach: "attraction", stadium: "attraction", attraction: "attraction", cityCentre: "attraction", restaurant: "food", pub: "pub", cafe: "coffee" };
+const GUIDE_APPLIANCE: Record<string, string> = { fridgeFreezer: "fridge", washer: "washer", dryer: "dryer" };
+
+/** For the Welcome guide builder: every place (with a category), amenities, and floor and lift. */
+export function guideFacts(f: Facts) {
+  const floor = f.floor.trim();
+  const floorLift = [floor ? (/floor|ground|basement/i.test(floor) ? floor : `${floor} floor`) : "", f.lift === true ? "with a lift" : f.lift === false ? "no lift" : ""].filter(Boolean).join(", ");
+  return {
+    places: validPlaces(f).map((p) => ({ name: p.name.trim(), minutes: p.minutes, mode: p.mode, category: GUIDE_CATEGORY[p.type] ?? "other" })),
+    amenities: [...f.kitchen, ...f.laundry].map((k) => GUIDE_APPLIANCE[k] ?? k),
+    floorLift,
+  };
+}
+
 /** "listing-text": the sections, details and facts. Keeps the title another tool saved. */
 export function listingTextHandoff(f: Facts, sections: Record<SectionId, string>, title = "", now?: Date): Handoff<ListingTextHandoff & { facts: Record<string, unknown>; area: string }> {
   const inputs = toScorerInputs(f, sections, title);
@@ -76,6 +90,7 @@ export function listingTextHandoff(f: Facts, sections: Record<SectionId, string>
       vagueWords: [],
       area: f.area,
       facts: plannerFacts(f),
+      guide: guideFacts(f),
     },
     now,
   );

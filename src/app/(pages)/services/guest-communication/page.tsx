@@ -3,6 +3,7 @@ import { isToolLive, toolBySlug } from "@/content/tools/catalog";
 import { toolPath as hostingToolPath, toolSlug as hostingToolSlug } from "@/content/tools/hostingTimeId";
 import { toolSlug as registerSlug } from "@/content/tools/guestRegisterId";
 import { toolPath as messagesToolPath, toolSlug as messagesToolSlug } from "@/content/tools/guestMessagesId";
+import { toolPath as guideToolPath, toolSlug as guideToolSlug } from "@/content/tools/welcomeGuideId";
 import { cn } from "@/lib/cn";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { MailtoForm } from "@/components/ui/MailtoForm";
@@ -427,6 +428,11 @@ export default function GuestCommunicationPage() {
               ) : (
                 <SmartLink href={related[0].href} className="mt-3.5 block text-center text-sm font-bold text-ink">
                   Or try the free guest message generator
+                </SmartLink>
+              )}
+              {isToolLive(guideToolSlug) && (
+                <SmartLink href={guideToolPath} className="mt-1 block text-center text-sm font-bold text-ink" data-guide-link>
+                  Build a welcome guide that answers questions before they&apos;re asked
                 </SmartLink>
               )}
               {isToolLive(registerSlug) && (
