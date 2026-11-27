@@ -159,6 +159,7 @@ export default async function GuestRegisterPage() {
             {relatedTools.map((t) => (
               <Link
                 key={t.id}
+                data-related={t.id}
                 href={toolLink(t)}
                 className="flex min-h-[150px] flex-col gap-2 rounded-[18px] border border-line bg-white p-5 text-ink no-underline hover:border-ink hover:text-ink"
               >

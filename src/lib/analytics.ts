@@ -61,7 +61,12 @@ export type ToolEvent =
   | "before_after_verdict"
   | "imported_from"
   | "option_compared"
-  | "assumptions_used";
+  | "assumptions_used"
+  | "situation_selected"
+  | "checker_issue_shown"
+  | "plan_copied"
+  | "plan_downloaded"
+  | "saved_message_created";
 
 /** Item categories for item_added (never names or dates). `type` elsewhere is a short category like "csv" or "listing". */
 export type ItemType = "gas" | "eicr" | "fra" | "pat" | "legionella" | "licence" | "niCert" | "insurance" | "custom";

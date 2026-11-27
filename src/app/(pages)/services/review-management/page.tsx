@@ -3,6 +3,8 @@ import { brand } from "@/config/brand";
 import { cn } from "@/lib/cn";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SmartLink } from "@/components/ui/SmartLink";
+import { isToolLive } from "@/content/tools/catalog";
+import { toolPath as messagesToolPath, toolSlug as messagesToolSlug } from "@/content/tools/guestMessagesId";
 import { reviewedBy } from "@/components/service/ServiceBlocks";
 import { ReplySimulator, StaySelector, Stars } from "./_components/Interactive";
 import {
@@ -176,6 +178,11 @@ export default function ReviewManagementPage() {
                 <strong className="text-coral-200">Our rule:</strong> never reply in anger, never in the same hour a painful
                 review lands. We check the facts with you and your cleaner, then publish a reply you’re comfortable with.
               </div>
+              {isToolLive(messagesToolSlug) && (
+                <SmartLink href={`${messagesToolPath}`} className="mt-4 inline-block text-[15px] font-bold text-ink underline underline-offset-2" data-messages-link="reviews">
+                  Reply to a review the right way (free tool) →
+                </SmartLink>
+              )}
             </div>
           </div>
         </section>

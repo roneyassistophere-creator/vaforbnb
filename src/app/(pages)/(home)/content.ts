@@ -65,7 +65,7 @@ export const pains: Pain[] = [
 
 /** Where each free-tool name in the pain picker links to. */
 export const freeToolLinks: Record<string, string> = {
-  "Guest message templates": anchors.tool("guest-message-generator"),
+  "Guest message templates": toolLink(toolById("guest-message-generator")!),
   "Cleaning checklist": anchors.tool("cleaning-checklist-generator"),
   "AI-readiness listing scorer": aiScorerHref,
   "Short-let profit calculator": anchors.tool("short-let-profit-calculator"),

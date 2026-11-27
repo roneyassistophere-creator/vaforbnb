@@ -1,3 +1,4 @@
+import { toolById, toolLink } from "@/content/tools/catalog";
 import { anchors } from "@/config/navigation";
 import { prices, showPrice } from "@/config/pricing";
 import type { FaqEntry } from "@/lib/seo";
@@ -148,7 +149,7 @@ export const faq: FaqEntry[] = [
 
 export const related = [
   { label: "Co-hosting", href: anchors.service("cohost") },
-  { label: "Guest message templates", href: anchors.tool("guest-message-generator") },
+  { label: "Guest message templates", href: toolLink(toolById("guest-message-generator")!) },
   { label: "Free checklists", href: anchors.rulesChecklist },
   { label: "Guest communication", href: anchors.service("guest") },
   { label: "Pricing optimisation", href: anchors.service("pricing") },

@@ -50,7 +50,7 @@ export const limits = {
     "General information, not legal advice. This isn’t a Right to Rent check, which applies to some longer stays. Store records securely and only for as long as you need them.",
 };
 
-export const related = { title: "Related tools", ids: ["uk-compliance-checker", "welcome-guide-builder"] };
+export const related = { title: "Related tools", ids: ["guest-message-generator", "uk-compliance-checker", "welcome-guide-builder"] };
 
 export const changelog: { date: string; note: string }[] = [
   { date: "2026-11-25", note: "First version: record stays with guided guest details, templates, a guest check-in card, a guest message, retention reminders and an optional passcode lock." },

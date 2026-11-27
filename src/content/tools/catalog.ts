@@ -19,6 +19,7 @@ import { toolPath as perfPath, toolSlug as perfSlug } from "./bookingPerformance
 import { toolPath as svlPath, toolSlug as svlSlug } from "./shortVsLongId";
 import { toolPath as cleaningPath, toolSlug as cleaningSlug } from "./cleaningFeeId";
 import { toolPath as hostingPath, toolSlug as hostingSlug } from "./hostingTimeId";
+import { toolPath as messagesPath, toolSlug as messagesSlug } from "./guestMessagesId";
 
 /**
  * Every free tool. Used by the tools hub, tool pages and the links into tools
@@ -202,7 +203,14 @@ export const tools: Tool[] = [
     related: ["short-let-profit-calculator", "uk-compliance-checker"],
     nextStep: { label: "Pricing optimisation", href: "/services/pricing-optimisation" },
   },
-  T("time", "Guest message generator", "What do I say to this guest?", 1, "Text to copy", "All UK", 4, "message template guest"),
+  {
+    ...T("time", "Guest message generator", "What do I say to this guest?", 1, "Text to copy", "All UK", 4, "message template guest messages airbnb message templates check-in instructions review reply welcome message saved replies"),
+    slug: messagesSlug,
+    href: messagesPath,
+    status: "live",
+    related: ["welcome-guide-builder", "guest-register-builder", "house-rules-generator"],
+    nextStep: { label: "Guest communication", href: "/services/guest-communication" },
+  },
   {
     ...T("bookings", "AI-ready description builder", "How do I write my description?", 3, "Text to copy", "All UK", 4, "description listing description write my listing the space guest access ai search"),
     slug: descriptionBuilderSlug,
@@ -235,7 +243,7 @@ export const tools: Tool[] = [
     slug: registerSlug,
     href: registerPath,
     status: "live",
-    related: ["uk-compliance-checker", "welcome-guide-builder", "house-rules-generator"],
+    related: ["guest-message-generator", "uk-compliance-checker", "welcome-guide-builder", "house-rules-generator"],
     nextStep: { label: "Guest communication", href: "/services/guest-communication" },
   },
   {
@@ -244,10 +252,10 @@ export const tools: Tool[] = [
     href: houseRulesPath,
     status: "live",
     kit: "new-host",
-    related: ["welcome-guide-builder", "guest-register-builder"],
+    related: ["welcome-guide-builder", "guest-message-generator", "guest-register-builder"],
     nextStep: { label: "Listing optimisation", href: "/services/listing-optimisation" },
   },
-  { ...T("time", "Welcome guide builder", "What goes in my welcome guide?", 5, "Printable PDF", "All UK", 4, "welcome book guide"), kit: "new-host", related: ["certificate-reminders", "guest-register-builder"] },
+  { ...T("time", "Welcome guide builder", "What goes in my welcome guide?", 5, "Printable PDF", "All UK", 4, "welcome book guide"), kit: "new-host", related: ["guest-message-generator", "certificate-reminders", "guest-register-builder"] },
   { ...T("time", "Cleaning checklist generator", "What should my cleaner check?", 2, "Printable PDF", "All UK", 4, "cleaning checklist"), related: ["certificate-reminders", "photo-shot-list-planner"] },
   T("time", "Linen and supplies calculator", "How much linen and stock do I need?", 2, "Result + spreadsheet", "All UK", 4, "linen towels supplies restock"),
   {

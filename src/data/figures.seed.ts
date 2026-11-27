@@ -13,6 +13,7 @@ import * as bp from "./bookingPerformance";
 import * as svl from "./shortVsLong";
 import * as cf from "./cleaningFee";
 import * as ht from "./hostingTime";
+import * as gm from "./guestMessages";
 
 /**
  * Seed values for figures and dates used by the tools. The live values are in
@@ -146,6 +147,7 @@ export const figuresSeed: Figure[] = [
   ...shortVsLong(),
   ...cleaningFee(),
   ...hostingTime(),
+  ...guestMessages(),
 ];
 
 /** AI-readiness listing scorer: scoring model v2, listing limits and the background source (structured content). */
@@ -623,5 +625,12 @@ function hostingTime(): Figure[] {
   return [
     { key: "hostingTime.content", value: { json: { model: ht.model, tasks: ht.tasks, quick: ht.quick, tips: ht.tips, wording: ht.wording, example: ht.example } }, unit: null, label: `Hosting time calculator: model v${ht.model.version} (default minutes and handover shares are starting assumptions, constants, tips, wording)`, sourceTitle: "VA for BnB starting assumptions (editable)", sourceUrl: null, lastChecked: d, verify: false },
     { key: "wage.nationalLivingWage", value: { json: { rate: 12.71, from: "2026-04-01" } }, unit: "£/hour", label: "National Living Wage (age 21 and over): hourly rate and the date it applies from", sourceTitle: "GOV.UK: National Minimum Wage and National Living Wage rates", sourceUrl: "https://www.gov.uk/national-minimum-wage-rates", lastChecked: d, verify: true },
+  ];
+}
+
+/** Guest message generator: the template library (situations, templates, safety word lists, plan timings). Edited in Admin › Message templates. */
+function guestMessages(): Figure[] {
+  return [
+    { key: "guestMessages.library", value: { json: { library: gm.library, groups: gm.groups, fields: gm.fields, situations: gm.situations, templates: gm.templates, rules: gm.rules, plan: gm.plan, example: gm.example } }, unit: null, label: `Guest message generator: template library v${gm.library.version} (situations, templates, safety word lists, plan timings)`, sourceTitle: "VA for BnB message templates (editable)", sourceUrl: null, lastChecked: "2026-11-26", verify: true },
   ];
 }

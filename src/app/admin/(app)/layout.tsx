@@ -12,7 +12,7 @@ async function Gate({ children }: { children: React.ReactNode }) {
       <header className="border-b border-line bg-white">
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-3 px-4 py-3">
           <Link href="/admin" className="text-[15px] font-extrabold text-ink no-underline">
-            VA for BnB · <span className="text-brand">Event calendar admin</span>
+            VA for BnB <span className="text-brand">admin</span>
           </Link>
           <div className="flex items-center gap-3 text-sm">
             <span className="text-ink-copy">

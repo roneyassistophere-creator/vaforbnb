@@ -23,6 +23,7 @@ import { seo as bookingPerformance } from "@/app/(pages)/free-tools/occupancy-ad
 import { seo as shortVsLong } from "@/app/(pages)/free-tools/short-let-vs-long-let-calculator/seo";
 import { seo as cleaningFee } from "@/app/(pages)/free-tools/airbnb-cleaning-fee-calculator/seo";
 import { seo as hostingTime } from "@/app/(pages)/free-tools/airbnb-hosting-time-calculator/seo";
+import { seo as guestMessages } from "@/app/(pages)/free-tools/guest-message-generator/seo";
 import { seo as ukRules } from "@/app/(pages)/uk-short-let-rules/seo";
 import { seo as guestCommunication } from "@/app/(pages)/services/guest-communication/seo";
 import { seo as listingOptimisation } from "@/app/(pages)/services/listing-optimisation/seo";
@@ -62,6 +63,7 @@ export const allPages: PageSeo[] = [
   shortVsLong,
   cleaningFee,
   hostingTime,
+  guestMessages,
   ukRules,
   // Service pages
   guestCommunication,

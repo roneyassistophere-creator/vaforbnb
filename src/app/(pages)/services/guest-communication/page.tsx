@@ -2,6 +2,7 @@ import { brand } from "@/config/brand";
 import { isToolLive, toolBySlug } from "@/content/tools/catalog";
 import { toolPath as hostingToolPath, toolSlug as hostingToolSlug } from "@/content/tools/hostingTimeId";
 import { toolSlug as registerSlug } from "@/content/tools/guestRegisterId";
+import { toolPath as messagesToolPath, toolSlug as messagesToolSlug } from "@/content/tools/guestMessagesId";
 import { cn } from "@/lib/cn";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { MailtoForm } from "@/components/ui/MailtoForm";
@@ -73,6 +74,11 @@ export default function GuestCommunicationPage() {
             <a href="#templates" className="btn btn-outline border-[1.5px] border-[#D5DADF]">
               {hero.secondary}
             </a>
+            {isToolLive(messagesToolSlug) && (
+              <SmartLink href={messagesToolPath} className="btn btn-outline border-[1.5px] border-[#D5DADF]" data-messages-link="hero">
+                Try our message templates
+              </SmartLink>
+            )}
             {isToolLive(hostingToolSlug) && (
               <SmartLink href={hostingToolPath} className="w-full text-center text-sm font-bold text-ink underline underline-offset-2" data-hosting-link>
                 How many hours do your guest messages take? (free tool) →
@@ -414,12 +420,15 @@ export default function GuestCommunicationPage() {
                 submitLabel="Send me the templates"
                 submitClassName="btn btn-ink w-full"
               />
-              <SmartLink
-                href={related[0].href}
-                className="mt-3.5 block text-center text-sm font-bold text-ink"
-              >
-                Or try the free guest message generator
-              </SmartLink>
+              {isToolLive(messagesToolSlug) ? (
+                <SmartLink href={messagesToolPath} className="mt-3.5 block text-center text-sm font-bold text-ink" data-messages-link="templates">
+                  Generate a message for your property
+                </SmartLink>
+              ) : (
+                <SmartLink href={related[0].href} className="mt-3.5 block text-center text-sm font-bold text-ink">
+                  Or try the free guest message generator
+                </SmartLink>
+              )}
               {isToolLive(registerSlug) && (
                 <SmartLink href={toolBySlug(registerSlug)!.href!} className="mt-1 block text-center text-sm font-bold text-ink">
                   Keep your guest register with the free builder

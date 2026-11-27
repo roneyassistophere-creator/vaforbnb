@@ -68,7 +68,7 @@ export const limits = {
   disclaimer: "General information, not legal advice. Rules must be fair, match your listing, and any charges must be shown before guests book.",
 };
 
-export const related = { title: "Related tools", ids: ["welcome-guide-builder", "guest-register-builder"] };
+export const related = { title: "Related tools", ids: ["welcome-guide-builder", "guest-message-generator", "guest-register-builder"] };
 
 export const changelog: { date: string; note: string }[] = [
   { date: "2026-11-25", note: "First version: house rules in four formats, a platform settings checklist, a printable sign and a fair-rules checker." },
