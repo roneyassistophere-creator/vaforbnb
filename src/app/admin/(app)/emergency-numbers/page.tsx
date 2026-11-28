@@ -3,10 +3,10 @@ import { readEmergencyUncached } from "@/lib/server/emergency";
 import { nationOrder } from "@/lib/resources/emergency";
 import { requireUser } from "@/lib/server/auth";
 
-const Field = ({ name, label, value, hint }: { name: string; label: string; value: string; hint?: string }) => (
+const Field = ({ name, label, value, hint, optional }: { name: string; label: string; value: string; hint?: string; optional?: boolean }) => (
   <label className="grid gap-1 text-sm font-bold">
     {label}
-    <input name={name} className="field min-h-11 font-normal" defaultValue={value} required data-emergency-field={name} />
+    <input name={name} className="field min-h-11 font-normal" defaultValue={value} required={!optional} data-emergency-field={name} />
     {hint && <span className="text-[12px] font-normal text-muted">{hint}</span>}
   </label>
 );
@@ -39,10 +39,11 @@ export default async function AdminEmergencyNumbersPage({ searchParams }: PagePr
           ))}
         </fieldset>
         {nationOrder.map((n) => (
-          <fieldset key={n.id} className="grid gap-3 sm:grid-cols-2">
+          <fieldset key={n.id} className="grid gap-3 sm:grid-cols-3">
             <legend className="mb-2 text-[17px] font-extrabold">{n.label}</legend>
             <Field name={`${n.id}.medical`} label={e.nations[n.id].medical.label} value={e.nations[n.id].medical.number} />
             <Field name={`${n.id}.gas`} label={e.nations[n.id].gas.label} value={e.nations[n.id].gas.number} />
+            <Field name={`${n.id}.power`} label={e.nations[n.id].power?.label ?? "Power cut (own number)"} value={e.nations[n.id].power?.number ?? ""} optional hint="Leave blank to use the all-UK power cut number." />
           </fieldset>
         ))}
         <label className="grid gap-1 text-sm font-bold">

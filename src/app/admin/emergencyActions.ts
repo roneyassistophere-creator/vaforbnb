@@ -27,9 +27,13 @@ export async function saveEmergencyAction(form: FormData) {
   const errors: string[] = [];
   next.all = before.all.map((a) => ({ ...a, number: clean(form.get(`all.${a.id}`)) }));
   for (const n of nationOrder) {
+    const power = clean(form.get(`${n.id}.power`));
+    const prev = before.nations[n.id].power;
     next.nations[n.id] = {
       medical: { ...before.nations[n.id].medical, number: clean(form.get(`${n.id}.medical`), 200) },
       gas: { ...before.nations[n.id].gas, number: clean(form.get(`${n.id}.gas`)) },
+      // Blank: the nation uses the all-UK power cut number.
+      ...(power ? { power: { label: prev?.label ?? "Power cut", source: prev?.source ?? "", number: power } } : {}),
     };
   }
   next.gasSteps = String(form.get("gasSteps") ?? "")
@@ -46,6 +50,7 @@ export async function saveEmergencyAction(form: FormData) {
   const changed = [
     ...next.all.filter((a, i) => a.number !== before.all[i].number).map((a) => `${a.id} ${before.all.find((b) => b.id === a.id)?.number} → ${a.number}`),
     ...nationOrder.flatMap((n) => (["medical", "gas"] as const).filter((k) => next.nations[n.id][k].number !== before.nations[n.id][k].number).map((k) => `${n.label} ${k} ${before.nations[n.id][k].number} → ${next.nations[n.id][k].number}`)),
+    ...nationOrder.filter((n) => (next.nations[n.id].power?.number ?? "") !== (before.nations[n.id].power?.number ?? "")).map((n) => `${n.label} power ${before.nations[n.id].power?.number ?? "(all-UK)"} → ${next.nations[n.id].power?.number ?? "(all-UK)"}`),
     ...(JSON.stringify(next.gasSteps) !== JSON.stringify(before.gasSteps) ? ["gas steps"] : []),
     ...(next.checked !== before.checked ? [`checked ${next.checked}`] : []),
   ];

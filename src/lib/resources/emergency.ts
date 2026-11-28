@@ -21,8 +21,11 @@ export const nationOrder: { id: Nation; label: string }[] = [
 /** Placeholders the chosen nation fills in. */
 export const MEDICAL = "Urgent Medical Line for your nation";
 export const GAS = "Gas Emergency Number for your nation";
+export const POWER = "Power Cut Number for your nation";
 
 const num = (e: Emergency, id: string) => e.all.find((a) => a.id === id)?.number ?? "";
+/** The power cut number for a nation (its own, or the all-UK one). */
+export const powerFor = (e: Emergency, nation: Nation) => e.nations[nation].power?.number ?? num(e, "power");
 
 /** The "If you smell gas" lines, numbered. */
 export const gasStepsText = (e: Emergency) => ["If you smell gas:", ...e.gasSteps.map((s, i) => `${i + 1}. ${s}`)].join("\n");
@@ -35,7 +38,7 @@ export function safetyText(e: Emergency, nation: Nation | null): string {
     `Emergency (fire, police, ambulance): call ${num(e, "emergency")}`,
     `Urgent medical help that isn't an emergency: ${n ? n.medical.number : `{${MEDICAL}}`}`,
     `Police (non-emergency): ${num(e, "police")}`,
-    `Power cut: ${num(e, "power")}`,
+    `Power cut: ${n ? powerFor(e, nation!) : `{${POWER}}`}`,
     `Gas emergency: ${n ? n.gas.number : `{${GAS}}`}`,
     "Nearest A&E: {Nearest A&E Name and Address}",
     "Nearest pharmacy: {Nearest Pharmacy Name, Address and Hours}",
@@ -48,10 +51,10 @@ export function safetyText(e: Emergency, nation: Nation | null): string {
 }
 
 /** What each nation fills in, for the page's "Nation" choice. */
-export const nationFills = (e: Emergency) => nationOrder.map((n) => ({ id: n.id, label: n.label, fills: { [MEDICAL]: e.nations[n.id].medical.number, [GAS]: e.nations[n.id].gas.number } }));
+export const nationFills = (e: Emergency) => nationOrder.map((n) => ({ id: n.id, label: n.label, fills: { [MEDICAL]: e.nations[n.id].medical.number, [GAS]: e.nations[n.id].gas.number, [POWER]: powerFor(e, n.id) } }));
 
-/** The emergency numbers as table rows: Nation · Emergency · Urgent medical help · Gas emergency. */
-export const nationRows = (e: Emergency) => nationOrder.map((n) => [n.label, num(e, "emergency"), e.nations[n.id].medical.number, e.nations[n.id].gas.number]);
+/** The emergency numbers as table rows: Nation · Emergency · Urgent medical help · Gas emergency · Power cut. */
+export const nationRows = (e: Emergency) => nationOrder.map((n) => [n.label, num(e, "emergency"), e.nations[n.id].medical.number, e.nations[n.id].gas.number, powerFor(e, n.id)]);
 
 /** JSON with keys sorted, so the database copy (Postgres reorders jsonb keys) fingerprints the same as the seed. */
 const canonical = (v: unknown): unknown =>

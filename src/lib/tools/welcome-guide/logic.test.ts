@@ -100,6 +100,9 @@ describe("3. emergency numbers by nation", () => {
     expect(nums("scotland")).toContain("NHS 24 on 111");
     expect(nums("ni")).toContain(c.emergency.nations.ni.gas.number);
     expect(nums("ni")).not.toContain("0800 111 999");
+    // 105 covers Great Britain only: Northern Ireland gets NIE Networks.
+    expect(nums("ni")).toContain("03457 643 643");
+    expect(nums("ni")).not.toContain("105");
   });
 });
 

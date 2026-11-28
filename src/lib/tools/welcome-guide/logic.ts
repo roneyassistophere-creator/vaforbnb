@@ -14,8 +14,9 @@ export type NumberRow = { id: string; label: string; number: string };
 
 /** The numbers for the property's nation: all-UK numbers, then urgent medical help and gas for that nation. */
 export function emergencyNumbers(nation: Nation | "", c: Content): NumberRow[] {
-  const rows: NumberRow[] = c.emergency.all.map((r) => ({ id: r.id, label: r.label, number: r.number }));
   const n = nation ? c.emergency.nations[nation] : null;
+  // A nation can have its own power cut number (105 covers Great Britain only).
+  const rows: NumberRow[] = c.emergency.all.map((r) => (r.id === "power" && n?.power ? { id: r.id, label: n.power.label, number: n.power.number } : { id: r.id, label: r.label, number: r.number }));
   if (n) rows.splice(1, 0, { id: "medical", label: n.medical.label, number: n.medical.number });
   if (n) rows.push({ id: "gas", label: n.gas.label, number: n.gas.number });
   return rows;

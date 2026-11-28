@@ -228,6 +228,6 @@ export function plainText(e: Emergency, rows: string[][]): string {
   const body = sections(e)
     .map((s) => `${s.n}. ${s.title.toUpperCase()}\n${s.text}`)
     .join(`\n\n${DASHES}\n\n`);
-  const nations = rows.map((r) => `${r[0]}: emergency ${r[1]} · urgent medical help ${r[2]} · gas emergency ${r[3]}`).join("\n");
+  const nations = rows.map((r) => `${r[0]}: emergency ${r[1]} · urgent medical help ${r[2]} · gas emergency ${r[3]} · power cut ${r[4]}`).join("\n");
   return `${body}\n\n${DASHES}\n\nEMERGENCY NUMBERS BY NATION (for section 9; keep the line for your nation)\n${nations}\n${numbersChecked(e)}.\n`;
 }

@@ -16,11 +16,11 @@ export const nations: { id: Nation; label: string }[] = [
 
 /** Emergency numbers by nation (VERIFY every entry before launch). */
 export const emergency = {
-  checked: "2026-11-27",
+  checked: "2026-11-28",
   all: [
     { id: "emergency", label: "Emergency (police, fire, ambulance, coastguard)", number: "999 (or 112)", source: "GOV.UK / Ofcom: 999 and 112" },
     { id: "police", label: "Police, non-emergency", number: "101", source: "Police.uk: 101" },
-    { id: "power", label: "Power cut", number: "105", source: "Energy Networks Association: 105" },
+    { id: "power", label: "Power cut", number: "105", source: "Energy Networks Association: 105 (England, Scotland and Wales)" },
   ],
   nations: {
     england: {
@@ -36,10 +36,12 @@ export const emergency = {
       gas: { label: "Gas emergency (National Gas Emergency Service)", number: "0800 111 999", source: "National Gas: 0800 111 999" },
     },
     ni: {
-      medical: { label: "Urgent medical help (not an emergency)", number: "Contact a GP, or the GP out-of-hours service when the surgery is closed", source: "nidirect: GP out of hours" },
+      medical: { label: "Urgent medical help (not an emergency)", number: "A local GP surgery, or the GP out-of-hours service when surgeries are closed (numbers at nidirect.gov.uk)", source: "nidirect: GP out of hours" },
       gas: { label: "Gas emergency (Northern Ireland)", number: "0800 002 001", source: "Northern Ireland Gas Emergency Service" },
+      /** 105 covers Great Britain only. */
+      power: { label: "Power cut (NIE Networks)", number: "03457 643 643", source: "NIE Networks" },
     },
-  } as Record<Nation, { medical: { label: string; number: string; source: string }; gas: { label: string; number: string; source: string } }>,
+  } as Record<Nation, { medical: { label: string; number: string; source: string }; gas: { label: string; number: string; source: string }; /** Replaces the all-UK power cut number (e.g. Northern Ireland). */ power?: { label: string; number: string; source: string } }>,
   /** "If you smell gas" (VERIFY against official guidance). */
   gasSteps: [
     "Call the gas emergency number straight away.",

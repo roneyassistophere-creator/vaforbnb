@@ -127,8 +127,8 @@ export function layout(measure: Measure, e: Emergency = wb.storedEmergency): Doc
   }
   y += 10;
   y = s.heading(x, y, W, { title: "Emergency numbers by nation", note: "For section 9. The editable versions have a page for each nation: keep yours." });
-  y = s.table(x, y, [110, 110, W - 330, 110], ["Nation", "Emergency", "Urgent medical help", "Gas emergency"], nationRows(e), { size: T.body, minRow: 20, pad: 7, left: true });
-  y = s.text(x, y - 6, W, `${numbersChecked(e)}. Police (non-emergency) ${e.all.find((a) => a.id === "police")?.number}, power cut ${e.all.find((a) => a.id === "power")?.number}: all UK.`, { size: T.small, color: C.muted }) + 14;
+  y = s.table(x, y, [86, 72, W - 324, 82, 84], ["Nation", "Emergency", "Urgent medical help", "Gas emergency", "Power cut"], nationRows(e), { size: T.body, minRow: 20, pad: 7, left: true });
+  y = s.text(x, y - 6, W, `${numbersChecked(e)}. Police (non-emergency): ${e.all.find((a) => a.id === "police")?.number}, all UK.`, { size: T.small, color: C.muted }) + 14;
   y = s.heading(x, y, W, { title: "If you smell gas (as in section 9)" });
   e.gasSteps.forEach((g, i) => {
     s.add({ k: "text", x, y: y + T.body, text: `${i + 1}.`, font: "helvetica", style: "bold", size: T.body, color: C.ink });

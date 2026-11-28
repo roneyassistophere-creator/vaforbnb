@@ -75,7 +75,7 @@ Our address: {Full Address including Postcode}
 Emergency (fire, police, ambulance): call 999 (or 112)
 Urgent medical help that isn't an emergency: {Urgent Medical Line for your nation}
 Police (non-emergency): 101
-Power cut: 105
+Power cut: {Power Cut Number for your nation}
 Gas emergency: {Gas Emergency Number for your nation}
 Nearest A&E: {Nearest A&E Name and Address}
 Nearest pharmacy: {Nearest Pharmacy Name, Address and Hours}
@@ -125,8 +125,8 @@ Thank you for staying with us. If you enjoyed your stay, we'd appreciate a revie
 ----------------------------------------
 
 EMERGENCY NUMBERS BY NATION (for section 9; keep the line for your nation)
-England: emergency 999 (or 112) · urgent medical help NHS 111 · gas emergency 0800 111 999
-Wales: emergency 999 (or 112) · urgent medical help NHS 111 Wales · gas emergency 0800 111 999
-Scotland: emergency 999 (or 112) · urgent medical help NHS 24 on 111 · gas emergency 0800 111 999
-Northern Ireland: emergency 999 (or 112) · urgent medical help Contact a GP, or the GP out-of-hours service when the surgery is closed · gas emergency 0800 002 001
-Numbers checked 27 November 2026.
+England: emergency 999 (or 112) · urgent medical help NHS 111 · gas emergency 0800 111 999 · power cut 105
+Wales: emergency 999 (or 112) · urgent medical help NHS 111 Wales · gas emergency 0800 111 999 · power cut 105
+Scotland: emergency 999 (or 112) · urgent medical help NHS 24 on 111 · gas emergency 0800 111 999 · power cut 105
+Northern Ireland: emergency 999 (or 112) · urgent medical help A local GP surgery, or the GP out-of-hours service when surgeries are closed (numbers at nidirect.gov.uk) · gas emergency 0800 002 001 · power cut 03457 643 643
+Numbers checked 28 November 2026.

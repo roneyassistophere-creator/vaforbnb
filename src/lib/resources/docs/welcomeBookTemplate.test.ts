@@ -6,7 +6,7 @@ import { pdfMeasure, renderPdf, type Item } from "@/lib/tools/print-layout";
 import type { Figures } from "@/lib/tools/figures";
 import { readContent } from "@/lib/tools/welcome-guide/content";
 import { pdfPages } from "../fileInfo";
-import { applyEmergency, EMERGENCY_KEY, emergencyHash, GAS, MEDICAL, nationFills, safetyText } from "../emergency";
+import { applyEmergency, EMERGENCY_KEY, emergencyHash, GAS, MEDICAL, nationFills, POWER, safetyText } from "../emergency";
 import { cleanContent } from "../logic";
 import { copyAllText, fillIn } from "../templates";
 import { readZipEntry } from "../zip";
@@ -87,7 +87,8 @@ describe("the 12 sections: same order and guest text everywhere", () => {
     const parts = txt.split(`\n\n${wb.DASHES}\n\n`);
     expect(parts).toHaveLength(13);
     secs.forEach((s, i) => expect(parts[i]).toBe(`${s.n}. ${s.title.toUpperCase()}\n${s.text}`));
-    expect(parts[12]).toContain("Scotland: emergency 999 (or 112) · urgent medical help NHS 24 on 111 · gas emergency 0800 111 999");
+    expect(parts[12]).toContain("Scotland: emergency 999 (or 112) · urgent medical help NHS 24 on 111 · gas emergency 0800 111 999 · power cut 105");
+    expect(parts[12]).toContain("Northern Ireland: emergency 999 (or 112) · urgent medical help A local GP surgery, or the GP out-of-hours service when surgeries are closed (numbers at nidirect.gov.uk) · gas emergency 0800 002 001 · power cut 03457 643 643");
   });
   it("tips: on the page and in the PDF; never in Copy, the plain text or the guest pages of the booklets", () => {
     const tips = secs.filter((s) => s.tip).map((s) => s.tip);
@@ -155,7 +156,9 @@ describe("Fill in your details", () => {
   it("the panel offers the brief's fields and a Nation choice for the 4 nations", () => {
     expect(record.content.templates.fillFields).toEqual(["Property Name", "Host or Team Name", "Check-in Time", "Check-out Time", "Wi-Fi Name", "Wi-Fi Password", "Quiet Hours Start", "Quiet Hours End", "Contact Hours", "Full Address including Postcode"]);
     expect(nations.map((n) => n.label)).toEqual(["England", "Wales", "Scotland", "Northern Ireland"]);
-    expect(nations.every((n) => Object.keys(n.fills).sort().join() === [GAS, MEDICAL].sort().join())).toBe(true);
+    expect(nations.every((n) => Object.keys(n.fills).sort().join() === [GAS, MEDICAL, POWER].sort().join())).toBe(true);
+    expect(fillIn(card9, nations.find((n) => n.id === "ni")!.fills)).toContain("Power cut: 03457 643 643");
+    expect(fillIn(card9, nations.find((n) => n.id === "england")!.fills)).toContain("Power cut: 105");
   });
 });
 
@@ -213,7 +216,7 @@ describe("PDF and page copy", () => {
       expect(n, f.q).toBeGreaterThanOrEqual(40);
       expect(n, f.q).toBeLessThanOrEqual(80);
     }
-    expect(c.verify.length).toBeGreaterThan(0);
+    expect(c.verify).toHaveLength(0);
     expect(c.relatedTool).toBe("welcome-guide-builder");
     expect(c.relatedService).toBe("guest");
     expect(c.rulesAnchors.map((a) => a.anchor)).toEqual(["fire-risk-assessment", "guest-register", "assistance-dogs"]);
