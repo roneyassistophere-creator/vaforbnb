@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/admin/suggestions", label: "Suggestions", admin: false },
   { href: "/admin/message-templates", label: "Message templates", admin: false },
   { href: "/admin/cleaning-checklist", label: "Cleaning checklist", admin: false },
+  { href: "/admin/emergency-numbers", label: "Emergency numbers", admin: true },
   { href: "/admin/resources", label: "Free resources", admin: false },
   { href: "/admin/cities", label: "Cities", admin: true },
   { href: "/admin/categories", label: "Categories", admin: true },

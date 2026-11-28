@@ -4,6 +4,8 @@ import { Faq } from "@/components/ui/Faq";
 import { serviceById, serviceHref } from "@/content/services";
 import { isLive, jobs as toolJobs, toolBySlug, toolLink } from "@/content/tools/catalog";
 import type { PageSeo } from "@/lib/seo";
+import { applyEmergency, nationFills } from "@/lib/resources/emergency";
+import type { Emergency } from "@/lib/tools/welcome-guide/content";
 import { countLabel, currentFiles, dayMonthYear, fileSize, previews, primaryFile, toCard } from "@/lib/resources/logic";
 import { downloadPath, formats, jobs, previewPath, rulesHubHref, type Resource } from "@/lib/resources/types";
 import { Cover, FormatChip, FreeChip, JobChip, NewBadge, ResourceCard, ToolCard } from "./Cards";
@@ -18,8 +20,9 @@ const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => (
 );
 
 /** The single resource page (/free-resources/[slug]). Every word on it comes from the resource's admin record. */
-export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastChecked }: { r: Resource; seo: PageSeo; related: Resource[]; today: string; emailToMe: boolean; rulesLastChecked?: string | null }) {
+export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastChecked, emergency }: { r: Resource; seo: PageSeo; related: Resource[]; today: string; emailToMe: boolean; rulesLastChecked?: string | null; /** The stored emergency numbers (shared with the Welcome guide builder). */ emergency?: Emergency | null }) {
   const c = r.content;
+  const linked = c.templates?.emergency && emergency ? emergency : null;
   const card = toCard(r, today);
   const main = primaryFile(r);
   const others = currentFiles(r.files).filter((f) => f.id !== main?.id);
@@ -63,7 +66,7 @@ export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastCheck
 
       {c.templates && (
         <div className="wrap max-w-[920px] pt-12" data-section="templates">
-          <TemplatesSection block={c.templates} today={today} />
+          <TemplatesSection block={linked ? applyEmergency(c.templates, linked) : c.templates} today={today} nations={linked ? nationFills(linked) : []} />
         </div>
       )}
 

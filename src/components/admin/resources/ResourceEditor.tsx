@@ -11,7 +11,7 @@ import { Field, linesToList, RowsEditor, Section, StatusPill } from "./fields";
 
 type Opt = { value: string; label: string };
 
-export function ResourceEditor({ initial, others, tools, services, role, ruleChanges = [] }: { initial: Resource; others: Pick<Resource, "id" | "slug" | "title" | "status">[]; tools: Opt[]; services: Opt[]; role: "admin" | "editor"; ruleChanges?: string[] }) {
+export function ResourceEditor({ initial, others, tools, services, role, ruleChanges = [], linkedChanges = [] }: { initial: Resource; others: Pick<Resource, "id" | "slug" | "title" | "status">[]; tools: Opt[]; services: Opt[]; role: "admin" | "editor"; ruleChanges?: string[]; linkedChanges?: string[] }) {
   const router = useRouter();
   const [r, setR] = useState(initial);
   const [dirty, setDirty] = useState(false);
@@ -85,6 +85,12 @@ export function ResourceEditor({ initial, others, tools, services, role, ruleCha
       {ruleChanges.length > 0 && (
         <div className="rounded-[14px] border-2 border-coral bg-coral-50 px-4 py-3 text-sm" role="alert" data-rule-change>
           <strong>A linked rule has changed. Review this resource and upload a new version.</strong> Changed: {ruleChanges.map((a) => `#${a}`).join(", ")}.
+        </div>
+      )}
+
+      {linkedChanges.length > 0 && (
+        <div className="rounded-[14px] border-2 border-coral bg-coral-50 px-4 py-3 text-sm" role="alert" data-linked-change>
+          <strong>Linked content has changed. Review this resource and upload a new version.</strong> Changed: {linkedChanges.join(", ")}.
         </div>
       )}
 

@@ -7,6 +7,8 @@ import { defaultSettings, settingsKey } from "@/data/resources.seed";
 import { buildMenu, cleanContent, cleanPackContent, cleanSettings, isPublic, publicPack, publicResource, type MenuData } from "@/lib/resources/logic";
 import { formatOrder, jobOrder, type FormatKey, type JobKey, type MenuColumn, type Pack, type Resource, type HeaderResources, type ResourceRequest, type ResourceSettings, type Upcoming } from "@/lib/resources/types";
 import { formatDate, londonToday } from "@/lib/tools/figures";
+import type { Emergency } from "@/lib/tools/welcome-guide/content";
+import { EMERGENCY_KEY, emergencyHash, LINKED_CONTENT_NOTICE } from "@/lib/resources/emergency";
 import { isLive, toolBySlug, toolLink, tools, jobs as toolJobs } from "@/content/tools/catalog";
 import { getDb } from "./db";
 import { getFigures } from "./figures";
@@ -38,9 +40,17 @@ export type PublicResourceData = {
   packs: Pack[];
   menu: MenuData;
   rulesLastChecked: string | null;
+  /** The stored emergency numbers (Welcome guide builder figure), for template resources that link to them. */
+  emergency: Emergency | null;
   /** Drafts shown as "Coming soon" (empty when the setting is off). Name, job, format and menu place only. */
   upcoming: Upcoming[];
 };
+
+/** The stored emergency figure's content, if it's well formed. */
+function validEmergency(v: unknown): Emergency | null {
+  const e = v && typeof v === "object" && "json" in v ? (v as { json: Emergency }).json : null;
+  return e && e.nations && Array.isArray(e.all) && Array.isArray(e.gasSteps) ? e : null;
+}
 
 export async function getPublicResourceData(): Promise<PublicResourceData> {
   "use cache";
@@ -51,7 +61,8 @@ export async function getPublicResourceData(): Promise<PublicResourceData> {
   const fig = await getFigures();
   const rl = fig.rulesLastChecked?.value;
   const rulesLastChecked = typeof rl === "string" ? rl : null;
-  const fallback: PublicResourceData = { today, settings: defaultSettings, resources: [], packs: [], menu: buildMenu([], [], defaultSettings, today), rulesLastChecked, upcoming: [] };
+  const emergency = validEmergency(fig[EMERGENCY_KEY]?.value);
+  const fallback: PublicResourceData = { today, settings: defaultSettings, resources: [], packs: [], menu: buildMenu([], [], defaultSettings, today), rulesLastChecked, emergency, upcoming: [] };
   if (process.env.NEXT_PHASE === "phase-production-build") return fallback;
   try {
     const db = getDb();
@@ -75,7 +86,7 @@ export async function getPublicResourceData(): Promise<PublicResourceData> {
         ]
       : [];
     const menuUpcoming = upcoming.map((u) => (u.kind === "pack" ? { ...u, title: cleanPackContent(draftPacks.find((p) => p.slug === u.slug)?.content).menuLabel || u.title } : u));
-    return { today, settings, resources: list, packs, menu: buildMenu(list, packs, settings, today, menuUpcoming), rulesLastChecked, upcoming };
+    return { today, settings, resources: list, packs, menu: buildMenu(list, packs, settings, today, menuUpcoming), rulesLastChecked, emergency, upcoming };
   } catch (error) {
     console.error("[resources] Using fallback data, database read failed:", error);
     return fallback;
@@ -168,6 +179,20 @@ export async function checkerRules(): Promise<CheckerRule[]> {
   const rows = await getDb().select().from(complianceRules);
   return rows.map((r) => ({ ruleId: r.ruleId, rulesHubAnchor: r.rulesHubAnchor, title: r.title, status: r.status, summary: r.summary, summaryOther: r.summaryOther, whatToDo: r.whatToDo, sourceTitle: r.sourceTitle, sourceUrl: r.sourceUrl, active: r.active }));
 }
+
+/** Linked stored content (e.g. the emergency numbers) that changed since this resource's files were made: labels for the admin notice. */
+export async function linkedChangesFor(r: Resource): Promise<string[]> {
+  const snap = r.content.linkedSnapshot;
+  if (!snap.length) return [];
+  const out: string[] = [];
+  for (const s of snap) {
+    const [row] = await getDb().select().from(figures).where(eq(figures.key, s.key));
+    const e = s.key === EMERGENCY_KEY ? validEmergency(row?.value) : null;
+    if (!e || emergencyHash(e) !== s.hash) out.push(s.label);
+  }
+  return out;
+}
+export { LINKED_CONTENT_NOTICE };
 
 /** Linked Rules Hub anchors whose card or checker rule changed since this resource's files were made. */
 export async function ruleChangesFor(r: Resource, checker?: CheckerRule[]): Promise<string[]> {

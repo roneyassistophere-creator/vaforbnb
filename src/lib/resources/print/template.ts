@@ -38,7 +38,7 @@ export class Sheet {
   pages: Page[] = [];
   constructor(
     public measure: Measure,
-    public info: { title: string; job: string; accent: RGB; version: string; site: string; footerNote?: string },
+    public info: { title: string; job: string; accent: RGB; version: string; site: string; footerNote?: string; /** The small line on bare pages (default: "House rules from VA for BnB"). */ bareNote?: string },
   ) {}
 
   get page() {
@@ -72,7 +72,7 @@ export class Sheet {
     this.pages.forEach((p, i) => {
       if (p.tags?.includes("bare")) {
         // A printable sign: only a small VA for BnB line.
-        p.items.push({ k: "text", x: PAGE.A4.w / 2, y: PAGE.A4.h - 22, text: `House rules from VA for BnB · ${this.info.site}`, font: "helvetica", style: "normal", size: T.tiny, color: C.muted, align: "center" });
+        p.items.push({ k: "text", x: PAGE.A4.w / 2, y: PAGE.A4.h - 22, text: `${this.info.bareNote ?? "House rules from VA for BnB"} · ${this.info.site}`, font: "helvetica", style: "normal", size: T.tiny, color: C.muted, align: "center" });
         return;
       }
       p.items.push(

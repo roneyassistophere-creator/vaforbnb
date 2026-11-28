@@ -1,0 +1,132 @@
+1. WELCOME
+Welcome to {Property Name}!
+We're so glad you're here. This book has everything you need for a comfortable stay: how things work, our favourite local places, and what to do if you need help.
+If there's anything you can't find, just message us. We're happy to help.
+{Host or Team Name}
+
+----------------------------------------
+
+2. QUICK FACTS
+Wi-Fi: {Wi-Fi Name} · Password: {Wi-Fi Password}
+Check-in: from {Check-in Time} · Check-out: by {Check-out Time}
+Quiet hours: {Quiet Hours Start} to {Quiet Hours End}
+Bin day: {Bin Day}
+Contact us: {Contact Method} ({Contact Hours})
+Emergency? Call 999. Address: {Full Address including Postcode}
+
+----------------------------------------
+
+3. ARRIVAL AND GETTING IN
+Check-in is from {Check-in Time}.
+Your access code is in your arrival message.
+{Arrival Steps, for example: 1. The entrance is the blue door next to the café. 2. The key safe is on the right. 3. Your flat is on the second floor; there's a lift at the end of the hall.}
+Parking: {Parking Details}
+
+----------------------------------------
+
+4. WI-FI AND TV
+Network: {Wi-Fi Name}
+Password: {Wi-Fi Password}
+The router is {Router Location}. If the Wi-Fi drops, switch the router off at the wall, wait 30 seconds, then switch it back on.
+TV: {TV Instructions, for example: Use the black remote. Streaming apps are on the home screen.}
+Please log out of any streaming accounts you sign in to before you leave.
+
+----------------------------------------
+
+5. HEATING, HOT WATER AND POWER
+Heating: {Heating Instructions, for example: The thermostat is in the hallway. Turn the dial to set the temperature.}
+Hot water: {Hot Water Instructions}
+Fuse box: {Fuse Box Location}
+Stopcock (water shut-off): {Stopcock Location}
+Gas shut-off: {Gas Shut-off Location, or "Not applicable"}
+Please turn the heating down and close the windows when you go out.
+
+----------------------------------------
+
+6. KITCHEN AND APPLIANCES
+Oven and hob: {Oven and Hob Instructions}
+Dishwasher: {Dishwasher Instructions}
+Washing machine: {Washing Machine Instructions}
+Other appliances: {Other Appliances}
+Spares: you'll find extra {Spares List, for example: toilet roll, bin bags and dishwasher tablets} in {Spares Location}.
+
+----------------------------------------
+
+7. BINS AND RECYCLING
+Please use the indoor bins provided. {Recycling Rule, for example: Glass, cans and plastic go in the blue bin. Food waste goes in the small caddy.}
+Outside bins are {Outside Bin Location}. Bin day is {Bin Day}.
+Please don't overfill the bins. If they're full, let us know.
+
+----------------------------------------
+
+8. HOUSE RULES
+{Paste your full house rules here.}
+Our key rules:
+- Maximum {Maximum Guests} guests
+- No parties or events
+- No smoking or vaping inside
+- Quiet hours from {Quiet Hours Start} to {Quiet Hours End}
+- {Pets Rule}. Assistance dogs are always welcome.
+
+----------------------------------------
+
+9. SAFETY AND EMERGENCIES
+Our address: {Full Address including Postcode}
+Emergency (fire, police, ambulance): call 999 (or 112)
+Urgent medical help that isn't an emergency: {Urgent Medical Line for your nation}
+Police (non-emergency): 101
+Power cut: 105
+Gas emergency: {Gas Emergency Number for your nation}
+Nearest A&E: {Nearest A&E Name and Address}
+Nearest pharmacy: {Nearest Pharmacy Name, Address and Hours}
+If there's a fire: {Fire Escape Plan, for example: Leave by the front door and go down the stairs. Don't use the lift. Meet outside the café across the road, then call 999.}
+Fire blanket: {Fire Blanket Location} · Fire extinguisher: {Extinguisher Location} · First aid kit: {First Aid Kit Location}
+Smoke and carbon monoxide alarms: {Alarm Locations}. Please don't cover or remove them.
+If you smell gas:
+1. Call the gas emergency number straight away.
+2. Open doors and windows to let fresh air in.
+3. Turn off the gas at the meter, if you know where it is and can do so safely.
+4. Don't use naked flames, smoke, or switch electrical switches or appliances on or off.
+5. Leave the property and wait outside for the engineer.
+Locked out? Contact us through your booking messages, or call {Contact Phone}.
+
+----------------------------------------
+
+10. LOCAL GUIDE
+Our favourite places nearby:
+Nearest supermarket: {Supermarket Name} ({Minutes} min {walk / drive})
+Coffee: {Café Name} ({Minutes} min {walk})
+Food and pubs: {Place 1}, {Place 2}, {Place 3}
+Things to do: {Attraction 1}, {Attraction 2}
+Parks and walks: {Park or Walk}
+
+----------------------------------------
+
+11. GETTING AROUND
+Nearest station: {Station Name} ({Minutes} min {walk})
+Buses: {Bus Routes}
+Taxis: {Taxi Notes}
+Parking: {Parking Rules, for example: permit zone Monday to Saturday, 8am to 6pm}
+Electric car charging: {EV Charging Notes, or "Not available"}
+
+----------------------------------------
+
+12. CHECK-OUT AND CONTACT
+Check-out is by {Check-out Time}. Before you leave, please:
+1. Leave used dishes in the sink or dishwasher
+2. Gather used towels in the bathroom
+3. Put rubbish in the indoor bins
+4. Turn off the lights and heating, close the windows, and leave the keys {Key Return Instructions}
+There's no need to clean. Our team takes care of that.
+Need us during your stay? {Contact Method}. We reply {Contact Hours}. In an emergency, call 999.
+Thank you for staying with us. If you enjoyed your stay, we'd appreciate a review.
+{Host or Team Name}
+
+----------------------------------------
+
+EMERGENCY NUMBERS BY NATION (for section 9; keep the line for your nation)
+England: emergency 999 (or 112) · urgent medical help NHS 111 · gas emergency 0800 111 999
+Wales: emergency 999 (or 112) · urgent medical help NHS 111 Wales · gas emergency 0800 111 999
+Scotland: emergency 999 (or 112) · urgent medical help NHS 24 on 111 · gas emergency 0800 111 999
+Northern Ireland: emergency 999 (or 112) · urgent medical help Contact a GP, or the GP out-of-hours service when the surgery is closed · gas emergency 0800 002 001
+Numbers checked 27 November 2026.

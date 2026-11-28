@@ -112,6 +112,7 @@ export const record = {
     countOverride: null,
     verify: [],
     rulesSnapshot: [],
+    linkedSnapshot: [],
     showRulesDate: false,
     templates: null,
   } satisfies ResourceContent,

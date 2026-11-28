@@ -107,6 +107,7 @@ export const record = {
     countOverride: null,
     verify: [],
     rulesSnapshot: [],
+    linkedSnapshot: [],
     showRulesDate: false,
     templates: {
       cardsTitle: "Step 2: Your house rules",
@@ -117,6 +118,7 @@ export const record = {
       placeholders: [],
       beforeList: [],
       fillFields: hr.fillFields,
+      emergency: null,
     },
   } satisfies ResourceContent,
 };

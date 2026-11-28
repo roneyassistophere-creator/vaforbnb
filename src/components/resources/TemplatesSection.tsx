@@ -11,7 +11,10 @@ import type { TemplateBlock, TemplateExtra, TemplateMessage } from "@/lib/resour
  * and the "Before you switch them on" checklist. Nothing typed here is saved
  * or sent anywhere.
  */
-const cardId = (m: TemplateMessage) => (m.kind === "message" ? `message-${m.number}` : m.kind === "reply" ? `reply-${m.number}` : `version-${m.number}`);
+const cardId = (m: TemplateMessage) => (m.kind === "message" ? `message-${m.number}` : m.kind === "reply" ? `reply-${m.number}` : m.kind === "section" ? `section-${m.number}` : `version-${m.number}`);
+
+/** A "Nation" choice that fills in placeholders (e.g. the emergency numbers for that nation). */
+export type NationChoice = { id: string; label: string; fills: Record<string, string> };
 
 /** Text with placeholders highlighted (tint background, navy text); the visitor's values replace them as they type. */
 function Highlighted({ text, values }: { text: string; values: Record<string, string> }) {
@@ -61,8 +64,10 @@ function useCopy(announce: (msg: string) => void) {
   };
 }
 
-export function TemplatesSection({ block, today }: { block: TemplateBlock; today: string }) {
-  const [values, setValues] = useState<Record<string, string>>(() => Object.fromEntries(block.fillFields.map((f) => [f, ""])));
+export function TemplatesSection({ block, today, nations = [] }: { block: TemplateBlock; today: string; nations?: NationChoice[] }) {
+  const [typed, setValues] = useState<Record<string, string>>(() => Object.fromEntries(block.fillFields.map((f) => [f, ""])));
+  const [nation, setNation] = useState("");
+  const values = { ...typed, ...(nations.find((n) => n.id === nation)?.fills ?? {}) };
   const [live, setLive] = useState("");
   const [fillOpen, setFillOpen] = useState(false);
   const { copied, copy } = useCopy((m) => {
@@ -103,9 +108,23 @@ export function TemplatesSection({ block, today }: { block: TemplateBlock; today
               {block.fillFields.map((f) => (
                 <label key={f} className="grid gap-1 text-[14px] font-bold">
                   {f}
-                  <input className="field min-h-11 font-normal" value={values[f] ?? ""} onChange={(e) => setValues({ ...values, [f]: e.target.value })} placeholder={`{${f}}`} data-fill={f} autoComplete="off" />
+                  <input className="field min-h-11 font-normal" value={typed[f] ?? ""} onChange={(e) => setValues({ ...typed, [f]: e.target.value })} placeholder={`{${f}}`} data-fill={f} autoComplete="off" />
                 </label>
               ))}
+              {nations.length > 0 && (
+                <label className="grid gap-1 text-[14px] font-bold">
+                  Nation
+                  <select className="field min-h-11 font-normal" value={nation} onChange={(e) => setNation(e.target.value)} data-fill-nation>
+                    <option value="">Choose your nation</option>
+                    {nations.map((n) => (
+                      <option key={n.id} value={n.id}>
+                        {n.label}
+                      </option>
+                    ))}
+                  </select>
+                  <span className="text-[12.5px] font-normal text-muted">Fills in the right emergency numbers.</span>
+                </label>
+              )}
             </div>
           </div>
         </details>
@@ -159,7 +178,7 @@ export function TemplatesSection({ block, today }: { block: TemplateBlock; today
       )}
 
       {block.before.map((e) => (
-        <Extra key={e.title} e={e} values={values} />
+        <Extra key={e.title} e={e} values={values} cards={all} />
       ))}
 
       <section aria-labelledby="msgs" data-template-cards>
@@ -189,7 +208,7 @@ export function TemplatesSection({ block, today }: { block: TemplateBlock; today
       </section>
 
       {block.after.map((e) => (
-        <Extra key={e.title} e={e} values={values} />
+        <Extra key={e.title} e={e} values={values} cards={all} />
       ))}
 
       {block.placeholders.length > 0 && (
@@ -241,6 +260,7 @@ function Card({ m, values, copied, copy }: { m: TemplateMessage; values: Record<
   const [open, setOpen] = useState(false);
   const id = cardId(m);
   const isMsg = m.kind === "message";
+  const plain = m.kind === "version" || m.kind === "section";
   return (
     <article id={id} className="scroll-mt-24 rounded-[20px] border border-sand-line bg-white p-5 md:p-6" data-template-card={id}>
       <div className="flex flex-wrap items-center gap-2">
@@ -250,11 +270,13 @@ function Card({ m, values, copied, copy }: { m: TemplateMessage; values: Record<
           {m.title}
         </h3>
       </div>
-      <p className="m-0 mt-3 flex flex-wrap items-center gap-2 text-[14px]">
-        <span className="rounded-full bg-violet-50 px-2.5 py-1 font-bold text-violet" data-when>
-          {isMsg ? "When to send" : m.kind === "version" ? "Use it for" : "Use when"}: {m.when}
-        </span>
-      </p>
+      {m.when && (
+        <p className="m-0 mt-3 flex flex-wrap items-center gap-2 text-[14px]">
+          <span className="rounded-full bg-violet-50 px-2.5 py-1 font-bold text-violet" data-when>
+            {isMsg ? "When to send" : m.kind === "version" ? "Use it for" : "Use when"}: {m.when}
+          </span>
+        </p>
+      )}
       {m.purpose && (
         <p className="m-0 mt-2 text-[14.5px] text-body">
           <strong className="text-ink">Purpose:</strong> {m.purpose}
@@ -273,7 +295,7 @@ function Card({ m, values, copied, copy }: { m: TemplateMessage; values: Record<
       )}
       {m.important && (
         <p className="m-0 mt-3 rounded-[12px] border-2 border-coral bg-coral-50 px-4 py-3 text-[14px] leading-[1.55]" data-important>
-          <strong>Important: </strong>
+          {m.kind !== "section" && <strong>Important: </strong>}
           {m.important}
         </p>
       )}
@@ -284,11 +306,11 @@ function Card({ m, values, copied, copy }: { m: TemplateMessage; values: Record<
         {!open && <span aria-hidden="true" className="pointer-events-none absolute inset-x-px bottom-px h-8 rounded-b-[14px] bg-gradient-to-t from-sand md:hidden" />}
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <button type="button" className="btn btn-coral min-h-11" onClick={() => copy(id, fillIn(m.text, values), m.kind === "version" ? "Copied" : "Message copied")} data-copy-message={id}>
-          {copied === id ? "Copied" : m.kind === "version" ? "Copy" : "Copy message"}
+        <button type="button" className="btn btn-coral min-h-11" onClick={() => copy(id, fillIn(m.text, values), plain ? "Copied" : "Message copied")} data-copy-message={id}>
+          {copied === id ? "Copied" : plain ? "Copy" : "Copy message"}
         </button>
         <button type="button" className="btn btn-outline min-h-11 md:hidden" onClick={() => setOpen(!open)} aria-expanded={open} data-show-full>
-          {open ? "Show less" : "Show full message"}
+          {open ? "Show less" : plain ? "Show all" : "Show full message"}
         </button>
       </div>
       {m.tip && (
@@ -301,7 +323,7 @@ function Card({ m, values, copied, copy }: { m: TemplateMessage; values: Record<
 }
 
 /** A table, list or example around the template cards. */
-function Extra({ e, values }: { e: TemplateExtra; values: Record<string, string> }) {
+function Extra({ e, values, cards }: { e: TemplateExtra; values: Record<string, string>; cards: TemplateMessage[] }) {
   const id = `extra-${e.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
   return (
     <section aria-labelledby={id} data-extra={e.kind}>
@@ -361,6 +383,32 @@ function Extra({ e, values }: { e: TemplateExtra; values: Record<string, string>
             ))}
           </ol>
         ))}
+      {e.kind === "questions" && (
+        <ol className="m-0 grid gap-2 p-0 md:grid-cols-2" data-questions>
+          {e.rows.map((r) => (
+            <li key={r[0]} className="flex list-none gap-3 rounded-[12px] border border-sand-line bg-white px-4 py-3 text-[15px] leading-[1.5]" data-question>
+              <span aria-hidden="true" className="mt-0.5 size-5 flex-none rounded-[4px] border-2 border-ink" />
+              <span className="grid gap-1">
+                <span className="font-bold">{r[0]}</span>
+                <span className="flex flex-wrap gap-x-3 text-[14px]">
+                  {(r[1] ?? "")
+                    .split(",")
+                    .map(Number)
+                    .filter(Boolean)
+                    .map((n) => {
+                      const card = cards.find((c) => c.number === n && c.kind !== "reply");
+                      return card ? (
+                        <a key={n} href={`#${cardId(card)}`} className="font-semibold text-brand" data-question-link={n}>
+                          {n}. {card.title}
+                        </a>
+                      ) : null;
+                    })}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
       {e.kind === "example" && (
         <div className="rounded-[20px] border border-sand-line bg-white p-5">
           {e.label && <span className="inline-block rounded-full bg-sand px-2.5 py-1 text-[12.5px] font-extrabold text-muted">{e.label}</span>}

@@ -32,6 +32,10 @@ import { record as compliance, linkedAnchors } from "../../src/lib/resources/doc
 import { rulesCheckedISO } from "../../src/lib/resources/docs/ukComplianceChecklist";
 import { record as templates } from "../../src/lib/resources/docs/guestMessageTemplates.record";
 import { record as houseRules } from "../../src/lib/resources/docs/houseRulesTemplate.record";
+import { record as welcomeBook } from "../../src/lib/resources/docs/welcomeBookTemplate.record";
+import { EMERGENCY_KEY, emergencyHash } from "../../src/lib/resources/emergency";
+import { storedEmergency } from "../../src/lib/resources/docs/welcomeBookTemplate";
+import type { Emergency } from "../../src/lib/tools/welcome-guide/content";
 import { makeSnapshot } from "../../src/lib/resources/rulesLink";
 import { complianceRules } from "../../src/db/schema";
 
@@ -41,7 +45,7 @@ try {
   // No .env file: rely on the environment.
 }
 
-const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance, "guest-message-templates": templates, "house-rules-template": houseRules };
+const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance, "guest-message-templates": templates, "house-rules-template": houseRules, "welcome-book-template": welcomeBook };
 const WHO = "script:resources-apply";
 
 const need = (k: string) => {
@@ -66,6 +70,17 @@ async function main() {
     const files = await db.select().from(resourceFiles).where(eq(resourceFiles.resourceId, row.id));
     const log: string[] = [];
 
+    // Resources built from stored content (the emergency numbers shared with the Welcome guide builder): the files were
+    // built from the seed copy, so the database copy must match it; the record keeps a fingerprint for the admin notice.
+    const linkedSnapshot: { key: string; label: string; hash: string }[] = [];
+    if ("linkedFigures" in rec && rec.linkedFigures.includes(EMERGENCY_KEY)) {
+      const [fr] = await db.select().from(figures).where(eq(figures.key, EMERGENCY_KEY));
+      const live = (fr?.value as { json?: Emergency } | undefined)?.json;
+      if (!live || emergencyHash(live) !== emergencyHash(storedEmergency)) throw new Error("The stored emergency numbers (Admin → Emergency numbers) differ from the copy the files were built from (src/data/welcomeGuide.ts). Update the seed to match and rebuild first.");
+      linkedSnapshot.push({ key: EMERGENCY_KEY, label: "Emergency numbers (shared with the Welcome guide builder)", hash: emergencyHash(live) });
+      log.push("emergency numbers fingerprint");
+    }
+
     for (const f of rec.files) {
       const ext = extFor(f.file);
       const bytes = new Uint8Array(readFileSync(join(dir, f.file)));
@@ -77,7 +92,7 @@ async function main() {
       const key = `resources/${slug}/${f.label.toLowerCase()}/v${f.version}-${randomUUID().slice(0, 8)}.${ext}`;
       await s3.send(new PutObjectCommand({ Bucket: bucket, Key: key, Body: bytes, ContentType: downloadTypes[ext].contentType }));
       await db.update(resourceFiles).set({ archived: true }).where(and(eq(resourceFiles.resourceId, row.id), eq(resourceFiles.kind, "file"), eq(resourceFiles.formatLabel, f.label)));
-      await db.insert(resourceFiles).values({ resourceId: row.id, kind: "file", formatLabel: f.label, version: f.version, key, filename: downloadName(slug, f.version, ext), contentType: downloadTypes[ext].contentType, size: bytes.length, pages: countFor(ext, bytes), uploadedBy: WHO });
+      await db.insert(resourceFiles).values({ resourceId: row.id, kind: "file", formatLabel: f.label, version: f.version, key, filename: f.file.startsWith(`vaforbnb-${slug}`) ? f.file : downloadName(slug, f.version, ext), contentType: downloadTypes[ext].contentType, size: bytes.length, pages: countFor(ext, bytes), uploadedBy: WHO });
       log.push(`uploaded ${f.label} v${f.version} (${bytes.length} bytes)`);
     }
 
@@ -106,7 +121,7 @@ async function main() {
     const before = cleanContent(row.content);
     const version = rec.files[0].version;
     const changelog = before.changelog.some((c) => c.version === version) ? before.changelog : [{ date: today, version, note: rec.changelogNote }, ...before.changelog];
-    const content = cleanContent({ ...rec.content, changelog, ...(rulesSnapshot.length ? { rulesSnapshot } : {}) });
+    const content = cleanContent({ ...rec.content, changelog, ...(rulesSnapshot.length ? { rulesSnapshot } : {}), linkedSnapshot });
     await db
       .update(resources)
       .set({ title: rec.title, job: rec.job, format: rec.format, menuColumn: rec.menuColumn, menuOrder: rec.menuOrder, featured: rec.featured, content, lastUpdated: changelog[0].date, updatedAt: new Date(), updatedBy: WHO })

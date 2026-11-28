@@ -35,7 +35,7 @@ export default async function ResourcePreview({ params }: PageProps<"/free-resou
         Preview · status: {r.status}
         {r.status !== "published" ? " · visitors can’t see this page yet" : ""}
       </div>
-      <ResourcePage r={r} seo={seo} related={related} today={d.today} emailToMe={d.settings.emailToMe} rulesLastChecked={d.rulesLastChecked} />
+      <ResourcePage r={r} seo={seo} related={related} today={d.today} emailToMe={d.settings.emailToMe} rulesLastChecked={d.rulesLastChecked} emergency={d.emergency} />
     </PageShell>
   );
 }

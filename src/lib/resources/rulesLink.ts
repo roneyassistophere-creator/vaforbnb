@@ -16,7 +16,7 @@ export const findCard = (anchor: string, cards: Rule[] = hubRules): Rule | undef
 /** All anchor ids and aliases on the Rules Hub. */
 export const hubAnchors = (cards: Rule[] = hubRules) => new Set(cards.flatMap((c) => [c.anchor, ...(c.aliases ?? [])].filter((a): a is string => !!a)));
 
-function fnv(s: string): string {
+export function fnv(s: string): string {
   let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i++) {
     h ^= s.charCodeAt(i);

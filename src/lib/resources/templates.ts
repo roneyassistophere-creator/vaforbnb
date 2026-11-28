@@ -47,6 +47,7 @@ export const COPY_ALL_DIVIDER = "----------------------------------------";
 export function copyAllText(messages: TemplateMessage[], values: Record<string, string> = {}): string {
   return messages
     .map((m) => {
+      if (m.kind === "section") return `${m.number}. ${m.title.toUpperCase()}\n${fillIn(m.text, values)}`;
       const head = m.kind === "message" ? `Message ${m.number} of 10: ${m.title}` : m.kind === "reply" ? `Reply ${m.number}: ${m.title}` : m.title;
       return `${head}\n${m.kind === "message" ? "When to send" : m.kind === "reply" ? "Use when" : "Use it for"}: ${m.when}\n\n${fillIn(m.text, values)}`;
     })

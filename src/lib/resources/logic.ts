@@ -313,6 +313,11 @@ export function cleanContent(x: unknown): ResourceContent {
       .map((x) => ({ anchor: s((x as Record<string, unknown>).anchor, 60), hash: s((x as Record<string, unknown>).hash, 16) }))
       .filter((x) => x.anchor && x.hash)
       .slice(0, 80),
+    linkedSnapshot: (Array.isArray(o.linkedSnapshot) ? o.linkedSnapshot : [])
+      .filter((x) => x && typeof x === "object")
+      .map((x) => ({ key: s((x as Record<string, unknown>).key, 80), label: s((x as Record<string, unknown>).label, 120), hash: s((x as Record<string, unknown>).hash, 16) }))
+      .filter((x) => x.key && x.hash)
+      .slice(0, 10),
     showRulesDate: o.showRulesDate === true,
     templates: cleanTemplates(o.templates),
   };
@@ -445,7 +450,7 @@ export function cleanTemplates(x: unknown): ResourceContent["templates"] {
     .map((m) => {
       const r = m as Record<string, unknown>;
       return {
-        kind: r.kind === "reply" ? ("reply" as const) : r.kind === "version" ? ("version" as const) : ("message" as const),
+        kind: r.kind === "reply" ? ("reply" as const) : r.kind === "version" ? ("version" as const) : r.kind === "section" ? ("section" as const) : ("message" as const),
         number: Number.isInteger(r.number) ? (r.number as number) : 0,
         title: str(r.title, 160),
         when: str(r.when, 200),
@@ -466,7 +471,7 @@ export function cleanTemplates(x: unknown): ResourceContent["templates"] {
       .filter((e) => e && typeof e === "object")
       .map((e) => {
         const r = e as Record<string, unknown>;
-        const kind: "table" | "list" | "numbered" | "example" = r.kind === "list" || r.kind === "numbered" || r.kind === "example" ? r.kind : "table";
+        const kind: "table" | "list" | "numbered" | "example" | "questions" = r.kind === "list" || r.kind === "numbered" || r.kind === "example" || r.kind === "questions" ? r.kind : "table";
         return {
           kind,
           title: str(r.title, 160),
@@ -495,5 +500,6 @@ export function cleanTemplates(x: unknown): ResourceContent["templates"] {
       .slice(0, 60),
     beforeList: list(o.beforeList, 20, 400),
     fillFields: list(o.fillFields, 12, 60),
+    emergency: o.emergency && typeof o.emergency === "object" && Number.isInteger((o.emergency as Record<string, unknown>).section) ? { section: (o.emergency as { section: number }).section } : null,
   };
 }

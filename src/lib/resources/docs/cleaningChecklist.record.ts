@@ -105,6 +105,7 @@ export const record = {
     verify: [],
     notes: [],
     rulesSnapshot: [],
+    linkedSnapshot: [],
     showRulesDate: false,
     templates: null,
   } satisfies ResourceContent,

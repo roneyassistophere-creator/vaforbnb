@@ -101,7 +101,8 @@ export const record = {
     /** Accepted by the owner on 28 November 2026: FAQ 5 (Airbnb scheduled messages and shortcodes) and the message 10 host tip (no inviting guests to book direct). */
     verify: [    ],
     rulesSnapshot: [],
+    linkedSnapshot: [],
     showRulesDate: false,
-    templates: { cardsTitle: "", banner: null, before: [], after: [], messages, placeholders, beforeList, fillFields },
+    templates: { cardsTitle: "", banner: null, before: [], after: [], messages, placeholders, beforeList, fillFields, emergency: null },
   } satisfies ResourceContent,
 };

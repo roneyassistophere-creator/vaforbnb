@@ -166,6 +166,7 @@ export const record = {
      */
     verify: [    ],
     rulesSnapshot: [],
+    linkedSnapshot: [],
     showRulesDate: true,
     templates: null,
   } satisfies ResourceContent,

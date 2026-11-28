@@ -26,8 +26,10 @@ import * as templates from "../../src/lib/resources/docs/guestMessageTemplates";
 import { layout as templatesLayout, templatesDocx, templatesTxt } from "../../src/lib/resources/docs/guestMessageTemplatesFiles";
 import * as houseRules from "../../src/lib/resources/docs/houseRulesTemplate";
 import { houseRulesDocx, houseRulesTxt, layout as houseRulesLayout } from "../../src/lib/resources/docs/houseRulesTemplateFiles";
+import * as welcomeBook from "../../src/lib/resources/docs/welcomeBookTemplate";
+import { bookletDocx, bookletPreview, layout as welcomeBookLayout, welcomeBookTxt } from "../../src/lib/resources/docs/welcomeBookTemplateFiles";
 
-type Built = { slug: string; version: string; title: string; doc: Doc; pages: number; files: Record<string, Uint8Array>; previewPages: number[] };
+type Built = { slug: string; version: string; title: string; doc: Doc; pages: number; files: Record<string, Uint8Array>; previewPages: number[]; /** Extra preview images drawn from their own layout (e.g. an open booklet). */ extraPreviews?: { file: string; doc: Doc }[] };
 
 function cleaningChecklist(): Built {
   const pdf = new jsPDF({ unit: "pt", format: "a4" });
@@ -108,7 +110,29 @@ function houseRulesTemplate(): Built {
   return { slug: houseRules.slug, version: houseRules.version, title: houseRules.title, doc, pages: pdfPages(bytes) ?? 0, files: { [`${base}.docx`]: houseRulesDocx(), [`${base}.txt`]: houseRulesTxt(), [`${base}.pdf`]: bytes }, previewPages: [4, 1] };
 }
 
-const builders: Record<string, () => Built> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate };
+function welcomeBookTemplate(): Built {
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const measure = pdfMeasure(pdf);
+  const doc = welcomeBookLayout(measure);
+  renderPdf(pdf, doc);
+  pdf.setProperties({ title: welcomeBook.title, subject: welcomeBook.subtitle, author: "VA for BnB", creator: "VA for BnB", keywords: "Airbnb welcome book template, holiday let welcome book, house manual" });
+  pdf.setLanguage("en-GB");
+  const v = welcomeBook.version.replace(".", "-");
+  const base = `vaforbnb-${welcomeBook.slug}`;
+  const bytes = new Uint8Array(pdf.output("arraybuffer"));
+  return {
+    slug: welcomeBook.slug,
+    version: welcomeBook.version,
+    title: welcomeBook.title,
+    doc,
+    pages: pdfPages(bytes) ?? 0,
+    files: { [`${base}-a5-v${v}.docx`]: bookletDocx("A5"), [`${base}-a4-v${v}.docx`]: bookletDocx("A4"), [`${base}-v${v}.txt`]: welcomeBookTxt(), [`${base}-v${v}.pdf`]: bytes },
+    previewPages: [0, 5],
+    extraPreviews: [{ file: "preview-booklet.png", doc: bookletPreview(measure) }],
+  };
+}
+
+const builders: Record<string, () => Built> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate };
 
 async function main() {
   const slug = process.argv[2];
@@ -127,6 +151,12 @@ async function main() {
     const png = await page.locator("svg").screenshot({ type: "png" });
     writeFileSync(join(dir, "review", `page-${i + 1}.png`), png);
     if (b.previewPages.includes(i)) writeFileSync(join(dir, `preview-page-${i + 1}.png`), png);
+  }
+  for (const x of b.extraPreviews ?? []) {
+    const wpx = 1240;
+    await page.setViewportSize({ width: wpx, height: Math.round((wpx * x.doc.size.h) / x.doc.size.w) });
+    await page.setContent(`<html><body style="margin:0">${pageSvg(x.doc, 0, wpx)}</body></html>`);
+    writeFileSync(join(dir, x.file), await page.locator("svg").screenshot({ type: "png" }));
   }
   await browser.close();
   console.log(`Built ${b.title} v${b.version}: ${b.pages} PDF pages; ${Object.keys(b.files).join(", ")}; previews of pages ${b.previewPages.map((p) => p + 1).join(", ")} → ${dir}/`);

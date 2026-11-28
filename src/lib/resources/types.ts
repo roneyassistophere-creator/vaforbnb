@@ -79,6 +79,8 @@ export type ResourceContent = {
   notes: PageNote[];
   /** Fingerprints of linked Rules Hub cards when the files were made (admin notice when one changes). */
   rulesSnapshot: { anchor: string; hash: string }[];
+  /** Fingerprints of linked stored content (e.g. the Welcome guide builder's emergency numbers), taken when the files were made. */
+  linkedSnapshot: { key: string; label: string; hash: string }[];
   /** Show "Rules last checked [date]" (the Rules Hub date) on the page. */
   showRulesDate: boolean;
   /** Template resources: copyable message cards, timeline, placeholder guide and checklist. */
@@ -87,8 +89,8 @@ export type ResourceContent = {
 
 /** One message (or ready reply) on a template resource. `text` is exactly what's copied. */
 export type TemplateMessage = {
-  /** "version": one of several versions of the same text (e.g. short, full, sign). */
-  kind: "message" | "reply" | "version";
+  /** "version": one of several versions of the same text (e.g. short, full, sign). "section": a numbered section of a document (e.g. a welcome book). */
+  kind: "message" | "reply" | "version" | "section";
   number: number;
   title: string;
   /** "When to send" (messages) or "Use when" (replies). */
@@ -107,7 +109,8 @@ export type TemplateMessage = {
 
 /** A table, list or example shown before or after the template cards. */
 export type TemplateExtra = {
-  kind: "table" | "list" | "numbered" | "example";
+  /** "questions": a checklist; each row is [question, "2,4"] (the section cards that answer it). */
+  kind: "table" | "list" | "numbered" | "example" | "questions";
   title: string;
   intro: string;
   columns: string[];
@@ -132,6 +135,11 @@ export type TemplateBlock = {
   beforeList: string[];
   /** Placeholders the "Fill in your details" panel offers, e.g. "Property Name". */
   fillFields: string[];
+  /**
+   * The section built from the stored emergency numbers (Welcome guide builder figure): the page rebuilds
+   * its text from the live figure and adds a "Nation" choice that fills in the right numbers.
+   */
+  emergency: { section: number } | null;
 };
 
 export type PageNote = { text: string; linkText: string; href: string };
@@ -259,6 +267,7 @@ export const emptyContent = (): ResourceContent => ({
   verify: [],
   notes: [],
   rulesSnapshot: [],
+  linkedSnapshot: [],
   showRulesDate: false,
   templates: null,
 });
