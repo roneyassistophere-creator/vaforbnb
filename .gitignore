@@ -45,3 +45,6 @@ next-env.d.ts
 # test output
 /test-results/
 /playwright-report/
+
+# Free resources: review copies made by npm run resources:build
+/resources/*/review/

@@ -72,6 +72,9 @@ export function ResourceEditor({ initial, others, tools, services, role }: { ini
             View live page
           </Link>
         )}
+        <Link href={`/free-resources/preview/${r.id}`} className="text-sm font-bold text-brand" target="_blank" rel="noopener noreferrer" data-preview-link>
+          Preview page
+        </Link>
         {dirty && <span className="text-[13px] font-bold text-brand">Unsaved changes</span>}
         <p className="m-0 w-full text-sm" role="status" data-msg>
           {msg}

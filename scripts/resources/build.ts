@@ -1,0 +1,58 @@
+/**
+ * Build a free resource's files: the PDF, the editable versions and the
+ * preview images, into resources/<slug>/. Then upload them to the draft
+ * record with `npm run resources:apply -- <slug>`.
+ *
+ *   npm run resources:build -- cleaning-checklist
+ */
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { jsPDF } from "jspdf";
+import { chromium } from "@playwright/test";
+import { pdfMeasure, renderPdf, type Doc } from "../../src/lib/tools/print-layout";
+import { pageSvg } from "../../src/lib/resources/print/svg";
+import { pdfPages } from "../../src/lib/resources/fileInfo";
+import * as cleaning from "../../src/lib/resources/docs/cleaningChecklist";
+import { checklistDocx, checklistXlsx } from "../../src/lib/resources/docs/cleaningChecklistFiles";
+
+type Built = { slug: string; version: string; title: string; doc: Doc; pages: number; files: Record<string, Uint8Array>; previewPages: number[] };
+
+function cleaningChecklist(): Built {
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const doc = cleaning.layout(pdfMeasure(pdf));
+  renderPdf(pdf, doc);
+  pdf.setProperties({ title: cleaning.title, subject: cleaning.subtitle, author: "VA for BnB", creator: "VA for BnB", keywords: "Airbnb cleaning checklist, turnover checklist, holiday let" });
+  pdf.setLanguage("en-GB");
+  const base = `vaforbnb-${cleaning.slug}-v${cleaning.version.replace(".", "-")}`;
+  const bytes = new Uint8Array(pdf.output("arraybuffer"));
+  return { slug: cleaning.slug, version: cleaning.version, title: cleaning.title, doc, pages: pdfPages(bytes) ?? 0, files: { [`${base}.pdf`]: bytes, [`${base}.docx`]: checklistDocx(), [`${base}.xlsx`]: checklistXlsx() }, previewPages: [0, 1] };
+}
+
+const builders: Record<string, () => Built> = { "cleaning-checklist": cleaningChecklist };
+
+async function main() {
+  const slug = process.argv[2];
+  const build = builders[slug];
+  if (!build) throw new Error(`Unknown resource “${slug}”. Known: ${Object.keys(builders).join(", ")}`);
+  const b = build();
+  const dir = join("resources", slug);
+  mkdirSync(dir, { recursive: true });
+  for (const [name, data] of Object.entries(b.files)) writeFileSync(join(dir, name), data);
+  // Previews: 1240 px wide (A4 at 150 dpi). The review copy of every page goes to review/ (not uploaded).
+  const browser = await chromium.launch({ channel: "chrome" });
+  const page = await browser.newPage({ viewport: { width: 1240, height: 1754 } });
+  mkdirSync(join(dir, "review"), { recursive: true });
+  for (let i = 0; i < b.doc.pages.length; i++) {
+    await page.setContent(`<html><body style="margin:0">${pageSvg(b.doc, i, 1240)}</body></html>`);
+    const png = await page.locator("svg").screenshot({ type: "png" });
+    writeFileSync(join(dir, "review", `page-${i + 1}.png`), png);
+    if (b.previewPages.includes(i)) writeFileSync(join(dir, `preview-page-${i + 1}.png`), png);
+  }
+  await browser.close();
+  console.log(`Built ${b.title} v${b.version}: ${b.pages} PDF pages; ${Object.keys(b.files).join(", ")}; previews of pages ${b.previewPages.map((p) => p + 1).join(", ")} → ${dir}/`);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

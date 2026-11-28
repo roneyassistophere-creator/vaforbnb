@@ -9,6 +9,7 @@ import { formatDate, londonToday } from "@/lib/tools/figures";
 import { isLive, toolBySlug, toolLink, tools, jobs as toolJobs } from "@/content/tools/catalog";
 import { getDb } from "./db";
 import { getFigures } from "./figures";
+import { currentUser } from "./auth";
 
 /** Saving anything in Admin › Resources refreshes this tag (menu, hub and pages update straight away). */
 export const resourcesTag = "resources";
@@ -163,4 +164,15 @@ export async function publishedPack(slug: string): Promise<Pack | null> {
 export async function countDownload(kind: "resource" | "pack", id: string) {
   const t = kind === "resource" ? resources : resourcePacks;
   await getDb().update(t).set({ downloads: sql`${t.downloads} + 1` }).where(eq(t.id, id));
+}
+
+/** For downloads and preview images: a published resource, or any resource for a signed-in admin user (the draft preview). */
+export async function resourceForFiles(slug: string): Promise<{ r: Resource; draftPreview: boolean } | null> {
+  const r = await publishedResource(slug);
+  if (r) return { r, draftPreview: false };
+  if (!/^[a-z0-9-]{1,80}$/.test(slug) || !(await currentUser())) return null;
+  const [row] = await getDb().select().from(resources).where(eq(resources.slug, slug));
+  if (!row) return null;
+  const files = await getDb().select().from(resourceFiles).where(and(eq(resourceFiles.resourceId, row.id), eq(resourceFiles.archived, false)));
+  return { r: resourceFromRow(row, files.map(fileFromRow)), draftPreview: true };
 }
