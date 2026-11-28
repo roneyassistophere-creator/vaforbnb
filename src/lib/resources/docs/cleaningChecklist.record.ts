@@ -99,5 +99,9 @@ export const record = {
     seoTitle: "Airbnb Cleaning Checklist (Free PDF)",
     seoDescription: "Free printable Airbnb cleaning checklist for UK holiday lets: room-by-room turnover tasks, safety checks and photo points. PDF and editable. No sign-up.",
     countOverride: null,
+    alsoTools: [],
+    serviceLine: "",
+    nationNotes: [],
+    verify: [],
   } satisfies ResourceContent,
 };

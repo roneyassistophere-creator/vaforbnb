@@ -17,7 +17,12 @@ export const C = {
   white: [255, 255, 255] as RGB,
 };
 
-export type IconKey = "camera" | "shield" | "star";
+export type IconKey = "camera" | "shield" | "star" | "calendar";
+
+/** Stay legal labels. LAW = navy fill; SCOTLAND LICENCE = navy outline; GOOD PRACTICE = grey outline (readable in black and white). */
+export type BadgeKind = "law" | "scot" | "good";
+export type Badge = { k: BadgeKind; note?: string };
+export const badgeText: Record<BadgeKind, string> = { law: "LAW", scot: "SCOTLAND LICENCE", good: "GOOD PRACTICE" };
 export type Task = { text: string; icon?: IconKey };
 export type Section = { title: string; note?: string; tasks: Task[] };
 
@@ -87,7 +92,48 @@ export class Sheet {
   }
 
   icon(name: IconKey, x: number, y: number, size = 11) {
-    this.add({ k: "icon", x, y, size, name, color: name === "shield" ? C.ink : this.info.accent });
+    this.add({ k: "icon", x, y, size, name, color: name === "shield" || name === "calendar" ? C.ink : this.info.accent });
+  }
+
+  /** One label badge; returns its width. */
+  badge(kind: BadgeKind, x: number, y: number, size = 6.4): number {
+    const text = badgeText[kind];
+    const w = this.measure.width(text, "helvetica", "bold", size) + 8;
+    const h = size + 5;
+    if (kind === "law") this.add({ k: "rect", x, y, w, h, fill: C.ink, r: 2 });
+    else this.add({ k: "rect", x, y, w, h, stroke: kind === "scot" ? C.ink : [150, 158, 165], lineWidth: kind === "scot" ? 0.9 : 0.7, r: 2 });
+    this.add({ k: "text", x: x + 4, y: y + size + 1.6, text, font: "helvetica", style: "bold", size, color: kind === "law" ? C.white : kind === "scot" ? C.ink : C.muted });
+    return w;
+  }
+
+  /** Badges stacked in a right-hand column, each with its note under it. Returns the bottom y. */
+  badges(list: Badge[], x: number, y: number, w: number): number {
+    let yy = y;
+    for (const b of list) {
+      this.badge(b.k, x, yy);
+      yy += 13;
+      if (b.note) {
+        const lines = this.measure.lines(b.note, "helvetica", "normal", T.tiny, w);
+        lines.forEach((l, i) => this.add({ k: "text", x, y: yy + 5.6 + i * 8.4, text: l, font: "helvetica", style: "normal", size: T.tiny, color: C.muted }));
+        yy += lines.length * 8.4 + 1.5;
+      }
+      yy += 1.5;
+    }
+    return yy;
+  }
+
+  /** A task with label badges in a right column: box · icon · text · badges. */
+  labelled(x: number, y: number, w: number, t: Task & { badges: Badge[] }, col = 132): number {
+    const tx = x + 30;
+    const textW = w - 30 - col - 10;
+    const lines = this.measure.lines(t.text, "helvetica", "normal", T.body, textW);
+    this.box(x, y + 1.6);
+    if (t.icon) this.icon(t.icon, x + 14.5, y + 0.8);
+    lines.forEach((l, i) => this.add({ k: "text", x: tx, y: y + 9 + i * 12.4, text: l, font: "helvetica", style: "normal", size: T.body, color: C.ink }));
+    const bEnd = this.badges(t.badges, x + w - col, y + 0.5, col);
+    const end = Math.max(y + lines.length * 12.4 + 4.6, bEnd + 2);
+    this.add({ k: "line", x1: tx, y1: end - 1.8, x2: x + w, y2: end - 1.8, color: C.hair, width: 0.5 });
+    return end;
   }
 
   /** Section heading with an accent bar and an optional note ("Repeat for each bedroom"). */
@@ -132,12 +178,15 @@ export class Sheet {
     const size = o.size ?? T.body;
     const total = widths.reduce((a, b) => a + b, 0);
     let cx = x;
-    this.add({ k: "rect", x, y, w: total, h: 17, fill: C.cream, r: 2 });
-    head.forEach((h, i) => {
-      this.add({ k: "text", x: i === 0 ? cx + 6 : cx + widths[i] / 2, y: y + 11.5, text: h, font: "helvetica", style: "bold", size: T.small, color: C.ink, align: i === 0 ? "left" : "center" });
+    // Header cells wrap, so long column names never run into each other.
+    const headLines = head.map((h, i) => this.measure.lines(h, "helvetica", "bold", T.small, widths[i] - 8));
+    const hh = Math.max(17, Math.max(...headLines.map((l) => l.length)) * 9.6 + 7.5);
+    this.add({ k: "rect", x, y, w: total, h: hh, fill: C.cream, r: 2 });
+    headLines.forEach((lines, i) => {
+      lines.forEach((l, j) => this.add({ k: "text", x: i === 0 ? cx + 6 : cx + widths[i] / 2, y: y + 11.5 + j * 9.6, text: l, font: "helvetica", style: "bold", size: T.small, color: C.ink, align: i === 0 ? "left" : "center" }));
       cx += widths[i];
     });
-    let yy = y + 17;
+    let yy = y + hh;
     for (const r of rows) {
       const lines = this.measure.lines(r[0], "helvetica", "normal", size, widths[0] - 12);
       const h = Math.max(17, lines.length * size * 1.3 + 7);

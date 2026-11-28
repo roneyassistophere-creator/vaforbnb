@@ -206,6 +206,43 @@ export function ResourceEditor({ initial, others, tools, services, role }: { ini
         </div>
       </Section>
 
+      <Section title="More tools, service line and nation notes">
+        <div className="grid gap-4 md:grid-cols-2">
+          {[0, 1].map((k) => (
+            <Field key={k} id={`r-also-${k}`} label={`Another free tool ${k + 1} (“Make it yours”)`}>
+              <select
+                id={`r-also-${k}`}
+                className="field min-h-11"
+                value={c.alsoTools[k] ?? ""}
+                onChange={(e) => {
+                  const next = [...c.alsoTools];
+                  next[k] = e.target.value;
+                  setC({ alsoTools: next.filter(Boolean) });
+                }}
+              >
+                <option value="">None</option>
+                {tools.map((t) => (
+                  <option key={t.value} value={t.value}>
+                    {t.label}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          ))}
+        </div>
+        <Field id="r-service-line" label="Line under the related service" hint="Leave empty to use the service’s own line.">
+          <input id="r-service-line" className="field min-h-11" value={c.serviceLine} onChange={(e) => setC({ serviceLine: e.target.value })} />
+        </Field>
+        <p className="m-0 text-[15px] font-bold">“Differences by nation” table (Stay legal resources)</p>
+        <RowsEditor id="nations" rows={c.nationNotes} keys={["nation", "note", "anchor"]} labels={{ nation: "Nation", note: "What’s different", anchor: "Rules Hub anchor (optional)" }} wide="note" onChange={(nationNotes) => setC({ nationNotes })} addLabel="Add a nation" />
+      </Section>
+
+      <Section title="VERIFY (facts still to confirm)">
+        <p className="m-0 text-[13px] text-muted">Never shown on the site. While anything is listed here, the resource can’t be published. Remove each line once you’ve confirmed it (and updated the wording if needed).</p>
+        {err("verify") && <p className="m-0 text-sm font-bold text-brand">{err("verify")}</p>}
+        <textarea id="r-verify" aria-label="VERIFY items, one per line" className="field" rows={Math.max(3, c.verify.length + 1)} value={c.verify.join("\n")} onChange={(e) => setC({ verify: e.target.value.split("\n") })} onBlur={(e) => setC({ verify: linesToList(e.target.value) })} data-verify />
+      </Section>
+
       <Section title="Rules and sources">
         <p className="m-0 text-[13px] text-muted">Only where the resource mentions rules. Official links must start https://.</p>
         {err("sources") && <p className="m-0 text-sm font-bold text-brand">{err("sources")}</p>}

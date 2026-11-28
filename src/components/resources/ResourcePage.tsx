@@ -26,7 +26,7 @@ export function ResourcePage({ r, seo, related, today, emailToMe }: { r: Resourc
   const count = countLabel(r);
   const meta = [formats[r.format].label, count, r.lastUpdated ? `Updated ${dayMonthYear(r.lastUpdated)}` : null, main ? `v${main.version}` : null].filter(Boolean).join(" · ");
   const imgs = previews(r.files).map((p, i) => ({ src: previewPath(r.slug, p.id), width: p.width ?? 1240, height: p.height ?? 1754, alt: p.alt || `${r.title}, page ${i + 1}` }));
-  const tool = c.relatedTool ? toolBySlug(c.relatedTool) : undefined;
+  const myTools = [c.relatedTool, ...c.alsoTools].filter((x): x is string => !!x).map((x) => toolBySlug(x)).filter((t): t is NonNullable<typeof t> => !!t && isLive(t));
   const service = c.relatedService ? serviceById(c.relatedService) : undefined;
 
   return (
@@ -113,11 +113,47 @@ export function ResourcePage({ r, seo, related, today, emailToMe }: { r: Resourc
             </section>
           )}
 
-          {tool && isLive(tool) && (
+          {myTools.length > 0 && (
             <section aria-labelledby="yours" data-section="make-it-yours">
               <H2 id="yours">Make it yours</H2>
-              <div className="max-w-[420px]">
-                <ToolCard name={tool.name} q={tool.q} href={toolLink(tool)} icon={toolJobs[tool.job].icon} job={tool.job} cta="Build one for your property →" />
+              <div className="grid gap-4 sm:grid-cols-2">
+                {myTools.map((t, k) => (
+                  <ToolCard key={t.id} name={t.name} q={t.q} href={toolLink(t)} icon={toolJobs[t.job].icon} job={t.job} cta={k === 0 && r.job === "time" ? "Build one for your property →" : "Open the tool →"} />
+                ))}
+              </div>
+            </section>
+          )}
+
+          {c.nationNotes.length > 0 && (
+            <section aria-labelledby="nations" data-section="nations">
+              <H2 id="nations">Differences by nation</H2>
+              <div className="overflow-x-auto rounded-[16px] border border-sand-line bg-white" data-scroll-box>
+                <table className="w-full min-w-[520px] border-collapse text-left text-[14.5px]">
+                  <thead>
+                    <tr className="bg-sand text-[13px]">
+                      <th scope="col" className="px-4 py-2.5 font-extrabold">Nation</th>
+                      <th scope="col" className="px-4 py-2.5 font-extrabold">What’s different</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {c.nationNotes.map((n) => (
+                      <tr key={n.nation} className="border-t border-sand-line align-top">
+                        <th scope="row" className="px-4 py-3 font-extrabold whitespace-nowrap">{n.nation}</th>
+                        <td className="px-4 py-3 leading-[1.55]">
+                          {n.note}
+                          {n.anchor && (
+                            <>
+                              {" "}
+                              <Link href={rulesHubHref(n.anchor)} className="font-bold whitespace-nowrap text-brand">
+                                UK Rules Hub →
+                              </Link>
+                            </>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </section>
           )}
@@ -194,7 +230,7 @@ export function ResourcePage({ r, seo, related, today, emailToMe }: { r: Resourc
                 <Link href={serviceHref(service.id)} className="flex flex-col justify-center gap-2 self-stretch rounded-[18px] bg-ink p-5 text-white no-underline hover:text-white" data-related-service>
                   <span className="text-[12px] font-extrabold tracking-[1px] text-coral-200 uppercase">Service</span>
                   <span className="text-[19px] font-extrabold">{service.name}</span>
-                  <span className="text-[14px] leading-[1.5] text-white/80">{service.benefit}</span>
+                  <span className="text-[14px] leading-[1.5] text-white/80">{c.serviceLine || service.benefit}</span>
                   <span className="mt-2 text-[14px] font-extrabold text-coral">See how it works →</span>
                 </Link>
               )}

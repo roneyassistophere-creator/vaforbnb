@@ -14,6 +14,8 @@ import { pageSvg } from "../../src/lib/resources/print/svg";
 import { pdfPages } from "../../src/lib/resources/fileInfo";
 import * as cleaning from "../../src/lib/resources/docs/cleaningChecklist";
 import { checklistDocx, checklistXlsx } from "../../src/lib/resources/docs/cleaningChecklistFiles";
+import * as safety from "../../src/lib/resources/docs/ukSafetyChecklist";
+import { safetyDocx, safetyXlsx } from "../../src/lib/resources/docs/ukSafetyChecklistFiles";
 
 type Built = { slug: string; version: string; title: string; doc: Doc; pages: number; files: Record<string, Uint8Array>; previewPages: number[] };
 
@@ -28,7 +30,18 @@ function cleaningChecklist(): Built {
   return { slug: cleaning.slug, version: cleaning.version, title: cleaning.title, doc, pages: pdfPages(bytes) ?? 0, files: { [`${base}.pdf`]: bytes, [`${base}.docx`]: checklistDocx(), [`${base}.xlsx`]: checklistXlsx() }, previewPages: [0, 1] };
 }
 
-const builders: Record<string, () => Built> = { "cleaning-checklist": cleaningChecklist };
+function ukSafetyChecklist(): Built {
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const doc = safety.layout(pdfMeasure(pdf));
+  renderPdf(pdf, doc);
+  pdf.setProperties({ title: safety.title, subject: safety.subtitle, author: "VA for BnB", creator: "VA for BnB", keywords: "Airbnb safety checklist UK, holiday let safety checklist, fire risk assessment" });
+  pdf.setLanguage("en-GB");
+  const base = `vaforbnb-${safety.slug}-v${safety.version.replace(".", "-")}`;
+  const bytes = new Uint8Array(pdf.output("arraybuffer"));
+  return { slug: safety.slug, version: safety.version, title: safety.title, doc, pages: pdfPages(bytes) ?? 0, files: { [`${base}.pdf`]: bytes, [`${base}.docx`]: safetyDocx(), [`${base}.xlsx`]: safetyXlsx() }, previewPages: [0, 2] };
+}
+
+const builders: Record<string, () => Built> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist };
 
 async function main() {
   const slug = process.argv[2];

@@ -203,6 +203,7 @@ export function publishProblems(r: Pick<Resource, "slug" | "title" | "job" | "fo
   if (!r.content.seoTitle.trim()) p.seoTitle = "Add the SEO title.";
   if (!r.content.seoDescription.trim()) p.seoDescription = "Add the meta description.";
   for (const s of r.content.sources) if (!/^https:\/\//.test(s.url)) p.sources = "Every source needs a link starting https://.";
+  if (r.content.verify.length) p.verify = `Confirm the ${r.content.verify.length} VERIFY ${r.content.verify.length === 1 ? "item" : "items"} first, then clear the list.`;
   return p;
 }
 
@@ -292,6 +293,14 @@ export function cleanContent(x: unknown): ResourceContent {
     seoTitle: s(o.seoTitle, 120),
     seoDescription: s(o.seoDescription, 320),
     countOverride: Number.isInteger(count) && count > 0 && count < 1000 ? count : null,
+    alsoTools: list(o.alsoTools, 3, 80),
+    serviceLine: s(o.serviceLine, 160),
+    nationNotes: (Array.isArray(o.nationNotes) ? o.nationNotes : [])
+      .filter((n) => n && typeof n === "object")
+      .map((n) => ({ nation: s((n as Record<string, unknown>).nation, 40).trim(), note: s((n as Record<string, unknown>).note, 600).trim(), anchor: s((n as Record<string, unknown>).anchor, 60).trim().replace(/^#/, "") }))
+      .filter((n) => n.nation || n.note)
+      .slice(0, 6),
+    verify: list(o.verify, 30, 300).map((v) => v.trim()).filter(Boolean),
   };
 }
 
@@ -338,7 +347,7 @@ export const packResources = <T extends Pick<Resource, "slug" | "status">>(p: Pi
 
 /** What visitors may see: no storage keys, no admin emails, no archived files, no download counts. */
 export function publicResource(r: Resource): Resource {
-  return { ...r, downloads: 0, createdBy: "", updatedBy: "", files: r.files.filter((f) => !f.archived).map((f) => ({ ...f, key: "", uploadedBy: "" })) };
+  return { ...r, downloads: 0, createdBy: "", updatedBy: "", content: { ...r.content, verify: [] }, files: r.files.filter((f) => !f.archived).map((f) => ({ ...f, key: "", uploadedBy: "" })) };
 }
 export const publicPack = (p: Pack): Pack => ({ ...p, downloads: 0, createdBy: "", updatedBy: "" });
 

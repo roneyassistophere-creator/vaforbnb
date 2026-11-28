@@ -36,7 +36,7 @@ export const menuColumns: { key: MenuColumn; title: string }[] = [
 
 export type Status = "draft" | "published" | "archived";
 
-export const whoForOptions = ["New hosts", "Side-hustle hosts", "SA operators", "Property managers", "Cleaners"] as const;
+export const whoForOptions = ["New hosts", "Side-hustle hosts", "Holiday let owners", "SA operators", "Property managers", "Cleaners"] as const;
 
 /** Paths under /free-resources that a resource slug may not use. */
 export const reservedSlugs = ["packs", "download", "preview", ...jobOrder.map((k) => jobs[k].slug)];
@@ -67,7 +67,17 @@ export type ResourceContent = {
   seoDescription: string;
   /** Pages or sheets typed in by hand (Word files), used when the file can't tell us. */
   countOverride: number | null;
+  /** More free tools for "Make it yours" (after the related tool). */
+  alsoTools: string[];
+  /** The line under the related service, e.g. "We track your certificate dates and book your checks". */
+  serviceLine: string;
+  /** "Differences by nation" table on the page (Stay legal resources). */
+  nationNotes: NationNote[];
+  /** Facts still to confirm. Admin only, never shown on the site; publishing is blocked until this is empty. */
+  verify: string[];
 };
+
+export type NationNote = { nation: string; note: string; anchor: string };
 
 export type FileVersion = {
   id: string;
@@ -184,6 +194,10 @@ export const emptyContent = (): ResourceContent => ({
   seoTitle: "",
   seoDescription: "",
   countOverride: null,
+  alsoTools: [],
+  serviceLine: "",
+  nationNotes: [],
+  verify: [],
 });
 
 export const emptyPackContent = (): PackContent => ({ menuLabel: "", description: "", forLine: "", whoFor: [], resources: [], relatedTools: [], seoTitle: "", seoDescription: "" });
