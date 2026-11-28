@@ -30,6 +30,7 @@ import { record as inventory } from "../../src/lib/resources/docs/inventoryCheck
 import { record as maintenance } from "../../src/lib/resources/docs/maintenanceChecklist.record";
 import { record as compliance, linkedAnchors } from "../../src/lib/resources/docs/ukComplianceChecklist.record";
 import { rulesCheckedISO } from "../../src/lib/resources/docs/ukComplianceChecklist";
+import { record as templates } from "../../src/lib/resources/docs/guestMessageTemplates.record";
 import { makeSnapshot } from "../../src/lib/resources/rulesLink";
 import { complianceRules } from "../../src/db/schema";
 
@@ -39,7 +40,7 @@ try {
   // No .env file: rely on the environment.
 }
 
-const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance };
+const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance, "guest-message-templates": templates };
 const WHO = "script:resources-apply";
 
 const need = (k: string) => {

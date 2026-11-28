@@ -1,0 +1,325 @@
+GUEST MESSAGE TEMPLATES
+10 scheduled messages and 5 ready replies for UK holiday lets
+From vaforbnb.co.uk. Replace everything in {curly brackets} with your details.
+
+----------------------------------------
+
+MESSAGE 1 OF 10 · Booking confirmation
+When to send: Immediately after the booking is confirmed
+Email subject: Your stay at {Property Name} is confirmed
+
+Hi {Guest First Name},
+
+Thank you for booking {Property Name}. We're delighted to be hosting you and are already looking forward to your stay.
+
+Here's a quick summary of your booking:
+Check-in: {Check-in Date} from {Check-in Time}
+Check-out: {Check-out Date} by {Check-out Time}
+Guests: {Number of Guests}
+
+There's nothing you need to do right now. Closer to your arrival, we'll send you directions, parking information and everything you need to get in.
+
+If you have any questions or special requests in the meantime, just reply to this message and our team will be happy to help.
+
+Warm regards,
+Reservations Team
+{Company Name}
+
+----------------------------------------
+
+MESSAGE 2 OF 10 · Pre-arrival 1: getting to know your trip
+When to send: 7 days before check-in (or straight after booking if they book within 7 days)
+Email subject: A few quick questions before your stay
+
+Hi {Guest First Name},
+
+Your stay at {Property Name} is just a week away, and we'd love to make sure everything is ready for you.
+
+Could you let us know:
+1. Roughly what time you expect to arrive?
+2. Whether you're celebrating anything special, or travelling for work?
+3. If you'll need anything extra, such as a travel cot, high chair or a parking space?
+
+This helps us prepare the property just the way you'd like it. Check-in is from {Check-in Time}. If you'd like to arrive earlier, let us know and we'll do our best to arrange it.
+
+Thank you, and speak soon.
+
+Warm regards,
+Reservations Team
+{Company Name}
+
+----------------------------------------
+
+MESSAGE 3 OF 10 · Pre-arrival 2: getting here and local tips
+When to send: 3 days before check-in
+Email subject: Getting to {Property Name}: travel and local tips
+
+Hi {Guest First Name},
+
+Your stay is only a few days away, so here are a few things to help you plan.
+
+Getting here: {Nearest Station or Airport and Travel Time}
+Parking: {Parking Details}
+Nearest supermarket: {Supermarket Name and Distance}
+Our favourite places nearby: {Local Recommendation 1}, {Local Recommendation 2}
+
+A few house rules to keep everyone happy:
+- Maximum of {Number of Guests} guests
+- No parties or events, and quiet hours from {Quiet Hours}
+- No smoking inside the property
+
+Your full check-in instructions, including the address and access details, will arrive on the morning of {Check-in Date}.
+
+If there's anything else we can help with, just reply here.
+
+Warm regards,
+Reservations Team
+{Company Name}
+
+----------------------------------------
+
+MESSAGE 4 OF 10 · Deposit and guest verification (optional)
+When to send: 5 days before check-in, or at booking for last-minute stays
+Email subject: Action needed: complete your pre-arrival check
+
+Hi {Guest First Name},
+
+As part of our standard booking process, we ask every guest to complete a short pre-arrival check before we send the access details. It only takes a couple of minutes.
+
+Please complete it here: {Verification Link}
+
+It includes:
+- A quick ID check, which helps keep the property and our neighbours safe
+- A refundable deposit hold of {Deposit Amount}. This is a hold, not a charge, and it's released within {Release Days} days of check-out if there's no damage
+
+Please complete it by {Deadline Date}. Once it's done, your check-in instructions will arrive on the morning of your arrival as planned.
+
+If you have any questions about this, just reply and we'll be happy to explain.
+
+Warm regards,
+Reservations Team
+{Company Name}
+
+----------------------------------------
+
+MESSAGE 5 OF 10 · The day before arrival
+When to send: The day before check-in, around 10am
+Email subject: See you tomorrow at {Property Name}
+
+Hi {Guest First Name},
+
+Just a quick note to say we're all set for your arrival tomorrow, {Check-in Date}.
+
+The property is being prepared for you, and your check-in instructions will arrive tomorrow at {Instructions Send Time}. Check-in is from {Check-in Time}.
+
+Could you confirm your expected arrival time? It helps us make sure everything is ready when you walk in.
+
+Wishing you a smooth journey, and see you tomorrow.
+
+Warm regards,
+Reservations Team
+{Company Name}
+
+----------------------------------------
+
+MESSAGE 6 OF 10 · Check-in instructions
+When to send: The morning of arrival (for example 10am), or 24 hours before
+Email subject: Your check-in instructions for today
+
+Hi {Guest First Name},
+
+Welcome day is here! Here's everything you need to get settled in.
+
+ADDRESS
+{Property Name}
+{Full Address including Postcode}
+Map pin: {Map Link}
+what3words: ///{what3words Address} (takes you to the exact front door)
+
+PARKING
+{Parking Details}
+
+GETTING IN
+Check-in is from {Check-in Time}.
+1. {Step 1, for example: The entrance is the blue door to the left of the shop}
+2. {Step 2, for example: The key safe is on the right-hand wall}. Key safe code: {Key Safe Code}
+3. {Step 3, for example: Your flat is number 4 on the second floor}
+Door code: {Door Code}
+
+INSIDE
+Wi-Fi network: {Wi-Fi Name}
+Wi-Fi password: {Wi-Fi Password}
+House guide (heating, appliances, bins and local tips): {Guidebook Link}
+
+NEED HELP?
+Reply to this message, or call {Contact Phone}. Our team is available {Support Hours}.
+In an emergency, call 999 and give the address above.
+
+We hope you have a wonderful stay. Please send us a quick message once you're in, so we know you've arrived safely.
+
+Warm regards,
+Reservations Team
+{Company Name}
+
+----------------------------------------
+
+MESSAGE 7 OF 10 · First-morning check-in
+When to send: The morning after arrival, around 10am
+Email subject: How's everything at {Property Name}?
+
+Good morning {Guest First Name},
+
+We hope you slept well and are settling in nicely.
+
+Just checking that everything is as you expected. If anything isn't quite right, or you need anything at all, such as extra towels or a local recommendation, please let us know and we'll sort it as quickly as we can.
+
+Enjoy your day.
+
+Warm regards,
+Reservations Team
+{Company Name}
+
+----------------------------------------
+
+MESSAGE 8 OF 10 · Check-out reminder
+When to send: The evening before check-out, around 6pm
+Email subject: Check-out tomorrow: a few quick notes
+
+Hi {Guest First Name},
+
+We hope you've had a lovely stay. Just a friendly reminder that check-out is tomorrow, {Check-out Date}, by {Check-out Time}.
+
+To make it easy, here's all we ask before you leave:
+1. Load and start the dishwasher (or leave dishes by the sink)
+2. Put rubbish and recycling in the bins at {Bin Location}
+3. Close the windows and turn off the lights and heating
+4. Leave the keys {Key Return Instructions}
+
+There's no need to strip the beds or do any cleaning. Our team will take care of that.
+
+Would a later check-out help? Depending on availability, we may be able to offer one until {Late Check-out Time} for {Late Check-out Fee}. Just reply and we'll check for you.
+
+Warm regards,
+Reservations Team
+{Company Name}
+
+----------------------------------------
+
+MESSAGE 9 OF 10 · Check-out morning
+When to send: The morning of check-out, around 8am
+Email subject: Safe travels from {Property Name}
+
+Good morning {Guest First Name},
+
+We hope you've had a wonderful stay. Just a gentle reminder that check-out is at {Check-out Time} today.
+
+Please remember to leave the keys {Key Return Instructions} and close the door firmly behind you. Before you go, take a quick look around for chargers, toiletries and anything left in the fridge.
+
+Thank you for looking after the property, and we wish you a safe journey home.
+
+Warm regards,
+Reservations Team
+{Company Name}
+
+----------------------------------------
+
+MESSAGE 10 OF 10 · Thank you and review request
+When to send: A few hours after check-out, or the next morning
+Email subject: Thank you for staying at {Property Name}
+
+Hi {Guest First Name},
+
+Thank you so much for staying at {Property Name}. It was a pleasure hosting you, and we hope you enjoyed your time in {Town or City}.
+
+If you have a moment, we'd be very grateful if you could share your experience in a review. As a small business, every review helps other guests find us.
+
+If there's anything we could have done better, please tell us directly. We read every message and use your feedback to improve.
+
+We'd love to welcome you back whenever you're next in the area.
+
+Warm regards,
+Reservations Team
+{Company Name}
+
+----------------------------------------
+
+REPLY 1 · Early check-in request
+Use when: A guest asks to arrive early
+
+Hi {Guest First Name},
+
+Thank you for letting us know. We completely understand wanting to settle in early.
+
+Our cleaning team is scheduled to finish by {Cleaning Finish Time}. We'll message you on the day as soon as the property is ready, and if that's earlier than {Check-in Time}, you're very welcome to check in then.
+
+If you arrive before then, {Luggage Option, for example: you're welcome to leave your bags at ...}.
+
+Warm regards,
+Reservations Team
+{Company Name}
+
+----------------------------------------
+
+REPLY 2 · Late check-out request
+Use when: A guest asks to leave later
+
+Hi {Guest First Name},
+
+Thank you for asking. We'd be happy to help if we can.
+
+We have guests arriving after you, so the latest we can offer is {Late Check-out Time}, for {Late Check-out Fee}. If that works for you, just reply to confirm and we'll update your booking.
+
+Warm regards,
+Reservations Team
+{Company Name}
+
+----------------------------------------
+
+REPLY 3 · Something isn't working
+Use when: A guest reports a problem during the stay
+
+Hi {Guest First Name},
+
+Thank you for letting us know, and we're sorry for the inconvenience.
+
+We're on it. {What You're Doing, for example: Our maintenance contractor will be with you by 2pm today.} In the meantime, {Temporary Fix or Workaround, if any}.
+
+We'll update you as soon as it's sorted. Thank you for your patience.
+
+Warm regards,
+Reservations Team
+{Company Name}
+
+----------------------------------------
+
+REPLY 4 · Extra guest or pet request
+Use when: A guest asks to bring an extra person or a pet
+
+Hi {Guest First Name},
+
+Thank you for checking with us first.
+
+{Choose one:
+Yes: We'd be happy to welcome them. {Extra Guest or Pet Fee, if any} Please update the booking so the guest numbers are correct.
+No: We're sorry, but the property is set up for a maximum of {Number of Guests} guests and we can't accept pets. Assistance dogs are always welcome.}
+
+If you have any other questions before your stay, just reply here.
+
+Warm regards,
+Reservations Team
+{Company Name}
+
+----------------------------------------
+
+REPLY 5 · Lost property found
+Use when: Your cleaner finds something a guest left behind
+
+Hi {Guest First Name},
+
+We hope you got home safely. Our team found {Item Description} after your stay, and we've kept it safe for you.
+
+We can post it back to you for {Postage Cost}, paid before we send it. If you'd like that, please reply with your full postal address. We'll keep it for {Days Kept} days.
+
+Warm regards,
+Reservations Team
+{Company Name}

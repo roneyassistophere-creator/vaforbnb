@@ -22,6 +22,8 @@ import * as maintenance from "../../src/lib/resources/docs/maintenanceChecklist"
 import { maintenanceDocx, maintenanceWorkbook } from "../../src/lib/resources/docs/maintenanceChecklistFiles";
 import * as compliance from "../../src/lib/resources/docs/ukComplianceChecklist";
 import { complianceDocx, complianceXlsx } from "../../src/lib/resources/docs/ukComplianceChecklistFiles";
+import * as templates from "../../src/lib/resources/docs/guestMessageTemplates";
+import { layout as templatesLayout, templatesDocx, templatesTxt } from "../../src/lib/resources/docs/guestMessageTemplatesFiles";
 
 type Built = { slug: string; version: string; title: string; doc: Doc; pages: number; files: Record<string, Uint8Array>; previewPages: number[] };
 
@@ -80,7 +82,20 @@ function ukComplianceChecklist(): Built {
   return { slug: compliance.slug, version: compliance.version, title: compliance.title, doc, pages: pdfPages(bytes) ?? 0, files: { [`${base}.pdf`]: bytes, [`${base}.docx`]: complianceDocx(), [`${base}.xlsx`]: complianceXlsx() }, previewPages: [0, 1] };
 }
 
-const builders: Record<string, () => Built> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist };
+function guestMessageTemplates(): Built {
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const doc = templatesLayout(pdfMeasure(pdf));
+  renderPdf(pdf, doc);
+  pdf.setProperties({ title: templates.title, subject: templates.subtitle, author: "VA for BnB", creator: "VA for BnB", keywords: "Airbnb message templates, guest message templates, check-in message" });
+  pdf.setLanguage("en-GB");
+  const base = `vaforbnb-${templates.slug}-v${templates.version.replace(".", "-")}`;
+  const bytes = new Uint8Array(pdf.output("arraybuffer"));
+  // Previews: page 1 and the check-in instructions page (message 6).
+  const m6 = doc.pages.findIndex((p) => p.items.some((i) => i.k === "text" && i.text === "MESSAGE 6 OF 10"));
+  return { slug: templates.slug, version: templates.version, title: templates.title, doc, pages: pdfPages(bytes) ?? 0, files: { [`${base}.docx`]: templatesDocx(), [`${base}.txt`]: templatesTxt(), [`${base}.pdf`]: bytes }, previewPages: [0, m6] };
+}
+
+const builders: Record<string, () => Built> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates };
 
 async function main() {
   const slug = process.argv[2];

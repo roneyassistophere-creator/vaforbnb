@@ -244,6 +244,8 @@ export function ResourceEditor({ initial, others, tools, services, role, ruleCha
         <RowsEditor id="nations" rows={c.nationNotes} keys={["nation", "note", "anchor"]} labels={{ nation: "Nation", note: "What’s different", anchor: "Rules Hub anchor (optional)" }} wide="note" onChange={(nationNotes) => setC({ nationNotes })} addLabel="Add a nation" />
       </Section>
 
+      <TemplatesField value={c.templates} onChange={(templates) => setC({ templates })} />
+
       <Section title="Page notes">
         <p className="m-0 text-[13px] text-muted">Short notes shown after “What’s inside”. The link text must appear in the note, and the link must be a page on this site (starting /).</p>
         <RowsEditor id="notes" rows={c.notes} keys={["text", "linkText", "href"]} labels={{ text: "Note", linkText: "Link text (part of the note)", href: "Link (e.g. /free-resources/uk-safety-checklist)" }} wide="text" onChange={(notes) => setC({ notes })} addLabel="Add a note" />
@@ -397,11 +399,11 @@ function FilesSection({ r, dirty, problem, onDone }: { r: Resource; dirty: boole
         data-upload
       >
         <p className="m-0 text-[15px] font-bold">Upload a file or a new version</p>
-        <p className="m-0 text-[13px] text-muted">PDF, Word (.docx), Excel (.xlsx), PowerPoint, CSV or ZIP, up to 25 MB. A new version archives the previous file with the same format label, moves “last updated” to today and adds your note to the changelog.</p>
+        <p className="m-0 text-[13px] text-muted">PDF, Word (.docx), Excel (.xlsx), PowerPoint, CSV, ZIP or plain text (.txt), up to 25 MB. A new version archives the previous file with the same format label, moves “last updated” to today and adds your note to the changelog.</p>
         {dirty && <p className="m-0 text-[13px] font-bold text-brand">Save your other changes before uploading: the page reloads after an upload.</p>}
         <div className="grid gap-3 md:grid-cols-4">
           <Field id="up-file" label="File">
-            <input id="up-file" name="file" type="file" required className="field min-h-11 min-w-0" accept=".pdf,.docx,.xlsx,.pptx,.csv,.zip" />
+            <input id="up-file" name="file" type="file" required className="field min-h-11 min-w-0" accept=".pdf,.docx,.xlsx,.pptx,.csv,.zip,.txt" />
           </Field>
           <Field id="up-label" label="Format label" hint="e.g. PDF, Word, Excel">
             <input id="up-label" name="formatLabel" className="field min-h-11" list="up-labels" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="From the file type" />
@@ -513,6 +515,42 @@ function PreviewsSection({ r, onDone }: { r: Resource; onDone: (msg: string) => 
           {msg}
         </span>
       </form>
+    </Section>
+  );
+}
+
+/** Template resources: the message cards, placeholder guide and checklist, edited as JSON (checked when saved). */
+function TemplatesField({ value, onChange }: { value: Resource["content"]["templates"]; onChange: (v: Resource["content"]["templates"]) => void }) {
+  const [text, setText] = useState(value ? JSON.stringify(value, null, 2) : "");
+  const [error, setError] = useState("");
+  return (
+    <Section title="Template messages (template resources only)">
+      <p className="m-0 text-[13px] text-muted">
+        The copyable cards on the page: messages and replies, the placeholder guide, the “Before you switch them on” list and the “Fill in your details” fields. Leave empty for other resources. Edit carefully: each message’s <code>text</code> is exactly what visitors copy. Rebuild and upload the files after changing the words, so they match.
+      </p>
+      <textarea
+        aria-label="Template messages (JSON)"
+        className="field font-mono text-[12px]"
+        rows={value ? 14 : 3}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        onBlur={() => {
+          if (!text.trim()) {
+            setError("");
+            onChange(null);
+            return;
+          }
+          try {
+            onChange(JSON.parse(text));
+            setError("");
+          } catch {
+            setError("That isn’t valid JSON, so it hasn’t been changed.");
+          }
+        }}
+        data-templates-json
+      />
+      {error && <p className="m-0 text-sm font-bold text-brand">{error}</p>}
+      {value && <p className="m-0 text-[13px] text-muted">{value.messages.length} messages and replies · {value.placeholders.length} placeholders · {value.beforeList.length} checklist items</p>}
     </Section>
   );
 }

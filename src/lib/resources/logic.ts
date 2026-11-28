@@ -314,6 +314,7 @@ export function cleanContent(x: unknown): ResourceContent {
       .filter((x) => x.anchor && x.hash)
       .slice(0, 80),
     showRulesDate: o.showRulesDate === true,
+    templates: cleanTemplates(o.templates),
   };
 }
 
@@ -432,4 +433,42 @@ export function cardCounts(cards: CardData[], f: Filters, query = "") {
   const job = Object.fromEntries([["all", applyFilters(q, { ...f, job: null }).length], ...jobOrder.map((k) => [k, applyFilters(q, { ...f, job: k }).length])]) as Record<"all" | JobKey, number>;
   const format = Object.fromEntries(formatOrder.map((k) => [k, applyFilters(q, { ...f, format: k }).length])) as Record<FormatKey, number>;
   return { job, format };
+}
+
+/** Template blocks from the database or the admin editor, checked field by field. */
+export function cleanTemplates(x: unknown): ResourceContent["templates"] {
+  if (!x || typeof x !== "object") return null;
+  const o = x as Record<string, unknown>;
+  const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
+  const messages = (Array.isArray(o.messages) ? o.messages : [])
+    .filter((m) => m && typeof m === "object")
+    .map((m) => {
+      const r = m as Record<string, unknown>;
+      return {
+        kind: r.kind === "reply" ? ("reply" as const) : ("message" as const),
+        number: Number.isInteger(r.number) ? (r.number as number) : 0,
+        title: str(r.title, 160),
+        when: str(r.when, 200),
+        timeline: str(r.timeline, 60),
+        order: Number.isFinite(r.order) ? (r.order as number) : 0,
+        purpose: str(r.purpose, 400),
+        subject: str(r.subject, 200),
+        important: str(r.important, 600),
+        text: str(r.text, 5000),
+        tip: str(r.tip, 600),
+      };
+    })
+    .filter((m) => m.title && m.text)
+    .slice(0, 40);
+  if (!messages.length) return null;
+  return {
+    messages,
+    placeholders: (Array.isArray(o.placeholders) ? o.placeholders : [])
+      .filter((p) => p && typeof p === "object")
+      .map((p) => ({ placeholder: str((p as Record<string, unknown>).placeholder, 160), meaning: str((p as Record<string, unknown>).meaning, 400) }))
+      .filter((p) => p.placeholder)
+      .slice(0, 60),
+    beforeList: list(o.beforeList, 20, 400),
+    fillFields: list(o.fillFields, 10, 60),
+  };
 }

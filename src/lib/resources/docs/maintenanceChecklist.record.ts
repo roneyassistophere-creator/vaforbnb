@@ -113,5 +113,6 @@ export const record = {
     verify: [],
     rulesSnapshot: [],
     showRulesDate: false,
+    templates: null,
   } satisfies ResourceContent,
 };

@@ -174,7 +174,7 @@ export class Sheet {
   }
 
   /** A simple table: header row, then rows; `ticks` columns get a centred tick box. */
-  table(x: number, y: number, widths: number[], head: string[], rows: string[][], o: { ticks?: number[]; writeIn?: number[]; size?: number; minRow?: number; pad?: number } = {}): number {
+  table(x: number, y: number, widths: number[], head: string[], rows: string[][], o: { ticks?: number[]; writeIn?: number[]; size?: number; minRow?: number; pad?: number; /** Left-align every column (for sentences). */ left?: boolean } = {}): number {
     const size = o.size ?? T.body;
     const total = widths.reduce((a, b) => a + b, 0);
     let cx = x;
@@ -183,19 +183,21 @@ export class Sheet {
     const hh = Math.max(17, Math.max(...headLines.map((l) => l.length)) * 9.6 + 7.5);
     this.add({ k: "rect", x, y, w: total, h: hh, fill: C.cream, r: 2 });
     headLines.forEach((lines, i) => {
-      lines.forEach((l, j) => this.add({ k: "text", x: i === 0 ? cx + 6 : cx + widths[i] / 2, y: y + 11.5 + j * 9.6, text: l, font: "helvetica", style: "bold", size: T.small, color: C.ink, align: i === 0 ? "left" : "center" }));
+      lines.forEach((l, j) => this.add({ k: "text", x: i === 0 || o.left ? cx + 6 : cx + widths[i] / 2, y: y + 11.5 + j * 9.6, text: l, font: "helvetica", style: "bold", size: T.small, color: C.ink, align: i === 0 || o.left ? "left" : "center" }));
       cx += widths[i];
     });
     let yy = y + hh;
     for (const r of rows) {
       const lines = this.measure.lines(r[0], "helvetica", "normal", size, widths[0] - 12);
-      const h = Math.max(o.minRow ?? 17, lines.length * size * 1.3 + (o.pad ?? 7));
+      const most = o.left ? Math.max(lines.length, ...r.slice(1).map((c, i) => (c ? this.measure.lines(c, "helvetica", "normal", size, widths[i + 1] - 12).length : 1))) : lines.length;
+      const h = Math.max(o.minRow ?? 17, most * size * 1.3 + (o.pad ?? 7));
       lines.forEach((l, i) => this.add({ k: "text", x: x + 6, y: yy + size + 3 + i * size * 1.3, text: l, font: "helvetica", style: "normal", size, color: C.ink }));
       if (o.writeIn?.includes(0) && !r[0]) this.add({ k: "line", x1: x + 6, y1: yy + h - 5, x2: x + widths[0] - 8, y2: yy + h - 5, color: C.line, width: 0.6 });
       cx = x + widths[0];
       for (let i = 1; i < widths.length; i++) {
         if (o.ticks?.includes(i)) this.box(cx + widths[i] / 2 - 4.75, yy + (h - 9.5) / 2);
         else if (o.writeIn?.includes(i)) this.add({ k: "line", x1: cx + 8, y1: yy + h - 5, x2: cx + widths[i] - 8, y2: yy + h - 5, color: C.line, width: 0.6 });
+        else if (r[i] && o.left) this.measure.lines(r[i], "helvetica", "normal", size, widths[i] - 12).forEach((l, j) => this.add({ k: "text", x: cx + 6, y: yy + size + 3 + j * size * 1.3, text: l, font: "helvetica", style: "normal", size, color: C.body }));
         else if (r[i]) this.add({ k: "text", x: cx + widths[i] / 2, y: yy + size + 3, text: r[i], font: "helvetica", style: "normal", size, color: C.body, align: "center" });
         cx += widths[i];
       }

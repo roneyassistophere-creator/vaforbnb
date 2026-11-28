@@ -10,6 +10,7 @@ export const downloadTypes: Record<string, { contentType: string; label: string 
   pptx: { contentType: "application/vnd.openxmlformats-officedocument.presentationml.presentation", label: "PowerPoint" },
   csv: { contentType: "text/csv", label: "CSV" },
   zip: { contentType: "application/zip", label: "ZIP" },
+  txt: { contentType: "text/plain; charset=utf-8", label: "Text" },
 };
 export const previewTypes: Record<string, string> = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp" };
 

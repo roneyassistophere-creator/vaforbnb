@@ -81,6 +81,36 @@ export type ResourceContent = {
   rulesSnapshot: { anchor: string; hash: string }[];
   /** Show "Rules last checked [date]" (the Rules Hub date) on the page. */
   showRulesDate: boolean;
+  /** Template resources: copyable message cards, timeline, placeholder guide and checklist. */
+  templates: TemplateBlock | null;
+};
+
+/** One message (or ready reply) on a template resource. `text` is exactly what's copied. */
+export type TemplateMessage = {
+  kind: "message" | "reply";
+  number: number;
+  title: string;
+  /** "When to send" (messages) or "Use when" (replies). */
+  when: string;
+  /** Short label on the timeline (messages only). */
+  timeline: string;
+  /** Send order on the timeline. */
+  order: number;
+  purpose: string;
+  subject: string;
+  /** An "Important" box shown above the message. */
+  important: string;
+  text: string;
+  tip: string;
+};
+
+export type TemplateBlock = {
+  messages: TemplateMessage[];
+  placeholders: { placeholder: string; meaning: string }[];
+  /** "Before you switch them on" checklist. */
+  beforeList: string[];
+  /** Placeholders the "Fill in your details" panel offers, e.g. "Property Name". */
+  fillFields: string[];
 };
 
 export type PageNote = { text: string; linkText: string; href: string };
@@ -209,6 +239,7 @@ export const emptyContent = (): ResourceContent => ({
   notes: [],
   rulesSnapshot: [],
   showRulesDate: false,
+  templates: null,
 });
 
 export const emptyPackContent = (): PackContent => ({ menuLabel: "", description: "", forLine: "", whoFor: [], resources: [], relatedTools: [], seoTitle: "", seoDescription: "" });

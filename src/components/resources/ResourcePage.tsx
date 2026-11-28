@@ -9,6 +9,7 @@ import { downloadPath, formats, jobs, previewPath, rulesHubHref, type Resource }
 import { Cover, FormatChip, FreeChip, JobChip, NewBadge, ResourceCard, ToolCard } from "./Cards";
 import { DownloadBox, PreviewGallery, type BoxFile } from "./ResourceParts";
 import { NextStepBand } from "./Sections";
+import { TemplatesSection } from "./TemplatesSection";
 
 const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => (
   <h2 id={id} className="m-0 mb-4 text-[24px] font-extrabold tracking-[-0.5px]">
@@ -59,6 +60,12 @@ export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastCheck
           </div>
         </div>
       </section>
+
+      {c.templates && (
+        <div className="wrap max-w-[920px] pt-12" data-section="templates">
+          <TemplatesSection block={c.templates} />
+        </div>
+      )}
 
       <div className="wrap grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="grid min-w-0 gap-12">
