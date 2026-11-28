@@ -18,6 +18,8 @@ import * as safety from "../../src/lib/resources/docs/ukSafetyChecklist";
 import { safetyDocx, safetyXlsx } from "../../src/lib/resources/docs/ukSafetyChecklistFiles";
 import * as inventory from "../../src/lib/resources/docs/inventoryChecklist";
 import { inventoryDocx, inventoryWorkbook } from "../../src/lib/resources/docs/inventoryChecklistFiles";
+import * as maintenance from "../../src/lib/resources/docs/maintenanceChecklist";
+import { maintenanceDocx, maintenanceWorkbook } from "../../src/lib/resources/docs/maintenanceChecklistFiles";
 
 type Built = { slug: string; version: string; title: string; doc: Doc; pages: number; files: Record<string, Uint8Array>; previewPages: number[] };
 
@@ -54,7 +56,18 @@ function inventoryChecklist(): Built {
   return { slug: inventory.slug, version: inventory.version, title: inventory.title, doc, pages: pdfPages(bytes) ?? 0, files: { [`${base}.pdf`]: bytes, [`${base}.docx`]: inventoryDocx(), [`${base}.xlsx`]: inventoryWorkbook() }, previewPages: [0, 3] };
 }
 
-const builders: Record<string, () => Built> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist };
+function maintenanceChecklist(): Built {
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const doc = maintenance.layout(pdfMeasure(pdf));
+  renderPdf(pdf, doc);
+  pdf.setProperties({ title: maintenance.title, subject: maintenance.subtitle, author: "VA for BnB", creator: "VA for BnB", keywords: "holiday let maintenance checklist, Airbnb maintenance schedule, repairs log" });
+  pdf.setLanguage("en-GB");
+  const base = `vaforbnb-${maintenance.slug}-v${maintenance.version.replace(".", "-")}`;
+  const bytes = new Uint8Array(pdf.output("arraybuffer"));
+  return { slug: maintenance.slug, version: maintenance.version, title: maintenance.title, doc, pages: pdfPages(bytes) ?? 0, files: { [`${base}.pdf`]: bytes, [`${base}.docx`]: maintenanceDocx(), [`${base}.xlsx`]: maintenanceWorkbook() }, previewPages: [0, 1] };
+}
+
+const builders: Record<string, () => Built> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist };
 
 async function main() {
   const slug = process.argv[2];

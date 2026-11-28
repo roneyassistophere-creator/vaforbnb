@@ -11,8 +11,8 @@ const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
 
 export const colName = (i: number) => (i < 26 ? String.fromCharCode(65 + i) : String.fromCharCode(64 + Math.floor(i / 26)) + String.fromCharCode(65 + (i % 26)));
 
-/** Cell styles: 0 plain, 1 header, 2 £ currency, 3 bold, 4 wrapped text. */
-export const S = { plain: 0, header: 1, money: 2, bold: 3, wrap: 4 } as const;
+/** Cell styles: 0 plain, 1 header, 2 £ currency, 3 bold, 4 wrapped text, 5 date (1 Jun 2026). */
+export const S = { plain: 0, header: 1, money: 2, bold: 3, wrap: 4, date: 5 } as const;
 
 /** A cell: text, a number, or a formula (Excel syntax, no leading "="). */
 export type Cell = string | number | null | { f: string; s?: number } | { v: string | number; s?: number };
@@ -27,6 +27,8 @@ export type SheetSpec = {
   lists?: { col: number; values: string[]; rows?: number }[];
   /** Tint cells in a column when their value is below 0 (rows 2 to `rows`). */
   negativeTint?: { col: number; rows: number }[];
+  /** Tint cells in a column whose value equals a text, e.g. "Overdue" (rows 2 to `rows`). */
+  textTint?: { col: number; rows: number; equals: string }[];
   /** A style for a whole column (for example £ on a cost column), so typed values pick it up. */
   colStyles?: Record<number, number>;
 };
@@ -48,14 +50,16 @@ function sheetXml(sh: SheetSpec): string {
   const view = sh.header ? '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' : '<sheetViews><sheetView workbookViewId="0"/></sheetViews>';
   const cols = `<cols>${sh.widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"${sh.colStyles?.[i] ? ` style="${sh.colStyles[i]}"` : ""}/>`).join("")}</cols>`;
   const filter = sh.header ? `<autoFilter ref="A1:${lastCol(sh)}${sh.rows.length}"/>` : "";
-  const cf = (sh.negativeTint ?? []).map((t, k) => `<conditionalFormatting sqref="${colName(t.col)}2:${colName(t.col)}${t.rows}"><cfRule type="cellIs" dxfId="0" priority="${k + 1}" operator="lessThan"><formula>0</formula></cfRule></conditionalFormatting>`).join("");
+  const neg = (sh.negativeTint ?? []).map((t) => ({ col: t.col, rows: t.rows, op: "lessThan", formula: "0" }));
+  const txt = (sh.textTint ?? []).map((t) => ({ col: t.col, rows: t.rows, op: "equal", formula: esc(`"${t.equals}"`) }));
+  const cf = [...neg, ...txt].map((t, k) => `<conditionalFormatting sqref="${colName(t.col)}2:${colName(t.col)}${t.rows}"><cfRule type="cellIs" dxfId="0" priority="${k + 1}" operator="${t.op}"><formula>${t.formula}</formula></cfRule></conditionalFormatting>`).join("");
   const dv = sh.lists?.length
     ? `<dataValidations count="${sh.lists.length}">${sh.lists.map((l) => `<dataValidation type="list" allowBlank="1" showErrorMessage="1" sqref="${colName(l.col)}2:${colName(l.col)}${l.rows ?? 500}"><formula1>"${l.values.join(",")}"</formula1></dataValidation>`).join("")}</dataValidations>`
     : "";
   return `${XML}<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${view}${cols}<sheetData>${rows}</sheetData>${filter}${cf}${dv}</worksheet>`;
 }
 
-const STYLES = `${XML}<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;£&quot;#,##0.00"/></numFmts><fonts count="3"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF5B3FA0"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="1"><dxf><font><b/><color rgb="FF8E2729"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFFDECEC"/></patternFill></fill></dxf></dxfs></styleSheet>`;
+const STYLES = `${XML}<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="&quot;£&quot;#,##0.00"/><numFmt numFmtId="165" formatCode="d mmm yyyy"/></numFmts><fonts count="3"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF5B3FA0"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="1"><dxf><font><b/><color rgb="FF8E2729"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFFDECEC"/></patternFill></fill></dxf></dxfs></styleSheet>`;
 
 export function makeWorkbook(sheets: SheetSpec[]): Uint8Array {
   const filterNames = sheets.map((sh, i) => (sh.header ? `<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${esc(sh.name)}'!$A$1:$${lastCol(sh)}$${sh.rows.length}</definedName>` : "")).join("");

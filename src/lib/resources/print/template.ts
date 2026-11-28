@@ -174,7 +174,7 @@ export class Sheet {
   }
 
   /** A simple table: header row, then rows; `ticks` columns get a centred tick box. */
-  table(x: number, y: number, widths: number[], head: string[], rows: string[][], o: { ticks?: number[]; writeIn?: number[]; size?: number; minRow?: number } = {}): number {
+  table(x: number, y: number, widths: number[], head: string[], rows: string[][], o: { ticks?: number[]; writeIn?: number[]; size?: number; minRow?: number; pad?: number } = {}): number {
     const size = o.size ?? T.body;
     const total = widths.reduce((a, b) => a + b, 0);
     let cx = x;
@@ -189,7 +189,7 @@ export class Sheet {
     let yy = y + hh;
     for (const r of rows) {
       const lines = this.measure.lines(r[0], "helvetica", "normal", size, widths[0] - 12);
-      const h = Math.max(o.minRow ?? 17, lines.length * size * 1.3 + 7);
+      const h = Math.max(o.minRow ?? 17, lines.length * size * 1.3 + (o.pad ?? 7));
       lines.forEach((l, i) => this.add({ k: "text", x: x + 6, y: yy + size + 3 + i * size * 1.3, text: l, font: "helvetica", style: "normal", size, color: C.ink }));
       if (o.writeIn?.includes(0) && !r[0]) this.add({ k: "line", x1: x + 6, y1: yy + h - 5, x2: x + widths[0] - 8, y2: yy + h - 5, color: C.line, width: 0.6 });
       cx = x + widths[0];
