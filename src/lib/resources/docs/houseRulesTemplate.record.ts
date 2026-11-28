@@ -105,14 +105,7 @@ export const record = {
     seoTitle: "Airbnb House Rules Template UK (Free)",
     seoDescription: "Free Airbnb house rules template for UK hosts: friendly, reasonable rules, a short listing version and a printable sign. Copy or edit. No sign-up.",
     countOverride: null,
-    verify: [
-      "The 8 standard rules (Airbnb Help Centre article 472 lists: pets, events, smoking/vaping, quiet hours, maximum guests, commercial photography and filming, locking up at check-out, Airbnb Services)",
-      "House rules review dates (20 November 2026 to March 2027) and the “at least 20 days” figure (Airbnb resource centre: Important changes to house rules)",
-      "Fines wording: Airbnb says hosts shouldn’t impose fines or penalties (Help Centre article 4168)",
-      "Cancellation wording: Airbnb says hosts can cancel without penalty in some cases, such as a guest breaking a house rule during the stay",
-      "The “reasonable” examples (article 4168 names stripping beds, taking rubbish off-site and washing and putting away dishes as cleaner tasks)",
-      "Airbnb Help Centre URL: https://www.airbnb.com/help/article/472",
-    ],
+    verify: [],
     rulesSnapshot: [],
     showRulesDate: false,
     templates: {

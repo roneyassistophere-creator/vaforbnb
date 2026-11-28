@@ -166,7 +166,7 @@ describe("page copy, banner and rules", () => {
       expect(n, f.q).toBeGreaterThanOrEqual(40);
       expect(n, f.q).toBeLessThanOrEqual(80);
     }
-    expect(c.verify).toHaveLength(6);
+    expect(c.verify).toHaveLength(0);
     expect(c.relatedService).toBe("listing");
   });
 });
