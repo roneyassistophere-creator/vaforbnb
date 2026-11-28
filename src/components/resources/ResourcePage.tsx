@@ -86,6 +86,29 @@ export function ResourcePage({ r, seo, related, today, emailToMe }: { r: Resourc
             </section>
           )}
 
+          {c.notes.length > 0 && (
+            <div className="grid gap-2" data-section="notes">
+              {c.notes.map((n) => {
+                const at = n.linkText ? n.text.indexOf(n.linkText) : -1;
+                return (
+                  <p key={n.text} className="m-0 rounded-[14px] bg-violet-50 px-4 py-3 text-[14.5px] leading-[1.55]">
+                    {at < 0 ? (
+                      n.text
+                    ) : (
+                      <>
+                        {n.text.slice(0, at)}
+                        <Link href={n.href} className="font-bold text-brand">
+                          {n.linkText}
+                        </Link>
+                        {n.text.slice(at + n.linkText.length)}
+                      </>
+                    )}
+                  </p>
+                );
+              })}
+            </div>
+          )}
+
           {c.howTo.length > 0 && (
             <section aria-labelledby="how" data-section="how">
               <H2 id="how">How to use it</H2>

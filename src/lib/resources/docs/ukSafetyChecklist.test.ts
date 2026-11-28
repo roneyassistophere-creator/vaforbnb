@@ -100,7 +100,7 @@ describe("UK safety checklist editable files", () => {
     const x = safetyXlsx();
     expect(xlsxSheets(x)).toBe(1);
     const sheet = new TextDecoder().decode(readZipEntry(x, "xl/worksheets/sheet1.xml")!);
-    for (const h of ["Section", "Item", "Label", "Turnover check (Y/N)", "Has due date (Y/N)", "Last done", "Next due", "Done"]) expect(sheet).toContain(`<t>${h}</t>`);
+    for (const h of ["Section", "Item", "Label", "Turnover check (Y/N)", "Has due date (Y/N)", "Last done", "Next due", "Done"]) expect(sheet).toContain(`>${h}</t>`);
     expect(count(sheet, "<row ")).toBe(us.allItems().length + 1);
   });
 });

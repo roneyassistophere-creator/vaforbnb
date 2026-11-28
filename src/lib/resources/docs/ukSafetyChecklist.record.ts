@@ -135,5 +135,6 @@ export const record = {
      * and furniture (applies to self-catering) from NI Business Info; Wales registration by 31 March 2027 (gov.wales).
      */
     verify: [],
+    notes: [],
   } satisfies ResourceContent,
 };

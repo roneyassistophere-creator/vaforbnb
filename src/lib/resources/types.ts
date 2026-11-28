@@ -75,7 +75,11 @@ export type ResourceContent = {
   nationNotes: NationNote[];
   /** Facts still to confirm. Admin only, never shown on the site; publishing is blocked until this is empty. */
   verify: string[];
+  /** Short notes shown after "What's inside"; `linkText` (part of the text) links to `href` (a page on this site). */
+  notes: PageNote[];
 };
+
+export type PageNote = { text: string; linkText: string; href: string };
 
 export type NationNote = { nation: string; note: string; anchor: string };
 
@@ -198,6 +202,7 @@ export const emptyContent = (): ResourceContent => ({
   serviceLine: "",
   nationNotes: [],
   verify: [],
+  notes: [],
 });
 
 export const emptyPackContent = (): PackContent => ({ menuLabel: "", description: "", forLine: "", whoFor: [], resources: [], relatedTools: [], seoTitle: "", seoDescription: "" });

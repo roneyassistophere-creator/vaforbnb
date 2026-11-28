@@ -16,6 +16,8 @@ import * as cleaning from "../../src/lib/resources/docs/cleaningChecklist";
 import { checklistDocx, checklistXlsx } from "../../src/lib/resources/docs/cleaningChecklistFiles";
 import * as safety from "../../src/lib/resources/docs/ukSafetyChecklist";
 import { safetyDocx, safetyXlsx } from "../../src/lib/resources/docs/ukSafetyChecklistFiles";
+import * as inventory from "../../src/lib/resources/docs/inventoryChecklist";
+import { inventoryDocx, inventoryWorkbook } from "../../src/lib/resources/docs/inventoryChecklistFiles";
 
 type Built = { slug: string; version: string; title: string; doc: Doc; pages: number; files: Record<string, Uint8Array>; previewPages: number[] };
 
@@ -41,7 +43,18 @@ function ukSafetyChecklist(): Built {
   return { slug: safety.slug, version: safety.version, title: safety.title, doc, pages: pdfPages(bytes) ?? 0, files: { [`${base}.pdf`]: bytes, [`${base}.docx`]: safetyDocx(), [`${base}.xlsx`]: safetyXlsx() }, previewPages: [0, 2] };
 }
 
-const builders: Record<string, () => Built> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist };
+function inventoryChecklist(): Built {
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const doc = inventory.layout(pdfMeasure(pdf));
+  renderPdf(pdf, doc);
+  pdf.setProperties({ title: inventory.title, subject: inventory.subtitle, author: "VA for BnB", creator: "VA for BnB", keywords: "Airbnb inventory checklist, holiday let inventory list, condition record" });
+  pdf.setLanguage("en-GB");
+  const base = `vaforbnb-${inventory.slug}-v${inventory.version.replace(".", "-")}`;
+  const bytes = new Uint8Array(pdf.output("arraybuffer"));
+  return { slug: inventory.slug, version: inventory.version, title: inventory.title, doc, pages: pdfPages(bytes) ?? 0, files: { [`${base}.pdf`]: bytes, [`${base}.docx`]: inventoryDocx(), [`${base}.xlsx`]: inventoryWorkbook() }, previewPages: [0, 3] };
+}
+
+const builders: Record<string, () => Built> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist };
 
 async function main() {
   const slug = process.argv[2];

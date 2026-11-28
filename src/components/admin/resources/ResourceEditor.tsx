@@ -178,8 +178,9 @@ export function ResourceEditor({ initial, others, tools, services, role }: { ini
             </select>
           </Field>
         </div>
-        <div className="grid gap-2 md:grid-cols-3">
-          {[0, 1, 2].map((i) => (
+        <p className="m-0 text-[13px] text-muted">Up to 4. The page shows the first 3 that are published.</p>
+        <div className="grid gap-2 md:grid-cols-4">
+          {[0, 1, 2, 3].map((i) => (
             <Field key={i} id={`r-rel-${i}`} label={`Related resource ${i + 1}`}>
               <select
                 id={`r-rel-${i}`}
@@ -235,6 +236,11 @@ export function ResourceEditor({ initial, others, tools, services, role }: { ini
         </Field>
         <p className="m-0 text-[15px] font-bold">“Differences by nation” table (Stay legal resources)</p>
         <RowsEditor id="nations" rows={c.nationNotes} keys={["nation", "note", "anchor"]} labels={{ nation: "Nation", note: "What’s different", anchor: "Rules Hub anchor (optional)" }} wide="note" onChange={(nationNotes) => setC({ nationNotes })} addLabel="Add a nation" />
+      </Section>
+
+      <Section title="Page notes">
+        <p className="m-0 text-[13px] text-muted">Short notes shown after “What’s inside”. The link text must appear in the note, and the link must be a page on this site (starting /).</p>
+        <RowsEditor id="notes" rows={c.notes} keys={["text", "linkText", "href"]} labels={{ text: "Note", linkText: "Link text (part of the note)", href: "Link (e.g. /free-resources/uk-safety-checklist)" }} wide="text" onChange={(notes) => setC({ notes })} addLabel="Add a note" />
       </Section>
 
       <Section title="VERIFY (facts still to confirm)">

@@ -26,6 +26,7 @@ import { resourceFromRow, fileFromRow } from "../../src/lib/resources/rows";
 import { londonToday } from "../../src/lib/tools/figures";
 import { record as cleaning } from "../../src/lib/resources/docs/cleaningChecklist.record";
 import { record as safety } from "../../src/lib/resources/docs/ukSafetyChecklist.record";
+import { record as inventory } from "../../src/lib/resources/docs/inventoryChecklist.record";
 
 try {
   process.loadEnvFile();
@@ -33,7 +34,7 @@ try {
   // No .env file: rely on the environment.
 }
 
-const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety };
+const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory };
 const WHO = "script:resources-apply";
 
 const need = (k: string) => {

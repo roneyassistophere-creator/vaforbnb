@@ -103,5 +103,6 @@ export const record = {
     serviceLine: "",
     nationNotes: [],
     verify: [],
+    notes: [],
   } satisfies ResourceContent,
 };

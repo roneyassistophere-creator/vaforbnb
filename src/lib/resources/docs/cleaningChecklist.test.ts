@@ -76,9 +76,9 @@ describe("cleaning checklist editable files", () => {
     const x = checklistXlsx();
     expect(xlsxSheets(x)).toBe(1);
     const sheet = new TextDecoder().decode(readZipEntry(x, "xl/worksheets/sheet1.xml")!);
-    for (const h of ["Area", "Task", "Photo point (Y/N)", "Safety (Y/N)", "Done"]) expect(sheet).toContain(`<t>${h}</t>`);
+    for (const h of ["Area", "Task", "Photo point (Y/N)", "Safety (Y/N)", "Done"]) expect(sheet).toContain(`>${h}</t>`);
     expect(count(sheet, "<row ")).toBe(cc.allTasks().length + 1);
-    expect(sheet).toContain("<t>Take before photos of every room as you find it</t></is></c><c r=\"C2\" t=\"inlineStr\"><is><t>Y</t>");
+    expect(sheet).toMatch(/>Take before photos of every room as you find it<\/t><\/is><\/c><c r="C2" t="inlineStr"><is><t[^>]*>Y<\/t>/);
   });
 });
 

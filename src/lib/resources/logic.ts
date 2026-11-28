@@ -279,7 +279,7 @@ export function cleanContent(x: unknown): ResourceContent {
     howTo: list(o.howTo),
     whoFor: list(o.whoFor, 10, 40),
     relatedTool: s(o.relatedTool, 80) || null,
-    relatedResources: list(o.relatedResources, 3, 80),
+    relatedResources: list(o.relatedResources, 4, 80),
     relatedService: s(o.relatedService, 40) || null,
     sources: pairs(o.sources, ["title", "url"]),
     rulesAnchors: pairs(o.rulesAnchors, ["label", "anchor"]),
@@ -301,6 +301,12 @@ export function cleanContent(x: unknown): ResourceContent {
       .filter((n) => n.nation || n.note)
       .slice(0, 6),
     verify: list(o.verify, 30, 300).map((v) => v.trim()).filter(Boolean),
+    notes: (Array.isArray(o.notes) ? o.notes : [])
+      .filter((n) => n && typeof n === "object")
+      .map((n) => ({ text: s((n as Record<string, unknown>).text, 400).trim(), linkText: s((n as Record<string, unknown>).linkText, 80).trim(), href: s((n as Record<string, unknown>).href, 200).trim() }))
+      .filter((n) => n.text)
+      .map((n) => (/^\/[a-z0-9/#?=&-]*$/i.test(n.href) && n.linkText && n.text.includes(n.linkText) ? n : { ...n, linkText: "", href: "" }))
+      .slice(0, 4),
   };
 }
 

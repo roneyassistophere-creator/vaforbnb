@@ -191,6 +191,7 @@ export class Sheet {
       const lines = this.measure.lines(r[0], "helvetica", "normal", size, widths[0] - 12);
       const h = Math.max(o.minRow ?? 17, lines.length * size * 1.3 + 7);
       lines.forEach((l, i) => this.add({ k: "text", x: x + 6, y: yy + size + 3 + i * size * 1.3, text: l, font: "helvetica", style: "normal", size, color: C.ink }));
+      if (o.writeIn?.includes(0) && !r[0]) this.add({ k: "line", x1: x + 6, y1: yy + h - 5, x2: x + widths[0] - 8, y2: yy + h - 5, color: C.line, width: 0.6 });
       cx = x + widths[0];
       for (let i = 1; i < widths.length; i++) {
         if (o.ticks?.includes(i)) this.box(cx + widths[i] / 2 - 4.75, yy + (h - 9.5) / 2);
