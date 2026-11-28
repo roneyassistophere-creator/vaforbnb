@@ -445,7 +445,7 @@ export function cleanTemplates(x: unknown): ResourceContent["templates"] {
     .map((m) => {
       const r = m as Record<string, unknown>;
       return {
-        kind: r.kind === "reply" ? ("reply" as const) : ("message" as const),
+        kind: r.kind === "reply" ? ("reply" as const) : r.kind === "version" ? ("version" as const) : ("message" as const),
         number: Number.isInteger(r.number) ? (r.number as number) : 0,
         title: str(r.title, 160),
         when: str(r.when, 200),
@@ -454,14 +454,39 @@ export function cleanTemplates(x: unknown): ResourceContent["templates"] {
         purpose: str(r.purpose, 400),
         subject: str(r.subject, 200),
         important: str(r.important, 600),
-        text: str(r.text, 5000),
+        text: str(r.text, 8000),
         tip: str(r.tip, 600),
       };
     })
     .filter((m) => m.title && m.text)
     .slice(0, 40);
   if (!messages.length) return null;
+  const extras = (v: unknown) =>
+    (Array.isArray(v) ? v : [])
+      .filter((e) => e && typeof e === "object")
+      .map((e) => {
+        const r = e as Record<string, unknown>;
+        const kind: "table" | "list" | "numbered" | "example" = r.kind === "list" || r.kind === "numbered" || r.kind === "example" ? r.kind : "table";
+        return {
+          kind,
+          title: str(r.title, 160),
+          intro: str(r.intro, 600),
+          columns: list(r.columns, 6, 80),
+          rows: (Array.isArray(r.rows) ? r.rows : []).map((row) => list(row, 6, 400)).slice(0, 30),
+          items: list(r.items, 20, 400),
+          note: str(r.note, 400),
+          label: str(r.label, 80),
+          text: str(r.text, 3000),
+        };
+      })
+      .filter((e) => e.title)
+      .slice(0, 10);
+  const b = o.banner && typeof o.banner === "object" ? (o.banner as Record<string, unknown>) : null;
   return {
+    cardsTitle: str(o.cardsTitle, 120),
+    banner: b && str(b.text, 800) && /^\d{4}-\d{2}-\d{2}$/.test(str(b.until, 10)) ? { text: str(b.text, 800), until: str(b.until, 10) } : null,
+    before: extras(o.before),
+    after: extras(o.after),
     messages,
     placeholders: (Array.isArray(o.placeholders) ? o.placeholders : [])
       .filter((p) => p && typeof p === "object")
@@ -469,6 +494,6 @@ export function cleanTemplates(x: unknown): ResourceContent["templates"] {
       .filter((p) => p.placeholder)
       .slice(0, 60),
     beforeList: list(o.beforeList, 20, 400),
-    fillFields: list(o.fillFields, 10, 60),
+    fillFields: list(o.fillFields, 12, 60),
   };
 }

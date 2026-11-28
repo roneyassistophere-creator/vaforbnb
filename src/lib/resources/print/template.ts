@@ -48,8 +48,12 @@ export class Sheet {
     this.page.items.push(...items);
   }
 
-  /** A new page with the brand header. Returns the y where content starts. */
-  newPage(): number {
+  /** A new page with the brand header (or a bare page, e.g. a printable sign). Returns the y where content starts. */
+  newPage(o: { bare?: boolean } = {}): number {
+    if (o.bare) {
+      this.pages.push({ items: [], tags: ["bare"] });
+      return 40;
+    }
     this.pages.push({ items: [] });
     const a = this.info.accent;
     this.add(
@@ -66,6 +70,11 @@ export class Sheet {
   finish(): Doc {
     const n = this.pages.length;
     this.pages.forEach((p, i) => {
+      if (p.tags?.includes("bare")) {
+        // A printable sign: only a small VA for BnB line.
+        p.items.push({ k: "text", x: PAGE.A4.w / 2, y: PAGE.A4.h - 22, text: `House rules from VA for BnB · ${this.info.site}`, font: "helvetica", style: "normal", size: T.tiny, color: C.muted, align: "center" });
+        return;
+      }
       p.items.push(
         { k: "line", x1: M.x, y1: PAGE.A4.h - 32, x2: M.x + W, y2: PAGE.A4.h - 32, color: C.hair, width: 0.6 },
         { k: "text", x: M.x, y: PAGE.A4.h - 20, text: this.info.footerNote ? `${this.info.site} · ${this.info.footerNote}` : `${this.info.site} · Free to use for your own properties. Please don't resell.`, font: "helvetica", style: "normal", size: T.tiny, color: C.muted },

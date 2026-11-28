@@ -24,6 +24,8 @@ import * as compliance from "../../src/lib/resources/docs/ukComplianceChecklist"
 import { complianceDocx, complianceXlsx } from "../../src/lib/resources/docs/ukComplianceChecklistFiles";
 import * as templates from "../../src/lib/resources/docs/guestMessageTemplates";
 import { layout as templatesLayout, templatesDocx, templatesTxt } from "../../src/lib/resources/docs/guestMessageTemplatesFiles";
+import * as houseRules from "../../src/lib/resources/docs/houseRulesTemplate";
+import { houseRulesDocx, houseRulesTxt, layout as houseRulesLayout } from "../../src/lib/resources/docs/houseRulesTemplateFiles";
 
 type Built = { slug: string; version: string; title: string; doc: Doc; pages: number; files: Record<string, Uint8Array>; previewPages: number[] };
 
@@ -95,7 +97,18 @@ function guestMessageTemplates(): Built {
   return { slug: templates.slug, version: templates.version, title: templates.title, doc, pages: pdfPages(bytes) ?? 0, files: { [`${base}.docx`]: templatesDocx(), [`${base}.txt`]: templatesTxt(), [`${base}.pdf`]: bytes }, previewPages: [0, m6] };
 }
 
-const builders: Record<string, () => Built> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates };
+function houseRulesTemplate(): Built {
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const doc = houseRulesLayout(pdfMeasure(pdf));
+  renderPdf(pdf, doc);
+  pdf.setProperties({ title: houseRules.title, subject: houseRules.subtitle, author: "VA for BnB", creator: "VA for BnB", keywords: "Airbnb house rules template, house rules sign, holiday let house rules" });
+  pdf.setLanguage("en-GB");
+  const base = `vaforbnb-${houseRules.slug}-v${houseRules.version.replace(".", "-")}`;
+  const bytes = new Uint8Array(pdf.output("arraybuffer"));
+  return { slug: houseRules.slug, version: houseRules.version, title: houseRules.title, doc, pages: pdfPages(bytes) ?? 0, files: { [`${base}.docx`]: houseRulesDocx(), [`${base}.txt`]: houseRulesTxt(), [`${base}.pdf`]: bytes }, previewPages: [4, 1] };
+}
+
+const builders: Record<string, () => Built> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate };
 
 async function main() {
   const slug = process.argv[2];

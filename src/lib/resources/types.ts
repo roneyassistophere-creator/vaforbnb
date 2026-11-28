@@ -87,7 +87,8 @@ export type ResourceContent = {
 
 /** One message (or ready reply) on a template resource. `text` is exactly what's copied. */
 export type TemplateMessage = {
-  kind: "message" | "reply";
+  /** "version": one of several versions of the same text (e.g. short, full, sign). */
+  kind: "message" | "reply" | "version";
   number: number;
   title: string;
   /** "When to send" (messages) or "Use when" (replies). */
@@ -104,7 +105,27 @@ export type TemplateMessage = {
   tip: string;
 };
 
+/** A table, list or example shown before or after the template cards. */
+export type TemplateExtra = {
+  kind: "table" | "list" | "numbered" | "example";
+  title: string;
+  intro: string;
+  columns: string[];
+  rows: string[][];
+  items: string[];
+  note: string;
+  /** Example only: a label such as "Example: invented property", and the example text. */
+  label: string;
+  text: string;
+};
+
 export type TemplateBlock = {
+  /** Heading above the cards (default: "The N messages"). */
+  cardsTitle: string;
+  /** A dated notice under the hero; hidden automatically after `until` (YYYY-MM-DD). */
+  banner: { text: string; until: string } | null;
+  before: TemplateExtra[];
+  after: TemplateExtra[];
   messages: TemplateMessage[];
   placeholders: { placeholder: string; meaning: string }[];
   /** "Before you switch them on" checklist. */

@@ -102,6 +102,6 @@ export const record = {
     verify: [    ],
     rulesSnapshot: [],
     showRulesDate: false,
-    templates: { messages, placeholders, beforeList, fillFields },
+    templates: { cardsTitle: "", banner: null, before: [], after: [], messages, placeholders, beforeList, fillFields },
   } satisfies ResourceContent,
 };

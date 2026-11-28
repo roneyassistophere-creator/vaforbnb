@@ -31,6 +31,7 @@ import { record as maintenance } from "../../src/lib/resources/docs/maintenanceC
 import { record as compliance, linkedAnchors } from "../../src/lib/resources/docs/ukComplianceChecklist.record";
 import { rulesCheckedISO } from "../../src/lib/resources/docs/ukComplianceChecklist";
 import { record as templates } from "../../src/lib/resources/docs/guestMessageTemplates.record";
+import { record as houseRules } from "../../src/lib/resources/docs/houseRulesTemplate.record";
 import { makeSnapshot } from "../../src/lib/resources/rulesLink";
 import { complianceRules } from "../../src/db/schema";
 
@@ -40,7 +41,7 @@ try {
   // No .env file: rely on the environment.
 }
 
-const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance, "guest-message-templates": templates };
+const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance, "guest-message-templates": templates, "house-rules-template": houseRules };
 const WHO = "script:resources-apply";
 
 const need = (k: string) => {

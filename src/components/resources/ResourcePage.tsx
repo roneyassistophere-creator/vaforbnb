@@ -63,7 +63,7 @@ export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastCheck
 
       {c.templates && (
         <div className="wrap max-w-[920px] pt-12" data-section="templates">
-          <TemplatesSection block={c.templates} />
+          <TemplatesSection block={c.templates} today={today} />
         </div>
       )}
 

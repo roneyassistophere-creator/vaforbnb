@@ -16,7 +16,8 @@ export type Block =
   | { k: "p"; runs: Run[]; style?: "Title" | "Subtitle" | "Heading1" | "Heading2" | "Small"; spacingAfter?: number; keepNext?: boolean }
   | { k: "table"; widths: number[]; head: string[]; rows: string[][] }
   /** A shaded box (one-cell table), one paragraph per line, e.g. a message to copy. */
-  | { k: "box"; fill: string; lines: Run[][] };
+  | { k: "box"; fill: string; lines: Run[][] }
+  | { k: "pagebreak" };
 
 const run = (r: Run) => {
   const props = [r.font ? `<w:rFonts w:ascii="${r.font}" w:hAnsi="${r.font}" w:eastAsia="${r.font}" w:cs="${r.font}"/>` : "", r.bold ? "<w:b/>" : "", r.color ? `<w:color w:val="${r.color}"/>` : "", r.size ? `<w:sz w:val="${r.size * 2}"/><w:szCs w:val="${r.size * 2}"/>` : "", r.shade ? `<w:shd w:val="clear" w:color="auto" w:fill="${r.shade}"/>` : ""].join("");
@@ -36,7 +37,7 @@ const box = (b: Extract<Block, { k: "box" }>) =>
   `<w:tbl><w:tblPr><w:tblW w:w="9864" w:type="dxa"/><w:tblBorders>${["top", "left", "bottom", "right"].map((s) => `<w:${s} w:val="single" w:sz="4" w:space="0" w:color="ECE7DE"/>`).join("")}</w:tblBorders><w:tblCellMar><w:top w:w="120" w:type="dxa"/><w:left w:w="160" w:type="dxa"/><w:bottom w:w="120" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="9864"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="9864" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="${b.fill}"/></w:tcPr>${b.lines.map((l) => `<w:p><w:pPr><w:spacing w:after="0"/></w:pPr>${l.map(run).join("")}</w:p>`).join("")}</w:tc></w:tr></w:tbl><w:p/>`;
 
 export function makeDocx(o: { title: string; header: string; footer: string; blocks: Block[]; accent: string }): Uint8Array {
-  const body = o.blocks.map((b) => (b.k === "p" ? para(b) : b.k === "box" ? box(b) : table(b))).join("");
+  const body = o.blocks.map((b) => (b.k === "p" ? para(b) : b.k === "box" ? box(b) : b.k === "pagebreak" ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : table(b))).join("");
   const document = `${XML}<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${body}<w:sectPr><w:headerReference w:type="default" r:id="rIdHeader"/><w:footerReference w:type="default" r:id="rIdFooter"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1021" w:bottom="1021" w:left="1021" w:header="510" w:footer="454" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   const hf = (tag: "hdr" | "ftr", inner: string) => `${XML}<w:${tag} xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">${inner}</w:${tag}>`;
   const header = hf("hdr", `<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="4" w:color="E8E3DA"/></w:pBdr><w:tabs><w:tab w:val="right" w:pos="9864"/></w:tabs></w:pPr>${run({ text: "VA for BnB", bold: true, size: 12 })}${run({ text: "●", color: "F0595A", size: 8 })}<w:r><w:tab/></w:r>${run({ text: o.header, bold: true, color: o.accent, size: 8 })}</w:p>`);
