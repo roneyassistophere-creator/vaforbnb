@@ -30,6 +30,23 @@ import * as welcomeBook from "../../src/lib/resources/docs/welcomeBookTemplate";
 import { bookletDocx, bookletPreview, layout as welcomeBookLayout, welcomeBookTxt } from "../../src/lib/resources/docs/welcomeBookTemplateFiles";
 import * as checkIn from "../../src/lib/resources/docs/checkInCheckOutGuide";
 import { layout as checkInLayout, planDocx } from "../../src/lib/resources/docs/checkInCheckOutGuideFiles";
+import * as guidebook from "../../src/lib/resources/docs/ukHostGuidebook";
+import { launchPlanDocx, layoutWithPages as guidebookLayout } from "../../src/lib/resources/docs/ukHostGuidebookFiles";
+import postgres from "postgres";
+import { formatDate, londonToday } from "../../src/lib/tools/figures";
+
+/** Published resource slugs (the guidebook prints addresses only for live resources). */
+async function publishedSlugs(): Promise<Set<string>> {
+  try {
+    process.loadEnvFile();
+  } catch {
+    // Environment already set.
+  }
+  const sql = postgres(process.env.DATABASE_URL!, { max: 1 });
+  const rows = await sql<{ slug: string }[]>`select slug from resources where status = 'published'`;
+  await sql.end();
+  return new Set(rows.map((r) => r.slug));
+}
 
 type Built = { slug: string; version: string; title: string; doc: Doc; pages: number; files: Record<string, Uint8Array>; previewPages: number[]; /** Extra preview images drawn from their own layout (e.g. an open booklet). */ extraPreviews?: { file: string; doc: Doc }[] };
 
@@ -145,13 +162,26 @@ function checkInCheckOutGuide(): Built {
   return { slug: checkIn.slug, version: checkIn.version, title: checkIn.title, doc, pages: pdfPages(bytes) ?? 0, files: { [`vaforbnb-${checkIn.slug}-v${v}.pdf`]: bytes, [`vaforbnb-check-in-check-out-plan-v${v}.docx`]: planDocx() }, previewPages: [0, 1] };
 }
 
-const builders: Record<string, () => Built> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide };
+async function ukHostGuidebook(): Promise<Built> {
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const published = await publishedSlugs();
+  const { doc } = guidebookLayout(pdfMeasure(pdf), { published, updated: formatDate(londonToday()) });
+  renderPdf(pdf, doc);
+  pdf.setProperties({ title: guidebook.title, subject: guidebook.subtitle, author: "VA for BnB", creator: "VA for BnB", keywords: "Airbnb host guide UK, how to start an Airbnb in the UK, holiday let guide" });
+  pdf.setLanguage("en-GB");
+  const v = guidebook.version.replace(".", "-");
+  const bytes = new Uint8Array(pdf.output("arraybuffer"));
+  const ch4 = doc.pages.findIndex((p) => p.items.some((i) => i.k === "text" && i.text === "CHAPTER 4"));
+  return { slug: guidebook.slug, version: guidebook.version, title: "UK host guidebook", doc, pages: pdfPages(bytes) ?? 0, files: { [`vaforbnb-${guidebook.slug}-v${v}.pdf`]: bytes, [`vaforbnb-uk-host-launch-plan-v${v}.docx`]: launchPlanDocx() }, previewPages: [0, 1, ch4] };
+}
+
+const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook };
 
 async function main() {
   const slug = process.argv[2];
   const build = builders[slug];
   if (!build) throw new Error(`Unknown resource “${slug}”. Known: ${Object.keys(builders).join(", ")}`);
-  const b = build();
+  const b = await build();
   const dir = join("resources", slug);
   mkdirSync(dir, { recursive: true });
   for (const [name, data] of Object.entries(b.files)) writeFileSync(join(dir, name), data);

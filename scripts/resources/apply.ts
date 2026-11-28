@@ -34,6 +34,7 @@ import { record as templates } from "../../src/lib/resources/docs/guestMessageTe
 import { record as houseRules } from "../../src/lib/resources/docs/houseRulesTemplate.record";
 import { record as welcomeBook } from "../../src/lib/resources/docs/welcomeBookTemplate.record";
 import { record as checkInGuide } from "../../src/lib/resources/docs/checkInCheckOutGuide.record";
+import { record as guidebook } from "../../src/lib/resources/docs/ukHostGuidebook.record";
 import { EMERGENCY_KEY, emergencyHash } from "../../src/lib/resources/emergency";
 import { storedEmergency } from "../../src/lib/resources/docs/welcomeBookTemplate";
 import type { Emergency } from "../../src/lib/tools/welcome-guide/content";
@@ -46,7 +47,7 @@ try {
   // No .env file: rely on the environment.
 }
 
-const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance, "guest-message-templates": templates, "house-rules-template": houseRules, "welcome-book-template": welcomeBook, "check-in-check-out-guide": checkInGuide };
+const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance, "guest-message-templates": templates, "house-rules-template": houseRules, "welcome-book-template": welcomeBook, "check-in-check-out-guide": checkInGuide, "uk-host-guidebook": guidebook };
 const WHO = "script:resources-apply";
 
 const need = (k: string) => {

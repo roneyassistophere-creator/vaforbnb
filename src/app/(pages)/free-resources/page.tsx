@@ -70,7 +70,9 @@ export default async function FreeResourcesPage() {
                 </div>
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="pill bg-coral-50 font-extrabold text-brand">Featured</span>
+                    <span className="pill bg-coral-50 font-extrabold text-brand" data-featured-label>
+                      {featured.format === "guide" ? "Start here" : "Featured"}
+                    </span>
                     <JobChip job={featured.job} />
                     <FormatChip format={featured.format} />
                     <FreeChip />

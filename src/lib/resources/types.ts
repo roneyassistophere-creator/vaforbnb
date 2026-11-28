@@ -137,9 +137,16 @@ export type TemplateExtra = {
  *   ("message-6", "reply-1"), with an optional link (`label`, `href`)
  * - rule: a UK Rules Hub card shown as it is on the hub: `resource` is the card's anchor
  * - link: `label` and `href`
+ * - list: `title` and bullet `items`
+ * - links: "Your tools for this step" chips: `refs` ("tool:slug", "resource:slug", "service:id") with labels in `extra`;
+ *   anything not published yet shows as plain text with "(coming soon)" and links itself once it's live
+ * - rules: a "Rules to check" line of Rules Hub card links (`refs` are anchors)
+ * - rulecards: the same cards with their status and summary line, as the hub shows them
+ * - service: a quiet "Done for you" line (`refs` are service ids)
+ * - callout with `items`: a tinted box with a numbered list (e.g. "Your next 3 steps", `title`)
  */
 export type GuideItem = {
-  k: "text" | "steps" | "tip" | "compare" | "problems" | "dodont" | "plan" | "checklist" | "callout" | "templates" | "rule" | "link";
+  k: "text" | "steps" | "tip" | "compare" | "problems" | "dodont" | "plan" | "checklist" | "callout" | "templates" | "rule" | "link" | "list" | "links" | "rules" | "rulecards" | "service";
   text: string;
   title: string;
   items: string[];
@@ -152,8 +159,17 @@ export type GuideItem = {
   label: string;
   href: string;
 };
-export type GuideSection = { id: string; title: string; items: GuideItem[] };
-export type GuideBlock = { takeaways: string[]; sections: GuideSection[] };
+export type GuideSection = { id: string; title: string; /** "What you'll do" (chapters). */ lead?: string; items: GuideItem[] };
+export type GuideBlock = {
+  takeaways: string[];
+  sections: GuideSection[];
+  /** "Your journey" strip: the sections as numbered steps that jump to each one. */
+  journey?: boolean;
+  /** "Mark chapter as done" ticks, remembered on the visitor's own device only. */
+  progress?: boolean;
+  /** What a section is called ("chapter"), for the progress line and buttons. */
+  unit?: string;
+};
 
 export type TemplateBlock = {
   /** Heading above the cards (default: "The N messages"). */

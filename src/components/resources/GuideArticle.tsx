@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { dayMonthYear } from "@/lib/resources/logic";
-import { ruleFor, templatesFor, type SharedTemplates } from "@/lib/resources/guide";
+import { linksFor, ruleFor, summaryLine, templatesFor, type SharedTemplates } from "@/lib/resources/guide";
+import { findCard } from "@/lib/resources/rulesLink";
+import { serviceById, serviceHref } from "@/content/services";
+import { DoneButton, GuideProgress, ProgressCount } from "./GuideProgress";
 import type { GuideBlock, GuideItem } from "@/lib/resources/types";
 import { SharedTemplateCards } from "./TemplatesSection";
 
@@ -211,7 +214,93 @@ function RuleCard({ item, checked }: { item: GuideItem; checked: string | null }
   );
 }
 
-function Block({ item, shared, checked }: { item: GuideItem; shared: SharedTemplates; checked: string | null }) {
+/** "Your tools for this step": chips that link once live, plain text with "(coming soon)" until then. */
+function ToolChips({ item, published }: { item: GuideItem; published: ReadonlySet<string> }) {
+  return (
+    <div className="rounded-[16px] border border-sand-line bg-white p-4" data-tool-chips>
+      <h3 className="m-0 mb-2 text-[15px] font-extrabold">{item.title || "Your tools for this step"}</h3>
+      <ul className="m-0 flex flex-wrap gap-2 p-0">
+        {linksFor(item, published).map((l) => (
+          <li key={l.ref} className="list-none">
+            {l.href ? (
+              <Link href={l.href} className="inline-flex min-h-10 items-center rounded-full border border-violet-100 bg-violet-25 px-3.5 text-[14px] font-bold text-violet no-underline hover:bg-violet-50" data-chip={l.ref}>
+                {l.label}
+                <span className="sr-only"> ({l.kind})</span>
+              </Link>
+            ) : (
+              <span className="inline-flex min-h-10 items-center rounded-full border border-sand-line bg-sand px-3.5 text-[14px] font-semibold text-muted" data-chip={l.ref} data-coming-soon>
+                {l.label} (coming soon)
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function RulesLine({ item }: { item: GuideItem }) {
+  const cards = item.refs.map((a) => findCard(a)).filter((c): c is NonNullable<typeof c> => !!c);
+  return (
+    <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px]" data-rules-line>
+      <strong>{item.title || "Rules to check"}:</strong>
+      {cards.map((c, i) => (
+        <span key={c.anchor}>
+          <Link href={`/uk-short-let-rules#${c.anchor}`} className="font-semibold text-brand" data-rule-link={c.anchor}>
+            {c.q}
+          </Link>
+          {i < cards.length - 1 ? " ·" : ""}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+function RuleCards({ item, checked }: { item: GuideItem; checked: string | null }) {
+  const cards = item.refs.map((a) => findCard(a)).filter((c): c is NonNullable<typeof c> => !!c);
+  return (
+    <ul className="m-0 grid gap-2 p-0" data-rule-cards>
+      {cards.map((c) => (
+        <li key={c.anchor} className="list-none rounded-[14px] border border-sand-line bg-white px-4 py-3" data-rule-summary={c.anchor}>
+          <p className="m-0 flex flex-wrap items-center gap-2 text-[13px]">
+            <span className="rounded-full bg-ink px-2.5 py-0.5 font-extrabold text-white" data-rule-status>
+              {c.status}
+            </span>
+            <span className="font-semibold text-muted">{c.where}</span>
+          </p>
+          <p className="m-0 mt-1.5 text-[15px] font-bold">
+            <Link href={`/uk-short-let-rules#${c.anchor}`} className="text-ink">
+              {c.q}
+            </Link>
+          </p>
+          <p className="m-0 mt-1 text-[14.5px] leading-[1.55] text-body" data-rule-line>
+            {summaryLine(c)}
+          </p>
+          {checked && <p className="m-0 mt-1 text-[12.5px] text-muted">Checked {dayMonthYear(checked)}</p>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ServiceLine({ item }: { item: GuideItem }) {
+  const list = item.refs.map((id) => serviceById(id)).filter((s): s is NonNullable<typeof s> => !!s);
+  return (
+    <p className="m-0 text-[13.5px] text-muted" data-done-for-you>
+      Done for you:{" "}
+      {list.map((s, i) => (
+        <span key={s.id}>
+          <Link href={serviceHref(s.id)} className="font-semibold text-muted underline">
+            {s.name}
+          </Link>
+          {i < list.length - 1 ? " · " : ""}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+function Block({ item, shared, checked, published }: { item: GuideItem; shared: SharedTemplates; checked: string | null; published: ReadonlySet<string> }) {
   switch (item.k) {
     case "text":
       return <p className="m-0 text-[16px] leading-[1.7] text-body">{item.text}</p>;
@@ -241,11 +330,51 @@ function Block({ item, shared, checked }: { item: GuideItem; shared: SharedTempl
     case "checklist":
       return <Checklist title={item.title} items={item.items} numbered={item.numbered} />;
     case "callout":
+      if (item.items.length)
+        return (
+          <div className="rounded-[18px] bg-violet-50 px-5 py-5" data-guide-callout data-next-steps>
+            {item.title && <h3 className="m-0 mb-3 text-[19px] font-extrabold">{item.title}</h3>}
+            <ol className="m-0 grid gap-2 p-0">
+              {item.items.map((t, i) => (
+                <li key={t} className="flex list-none gap-3 text-[15.5px] leading-[1.5] font-semibold">
+                  <span className="flex size-7 flex-none items-center justify-center rounded-full bg-violet text-[13px] font-extrabold text-white">{i + 1}</span>
+                  <span className="pt-0.5">{t}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        );
       return (
-        <p className="m-0 rounded-[16px] bg-violet-50 px-5 py-4 text-[15.5px] leading-[1.6] font-semibold" data-guide-callout>
-          {item.text}
-        </p>
+        <div className="rounded-[16px] bg-violet-50 px-5 py-4 text-[15.5px] leading-[1.6] font-semibold" data-guide-callout>
+          <p className="m-0">{item.text}</p>
+          {item.href && (
+            <a href={item.href} className="mt-2 inline-block text-[14px] font-bold text-brand" rel="noopener noreferrer" target="_blank">
+              {item.label} ↗
+            </a>
+          )}
+        </div>
       );
+    case "list":
+      return (
+        <div data-guide-list>
+          {item.title && <h3 className="m-0 mb-2 text-[18px] font-extrabold">{item.title}</h3>}
+          <ul className="m-0 grid gap-1.5 pl-5">
+            {item.items.map((t) => (
+              <li key={t} className="text-[15.5px] leading-[1.6] text-body">
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    case "links":
+      return <ToolChips item={item} published={published} />;
+    case "rules":
+      return <RulesLine item={item} />;
+    case "rulecards":
+      return <RuleCards item={item} checked={checked} />;
+    case "service":
+      return <ServiceLine item={item} />;
     case "templates": {
       const messages = templatesFor(item, shared);
       return messages.length ? <SharedTemplateCards messages={messages} link={item.href ? { label: item.label, href: item.href } : null} /> : null;
@@ -261,9 +390,31 @@ function Block({ item, shared, checked }: { item: GuideItem; shared: SharedTempl
   }
 }
 
-/** The guide article: key takeaways, contents and numbered sections. */
-export function GuideArticle({ guide, shared, rulesLastChecked }: { guide: GuideBlock; shared: SharedTemplates; rulesLastChecked: string | null }) {
+/** "Your journey": the sections as numbered steps (across on desktop, down on phones), each jumping to its section. */
+function Journey({ guide }: { guide: GuideBlock }) {
   return (
+    <nav aria-labelledby="journey-h" data-journey>
+      <h2 id="journey-h" className="m-0 mb-3 text-[20px] font-extrabold">
+        Your journey
+      </h2>
+      <ol className="m-0 grid gap-2 p-0 md:grid-cols-5">
+        {guide.sections.map((s, i) => (
+          <li key={s.id} className="list-none">
+            <a href={`#${s.id}`} className="flex h-full min-h-11 items-start gap-2 rounded-[14px] border border-sand-line bg-white px-3 py-2.5 text-[13.5px] leading-[1.35] font-bold text-ink no-underline hover:border-violet" data-journey-step={s.id}>
+              <span className="flex size-6 flex-none items-center justify-center rounded-full bg-violet text-[12px] font-extrabold text-white">{i + 1}</span>
+              {s.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+/** The guide article: key takeaways, contents and numbered sections. */
+export function GuideArticle({ guide, shared, rulesLastChecked, published = new Set(), slug = "" }: { guide: GuideBlock; shared: SharedTemplates; rulesLastChecked: string | null; published?: ReadonlySet<string>; slug?: string }) {
+  const unit = guide.unit || "section";
+  const body = (
     <div className="wrap grid gap-10 pt-12 lg:grid-cols-[250px_minmax(0,1fr)]" data-guide>
       <aside className="hidden lg:block" aria-label="Contents">
         <nav className="sticky top-6 rounded-[18px] border border-sand-line bg-white p-3" data-contents="desktop">
@@ -275,6 +426,8 @@ export function GuideArticle({ guide, shared, rulesLastChecked }: { guide: Guide
       </aside>
       <article className="grid max-w-[780px] min-w-0 gap-12">
         <KeyTakeaways items={guide.takeaways} />
+        {guide.journey && <Journey guide={guide} />}
+        {guide.progress && <ProgressCount />}
         <details className="rounded-[16px] border border-sand-line bg-white lg:hidden" data-contents="mobile">
           <summary className="flex min-h-12 cursor-pointer items-center justify-between px-4 text-[16px] font-extrabold [&::-webkit-details-marker]:hidden">
             <span id="contents-mobile">Contents</span>
@@ -288,16 +441,32 @@ export function GuideArticle({ guide, shared, rulesLastChecked }: { guide: Guide
         </details>
         {guide.sections.map((s, i) => (
           <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className="grid scroll-mt-24 gap-5" data-guide-section={s.id}>
-            <h2 id={`${s.id}-h`} className="m-0 flex gap-3 text-[26px] leading-[1.2] font-extrabold tracking-[-0.5px]">
-              <span className="text-violet">{i + 1}.</span>
-              {s.title}
-            </h2>
+            <div className="grid gap-1.5">
+              {guide.unit === "chapter" && <p className="m-0 text-[13px] font-extrabold tracking-[0.6px] text-violet uppercase">Chapter {i + 1}</p>}
+              <h2 id={`${s.id}-h`} className="m-0 flex gap-3 text-[26px] leading-[1.2] font-extrabold tracking-[-0.5px]">
+                {guide.unit !== "chapter" && <span className="text-violet">{i + 1}.</span>}
+                {s.title}
+              </h2>
+              {s.lead && (
+                <p className="m-0 text-[16px] font-semibold text-body" data-lead>
+                  <span className="text-ink">What you’ll do:</span> {s.lead}
+                </p>
+              )}
+            </div>
             {s.items.map((it, j) => (
-              <Block key={j} item={it} shared={shared} checked={rulesLastChecked} />
+              <Block key={j} item={it} shared={shared} checked={rulesLastChecked} published={published} />
             ))}
+            {guide.progress && <DoneButton id={s.id} />}
           </section>
         ))}
       </article>
     </div>
+  );
+  return guide.progress ? (
+    <GuideProgress storageKey={`vaforbnb:guide:${slug}:done:v1`} ids={guide.sections.map((x) => x.id)} unit={unit}>
+      {body}
+    </GuideProgress>
+  ) : (
+    body
   );
 }

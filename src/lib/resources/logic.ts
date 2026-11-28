@@ -51,7 +51,10 @@ export function currentFiles(files: FileVersion[]): FileVersion[] {
 export function primaryFile(r: Pick<Resource, "files" | "format">): FileVersion | null {
   const cur = currentFiles(r.files);
   const want: Record<FormatKey, string[]> = { pdf: ["PDF"], guide: ["PDF"], template: ["Word", "DOCX", "PDF"], sheet: ["Excel", "XLSX", "Google Sheets"], pack: ["ZIP", "PDF"] };
-  return cur.find((f) => want[r.format].some((w) => f.formatLabel.toLowerCase() === w.toLowerCase())) ?? cur[0] ?? null;
+  const byLabel = cur.find((f) => want[r.format].some((w) => f.formatLabel.toLowerCase() === w.toLowerCase()));
+  // PDFs and guides: any PDF file leads (e.g. "PDF guidebook"), ahead of an editable extra.
+  const pdf = r.format === "pdf" || r.format === "guide" ? cur.find((f) => f.contentType === "application/pdf") : undefined;
+  return byLabel ?? pdf ?? cur[0] ?? null;
 }
 
 export const previews = (files: FileVersion[]) => files.filter((f) => f.kind === "preview" && !f.archived).sort((a, b) => a.sortOrder - b.sortOrder);
@@ -324,7 +327,7 @@ export function cleanContent(x: unknown): ResourceContent {
   };
 }
 
-const guideKinds = ["text", "steps", "tip", "compare", "problems", "dodont", "plan", "checklist", "callout", "templates", "rule", "link"] as const;
+const guideKinds = ["text", "steps", "tip", "compare", "problems", "dodont", "plan", "checklist", "callout", "templates", "rule", "link", "list", "links", "rules", "rulecards", "service"] as const;
 
 /** A guide article: key takeaways and sections of blocks (see GuideItem). */
 export function cleanGuide(x: unknown): ResourceContent["guide"] {
@@ -338,6 +341,7 @@ export function cleanGuide(x: unknown): ResourceContent["guide"] {
       return {
         id: str(r.id, 60).replace(/[^a-z0-9-]/g, ""),
         title: str(r.title, 160),
+        lead: str(r.lead, 300),
         items: (Array.isArray(r.items) ? r.items : [])
           .filter((i) => i && typeof i === "object")
           .map((i) => {
@@ -354,7 +358,7 @@ export function cleanGuide(x: unknown): ResourceContent["guide"] {
               rows: (Array.isArray(g.rows) ? g.rows : []).map((row) => list(row, 6, 600)).slice(0, 20),
               numbered: g.numbered === true,
               resource: str(g.resource, 80),
-              refs: list(g.refs, 10, 40),
+              refs: list(g.refs, 12, 80),
               label: str(g.label, 160),
               href: /^(\/[a-z0-9/#?=&_-]*|https:\/\/\S+)$/i.test(href) ? href : "",
             };
@@ -365,7 +369,7 @@ export function cleanGuide(x: unknown): ResourceContent["guide"] {
     .filter((s) => s.id && s.title)
     .slice(0, 20);
   if (!sections.length) return null;
-  return { takeaways: list(o.takeaways, 8, 300), sections };
+  return { takeaways: list(o.takeaways, 8, 300), sections, journey: o.journey === true, progress: o.progress === true, unit: str(o.unit, 20) || "section" };
 }
 
 export function cleanPackContent(x: unknown): PackContent {

@@ -194,6 +194,10 @@ describe("7. file versions", () => {
     expect(next.files.find((f) => f.id === "word")!.archived).toBe(false);
     expect(currentFiles(next.files).map((f) => f.id).sort()).toEqual(["new", "word"]);
     expect(primaryFile({ ...r, files: next.files })!.id).toBe("new");
+    // Guides: a PDF with a longer label ("PDF guidebook") leads ahead of an editable extra.
+    const guide = [file({ id: "plan", formatLabel: "My launch plan (editable)", contentType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }), file({ id: "book", formatLabel: "PDF guidebook", contentType: "application/pdf" })];
+    expect(primaryFile({ format: "guide", files: guide })!.id).toBe("book");
+    expect(primaryFile({ format: "template", files: guide })!.id).toBe("plan");
     expect(downloadName("cleaning-checklist", "1.2", "pdf")).toBe("vaforbnb-cleaning-checklist-v1-2.pdf");
     expect(countLabel({ ...r, files: next.files })).toBe("4 pages");
     expect(countLabel({ ...r, format: "sheet", files: [file({ pages: 1 })] })).toBe("1 sheet");

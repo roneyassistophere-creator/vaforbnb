@@ -30,7 +30,9 @@ export type Item =
   | { k: "line"; x1: number; y1: number; x2: number; y2: number; color: RGB; width: number }
   | { k: "icon"; x: number; y: number; size: number; name: string; color: RGB }
   | { k: "image"; x: number; y: number; w: number; h: number; src: string }
-  | { k: "qr"; x: number; y: number; size: number; modules: boolean[][]; color: RGB };
+  | { k: "qr"; x: number; y: number; size: number; modules: boolean[][]; color: RGB }
+  /** A clickable area in the PDF: a web address, or a page in the same document (1-based). Invisible in previews. */
+  | { k: "link"; x: number; y: number; w: number; h: number; url?: string; page?: number };
 
 export type Page = { items: Item[]; /** e.g. "emergency", for marking pages. */ tags?: string[] };
 export type Doc = { size: PageSize; pages: Page[] };
@@ -166,6 +168,10 @@ function drawItem(pdf: Pdf, it: Item, alias: FontAlias) {
       pdf.setDrawColor(...it.color);
       pdf.setLineWidth(it.width);
       pdf.line(it.x1, it.y1, it.x2, it.y2);
+      return;
+    case "link":
+      if (it.url) pdf.link(it.x, it.y, it.w, it.h, { url: it.url });
+      else if (it.page) pdf.link(it.x, it.y, it.w, it.h, { pageNumber: it.page });
       return;
     case "icon": {
       const s = it.size / 24;

@@ -22,7 +22,7 @@ const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => (
 );
 
 /** The single resource page (/free-resources/[slug]). Every word on it comes from the resource's admin record. */
-export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastChecked, emergency, shared = {} }: { r: Resource; seo: PageSeo; related: Resource[]; today: string; emailToMe: boolean; rulesLastChecked?: string | null; /** The stored emergency numbers (shared with the Welcome guide builder). */ emergency?: Emergency | null; /** Template resources' stored cards, by slug, for guides that show them. */ shared?: SharedTemplates }) {
+export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastChecked, emergency, shared = {}, published = [] }: { r: Resource; seo: PageSeo; related: Resource[]; today: string; emailToMe: boolean; rulesLastChecked?: string | null; /** The stored emergency numbers (shared with the Welcome guide builder). */ emergency?: Emergency | null; /** Template resources' stored cards, by slug, for guides that show them. */ shared?: SharedTemplates; /** Published resource slugs: guide links to these are live, the rest say "(coming soon)". */ published?: string[] }) {
   const c = r.content;
   const linked = c.templates?.emergency && emergency ? emergency : null;
   const minutes = c.guide ? readingMinutes(wordCount(guideText(c.guide, shared, [c.shortAnswer]))) : null;
@@ -68,7 +68,7 @@ export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastCheck
         </div>
       </section>
 
-      {c.guide && <GuideArticle guide={c.guide} shared={shared} rulesLastChecked={rulesLastChecked ?? null} />}
+      {c.guide && <GuideArticle guide={c.guide} shared={shared} rulesLastChecked={rulesLastChecked ?? null} published={new Set(published)} slug={r.slug} />}
 
       {c.templates && (
         <div className="wrap max-w-[920px] pt-12" data-section="templates">
