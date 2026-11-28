@@ -4,7 +4,7 @@
  * The VERIFY list blocks publishing until each item is confirmed in admin.
  */
 import type { ResourceContent } from "../types";
-import { disclaimer, verifyItems } from "./ukSafetyChecklist";
+import { disclaimer } from "./ukSafetyChecklist";
 
 export const scotlandGuidanceUrl = "https://www.gov.scot/publications/short-term-lets-licensing-scheme-part-1-guidance-hosts-operators/";
 
@@ -75,6 +75,10 @@ export const record = {
       { title: "Furniture and Furnishings (Fire) (Safety) Regulations 1988", url: "https://www.legislation.gov.uk/uksi/1988/1324" },
       { title: "HSE: Legionnaires’ disease", url: "https://www.hse.gov.uk/legionnaires/" },
       { title: "Scottish Government: Short-term lets licensing guidance for hosts and operators", url: scotlandGuidanceUrl },
+      { title: "Scottish Government: Satisfactory fire and carbon monoxide detection (tolerable standard guidance)", url: "https://www.gov.scot/publications/tolerable-standard-guidance-satisfactory-fire-carbon-monoxide-detection/" },
+      { title: "HSE: Hot and cold water systems (legionella)", url: "https://www.hse.gov.uk/legionnaires/hot-and-cold.htm" },
+      { title: "HSE: Spa-pool systems (hot tubs)", url: "https://www.hse.gov.uk/legionnaires/spa-pools.htm" },
+      { title: "NI Business Info: Fire, gas and electricity safety in tourism businesses", url: "https://www.nibusinessinfo.co.uk/content/fire-gas-and-electricity-safety-tourism-business" },
     ],
     rulesAnchors: [
       { label: "Fire risk assessment and alarms", anchor: "fire-risk-assessment" },
@@ -88,7 +92,7 @@ export const record = {
       { nation: "England", note: "Fire risk assessment: law. Gas safety, if you have gas: law. EICR and PAT: good practice. A national short-let register is coming.", anchor: "england-register" },
       { nation: "Wales", note: "As England for safety. You must also register with the Welsh Revenue Authority by 31 March 2027.", anchor: "wales-register" },
       { nation: "Scotland", note: "Licence conditions include electrical checks (EICR and PAT), smoke, heat and carbon monoxide alarms, and your licence number in every listing.", anchor: "scotland-licence" },
-      { nation: "Northern Ireland", note: "Fire safety law applies, and you need a Tourism NI certificate. Check which gas and electrical rules apply to your property.", anchor: "ni-certificate" },
+      { nation: "Northern Ireland", note: "Fire safety law applies, and you need a Tourism NI certificate. Gas appliances need a yearly check by a Gas Safe registered engineer. Electrical checks aren’t a legal requirement, but the appliances you provide must be safe, so regular checks are recommended.", anchor: "ni-certificate" },
     ],
     faq: [
       {
@@ -122,12 +126,14 @@ export const record = {
     seoTitle: "UK Holiday Let Safety Checklist (Free PDF)",
     seoDescription: "Free Airbnb safety checklist for UK holiday lets: fire, gas, electrical, alarms and legionella, with law vs good practice marked. PDF, no sign-up.",
     countOverride: null,
-    verify: [
-      ...verifyItems(),
-      `Scottish Government guidance URL: ${scotlandGuidanceUrl} (live, title “Short term lets - licensing scheme part 1: guidance for hosts and operators”)`,
-      "Scotland licence conditions in “Differences by nation” (EICR, PAT, interlinked smoke and heat alarms, CO alarms, licence number in listings)",
-      "Northern Ireland gas and electrical rules (“Differences by nation” and FAQ 4)",
-      "Wales: your brief said registration is “coming”; the UK Rules Hub says it’s required by 31 March 2027, so the page follows the Rules Hub",
-    ],
+    /**
+     * All confirmed on 28 November 2026 against the sources above:
+     * Scotland alarms (licence guidance + tolerable standard guidance: interlinked smoke and heat alarms, CO alarms);
+     * CO alarms outside Scotland are good practice (the England alarm regulations cover tenancies; GOV.UK points holiday lets to HSE guidance);
+     * hot water "at least 60°C" (HSE); hot tubs (HSE HSG282: drain, clean and refill between lets, manage under the legionella risk assessment);
+     * Scottish Government URL live; Scotland licence conditions list; NI gas (yearly check is law) and electrical (not a legal requirement)
+     * and furniture (applies to self-catering) from NI Business Info; Wales registration by 31 March 2027 (gov.wales).
+     */
+    verify: [],
   } satisfies ResourceContent,
 };

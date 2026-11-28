@@ -4,9 +4,8 @@ import { expect, test, type Page } from "@playwright/test";
 import postgres from "postgres";
 
 /**
- * Resource 2, the UK safety checklist, as a DRAFT with VERIFY items open:
- * "Coming soon" to visitors, complete in the signed-in preview, VERIFY never
- * shown on the page, and publishing blocked until VERIFY is cleared.
+ * Resource 2, the UK safety checklist, as a DRAFT (VERIFY confirmed and
+ * cleared): "Coming soon" to visitors, complete in the signed-in preview.
  * Run `npm run resources:apply -- uk-safety-checklist` first.
  */
 try {
@@ -69,7 +68,8 @@ test("signed-in preview: labels, nation table, two tools, service line, sources,
   await expect(tools.nth(1)).toHaveAttribute("href", "/free-tools/holiday-let-certificate-reminders");
   await expect(page.locator("[data-related-service]")).toHaveAttribute("href", "/services/laundry-and-maintenance");
   await expect(page.locator("[data-related-service]")).toContainText("We track your certificate dates and book your checks");
-  await expect(page.locator("[data-section='sources'] ul a")).toHaveCount(7);
+  await expect(page.locator("[data-section='sources'] ul a")).toHaveCount(11);
+  await expect(rows.nth(3)).toContainText("yearly check by a Gas Safe registered engineer");
   for (const a of ["fire-risk-assessment", "gas-safety", "electrical-safety", "furniture-fire-safety", "legionella", "scotland-licence"]) await expect(page.locator(`[data-section='sources'] a[href='/uk-short-let-rules#${a}']`)).toBeVisible();
   await expect(page.locator("[data-disclaimer]")).toContainText("not legal advice");
   await expect(page.locator("[data-preview-thumb]")).toHaveCount(2);
@@ -84,14 +84,13 @@ test("signed-in preview: labels, nation table, two tools, service line, sources,
   expect(await page.title()).toBe("UK Holiday Let Safety Checklist (Free PDF) | VA for BnB");
 });
 
-test("admin: the VERIFY list is shown and publishing is blocked until it's cleared", async ({ page }) => {
+test("admin: VERIFY is cleared (confirmed), so the record is ready to publish, but stays a draft until you say so", async ({ page }) => {
   test.skip(status === "published", "Already published");
   await login(page);
   await page.goto(`/admin/resources/${id}`);
-  await expect(page.locator("[data-verify]")).toHaveValue(/Scottish Government guidance URL/);
-  await expect(page.locator("[data-publish-needs]")).toContainText(`Confirm the ${verifyCount} VERIFY items first`);
-  await page.locator("[data-publish]").click();
-  await expect(page.locator("[data-msg]")).toContainText("Can’t publish yet");
+  await expect(page.locator("[data-verify]")).toHaveValue("");
+  expect(verifyCount).toBe(0);
+  await expect(page.locator("[data-publish-needs]")).toHaveCount(0);
   await expect(page.locator("[data-status='draft']")).toBeVisible();
   await expect(page.locator("#r-col")).toHaveValue("checklists");
   await expect(page.locator("#r-order")).toHaveValue("2");

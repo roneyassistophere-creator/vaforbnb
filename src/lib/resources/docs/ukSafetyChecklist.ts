@@ -35,7 +35,7 @@ export const fire: Sec = {
   items: [
     i("Written fire risk assessment in place, acted on, and reviewed (usually yearly and after any change)", [law()], "calendar"),
     i("Smoke alarms fitted in line with your fire risk assessment (for example on every floor and in escape routes)", [law("as required by your fire risk assessment")]),
-    i("In Scotland: interlinked smoke and heat alarms as required by the licence", [scot()], undefined, "Scotland interlinked alarm wording"),
+    i("In Scotland: interlinked smoke and heat alarms as required by the licence", [scot()]),
     i("Heat alarm in the kitchen", [good(), scot("in Scotland")]),
     i("Every alarm present, working and not covered or removed", [good()], "shield"),
     i("Fire blanket in the kitchen", [good("or as your fire risk assessment requires")], "shield"),
@@ -52,7 +52,7 @@ export const gas: Sec = {
   title: "Gas, heating and carbon monoxide",
   items: [
     i("Gas safety check by a Gas Safe registered engineer every 12 months; record kept", [law("if you have gas")], "calendar"),
-    i("Carbon monoxide alarm in every room with a fuel-burning appliance (boiler, gas fire, log burner)", [good(), scot("in Scotland")], undefined, "CO alarm label outside Scotland, and the Scotland CO wording"),
+    i("Carbon monoxide alarm in every room with a fuel-burning appliance (boiler, gas fire, log burner)", [good(), scot("in Scotland")]),
     i("Boiler and appliance vents and flues not blocked", [good()], "shield"),
     i("Chimney swept at least once a year if you have an open fire or log burner", [good()], "calendar"),
     i("Boiler serviced in line with the manufacturer’s advice", [good()], "calendar"),
@@ -76,7 +76,7 @@ export const water: Sec = {
   items: [
     i("Legionella risk assessment in place and reviewed", [law()], "calendar"),
     i("After the property has been empty, run taps and showers before guests arrive, as your legionella risk assessment sets out", [good()], "shield"),
-    i("Hot water stored hot at the cylinder (around 60°C) and taps not dangerously hot at the outlet", [good()], undefined, "Hot water temperature figure (60°C) against HSE guidance"),
+    i("Hot water stored at 60°C or above at the cylinder, and taps not dangerously hot at the outlet", [good()]),
     i("Shower heads cleaned and descaled regularly", [good()]),
   ],
 };
@@ -98,7 +98,7 @@ export const inside: Sec = {
 export const outside: Sec = {
   title: "Outside and extras",
   items: [
-    i("Hot tub: secure, lockable cover; water tested and treated; chemicals locked away; safety rules shown", [good()], undefined, "Hot tub item against HSE hot tub guidance"),
+    i("Hot tub: secure, lockable cover; water tested and treated, and the tub drained, cleaned and refilled between guests; chemicals locked away; safety rules shown", [good("include it in your legionella risk assessment")]),
     i("Pool or pond: fenced or covered where children could reach it", [good()]),
     i("BBQ and fire pit: stable, away from buildings, with safety instructions", [good()]),
     i("Paths, steps and the entrance are well lit and not slippery", [good()]),
@@ -222,13 +222,13 @@ export function layout(measure: Measure): Doc {
   y = section(y, guestInfo, guestInfoNote);
   y = s.text(x + 30, y - 6, W - 30, `Tip: ${guestTip}`, { size: T.small + 0.5, color: C.body }) + 8;
   y = s.heading(x, y, W, { title: logTitle });
-  y = s.table(x, y, [W - 363, 118, 60, 60, 125], logColumns, logRows.map(([c, l]) => [c, l, "", "", ""]), { writeIn: [2, 3, 4], size: T.small + 0.5 });
+  y = s.table(x, y, [W - 363, 118, 60, 60, 125], logColumns, logRows.map(([c, l]) => [c, l, "", "", ""]), { writeIn: [2, 3, 4], size: T.small + 0.5, minRow: 15.5 });
   // Actions and sign-off side by side.
   const half = (W - 20) / 2;
   let ya = s.heading(x, y, half, { title: actionsTitle });
-  for (const f of actionFields) ya = s.field(x, ya - 4, half, f, 1, 14);
+  for (const f of actionFields) ya = s.field(x, ya - 4, half, f, 1, 12.5);
   let ys = s.heading(x + half + 20, y, half, { title: signOffTitle });
-  for (let k = 0; k < signOffFields.length; k += 2) ys = Math.max(s.field(x + half + 20, ys - 4, (half - 10) / 2, signOffFields[k], 1, 14), s.field(x + half + 20 + (half + 10) / 2, ys - 4, (half - 10) / 2, signOffFields[k + 1], 1, 14));
+  for (let k = 0; k < signOffFields.length; k += 2) ys = Math.max(s.field(x + half + 20, ys - 4, (half - 10) / 2, signOffFields[k], 1, 12.5), s.field(x + half + 20 + (half + 10) / 2, ys - 4, (half - 10) / 2, signOffFields[k + 1], 1, 12.5));
   y = Math.max(ya, ys) + 6;
   // Make it yours, with a QR code to the compliance checker.
   const ph = 54;

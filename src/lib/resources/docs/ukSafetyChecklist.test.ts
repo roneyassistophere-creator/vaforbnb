@@ -127,14 +127,22 @@ describe("UK safety checklist page copy", () => {
       expect(wc(f.a), f.q).toBeLessThanOrEqual(80);
     }
   });
-  it("every source is https; the VERIFY list covers every item from the brief; publishing is blocked until it's cleared", () => {
-    expect(c.sources).toHaveLength(7);
+  it("every source is https; VERIFY is cleared (confirmed 28 Nov 2026), and publishing would still be blocked by any open VERIFY item", () => {
+    expect(c.sources).toHaveLength(11);
     for (const s of c.sources) expect(s.url).toMatch(/^https:\/\//);
-    const v = c.verify.join(" | ");
-    for (const k of ["interlinked", "CO alarm label outside Scotland", "Hot water temperature", "hot tub", "Scottish Government guidance URL", "Northern Ireland gas and electrical"]) expect(v.toLowerCase()).toContain(k.toLowerCase());
+    expect(c.verify).toEqual([]);
+    expect(us.verifyItems()).toEqual([]);
     const r = { slug: record.slug, title: record.title, job: record.job, format: record.format, content: { ...emptyContent(), ...c }, files: [{ id: "f", kind: "file", formatLabel: "PDF", version: "1.0", key: "k", filename: "x.pdf", contentType: "application/pdf", size: 1, pages: 3, width: null, height: null, alt: null, sortOrder: 0, archived: false, uploadedAt: "2026-11-28T00:00:00Z", uploadedBy: "x" }] } as unknown as Resource;
-    expect(publishProblems(r).verify).toMatch(/Confirm the \d+ VERIFY items first/);
-    expect(publishProblems({ ...r, content: { ...r.content, verify: [] } })).toEqual({});
+    expect(publishProblems(r)).toEqual({});
+    expect(publishProblems({ ...r, content: { ...r.content, verify: ["x", "y"] } }).verify).toMatch(/Confirm the 2 VERIFY items first/);
+  });
+  it("the corrected safety wording matches the official guidance", () => {
+    const text = us.allItems().map((x) => x.text).join(" | ");
+    expect(text).toContain("Hot water stored at 60°C or above at the cylinder");
+    expect(text).toContain("drained, cleaned and refilled between guests");
+    expect(text).not.toMatch(/around 60/);
+    const hotTub = us.allItems().find((x) => x.text.startsWith("Hot tub"))!;
+    expect(hotTub.badges).toEqual([{ k: "good", note: "include it in your legionella risk assessment" }]);
   });
   it("Rules Hub anchors all exist on the UK Rules Hub", async () => {
     const { rules } = await import("@/app/(pages)/uk-short-let-rules/content");

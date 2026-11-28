@@ -9,6 +9,7 @@
  *
  *   npm run resources:apply -- cleaning-checklist
  *   npm run resources:apply -- cleaning-checklist --publish
+ *   npm run resources:apply -- uk-safety-checklist --replace   (a draft whose files changed before first publish: the old copy is archived)
  */
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -60,7 +61,8 @@ async function main() {
     for (const f of rec.files) {
       const ext = extFor(f.file);
       const bytes = new Uint8Array(readFileSync(join(dir, f.file)));
-      if (files.some((x) => x.kind === "file" && x.formatLabel === f.label && x.version === f.version)) {
+      const replace = process.argv.includes("--replace") && row.status !== "published";
+      if (!replace && files.some((x) => x.kind === "file" && x.formatLabel === f.label && x.version === f.version)) {
         log.push(`${f.label} v${f.version} already uploaded`);
         continue;
       }
