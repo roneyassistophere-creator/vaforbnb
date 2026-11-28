@@ -53,7 +53,7 @@ export function layout(measure: Measure): Doc {
   const s = new Sheet(measure, { title: hr.title, job: "Stay legal", accent: navy, version: hr.version, site: hr.site });
   const x = M.x;
 
-  /* Page 1: how to use and the 7 standard rules */
+  /* Page 1: how to use and the 8 standard rules */
   let y = s.newPage();
   s.add({ k: "text", x, y: y + T.title, text: hr.title, font: "helvetica", style: "bold", size: T.title, color: C.ink });
   y += T.title + 8;

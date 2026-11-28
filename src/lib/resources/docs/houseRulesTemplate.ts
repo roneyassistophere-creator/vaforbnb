@@ -126,7 +126,7 @@ const extra = (e: Partial<TemplateExtra> & Pick<TemplateExtra, "kind" | "title">
 
 export const step1 = extra({
   kind: "table",
-  title: "Step 1: Set the 7 standard house rules",
+  title: "Step 1: Set the 8 standard house rules",
   intro: "Airbnb's standard rules sit in your listing settings, and guests see them before they book.",
   columns: ["Standard rule", "What it controls", "Our recommendation for UK hosts"],
   rows: [
@@ -137,6 +137,7 @@ export const step1 = extra({
     ["Events", "Whether events are allowed", "Not allowed."],
     ["Commercial photography", "Filming and photography for business use", "Not allowed without written permission."],
     ["Lock up at check-out", "Locking up and where to return keys", "On. Say where the keys go (key safe, lockbox, on the table)."],
+    ["Airbnb Services", "Whether guests can book Airbnb Services, such as a private chef or massage, in your home", "Your choice. To limit them, contact Airbnb."],
   ],
 });
 
@@ -173,7 +174,8 @@ export const wherePut = extra({
   kind: "list",
   title: "Where to put your house rules",
   items: [
-    "Your listing: the 7 standard rules, plus the short version in additional rules.",
+    "Your listing: the 8 standard rules, plus the short version in additional rules. Every rule guests must follow belongs here.",
+    "Airbnb says hosts can't add new rules after booking, by message, sign or in person. Your welcome book and sign should repeat your listing's rules, not add new ones. If the full version has a rule your short version doesn't (parking, say), add it to your listing too.",
     "Your pre-arrival message: the top 3 rules (see our Guest message templates).",
     "Your welcome book or digital guide: the full version.",
     "By the front door: the printed sign.",
@@ -206,7 +208,7 @@ export const banner = {
 export const fillFields = ["Property Name", "Check-in Time", "Check-out Time", "Maximum Guests", "Quiet Hours Start", "Quiet Hours End", "Key Return Instructions", "Contact Phone", "Support Hours", "Host or Company Name"];
 
 export const howTo = [
-  "Set the 7 standard rules in your listing first. Guests see them before they book.",
+  "Set the 8 standard rules in your listing first. Guests see them before they book.",
   "Fill in your details above, then copy the short version into your listing's additional rules.",
   "Put the full version in your welcome book or digital guide.",
   "Print the sign version and frame it by the front door.",

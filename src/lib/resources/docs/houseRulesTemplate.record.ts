@@ -42,7 +42,7 @@ export const record = {
       "printable house rules template",
     ],
     inside: [
-      "The 7 standard house rules, with our recommendation for each",
+      "The 8 standard house rules, with our recommendation for each",
       "A full, friendly house rules template with placeholders",
       "A short version (under 100 words) for your listing",
       "A printable one-page sign to frame by the door",
@@ -60,7 +60,10 @@ export const record = {
     relatedService: "listing",
     serviceLine: "We review your house rules and listing against the latest platform guidance",
     sources: [
-      { title: "Airbnb Help Centre: house rules for hosts", url: "https://www.airbnb.com/help/article/472" },
+      { title: "Airbnb Help Centre: add house rules to your listing", url: "https://www.airbnb.com/help/article/472" },
+      { title: "Airbnb Help Centre: reasonable house rules", url: "https://www.airbnb.co.uk/help/article/4168" },
+      { title: "Airbnb Resource Centre: important changes to house rules", url: "https://www.airbnb.com/resources/hosting-homes/a/important-changes-to-house-rules-21" },
+      { title: "Airbnb Help Centre: cancelling as a host without adverse consequences", url: "https://www.airbnb.com/help/article/2022" },
       { title: "Equality Act 2010; Guide Dogs UK (assistance dogs, via our UK Rules Hub)", url: "" },
     ],
     rulesAnchors: [
@@ -73,7 +76,7 @@ export const record = {
     faq: [
       {
         q: "What should Airbnb house rules include?",
-        a: "Start with the 7 standard rules: maximum guests, pets, smoking, quiet hours, events, commercial photography and locking up. Then add a few rules for your property: rubbish and recycling, parking, shared areas, fire safety and up to four check-out tasks. Keep them friendly, explain why each rule matters, and welcome assistance dogs even if you don’t allow pets.",
+        a: "Start with the 8 standard rules: maximum guests, pets, smoking, quiet hours, events, commercial photography, locking up and Airbnb Services. Then add a few rules for your property: rubbish and recycling, parking, shared areas, fire safety and up to four check-out tasks. Keep them friendly, explain why each rule matters, and welcome assistance dogs even if you don’t allow pets.",
       },
       {
         q: "Can I fine guests for breaking house rules?",
@@ -85,7 +88,7 @@ export const record = {
       },
       {
         q: "How many house rules should I have?",
-        a: "Set the 7 standard rules, then keep additional rules to the few that really matter for your property, usually around ten. Short lists get read; long ones get skimmed. Put the three most important rules in your pre-arrival message too, so guests see them again before they arrive.",
+        a: "Set the 8 standard rules, then keep additional rules to the few that really matter for your property, usually around ten. Short lists get read; long ones get skimmed. Put the three most important rules in your pre-arrival message too, so guests see them again before they arrive.",
       },
       {
         q: "Can I ban parties on Airbnb?",
@@ -103,7 +106,7 @@ export const record = {
     seoDescription: "Free Airbnb house rules template for UK hosts: friendly, reasonable rules, a short listing version and a printable sign. Copy or edit. No sign-up.",
     countOverride: null,
     verify: [
-      "The 7 standard rules (Airbnb Help Centre article 472 lists: pets, events, smoking/vaping, quiet hours, maximum guests, commercial photography and filming, locking up at check-out)",
+      "The 8 standard rules (Airbnb Help Centre article 472 lists: pets, events, smoking/vaping, quiet hours, maximum guests, commercial photography and filming, locking up at check-out, Airbnb Services)",
       "House rules review dates (20 November 2026 to March 2027) and the “at least 20 days” figure (Airbnb resource centre: Important changes to house rules)",
       "Fines wording: Airbnb says hosts shouldn’t impose fines or penalties (Help Centre article 4168)",
       "Cancellation wording: Airbnb says hosts can cancel without penalty in some cases, such as a guest breaking a house rule during the stay",
