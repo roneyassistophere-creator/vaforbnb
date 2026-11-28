@@ -158,13 +158,13 @@ export const record = {
     seoTitle: "UK Airbnb Compliance Checklist (Free PDF)",
     seoDescription: "Free Airbnb compliance checklist for UK short lets: licences, registration, safety, tax and contracts for each nation, with dates. PDF, no sign-up.",
     countOverride: null,
-    verify: [
-      "Right to Rent line: the #right-to-rent code opens the landlord-consent card, which says long stays used as a main home can be a tenancy; it doesn’t mention Right to Rent checks. The checklist uses the card’s wording. Confirm, or ask for a Right to Rent card on the Rules Hub",
-      "Deposits line removed: there’s no #deposits card on the Rules Hub (and no EPC card for #epc). Add cards to the Rules Hub first if you want these lines",
-      "Cameras line follows the Rules Hub card (Airbnb’s indoor ban, disclosure of outdoor and doorbell cameras, data protection law beyond the property), marked IF IT APPLIES because the card and checker call it a platform rule, not law",
-      "Wales and Northern Ireland planning lines use #planning-permission, which is an England card. Confirm, or add Wales and NI planning cards",
-      "Wales register: Rules Hub card says “Law now · deadline 31 March 2027” (used here: MUST DO); the compliance checker rule says “coming”",
-    ],
+    /**
+     * Accepted by the owner on 28 November 2026 (all follow the Rules Hub cards):
+     * Right to Rent line uses the landlord-consent card's wording; deposits and EPC lines left out (no cards);
+     * cameras marked IF IT APPLIES (platform rule); Wales and NI planning use #planning-permission;
+     * Wales register is MUST DO as on its card (the checker rule still says "coming").
+     */
+    verify: [    ],
     rulesSnapshot: [],
     showRulesDate: true,
   } satisfies ResourceContent,

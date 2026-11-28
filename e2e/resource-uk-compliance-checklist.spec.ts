@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 import postgres from "postgres";
 
 /**
- * Resource 5, the UK compliance checklist (DRAFT, with VERIFY items open):
+ * Resource 5, the UK compliance checklist (VERIFY accepted 28 November 2026):
  * "Coming soon" to visitors; complete in the signed-in preview with the Rules
  * Hub date; the admin notice appears when a linked rule changes.
  * Run `npm run resources:apply -- uk-short-let-compliance-checklist` first.
@@ -78,7 +78,7 @@ test("admin: editing a linked rule shows “A linked rule has changed” on this
   await login(page);
   await page.goto(`/admin/resources/${id}`);
   await expect(page.locator("[data-rule-change]")).toHaveCount(0);
-  await expect(page.locator("[data-publish-needs]")).toContainText("Confirm the 5 VERIFY items first");
+  await expect(page.locator("[data-verify]")).toHaveValue("");
   const sql = postgres(process.env.DATABASE_URL!, { max: 1 });
   const [before] = await sql<{ summary: string }[]>`select summary from compliance_rules where rule_id = 'gas-safety-annual'`;
   try {

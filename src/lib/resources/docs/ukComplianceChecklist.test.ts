@@ -147,7 +147,7 @@ describe("UK compliance checklist editable files and page copy", () => {
     expect((sheet.match(/<row /g) ?? []).length).toBe(uc.allLines().length + 1);
   });
 
-  it("page copy: SEO, FAQ word counts, sources only from the cards, the hub and every anchor linked, VERIFY listed", () => {
+  it("page copy: SEO, FAQ word counts, sources only from the cards, the hub and every anchor linked, VERIFY cleared", () => {
     const c = record.content;
     expect(`${c.seoTitle} | VA for BnB`).toBe("UK Airbnb Compliance Checklist (Free PDF) | VA for BnB");
     expect(`${c.seoTitle} | VA for BnB`.length).toBeLessThanOrEqual(60);
@@ -171,7 +171,8 @@ describe("UK compliance checklist editable files and page copy", () => {
     expect(c.rulesAnchors[0]).toEqual({ label: "UK Rules Hub (all rules)", anchor: "rules" });
     expect(c.rulesAnchors.slice(1).map((a) => a.anchor)).toEqual(linkedAnchors);
     expect(c.showRulesDate).toBe(true);
-    for (const k of ["Right to Rent", "Deposits", "Cameras", "planning", "Wales register"]) expect(c.verify.join(" | ")).toContain(k);
+    // The 5 VERIFY items were accepted by the owner on 28 November 2026.
+    expect(c.verify).toEqual([]);
     expect(c.relatedService).toBe("laundry");
   });
 });
