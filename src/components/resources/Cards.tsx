@@ -42,7 +42,7 @@ export const JobChip = ({ job }: { job: JobKey }) => (
  * A first-page thumbnail: the uploaded preview image (lazy, fixed size, so
  * nothing jumps), or a plain paper cover with the title and format icon.
  */
-export function Cover({ card, eager, className }: { card: Pick<CardData, "title" | "format" | "job" | "preview">; eager?: boolean; className?: string }) {
+export function Cover({ card, eager, className, mini }: { card: Pick<CardData, "title" | "format" | "job" | "preview">; eager?: boolean; className?: string; mini?: boolean }) {
   const accent = jobs[card.job].c;
   return (
     <div className={cn("relative aspect-[1/1.3] w-full overflow-hidden rounded-[6px] bg-white shadow-[0_1px_0_rgba(20,33,43,0.06),0_10px_24px_-12px_rgba(20,33,43,0.35)]", className)} data-cover>
@@ -52,7 +52,7 @@ export function Cover({ card, eager, className }: { card: Pick<CardData, "title"
       ) : (
         <div className="flex size-full flex-col p-[9%]" aria-hidden="true">
           <span className="block h-[5px] w-[34%] rounded-full" style={{ background: accent }} />
-          <span className="mt-[10%] block text-[clamp(11px,1.5vw,15px)] leading-tight font-extrabold text-ink">{card.title}</span>
+          {mini ? <span className="mt-[10%] block h-[6px] w-[70%] rounded-full bg-ink/70" /> : <span className="mt-[10%] block text-[clamp(11px,1.5vw,15px)] leading-tight font-extrabold text-ink">{card.title}</span>}
           <span className="mt-[8%] grid gap-[6px]">
             {[92, 78, 86, 64, 80].map((w, i) => (
               <span key={i} className="flex items-center gap-[6px]">
@@ -63,7 +63,7 @@ export function Cover({ card, eager, className }: { card: Pick<CardData, "title"
           </span>
           <span className="mt-auto flex items-center justify-between text-muted">
             <LineIcon name={formatIcon[card.format]} size={18} />
-            <span className="text-[10px] font-bold tracking-[1px] uppercase">VA for BnB</span>
+            {!mini && <span className="text-[10px] font-bold tracking-[1px] uppercase">VA for BnB</span>}
           </span>
         </div>
       )}
@@ -73,6 +73,22 @@ export function Cover({ card, eager, className }: { card: Pick<CardData, "title"
 
 /** A resource on the shelf: thumbnail, title, "for…" line, format and pages, updated, New, Free, and "Get it free →". Same tab. */
 export function ResourceCard({ card, from = "hub", eager }: { card: CardData; from?: "hub" | "related" | "pack"; eager?: boolean }) {
+  if (card.comingSoon)
+    return (
+      <article className="relative flex min-w-0 flex-col" data-resource-card={card.slug} data-job={card.job} data-format={card.format} data-coming-soon>
+        <div className="relative px-[12%] pt-5 opacity-60 grayscale-[40%]">
+          <Cover card={card} />
+        </div>
+        <div className="relative z-[1] -mt-1 flex flex-1 flex-col gap-2 rounded-[14px] border border-dashed border-sand-border bg-white/70 p-4">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <FormatChip format={card.format} className="opacity-80" />
+            <span className="rounded-full bg-sand px-2 py-[3px] text-[12px] font-extrabold text-muted">Coming soon</span>
+          </div>
+          <h3 className="m-0 text-[17px] leading-snug font-extrabold tracking-[-0.2px] text-body">{card.title}</h3>
+          {card.forLine && <p className="m-0 text-[14px] leading-[1.5] text-muted">{card.forLine}</p>}
+        </div>
+      </article>
+    );
   return (
     <article className="group relative flex min-w-0 flex-col" data-resource-card={card.slug} data-job={card.job} data-format={card.format}>
       <div className="relative rounded-t-[14px] px-[12%] pt-5 pb-0">
@@ -104,24 +120,30 @@ export function ResourceCard({ card, from = "hub", eager }: { card: CardData; fr
 }
 
 /** A starter pack card: fanned covers of its first resources, then the button. */
-export function PackCard({ title, description, href, count, covers }: { title: string; description: string; href: string; count: number; covers: Pick<CardData, "title" | "format" | "job" | "preview">[] }) {
+export function PackCard({ title, description, href, count, covers, comingSoon }: { title: string; description: string; href: string; count: number; covers: Pick<CardData, "title" | "format" | "job" | "preview">[]; comingSoon?: boolean }) {
   return (
-    <article className="flex flex-col rounded-[20px] border border-sand-line bg-white p-6" data-pack-card={href}>
+    <article className={cn("flex flex-col rounded-[20px] border bg-white p-6", comingSoon ? "border-dashed border-sand-border" : "border-sand-line")} data-pack-card={href} data-coming-soon={comingSoon || undefined}>
       <div className="relative mb-5 h-[120px]" aria-hidden="true">
         {covers.slice(0, 3).map((c, i) => (
           <div key={i} className="absolute top-0 w-[78px]" style={{ left: `${i * 46}px`, transform: `rotate(${(i - 1) * 5}deg)`, zIndex: 3 - i }}>
-            <Cover card={c} />
+            <Cover card={c} mini />
           </div>
         ))}
       </div>
       <span className="self-start rounded-full bg-sand px-2.5 py-[3px] text-[12px] font-bold text-ink">
-        {count} {count === 1 ? "resource" : "resources"} · Free
+        {comingSoon ? "Coming soon" : `${count} ${count === 1 ? "resource" : "resources"} · Free`}
       </span>
       <h3 className="m-0 mt-3 text-xl font-extrabold tracking-[-0.4px]">{title}</h3>
       <p className="m-0 mt-1.5 mb-5 flex-1 text-sm leading-[1.55] text-body">{description}</p>
-      <Link href={href} className="btn btn-outline w-full" onClick={() => trackResource("resource_clicked", { slug: href.split("/").pop(), from: "pack" })}>
-        Get the pack
-      </Link>
+      {comingSoon ? (
+        <span className="btn btn-outline w-full cursor-default opacity-60" aria-disabled="true">
+          Coming soon
+        </span>
+      ) : (
+        <Link href={href} className="btn btn-outline w-full" onClick={() => trackResource("resource_clicked", { slug: href.split("/").pop(), from: "pack" })}>
+          Get the pack
+        </Link>
+      )}
     </article>
   );
 }

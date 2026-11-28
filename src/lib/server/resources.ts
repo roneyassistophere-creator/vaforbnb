@@ -1,10 +1,10 @@
 import "server-only";
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
-import { figures, resourceFiles, resourcePacks, resourceRequests, resources, type ResourceFileRow, type ResourcePackRow, type ResourceRow } from "@/db/schema";
+import { figures, resourceFiles, resourcePacks, resourceRequests, resources } from "@/db/schema";
 import { defaultSettings, settingsKey } from "@/data/resources.seed";
 import { buildMenu, cleanContent, cleanPackContent, cleanSettings, isPublic, publicPack, publicResource, type MenuData } from "@/lib/resources/logic";
-import { formatOrder, jobOrder, type FileVersion, type FormatKey, type JobKey, type MenuColumn, type Pack, type Resource, type HeaderResources, type ResourceRequest, type ResourceSettings, type Status } from "@/lib/resources/types";
+import { formatOrder, jobOrder, type FormatKey, type JobKey, type MenuColumn, type Pack, type Resource, type HeaderResources, type ResourceRequest, type ResourceSettings, type Upcoming } from "@/lib/resources/types";
 import { formatDate, londonToday } from "@/lib/tools/figures";
 import { isLive, toolBySlug, toolLink, tools, jobs as toolJobs } from "@/content/tools/catalog";
 import { getDb } from "./db";
@@ -14,42 +14,11 @@ import { currentUser } from "./auth";
 /** Saving anything in Admin › Resources refreshes this tag (menu, hub and pages update straight away). */
 export const resourcesTag = "resources";
 
+import { fileFromRow, packFromRow, resourceFromRow } from "@/lib/resources/rows";
+
+export { fileFromRow, packFromRow, resourceFromRow };
 const iso = (d: Date | string | null) => (d === null ? null : typeof d === "string" ? d : d.toISOString());
 const col = (v: string | null): MenuColumn | null => (v === "checklists" || v === "templates" || v === "sheets" ? v : null);
-const status = (v: string): Status => (v === "published" || v === "archived" ? v : "draft");
-
-export function fileFromRow(f: ResourceFileRow): FileVersion {
-  return { id: f.id, kind: f.kind === "preview" ? "preview" : "file", formatLabel: f.formatLabel, version: f.version, key: f.key, filename: f.filename, contentType: f.contentType, size: f.size, pages: f.pages, width: f.width, height: f.height, alt: f.alt, sortOrder: f.sortOrder, archived: f.archived, uploadedAt: iso(f.uploadedAt)!, uploadedBy: f.uploadedBy };
-}
-
-export function resourceFromRow(r: ResourceRow, files: FileVersion[]): Resource {
-  return {
-    id: r.id,
-    slug: r.slug,
-    title: r.title,
-    job: (jobOrder.includes(r.job as JobKey) ? r.job : "time") as JobKey,
-    format: (formatOrder.includes(r.format as FormatKey) ? r.format : "pdf") as FormatKey,
-    status: status(r.status),
-    featured: r.featured,
-    menuColumn: col(r.menuColumn),
-    menuOrder: r.menuOrder,
-    content: cleanContent(r.content),
-    publishedAt: iso(r.publishedAt),
-    newUntil: r.newUntil,
-    lastUpdated: r.lastUpdated,
-    downloads: r.downloads,
-    files,
-    createdAt: iso(r.createdAt)!,
-    createdBy: r.createdBy,
-    updatedAt: iso(r.updatedAt)!,
-    updatedBy: r.updatedBy,
-  };
-}
-
-export function packFromRow(p: ResourcePackRow): Pack {
-  return { id: p.id, slug: p.slug, title: p.title, status: status(p.status), featured: p.featured, menuColumn: col(p.menuColumn), menuOrder: p.menuOrder, content: cleanPackContent(p.content), downloads: p.downloads, createdAt: iso(p.createdAt)!, createdBy: p.createdBy, updatedAt: iso(p.updatedAt)!, updatedBy: p.updatedBy };
-}
-
 
 /* ---- Settings ------------------------------------------------------------------------- */
 
@@ -68,6 +37,8 @@ export type PublicResourceData = {
   packs: Pack[];
   menu: MenuData;
   rulesLastChecked: string | null;
+  /** Drafts shown as "Coming soon" (empty when the setting is off). Name, job, format and menu place only. */
+  upcoming: Upcoming[];
 };
 
 export async function getPublicResourceData(): Promise<PublicResourceData> {
@@ -79,19 +50,31 @@ export async function getPublicResourceData(): Promise<PublicResourceData> {
   const fig = await getFigures();
   const rl = fig.rulesLastChecked?.value;
   const rulesLastChecked = typeof rl === "string" ? rl : null;
-  const fallback: PublicResourceData = { today, settings: defaultSettings, resources: [], packs: [], menu: buildMenu([], [], defaultSettings, today), rulesLastChecked };
+  const fallback: PublicResourceData = { today, settings: defaultSettings, resources: [], packs: [], menu: buildMenu([], [], defaultSettings, today), rulesLastChecked, upcoming: [] };
   if (process.env.NEXT_PHASE === "phase-production-build") return fallback;
   try {
     const db = getDb();
-    const [settings, rows, fileRows, packRows] = await Promise.all([
+    const [settings, rows, fileRows, packRows, draftRows, draftPacks] = await Promise.all([
       readResourceSettingsUncached(),
       db.select().from(resources).where(eq(resources.status, "published")).orderBy(asc(resources.title)),
       db.select().from(resourceFiles).where(eq(resourceFiles.archived, false)).orderBy(asc(resourceFiles.sortOrder)),
       db.select().from(resourcePacks).where(eq(resourcePacks.status, "published")).orderBy(asc(resourcePacks.title)),
+      db.select({ slug: resources.slug, title: resources.title, job: resources.job, format: resources.format, menuColumn: resources.menuColumn, menuOrder: resources.menuOrder, content: resources.content }).from(resources).where(eq(resources.status, "draft")).orderBy(asc(resources.title)),
+      db.select({ slug: resourcePacks.slug, title: resourcePacks.title, menuColumn: resourcePacks.menuColumn, menuOrder: resourcePacks.menuOrder, content: resourcePacks.content }).from(resourcePacks).where(eq(resourcePacks.status, "draft")).orderBy(asc(resourcePacks.title)),
     ]);
     const list = rows.map((r) => resourceFromRow(r, fileRows.filter((f) => f.resourceId === r.id).map(fileFromRow))).filter(isPublic).map(publicResource);
     const packs = packRows.map(packFromRow).filter(isPublic).map(publicPack);
-    return { today, settings, resources: list, packs, menu: buildMenu(list, packs, settings, today), rulesLastChecked };
+    const upcoming: Upcoming[] = settings.showComingSoon
+      ? [
+          ...draftRows.map((r) => ({ kind: "resource" as const, slug: r.slug, title: r.title, forLine: cleanContent(r.content).forLine, job: (jobOrder.includes(r.job as JobKey) ? r.job : "time") as JobKey, format: (formatOrder.includes(r.format as FormatKey) ? r.format : "pdf") as FormatKey, menuColumn: col(r.menuColumn), menuOrder: r.menuOrder })),
+          ...draftPacks.map((p) => {
+            const c = cleanPackContent(p.content);
+            return { kind: "pack" as const, slug: p.slug, title: p.title, forLine: c.forLine || c.description, job: null, format: "pack" as const, menuColumn: col(p.menuColumn), menuOrder: p.menuOrder, resources: c.resources };
+          }),
+        ]
+      : [];
+    const menuUpcoming = upcoming.map((u) => (u.kind === "pack" ? { ...u, title: cleanPackContent(draftPacks.find((p) => p.slug === u.slug)?.content).menuLabel || u.title } : u));
+    return { today, settings, resources: list, packs, menu: buildMenu(list, packs, settings, today, menuUpcoming), rulesLastChecked, upcoming };
   } catch (error) {
     console.error("[resources] Using fallback data, database read failed:", error);
     return fallback;

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { PageSeo } from "@/lib/seo";
 import type { PublicResourceData } from "@/lib/server/resources";
-import { applyFilters, toCard } from "@/lib/resources/logic";
+import { applyFilters, toCard, upcomingCard } from "@/lib/resources/logic";
 import { hubPath, jobOrder, jobPath, jobs, type JobKey } from "@/lib/resources/types";
 import { HubBrowser } from "./HubBrowser";
 import { NextStepBand } from "./Sections";
@@ -10,7 +10,7 @@ import { NextStepBand } from "./Sections";
 /** A crawlable job page, e.g. /free-resources/stay-legal: its own title and intro, the job's resources, and links to the other jobs. */
 export function JobPage({ job, d, seo }: { job: JobKey; d: PublicResourceData; seo: PageSeo }) {
   const p = d.settings.jobPages[job];
-  const cards = applyFilters(d.resources, { job, format: null }).map((r) => toCard(r, d.today));
+  const cards = [...applyFilters(d.resources, { job, format: null }).map((r) => toCard(r, d.today)), ...d.upcoming.filter((u) => u.kind === "resource" && u.job === job).map(upcomingCard)];
   return (
     <>
       <HubBrowser

@@ -20,6 +20,7 @@ import {
   type Resource,
   type ResourceContent,
   type ResourceSettings,
+  type Upcoming,
 } from "./types";
 
 /* ---- Dates --------------------------------------------------------------------------- */
@@ -131,11 +132,11 @@ export function filterCounts<T extends Pick<Resource, "job" | "format" | "title"
 
 /* ---- Menu -------------------------------------------------------------------------------- */
 
-export type MenuItem = { kind: "resource" | "pack"; slug: string; title: string; forLine: string; chip: string; format: FormatKey; href: string; badge: string | null };
+export type MenuItem = { kind: "resource" | "pack"; slug: string; title: string; forLine: string; chip: string; format: FormatKey; href: string; badge: string | null; comingSoon?: boolean };
 export type MenuData = { columns: { key: MenuColumn; title: string; items: MenuItem[] }[] };
 
 /** Published resources and packs that have a menu column, in the set order per column. */
-export function buildMenu(resources: Resource[], packs: Pack[], settings: Pick<ResourceSettings, "updatedDays">, today: string): MenuData {
+export function buildMenu(resources: Resource[], packs: Pack[], settings: Pick<ResourceSettings, "updatedDays" | "showComingSoon">, today: string, upcoming: Upcoming[] = []): MenuData {
   const items: (MenuItem & { column: MenuColumn; order: number })[] = [
     ...resources
       .filter((r) => isPublic(r) && r.menuColumn)
@@ -154,6 +155,10 @@ export function buildMenu(resources: Resource[], packs: Pack[], settings: Pick<R
     ...packs
       .filter((p) => isPublic(p) && p.menuColumn)
       .map((p) => ({ kind: "pack" as const, slug: p.slug, title: p.content.menuLabel || p.title, forLine: p.content.forLine, chip: "Pack", format: "pack" as const, href: packPath(p.slug), badge: null, column: p.menuColumn!, order: p.menuOrder })),
+    // Not published yet: shown (not linked) only while "Show coming soon" is on.
+    ...(settings.showComingSoon ? upcoming : [])
+      .filter((u) => u.menuColumn)
+      .map((u) => ({ kind: u.kind, slug: u.slug, title: u.title, forLine: u.forLine, chip: u.kind === "pack" ? "Pack" : formats[u.format].chip, format: u.format, href: "", badge: null, comingSoon: true, column: u.menuColumn!, order: u.menuOrder })),
   ];
   return {
     columns: menuColumns.map((c) => ({
@@ -161,7 +166,7 @@ export function buildMenu(resources: Resource[], packs: Pack[], settings: Pick<R
       items: items
         .filter((i) => i.column === c.key)
         .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
-        .map((i): MenuItem => ({ kind: i.kind, slug: i.slug, title: i.title, forLine: i.forLine, chip: i.chip, format: i.format, href: i.href, badge: i.badge })),
+        .map((i): MenuItem => ({ kind: i.kind, slug: i.slug, title: i.title, forLine: i.forLine, chip: i.chip, format: i.format, href: i.href, badge: i.badge, ...(i.comingSoon ? { comingSoon: true } : {}) })),
     })),
   };
 }
@@ -321,6 +326,7 @@ export function cleanSettings(x: unknown, d: ResourceSettings): ResourceSettings
     pairTools: Array.isArray(o.pairTools) ? list(o.pairTools, 4, 80) : d.pairTools,
     hero: { h1: text(hero.h1, d.hero.h1, 120), answer: text(hero.answer, d.hero.answer, 600), searchPlaceholder: text(hero.searchPlaceholder, d.hero.searchPlaceholder, 120) },
     faq: faq.length ? faq : d.faq,
+    showComingSoon: bool("showComingSoon"),
     emailToMe: bool("emailToMe"),
     updatesSignup: bool("updatesSignup"),
     jobPages: Object.fromEntries(jobOrder.map((k) => [k, { title: text(jp[k]?.title, d.jobPages[k].title, 120), intro: text(jp[k]?.intro, d.jobPages[k].intro, 600) }])) as ResourceSettings["jobPages"],
@@ -354,7 +360,27 @@ export type CardData = {
   shortAnswer: string;
   href: string;
   preview: { src: string; width: number; height: number; alt: string } | null;
+  /** Not published yet: shown, not linked. */
+  comingSoon?: boolean;
 };
+
+/** A "Coming soon" card for a resource that isn't published yet. */
+export const upcomingCard = (u: Upcoming): CardData => ({
+  slug: u.slug,
+  title: u.title,
+  forLine: u.forLine,
+  job: u.job ?? "time",
+  format: u.format,
+  count: null,
+  updated: null,
+  isNew: false,
+  featured: false,
+  keywords: [],
+  shortAnswer: "",
+  href: "",
+  preview: null,
+  comingSoon: true,
+});
 
 export function toCard(r: Resource, today: string): CardData {
   const p = previews(r.files)[0];

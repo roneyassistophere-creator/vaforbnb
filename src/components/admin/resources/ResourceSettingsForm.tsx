@@ -11,7 +11,7 @@ export function ResourceSettingsForm({ initial, tools }: { initial: ResourceSett
   const [s, setS] = useState(initial);
   const [msg, setMsg] = useState("");
   const [pending, start] = useTransition();
-  const toggle = (k: "sectionLive" | "menuNewTab" | "emailToMe" | "updatesSignup", label: string, hint: string) => (
+  const toggle = (k: "sectionLive" | "menuNewTab" | "showComingSoon" | "emailToMe" | "updatesSignup", label: string, hint: string) => (
     <label className="flex min-h-11 items-start gap-3 text-sm">
       <input type="checkbox" className="mt-0.5 size-5 flex-none accent-ink" checked={s[k]} onChange={(e) => setS({ ...s, [k]: e.target.checked })} data-setting={k} />
       <span>
@@ -45,6 +45,7 @@ export function ResourceSettingsForm({ initial, tools }: { initial: ResourceSett
     >
       <Section title="Section and menu">
         {toggle("sectionLive", "Section live", "Shows “Free resources” in the main menu and lets search engines index the pages. Until at least one resource is published, the menu item stays hidden and the pages stay out of search.")}
+        {toggle("showComingSoon", "Show “Coming soon” for resources not published yet", "Drafts appear in the hub and menu by name only, not linked, so visitors (and you) can see what’s on the way. Archived resources never show.")}
         {toggle("menuNewTab", "Menu resource links open in a new tab", "Hub, tool and UK Rules Hub links always open in the same tab.")}
         <div className="grid gap-4 md:grid-cols-2">
           <Field id="st-new" label="“New” badge days" hint="From the first publish.">

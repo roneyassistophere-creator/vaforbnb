@@ -26,6 +26,7 @@ import {
   publish,
   publishProblems,
   updatedBadge,
+  upcomingCard,
 } from "./logic";
 import { checkRequest, rateLimiter } from "./requests";
 import { emptyContent, emptyPackContent, type FileVersion, type FormatKey, type JobKey, type MenuColumn, type Pack, type Resource } from "./types";
@@ -123,6 +124,25 @@ describe("4. drafts and archived never show", () => {
     expect(m.columns[0].items.map((i) => i.slug)).toEqual([list[2].slug]);
     expect(m.columns[2].items).toHaveLength(0);
     expect(packResources({ content: { ...emptyPackContent(), resources: list.map((r) => r.slug) } }, list).map((r) => r.slug)).toEqual([list[2].slug]);
+  });
+});
+
+describe("4b. coming soon", () => {
+  const upcoming = [
+    { kind: "resource" as const, slug: "inventory-checklist", title: "Inventory checklist", forLine: "", job: "time" as const, format: "pdf" as const, menuColumn: "checklists" as const, menuOrder: 30 },
+    { kind: "pack" as const, slug: "new-host-pack", title: "New host starter pack", forLine: "", job: null, format: "pack" as const, menuColumn: "sheets" as const, menuOrder: 40 },
+  ];
+  it("drafts show as Coming soon (not linked) only while the setting is on", () => {
+    const pub = res({ title: "Cleaning", menuColumn: "checklists", menuOrder: 10 });
+    const on = buildMenu([pub], [], { ...defaultSettings, showComingSoon: true }, "2027-01-05", upcoming);
+    expect(on.columns[0].items.map((i) => [i.title, !!i.comingSoon, i.href])).toEqual([
+      ["Cleaning", false, `/free-resources/${pub.slug}`],
+      ["Inventory checklist", true, ""],
+    ]);
+    expect(on.columns[2].items[0]).toMatchObject({ title: "New host starter pack", comingSoon: true, href: "" });
+    const off = buildMenu([pub], [], { ...defaultSettings, showComingSoon: false }, "2027-01-05", upcoming);
+    expect(off.columns.flatMap((c) => c.items).some((i) => i.comingSoon)).toBe(false);
+    expect(upcomingCard(upcoming[0])).toMatchObject({ comingSoon: true, href: "", preview: null, count: null });
   });
 });
 

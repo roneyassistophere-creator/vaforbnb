@@ -10,7 +10,7 @@ import { HubBrowser } from "@/components/resources/HubBrowser";
 import { isLive, jobs as toolJobs, toolBySlug, toolLink } from "@/content/tools/catalog";
 import { createMetadata } from "@/lib/seo";
 import { getPublicResourceData, type PublicResourceData } from "@/lib/server/resources";
-import { packResources, toCard } from "@/lib/resources/logic";
+import { packResources, toCard, upcomingCard } from "@/lib/resources/logic";
 import { packPath } from "@/lib/resources/types";
 import { formatDate } from "@/lib/tools/figures";
 import { hubSeo, itemListSchema } from "./seo";
@@ -24,10 +24,15 @@ export default async function FreeResourcesPage() {
   const d = await getPublicResourceData();
   const seo = hubSeo(d.settings, null, d.resources.length);
   const s = d.settings;
-  const cards = d.resources.map((r) => toCard(r, d.today));
-  const featured = cards.find((c) => c.featured);
+  const live = d.resources.map((r) => toCard(r, d.today));
+  // Published first, then the ones still being written ("Coming soon", not linked).
+  const cards = [...live, ...d.upcoming.filter((u) => u.kind === "resource").map(upcomingCard)];
+  const packOrder = ["new-host-pack", "compliance-pack", "growing-host-pack"];
+  const rank = (slug: string) => (packOrder.includes(slug) ? packOrder.indexOf(slug) : packOrder.length);
+  const soonPacks = d.upcoming.filter((u) => u.kind === "pack").sort((a, b) => rank(a.slug) - rank(b.slug));
+  const featured = live.find((c) => c.featured);
   const featuredRes = featured ? d.resources.find((r) => r.slug === featured.slug) : undefined;
-  const packs = [...d.packs].sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 3);
+  const packs = [...d.packs].sort((a, b) => Number(b.featured) - Number(a.featured) || rank(a.slug) - rank(b.slug)).slice(0, 3);
   const pair = s.pairTools.map((x) => toolBySlug(x)).filter((t) => t && isLive(t));
 
   return (
@@ -35,9 +40,9 @@ export default async function FreeResourcesPage() {
       <HubBrowser
         cards={cards}
         searchPlaceholder={s.hero.searchPlaceholder}
-        hero={<Hero d={d} count={cards.length} seo={seo} />}
+        hero={<Hero d={d} count={live.length} soon={cards.length - live.length} seo={seo} />}
       >
-        {packs.length > 0 && (
+        {packs.length + soonPacks.length > 0 && (
           <section className="pt-12" aria-labelledby="packs" data-packs>
             <div className="wrap">
               <p className="eyebrow">Starter packs</p>
@@ -49,6 +54,9 @@ export default async function FreeResourcesPage() {
                   const list = packResources(p, d.resources);
                   return <PackCard key={p.id} title={p.title} description={p.content.forLine || p.content.description} href={packPath(p.slug)} count={list.length} covers={list.map((r) => toCard(r, d.today))} />;
                 })}
+                {soonPacks.slice(0, Math.max(0, 3 - packs.length)).map((p) => (
+                  <PackCard key={p.slug} title={p.title} description={p.forLine || `${p.resources?.length ?? 0} resources in one place.`} href={packPath(p.slug)} count={p.resources?.length ?? 0} covers={cards.filter((c) => p.resources?.includes(c.slug))} comingSoon />
+                ))}
               </div>
             </div>
           </section>
@@ -125,7 +133,7 @@ export default async function FreeResourcesPage() {
   );
 }
 
-function Hero({ d, count, seo }: { d: PublicResourceData; count: number; seo: ReturnType<typeof hubSeo> }) {
+function Hero({ d, count, soon, seo }: { d: PublicResourceData; count: number; soon: number; seo: ReturnType<typeof hubSeo> }) {
   return (
     <>
       <Breadcrumbs seo={seo} separator="›" className="mb-5" />
@@ -135,6 +143,7 @@ function Hero({ d, count, seo }: { d: PublicResourceData; count: number; seo: Re
         <span className="pill bg-white font-bold text-ink">
           {count} free {count === 1 ? "resource" : "resources"}
         </span>
+        {soon > 0 && <span className="pill bg-white font-bold text-muted">{soon} coming soon</span>}
         <span className="pill bg-white font-bold text-ink">Updated monthly</span>
         <span className="pill bg-green-100 font-bold text-green">Rules last checked {d.rulesLastChecked ? formatDate(d.rulesLastChecked) : "monthly"}</span>
       </div>

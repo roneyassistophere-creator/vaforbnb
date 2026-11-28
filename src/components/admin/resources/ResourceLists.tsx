@@ -109,6 +109,11 @@ function PackForm({ initial, resources, tools, role }: { initial: Pack; resource
             Move to draft
           </button>
         )}
+        {role === "admin" && p.id && p.status !== "archived" && (
+          <button type="button" className="btn btn-outline min-h-11" disabled={pending} onClick={() => start(async () => { const r = await setPackStatusAction(p.id, "archived"); setMsg(r.message); if (r.ok) router.refresh(); })}>
+            Archive
+          </button>
+        )}
         {p.status === "published" && (
           <Link href={packPath(p.slug)} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-brand">
             View live page

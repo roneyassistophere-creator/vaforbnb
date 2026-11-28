@@ -50,6 +50,25 @@ test("while it's a draft, visitors can't see it: page and files 404, not in the 
   expect((await request.get(`/free-resources/preview/${id}`, { maxRedirects: 0 })).status()).not.toBe(200);
 });
 
+test("live: the page, the files with no sign-up, the menu (Checklists, 1st), the hub card and the sitemap", async ({ page, request }) => {
+  test.skip(status !== "published", "Not published yet");
+  const res = await request.get(`/free-resources/${SLUG}`);
+  expect(res.status()).toBe(200);
+  const html = await res.text();
+  expect(html).toContain("Airbnb cleaning checklist: free printable PDF for every turnover");
+  expect(html).not.toMatch(/<meta name="robots" content="noindex/);
+  await page.goto("/free-resources");
+  await expect(page.locator(`[data-resource-card='${SLUG}'] a`)).toHaveAttribute("href", `/free-resources/${SLUG}`);
+  await expect(page.locator(`[data-resource-card='${SLUG}'] [data-new-badge]`)).toBeVisible();
+  await page.locator("[data-resources-button]").click();
+  await expect(page.locator("#resources-menu [data-menu-column='checklists'] li").first().locator("a")).toHaveAttribute("href", `/free-resources/${SLUG}`);
+  await page.goto(`/free-resources/${SLUG}`);
+  const dl = page.waitForEvent("download");
+  await page.locator("[data-download-box] [data-download='PDF']").click();
+  expect((await dl).suggestedFilename()).toBe("vaforbnb-cleaning-checklist-v1-0.pdf");
+  expect(await (await request.get("/sitemap.xml")).text()).toContain(`/free-resources/${SLUG}</loc>`);
+});
+
 test("signed-in preview: header, download box with PDF, Word and Excel, previews, sections, FAQ, links", async ({ page }) => {
   await login(page);
   await page.goto(`/free-resources/preview/${id}`);

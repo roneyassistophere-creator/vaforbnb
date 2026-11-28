@@ -30,6 +30,7 @@ export const defaultSettings: ResourceSettings = {
     { q: "Can I edit the templates?", a: "Yes. Editable templates come in common formats you can change, and printable checklists come as PDFs." },
     { q: "Can I use them for my clients or team?", a: "Yes, for running your own properties and team. Please don’t resell them." },
   ],
+  showComingSoon: true,
   emailToMe: false,
   updatesSignup: true,
   jobPages: {

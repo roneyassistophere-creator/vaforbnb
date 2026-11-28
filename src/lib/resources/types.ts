@@ -153,6 +153,8 @@ export type ResourceSettings = {
   pairTools: string[];
   hero: { h1: string; answer: string; searchPlaceholder: string };
   faq: FaqItem[];
+  /** Show resources and packs that aren't published yet as "Coming soon" (not linked) in the hub and menu. */
+  showComingSoon: boolean;
   /** "Email it to me": off until an email service is connected. */
   emailToMe: boolean;
   updatesSignup: boolean;
@@ -188,7 +190,7 @@ export const emptyPackContent = (): PackContent => ({ menuLabel: "", description
 
 /** What the site header needs for the Free resources mega menu (null while the section isn't live). */
 export type HeaderResources = {
-  columns: { key: MenuColumn; title: string; items: { kind: "resource" | "pack"; slug: string; title: string; forLine: string; chip: string; format: FormatKey; href: string; badge: string | null }[] }[];
+  columns: { key: MenuColumn; title: string; items: { kind: "resource" | "pack"; slug: string; title: string; forLine: string; chip: string; format: FormatKey; href: string; badge: string | null; comingSoon?: boolean }[] }[];
   newTab: boolean;
   bandLeft: string;
   bandRight: string;
@@ -196,3 +198,6 @@ export type HeaderResources = {
   popular: { name: string; href: string; icon: string }[];
   toolsCount: number;
 };
+
+/** A draft resource or pack shown as "Coming soon": only its name, job, format and menu place, never its content or files. */
+export type Upcoming = { kind: "resource" | "pack"; slug: string; title: string; forLine: string; job: JobKey | null; format: FormatKey; menuColumn: MenuColumn | null; menuOrder: number; resources?: string[] };

@@ -208,9 +208,17 @@ test("mega menu: mouse and keyboard; resource links open a new tab; hub and tool
   await page.keyboard.press("Enter");
   await expect(panel).toBeVisible();
   await page.keyboard.press("ArrowDown");
-  await expect(page.locator(`#resources-menu [data-menu-item='${SLUG}']`)).toBeFocused();
+  const firstLink = page.locator("#resources-menu a").first();
+  await expect(firstLink).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(page.locator("#resources-menu a").last()).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(firstLink).toBeFocused();
   await page.keyboard.press("ArrowDown");
-  await expect(page.locator("#resources-menu [data-menu-tool]").first()).toBeFocused();
+  await expect(page.locator("#resources-menu a").nth(1)).toBeFocused();
+  // "Coming soon" items are shown but aren't links or focus stops.
+  await expect(page.locator("#resources-menu [data-menu-soon]").first()).toBeVisible();
+  expect(await page.locator("#resources-menu [data-menu-soon] a, #resources-menu a[data-menu-soon]").count()).toBe(0);
   await page.keyboard.press("Escape");
   await expect(panel).toBeHidden();
   await expect(button).toBeFocused();
@@ -275,11 +283,15 @@ test("hub: search, filters in the URL, clear, the empty state; the HTML has the 
   await page.locator("[data-format-filter='pdf']").click();
   await expect(page).toHaveURL(/\?job=stay-legal&format=pdf$/);
   await expect(page.locator(`[data-resource-card='${SLUG}']`)).toBeVisible();
+  // Coming soon resources are listed too (not linked).
   await page.locator("[data-format-filter='sheet']").click();
+  await expect(page.locator("[data-resource-card='certificate-and-renewal-log'][data-coming-soon]")).toBeVisible();
+  await expect(page.locator("[data-resource-card='certificate-and-renewal-log'] a")).toHaveCount(0);
+  await page.locator("[data-format-filter='guide']").click();
   await expect(page.locator("[data-empty]")).toBeVisible();
   await page.reload();
   await expect(page.locator("[data-job-filter='stay-legal']")).toHaveAttribute("aria-current", "true");
-  await expect(page.locator("[data-format-filter='sheet']")).toHaveAttribute("aria-current", "true");
+  await expect(page.locator("[data-format-filter='guide']")).toHaveAttribute("aria-current", "true");
   await page.locator("[data-clear]").click();
   await expect(page).toHaveURL(/\/free-resources$/);
   // Readable without JavaScript.
@@ -297,7 +309,9 @@ test("hub: search, filters in the URL, clear, the empty state; the HTML has the 
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain(`${PATH}</loc>`);
   expect(sitemap).toContain("/free-resources/stay-legal</loc>");
-  expect(sitemap).not.toContain("/free-resources/cleaning-checklist</loc>");
+  // Drafts ("Coming soon") are never in the sitemap.
+  expect(sitemap).not.toContain("/free-resources/inventory-checklist</loc>");
+  expect(html).toContain('data-resource-card="inventory-checklist" data-job="time" data-format="pdf" data-coming-soon');
 });
 
 test("resource page: download with no sign-up (counted, no personal data), optional email with consent, preview enlarges, changelog, structured data", async ({ page, request }) => {
@@ -423,7 +437,7 @@ test("390px: no sideways scroll on the hub, a job page, the resource page and th
   await ctx.close();
 });
 
-test("live: an empty section never shows an empty menu; menu links same-tab when the new-tab setting is off; then everything is put back", async ({ page }) => {
+test("settings: menu links same-tab when the new-tab setting is off; then everything is put back", async ({ page }) => {
   await login(page);
   await setSettings(page, { menuNewTab: false });
   await page.goto("/free-tools");
@@ -431,18 +445,21 @@ test("live: an empty section never shows an empty menu; menu links same-tab when
   await expect(page.locator(`#resources-menu [data-menu-item='${SLUG}']`)).not.toHaveAttribute("target", /.+/);
   // Unpublish the test records and switch the section back off (refreshes the live site).
   await page.goto("/admin/resources/packs");
-  await page.locator(`[data-pack-form='${PACK}']`).getByRole("button", { name: "Move to draft" }).click();
-  await expect(page.locator(`[data-pack-form='${PACK}'] [data-status='draft']`)).toBeVisible();
+  await page.locator(`[data-pack-form='${PACK}']`).getByRole("button", { name: "Archive" }).click();
+  await expect(page.locator(`[data-pack-form='${PACK}'] [data-status='archived']`)).toBeVisible();
   await page.goto("/admin/resources");
   await page.locator(`[data-row='${SLUG}'] a`).click();
   await page.locator("[data-archive]").click();
   await expect(page.locator("[data-status='archived']")).toBeVisible();
-  // Nothing published in the menu any more: the menu item hides itself, even with the section live.
+  // Archived resources and packs never show (not even as "Coming soon").
   await setSettings(page, { sectionLive: true, emailToMe: false, menuNewTab: true });
   await page.goto("/free-tools");
-  await expect(page.locator("[data-resources-button]")).toHaveCount(0);
+  await page.locator("[data-resources-button]").click();
+  await expect(page.locator(`#resources-menu [data-menu-item='${SLUG}']`)).toHaveCount(0);
   expect((await page.request.get(PATH)).status()).toBe(404);
-  expect(await (await page.request.get("/free-resources")).text()).toMatch(/<meta name="robots" content="noindex/);
+  const hub = await (await page.request.get("/free-resources")).text();
+  expect(hub).not.toContain(`data-resource-card="${SLUG}"`);
+  expect(hub).not.toContain(`/free-resources/packs/${PACK}`);
   // Put the stored live switch back as it was.
   const was = (original?.value as { json?: { sectionLive?: boolean } } | undefined)?.json?.sectionLive ?? true;
   await setSettings(page, { sectionLive: was });

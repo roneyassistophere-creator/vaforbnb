@@ -3,9 +3,12 @@
  * resources/<slug>/ (each as version 1.0 etc., archiving older versions with
  * the same label), replaces the preview images, and writes the page copy,
  * menu placement and changelog. Publishing stays a manual step in
- * Admin › Free resources. Safe to run again: files already uploaded are skipped.
+ * Admin › Free resources, unless you add --publish (it then runs the same
+ * publishing checks as the admin area). Safe to run again: files already
+ * uploaded are skipped.
  *
  *   npm run resources:apply -- cleaning-checklist
+ *   npm run resources:apply -- cleaning-checklist --publish
  */
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -14,9 +17,11 @@ import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { and, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
-import { auditLog, resourceFiles, resources } from "../../src/db/schema";
+import { auditLog, figures, resourceFiles, resources } from "../../src/db/schema";
+import { defaultSettings, settingsKey } from "../../src/data/resources.seed";
 import { countFor, downloadTypes, imageSize } from "../../src/lib/resources/fileInfo";
-import { cleanContent, downloadName, extFor } from "../../src/lib/resources/logic";
+import { cleanContent, cleanSettings, downloadName, extFor, publish, publishProblems } from "../../src/lib/resources/logic";
+import { resourceFromRow, fileFromRow } from "../../src/lib/resources/rows";
 import { londonToday } from "../../src/lib/tools/figures";
 import { record as cleaning } from "../../src/lib/resources/docs/cleaningChecklist.record";
 
@@ -84,8 +89,23 @@ async function main() {
       .update(resources)
       .set({ title: rec.title, job: rec.job, format: rec.format, menuColumn: rec.menuColumn, menuOrder: rec.menuOrder, featured: rec.featured, content, lastUpdated: changelog[0].date, updatedAt: new Date(), updatedBy: WHO })
       .where(eq(resources.id, row.id));
-    await db.insert(auditLog).values({ userEmail: WHO, action: "edit", entity: "resource", entityId: row.id, summary: `Applied “${rec.title}” from resources/${slug}: ${log.join("; ")} (status stays ${row.status})` });
-    console.log(`“${rec.title}” (${row.status}): ${log.join("; ")}. Page copy, menu placement and changelog written.`);
+    await db.insert(auditLog).values({ userEmail: WHO, action: "edit", entity: "resource", entityId: row.id, summary: `Applied “${rec.title}” from resources/${slug}: ${log.join("; ")}` });
+    let status = row.status;
+    if (process.argv.includes("--publish") && row.status !== "published") {
+      const [fresh] = await db.select().from(resources).where(eq(resources.id, row.id));
+      const all = await db.select({ id: resources.id, slug: resources.slug }).from(resources);
+      const current = await db.select().from(resourceFiles).where(eq(resourceFiles.resourceId, row.id));
+      const r = resourceFromRow(fresh, current.map(fileFromRow));
+      const problems = publishProblems(r, all, r.id);
+      if (Object.keys(problems).length) throw new Error(`Can’t publish: ${Object.values(problems).join(" ")}`);
+      const [st] = await db.select().from(figures).where(eq(figures.key, settingsKey));
+      const settings = cleanSettings(st?.value && typeof st.value === "object" && "json" in st.value ? st.value.json : null, defaultSettings);
+      const pub = publish(r, new Date().toISOString(), settings.newDays);
+      await db.update(resources).set({ status: "published", publishedAt: new Date(pub.publishedAt!), newUntil: pub.newUntil, lastUpdated: pub.lastUpdated, updatedAt: new Date(), updatedBy: WHO }).where(eq(resources.id, row.id));
+      await db.insert(auditLog).values({ userEmail: WHO, action: "publish", entity: "resource", entityId: row.id, summary: `“${rec.title}”: ${row.status} → published` });
+      status = "published";
+    }
+    console.log(`“${rec.title}” (${status}): ${log.join("; ")}. Page copy, menu placement and changelog written.${status === "published" ? " The live site shows it within a minute." : ""}`);
   } finally {
     await client.end();
   }

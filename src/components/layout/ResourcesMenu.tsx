@@ -26,6 +26,18 @@ type Item = HeaderResources["columns"][number]["items"][number];
 function MenuEntry({ item, newTab, onNavigate, mobile }: { item: Item; newTab: boolean; onNavigate: () => void; mobile?: boolean }) {
   const id = useId();
   const props = menuLinkProps(item.title, newTab);
+  if (item.comingSoon)
+    return (
+      <div className={cn("flex min-h-11 items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-muted", mobile && "pl-3")} data-menu-item={item.slug} data-menu-soon>
+        <span className="flex size-7 flex-none items-center justify-center rounded-[8px] border border-line bg-cloud-2 text-faint">
+          <Svg name={formatIcon[item.format]} size={16} />
+        </span>
+        <span className="flex min-w-0 flex-wrap items-center gap-1.5 text-[14.5px] leading-tight font-semibold">
+          {item.title}
+          <span className="rounded-full bg-cloud px-1.5 py-[1px] text-[10.5px] font-extrabold text-muted">Coming soon</span>
+        </span>
+      </div>
+    );
   return (
     <Link
       href={item.href}
@@ -167,7 +179,7 @@ export function DesktopResourcesMenu({ data, isActive }: { data: HeaderResources
                   {c.items.length ? (
                     <ul className="m-0 grid list-none gap-0.5 p-0">
                       {c.items.map((it) => (
-                        <li key={it.href}>
+                        <li key={`${it.kind}-${it.slug}`}>
                           <MenuEntry item={it} newTab={data.newTab} onNavigate={close} />
                         </li>
                       ))}
@@ -236,7 +248,7 @@ export function MobileResources({ data, onNavigate }: { data: HeaderResources; o
               <p className="m-0 mb-1 text-xs font-extrabold tracking-[1.2px] text-muted uppercase">{c.title}</p>
               <ul className="m-0 grid list-none gap-0.5 p-0">
                 {c.items.map((it) => (
-                  <li key={it.href}>
+                  <li key={`${it.kind}-${it.slug}`}>
                     <MenuEntry item={it} newTab={data.newTab} onNavigate={onNavigate} mobile />
                   </li>
                 ))}
