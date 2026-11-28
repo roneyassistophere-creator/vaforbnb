@@ -85,6 +85,8 @@ export type ResourceContent = {
   showRulesDate: boolean;
   /** Template resources: copyable message cards, timeline, placeholder guide and checklist. */
   templates: TemplateBlock | null;
+  /** Guide resources: the article on the page (key takeaways, contents, sections). */
+  guide: GuideBlock | null;
 };
 
 /** One message (or ready reply) on a template resource. `text` is exactly what's copied. */
@@ -121,6 +123,37 @@ export type TemplateExtra = {
   label: string;
   text: string;
 };
+
+/**
+ * One block in a guide section. Every field is always present (empty when unused):
+ * - text, callout, tip: `text` (a tip may link with `label` and `href`)
+ * - steps: `items` (numbered step blocks)
+ * - compare: `columns` (first is the option) and `rows`
+ * - problems: `rows` of [problem, what to do now, how to prevent it]
+ * - dodont: `items` (do) and `extra` (don't)
+ * - plan: `items` (fill-in fields)
+ * - checklist: `title`, `items`, `numbered`
+ * - templates: cards from another template resource's stored text: `resource` (its slug) and `refs`
+ *   ("message-6", "reply-1"), with an optional link (`label`, `href`)
+ * - rule: a UK Rules Hub card shown as it is on the hub: `resource` is the card's anchor
+ * - link: `label` and `href`
+ */
+export type GuideItem = {
+  k: "text" | "steps" | "tip" | "compare" | "problems" | "dodont" | "plan" | "checklist" | "callout" | "templates" | "rule" | "link";
+  text: string;
+  title: string;
+  items: string[];
+  extra: string[];
+  columns: string[];
+  rows: string[][];
+  numbered: boolean;
+  resource: string;
+  refs: string[];
+  label: string;
+  href: string;
+};
+export type GuideSection = { id: string; title: string; items: GuideItem[] };
+export type GuideBlock = { takeaways: string[]; sections: GuideSection[] };
 
 export type TemplateBlock = {
   /** Heading above the cards (default: "The N messages"). */
@@ -270,6 +303,7 @@ export const emptyContent = (): ResourceContent => ({
   linkedSnapshot: [],
   showRulesDate: false,
   templates: null,
+  guide: null,
 });
 
 export const emptyPackContent = (): PackContent => ({ menuLabel: "", description: "", forLine: "", whoFor: [], resources: [], relatedTools: [], seoTitle: "", seoDescription: "" });

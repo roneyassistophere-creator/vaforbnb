@@ -104,5 +104,6 @@ export const record = {
     linkedSnapshot: [],
     showRulesDate: false,
     templates: { cardsTitle: "", banner: null, before: [], after: [], messages, placeholders, beforeList, fillFields, emergency: null },
+    guide: null,
   } satisfies ResourceContent,
 };

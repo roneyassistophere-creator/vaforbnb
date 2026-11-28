@@ -28,6 +28,8 @@ import * as houseRules from "../../src/lib/resources/docs/houseRulesTemplate";
 import { houseRulesDocx, houseRulesTxt, layout as houseRulesLayout } from "../../src/lib/resources/docs/houseRulesTemplateFiles";
 import * as welcomeBook from "../../src/lib/resources/docs/welcomeBookTemplate";
 import { bookletDocx, bookletPreview, layout as welcomeBookLayout, welcomeBookTxt } from "../../src/lib/resources/docs/welcomeBookTemplateFiles";
+import * as checkIn from "../../src/lib/resources/docs/checkInCheckOutGuide";
+import { layout as checkInLayout, planDocx } from "../../src/lib/resources/docs/checkInCheckOutGuideFiles";
 
 type Built = { slug: string; version: string; title: string; doc: Doc; pages: number; files: Record<string, Uint8Array>; previewPages: number[]; /** Extra preview images drawn from their own layout (e.g. an open booklet). */ extraPreviews?: { file: string; doc: Doc }[] };
 
@@ -132,7 +134,18 @@ function welcomeBookTemplate(): Built {
   };
 }
 
-const builders: Record<string, () => Built> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate };
+function checkInCheckOutGuide(): Built {
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const doc = checkInLayout(pdfMeasure(pdf));
+  renderPdf(pdf, doc);
+  pdf.setProperties({ title: checkIn.title, subject: checkIn.subtitle, author: "VA for BnB", creator: "VA for BnB", keywords: "Airbnb check-in instructions, Airbnb check-out instructions, self check-in" });
+  pdf.setLanguage("en-GB");
+  const v = checkIn.version.replace(".", "-");
+  const bytes = new Uint8Array(pdf.output("arraybuffer"));
+  return { slug: checkIn.slug, version: checkIn.version, title: checkIn.title, doc, pages: pdfPages(bytes) ?? 0, files: { [`vaforbnb-${checkIn.slug}-v${v}.pdf`]: bytes, [`vaforbnb-check-in-check-out-plan-v${v}.docx`]: planDocx() }, previewPages: [0, 1] };
+}
+
+const builders: Record<string, () => Built> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide };
 
 async function main() {
   const slug = process.argv[2];

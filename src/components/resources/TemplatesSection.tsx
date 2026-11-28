@@ -421,3 +421,27 @@ function Extra({ e, values, cards }: { e: TemplateExtra; values: Record<string, 
     </section>
   );
 }
+
+/** Template cards shown inside another resource (e.g. a guide), from the template resource's stored text, each with "Copy". */
+export function SharedTemplateCards({ messages, link }: { messages: TemplateMessage[]; link?: { label: string; href: string } | null }) {
+  const [live, setLive] = useState("");
+  const { copied, copy } = useCopy((m) => {
+    setLive("");
+    requestAnimationFrame(() => setLive(m));
+  });
+  return (
+    <div className="grid gap-4" data-shared-templates>
+      <p className="sr-only" role="status" aria-live="polite">
+        {live}
+      </p>
+      {messages.map((m) => (
+        <Card key={cardId(m)} m={m} values={{}} copied={copied} copy={copy} />
+      ))}
+      {link && (
+        <a href={link.href} className="text-[15px] font-bold text-brand" data-shared-templates-link>
+          {link.label} →
+        </a>
+      )}
+    </div>
+  );
+}

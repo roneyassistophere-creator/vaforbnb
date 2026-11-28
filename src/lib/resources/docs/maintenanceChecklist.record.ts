@@ -115,5 +115,6 @@ export const record = {
     linkedSnapshot: [],
     showRulesDate: false,
     templates: null,
+    guide: null,
   } satisfies ResourceContent,
 };

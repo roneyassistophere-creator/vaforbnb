@@ -130,5 +130,6 @@ export const record = {
       fillFields: wb.fillFields,
       emergency: { section: wb.SAFETY },
     },
+    guide: null,
   } satisfies ResourceContent,
 };

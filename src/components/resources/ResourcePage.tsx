@@ -12,6 +12,8 @@ import { Cover, FormatChip, FreeChip, JobChip, NewBadge, ResourceCard, ToolCard 
 import { DownloadBox, PreviewGallery, type BoxFile } from "./ResourceParts";
 import { NextStepBand } from "./Sections";
 import { TemplatesSection } from "./TemplatesSection";
+import { GuideArticle } from "./GuideArticle";
+import { guideText, readingMinutes, wordCount, type SharedTemplates } from "@/lib/resources/guide";
 
 const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => (
   <h2 id={id} className="m-0 mb-4 text-[24px] font-extrabold tracking-[-0.5px]">
@@ -20,9 +22,10 @@ const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => (
 );
 
 /** The single resource page (/free-resources/[slug]). Every word on it comes from the resource's admin record. */
-export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastChecked, emergency }: { r: Resource; seo: PageSeo; related: Resource[]; today: string; emailToMe: boolean; rulesLastChecked?: string | null; /** The stored emergency numbers (shared with the Welcome guide builder). */ emergency?: Emergency | null }) {
+export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastChecked, emergency, shared = {} }: { r: Resource; seo: PageSeo; related: Resource[]; today: string; emailToMe: boolean; rulesLastChecked?: string | null; /** The stored emergency numbers (shared with the Welcome guide builder). */ emergency?: Emergency | null; /** Template resources' stored cards, by slug, for guides that show them. */ shared?: SharedTemplates }) {
   const c = r.content;
   const linked = c.templates?.emergency && emergency ? emergency : null;
+  const minutes = c.guide ? readingMinutes(wordCount(guideText(c.guide, shared, [c.shortAnswer]))) : null;
   const card = toCard(r, today);
   const main = primaryFile(r);
   const others = currentFiles(r.files).filter((f) => f.id !== main?.id);
@@ -51,6 +54,7 @@ export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastCheck
             </p>
             <p className="m-0 mt-4 flex flex-wrap gap-x-3 gap-y-1 text-[14px] font-semibold text-body" data-resource-meta>
               <span>{formats[r.format].label}</span>
+              {minutes && <span data-reading-time>{minutes} min read</span>}
               {count && <span>{count}</span>}
               {main && <span>{fileSize(main.size)}</span>}
               {r.lastUpdated && <span data-last-updated>Updated {dayMonthYear(r.lastUpdated)}</span>}
@@ -63,6 +67,8 @@ export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastCheck
           </div>
         </div>
       </section>
+
+      {c.guide && <GuideArticle guide={c.guide} shared={shared} rulesLastChecked={rulesLastChecked ?? null} />}
 
       {c.templates && (
         <div className="wrap max-w-[920px] pt-12" data-section="templates">

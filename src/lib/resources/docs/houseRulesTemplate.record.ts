@@ -120,5 +120,6 @@ export const record = {
       fillFields: hr.fillFields,
       emergency: null,
     },
+    guide: null,
   } satisfies ResourceContent,
 };

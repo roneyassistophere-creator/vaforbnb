@@ -320,7 +320,52 @@ export function cleanContent(x: unknown): ResourceContent {
       .slice(0, 10),
     showRulesDate: o.showRulesDate === true,
     templates: cleanTemplates(o.templates),
+    guide: cleanGuide(o.guide),
   };
+}
+
+const guideKinds = ["text", "steps", "tip", "compare", "problems", "dodont", "plan", "checklist", "callout", "templates", "rule", "link"] as const;
+
+/** A guide article: key takeaways and sections of blocks (see GuideItem). */
+export function cleanGuide(x: unknown): ResourceContent["guide"] {
+  if (!x || typeof x !== "object") return null;
+  const o = x as Record<string, unknown>;
+  const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
+  const sections = (Array.isArray(o.sections) ? o.sections : [])
+    .filter((s) => s && typeof s === "object")
+    .map((s) => {
+      const r = s as Record<string, unknown>;
+      return {
+        id: str(r.id, 60).replace(/[^a-z0-9-]/g, ""),
+        title: str(r.title, 160),
+        items: (Array.isArray(r.items) ? r.items : [])
+          .filter((i) => i && typeof i === "object")
+          .map((i) => {
+            const g = i as Record<string, unknown>;
+            const k = guideKinds.includes(g.k as (typeof guideKinds)[number]) ? (g.k as (typeof guideKinds)[number]) : "text";
+            const href = str(g.href, 300);
+            return {
+              k,
+              text: str(g.text, 2000),
+              title: str(g.title, 160),
+              items: list(g.items, 20, 600),
+              extra: list(g.extra, 20, 600),
+              columns: list(g.columns, 6, 80),
+              rows: (Array.isArray(g.rows) ? g.rows : []).map((row) => list(row, 6, 600)).slice(0, 20),
+              numbered: g.numbered === true,
+              resource: str(g.resource, 80),
+              refs: list(g.refs, 10, 40),
+              label: str(g.label, 160),
+              href: /^(\/[a-z0-9/#?=&_-]*|https:\/\/\S+)$/i.test(href) ? href : "",
+            };
+          })
+          .slice(0, 30),
+      };
+    })
+    .filter((s) => s.id && s.title)
+    .slice(0, 20);
+  if (!sections.length) return null;
+  return { takeaways: list(o.takeaways, 8, 300), sections };
 }
 
 export function cleanPackContent(x: unknown): PackContent {

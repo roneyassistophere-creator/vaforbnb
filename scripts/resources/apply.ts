@@ -33,6 +33,7 @@ import { rulesCheckedISO } from "../../src/lib/resources/docs/ukComplianceCheckl
 import { record as templates } from "../../src/lib/resources/docs/guestMessageTemplates.record";
 import { record as houseRules } from "../../src/lib/resources/docs/houseRulesTemplate.record";
 import { record as welcomeBook } from "../../src/lib/resources/docs/welcomeBookTemplate.record";
+import { record as checkInGuide } from "../../src/lib/resources/docs/checkInCheckOutGuide.record";
 import { EMERGENCY_KEY, emergencyHash } from "../../src/lib/resources/emergency";
 import { storedEmergency } from "../../src/lib/resources/docs/welcomeBookTemplate";
 import type { Emergency } from "../../src/lib/tools/welcome-guide/content";
@@ -45,7 +46,7 @@ try {
   // No .env file: rely on the environment.
 }
 
-const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance, "guest-message-templates": templates, "house-rules-template": houseRules, "welcome-book-template": welcomeBook };
+const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance, "guest-message-templates": templates, "house-rules-template": houseRules, "welcome-book-template": welcomeBook, "check-in-check-out-guide": checkInGuide };
 const WHO = "script:resources-apply";
 
 const need = (k: string) => {
@@ -92,7 +93,7 @@ async function main() {
       const key = `resources/${slug}/${f.label.toLowerCase()}/v${f.version}-${randomUUID().slice(0, 8)}.${ext}`;
       await s3.send(new PutObjectCommand({ Bucket: bucket, Key: key, Body: bytes, ContentType: downloadTypes[ext].contentType }));
       await db.update(resourceFiles).set({ archived: true }).where(and(eq(resourceFiles.resourceId, row.id), eq(resourceFiles.kind, "file"), eq(resourceFiles.formatLabel, f.label)));
-      await db.insert(resourceFiles).values({ resourceId: row.id, kind: "file", formatLabel: f.label, version: f.version, key, filename: f.file.startsWith(`vaforbnb-${slug}`) ? f.file : downloadName(slug, f.version, ext), contentType: downloadTypes[ext].contentType, size: bytes.length, pages: countFor(ext, bytes), uploadedBy: WHO });
+      await db.insert(resourceFiles).values({ resourceId: row.id, kind: "file", formatLabel: f.label, version: f.version, key, filename: f.file.startsWith("vaforbnb-") ? f.file : downloadName(slug, f.version, ext), contentType: downloadTypes[ext].contentType, size: bytes.length, pages: countFor(ext, bytes), uploadedBy: WHO });
       log.push(`uploaded ${f.label} v${f.version} (${bytes.length} bytes)`);
     }
 
@@ -114,7 +115,8 @@ async function main() {
       const [rl] = await db.select().from(figures).where(eq(figures.key, "rulesLastChecked"));
       if (rl && String(rl.value) !== rulesCheckedISO) throw new Error(`The Rules Hub was last checked on ${String(rl.value)}, but the files were built for ${rulesCheckedISO}. Update the seed date and rebuild first.`);
       const checker = (await db.select().from(complianceRules)).map((r) => ({ ruleId: r.ruleId, rulesHubAnchor: r.rulesHubAnchor, title: r.title, status: r.status, summary: r.summary, summaryOther: r.summaryOther, whatToDo: r.whatToDo, sourceTitle: r.sourceTitle, sourceUrl: r.sourceUrl, active: r.active }));
-      rulesSnapshot = makeSnapshot(linkedAnchors, undefined, checker);
+      // The compliance checklist links every checker code; other resources fingerprint the cards they link to.
+      rulesSnapshot = makeSnapshot(slug === "uk-short-let-compliance-checklist" ? linkedAnchors : rec.content.rulesAnchors.map((a) => a.anchor), undefined, checker);
       log.push(`${rulesSnapshot.length} Rules Hub fingerprints`);
     }
 
