@@ -124,7 +124,8 @@ export async function adminRequests(): Promise<ResourceRequest[]> {
 /** The mega menu's data, or null while the section isn't live. */
 export async function getHeaderResources(): Promise<HeaderResources | null> {
   const d = await getPublicResourceData();
-  if (!d.settings.sectionLive) return null;
+  // Live, and at least one published resource or pack in the menu: never an empty menu.
+  if (!d.settings.sectionLive || !d.menu.columns.some((c) => c.items.length)) return null;
   const popular = d.settings.popularTools
     .map((s) => toolBySlug(s))
     .filter((t) => t && isLive(t))

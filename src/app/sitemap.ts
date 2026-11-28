@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const res = await getPublicResourceData();
   const lastUpdate = res.resources.map((r) => r.lastUpdated ?? "").sort().at(-1) || null;
   const resourcePages = res.settings.sectionLive
-    ? [hubSeo(res.settings, lastUpdate), ...jobOrder.map((k) => jobSeo(k, res.settings)), ...res.resources.map((r) => resourceSeo(r, res.settings)), ...res.packs.map((p) => packSeo(p, res.settings))]
+    ? [hubSeo(res.settings, lastUpdate, res.resources.length), ...jobOrder.map((k) => jobSeo(k, res.settings, res.resources.filter((r) => r.job === k).length)), ...res.resources.map((r) => resourceSeo(r, res.settings)), ...res.packs.map((p) => packSeo(p, res.settings))]
     : [];
   return [...allPages, ...cityPages, ...resourcePages]
     .filter((p) => !p.noIndex)

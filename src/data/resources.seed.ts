@@ -9,7 +9,7 @@ import type { FormatKey, JobKey, MenuColumn, ResourceSettings } from "@/lib/reso
 export const settingsKey = "resources.settings";
 
 export const defaultSettings: ResourceSettings = {
-  sectionLive: false,
+  sectionLive: true,
   menuNewTab: true,
   newDays: 30,
   updatedDays: 60,

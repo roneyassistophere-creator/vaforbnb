@@ -9,7 +9,7 @@ import { formats, hubPath, jobPath, jobs, packPath, resourcePath, type JobKey, t
  * switched live (Admin › Free resources › Settings), every page is kept out of
  * search results and the sitemap.
  */
-export function hubSeo(s: ResourceSettings, lastModified?: string | null): PageSeo {
+export function hubSeo(s: ResourceSettings, lastModified?: string | null, published = 1): PageSeo {
   return definePageSeo({
     path: hubPath,
     title: "Free Airbnb Checklists, Templates & Host Resources UK | VA for BnB",
@@ -21,12 +21,13 @@ export function hubSeo(s: ResourceSettings, lastModified?: string | null): PageS
     schemaType: "CollectionPage",
     changeFrequency: "weekly",
     priority: 0.8,
-    noIndex: !s.sectionLive,
+    // Out of search until the section is live and has at least one published resource.
+    noIndex: !s.sectionLive || published === 0,
     ...(lastModified ? { lastModified } : {}),
   });
 }
 
-export function jobSeo(job: JobKey, s: ResourceSettings): PageSeo {
+export function jobSeo(job: JobKey, s: ResourceSettings, published = 1): PageSeo {
   const p = s.jobPages[job];
   return definePageSeo({
     path: jobPath(job),
@@ -40,7 +41,7 @@ export function jobSeo(job: JobKey, s: ResourceSettings): PageSeo {
     schemaType: "CollectionPage",
     changeFrequency: "weekly",
     priority: 0.6,
-    noIndex: !s.sectionLive,
+    noIndex: !s.sectionLive || published === 0,
   });
 }
 

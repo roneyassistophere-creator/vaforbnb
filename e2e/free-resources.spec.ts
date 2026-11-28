@@ -423,7 +423,7 @@ test("390px: no sideways scroll on the hub, a job page, the resource page and th
   await ctx.close();
 });
 
-test("settings: menu links same-tab when the new-tab setting is off; then everything is put back", async ({ page }) => {
+test("live: an empty section never shows an empty menu; menu links same-tab when the new-tab setting is off; then everything is put back", async ({ page }) => {
   await login(page);
   await setSettings(page, { menuNewTab: false });
   await page.goto("/free-tools");
@@ -437,8 +437,13 @@ test("settings: menu links same-tab when the new-tab setting is off; then everyt
   await page.locator(`[data-row='${SLUG}'] a`).click();
   await page.locator("[data-archive]").click();
   await expect(page.locator("[data-status='archived']")).toBeVisible();
-  await setSettings(page, { sectionLive: false, emailToMe: false, menuNewTab: true });
+  // Nothing published in the menu any more: the menu item hides itself, even with the section live.
+  await setSettings(page, { sectionLive: true, emailToMe: false, menuNewTab: true });
   await page.goto("/free-tools");
   await expect(page.locator("[data-resources-button]")).toHaveCount(0);
   expect((await page.request.get(PATH)).status()).toBe(404);
+  expect(await (await page.request.get("/free-resources")).text()).toMatch(/<meta name="robots" content="noindex/);
+  // Put the stored live switch back as it was.
+  const was = (original?.value as { json?: { sectionLive?: boolean } } | undefined)?.json?.sectionLive ?? true;
+  await setSettings(page, { sectionLive: was });
 });

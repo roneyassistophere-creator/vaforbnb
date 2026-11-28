@@ -24,7 +24,7 @@ export function generateStaticParams() {
 
 function resolve(d: PublicResourceData, slug: string) {
   const job = jobFromSlug(slug);
-  if (job && jobs[job].slug === slug) return { kind: "job" as const, job, seo: jobSeo(job, d.settings) };
+  if (job && jobs[job].slug === slug) return { kind: "job" as const, job, seo: jobSeo(job, d.settings, d.resources.filter((r) => r.job === job).length) };
   const r = d.resources.find((x) => x.slug === slug);
   return r ? { kind: "resource" as const, r, seo: resourceSeo(r, d.settings) } : null;
 }

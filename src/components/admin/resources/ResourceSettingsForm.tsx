@@ -44,7 +44,7 @@ export function ResourceSettingsForm({ initial, tools }: { initial: ResourceSett
       data-resource-settings
     >
       <Section title="Section and menu">
-        {toggle("sectionLive", "Section live", "Shows “Free resources” in the main menu and lets search engines index the pages. Leave off until the first resources are published.")}
+        {toggle("sectionLive", "Section live", "Shows “Free resources” in the main menu and lets search engines index the pages. Until at least one resource is published, the menu item stays hidden and the pages stay out of search.")}
         {toggle("menuNewTab", "Menu resource links open in a new tab", "Hub, tool and UK Rules Hub links always open in the same tab.")}
         <div className="grid gap-4 md:grid-cols-2">
           <Field id="st-new" label="“New” badge days" hint="From the first publish.">

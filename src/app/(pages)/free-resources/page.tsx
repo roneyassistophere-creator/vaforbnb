@@ -17,12 +17,12 @@ import { hubSeo, itemListSchema } from "./seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const d = await getPublicResourceData();
-  return createMetadata(hubSeo(d.settings));
+  return createMetadata(hubSeo(d.settings, null, d.resources.length));
 }
 
 export default async function FreeResourcesPage() {
   const d = await getPublicResourceData();
-  const seo = hubSeo(d.settings);
+  const seo = hubSeo(d.settings, null, d.resources.length);
   const s = d.settings;
   const cards = d.resources.map((r) => toCard(r, d.today));
   const featured = cards.find((c) => c.featured);
