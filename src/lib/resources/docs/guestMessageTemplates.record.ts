@@ -98,10 +98,8 @@ export const record = {
     seoTitle: "Airbnb Message Templates (Free, Editable)",
     seoDescription: "Free Airbnb message templates for UK hosts: 10 scheduled guest messages from booking to review, plus 5 replies. Copy, print or edit. No sign-up.",
     countOverride: null,
-    verify: [
-      "FAQ 5: Airbnb scheduled messages and shortcodes (confirm against Airbnb’s current Help Centre)",
-      "Message 10 host tip: booking platforms don’t allow inviting guests to book direct (confirm against current platform rules)",
-    ],
+    /** Accepted by the owner on 28 November 2026: FAQ 5 (Airbnb scheduled messages and shortcodes) and the message 10 host tip (no inviting guests to book direct). */
+    verify: [    ],
     rulesSnapshot: [],
     showRulesDate: false,
     templates: { messages, placeholders, beforeList, fillFields },

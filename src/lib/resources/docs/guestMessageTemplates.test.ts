@@ -143,7 +143,8 @@ describe("page copy and rules", () => {
       expect(n, f.q).toBeGreaterThanOrEqual(40);
       expect(n, f.q).toBeLessThanOrEqual(80);
     }
-    expect(c.verify).toHaveLength(2);
+    // The 2 VERIFY items were accepted by the owner on 28 November 2026.
+    expect(c.verify).toEqual([]);
     expect(c.serviceLine).toContain("8am–8pm UK time, Monday to Saturday");
   });
   it("no banned words, no review incentives, no third-party software product names", () => {

@@ -135,3 +135,18 @@ test.describe("phone (390px)", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   });
 });
+
+test("live: the page with its cards, in the menu (Templates and guides, 1st), hub and sitemap", async ({ page, request }) => {
+  test.skip(status !== "published", "Not published yet");
+  const res = await request.get(`/free-resources/${SLUG}`);
+  expect(res.status()).toBe(200);
+  const html = await res.text();
+  expect(html).toContain("data-template-card");
+  expect(html).not.toMatch(/<meta name="robots" content="noindex/);
+  await page.goto("/free-resources");
+  await expect(page.locator(`[data-resource-card='${SLUG}'] a`)).toHaveAttribute("href", `/free-resources/${SLUG}`);
+  await page.locator("[data-resources-button]").click();
+  await expect(page.locator("#resources-menu [data-menu-column='templates'] [data-menu-item]").first()).toHaveAttribute("data-menu-item", SLUG);
+  await expect(page.locator(`#resources-menu a[data-menu-item='${SLUG}']`)).toHaveAttribute("href", `/free-resources/${SLUG}`);
+  expect(await (await request.get("/sitemap.xml")).text()).toContain(`/free-resources/${SLUG}</loc>`);
+});
