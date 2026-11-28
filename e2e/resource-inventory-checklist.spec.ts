@@ -85,6 +85,11 @@ test("live: the page, menu (Checklists, 3rd), hub card and sitemap", async ({ pa
   await page.goto("/free-resources");
   await expect(page.locator(`[data-resource-card='${SLUG}'] a`)).toHaveAttribute("href", `/free-resources/${SLUG}`);
   await page.locator("[data-resources-button]").click();
-  await expect(page.locator("#resources-menu [data-menu-column='checklists'] li").nth(2).locator("a")).toHaveAttribute("href", `/free-resources/${SLUG}`);
+  // Checklists order (other test data may sit between, so compare positions, not row numbers).
+  const order = await page.locator("#resources-menu [data-menu-column='checklists'] [data-menu-item]").evaluateAll((els) => els.map((e) => e.getAttribute("data-menu-item")));
+  const pos = (s: string) => order.indexOf(s);
+  expect(pos(SLUG)).toBeGreaterThan(-1);
+  for (const [a, b] of [["cleaning-checklist", "uk-safety-checklist"], ["uk-safety-checklist", "inventory-checklist"], ["inventory-checklist", "maintenance-checklist"]]) if (pos(a) > -1 && pos(b) > -1) expect(pos(a)).toBeLessThan(pos(b));
+  await expect(page.locator(`#resources-menu [data-menu-column='checklists'] a[data-menu-item='${SLUG}']`)).toHaveAttribute("href", `/free-resources/${SLUG}`);
   expect(await (await request.get("/sitemap.xml")).text()).toContain(`/free-resources/${SLUG}</loc>`);
 });

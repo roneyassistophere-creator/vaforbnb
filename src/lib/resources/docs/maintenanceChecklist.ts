@@ -7,7 +7,7 @@
  */
 import QRCode from "qrcode";
 import type { Doc, Measure } from "@/lib/tools/print-layout";
-import { BOTTOM, C, M, Sheet, T, W, type IconKey } from "../print/template";
+import { C, M, Sheet, T, W, type IconKey } from "../print/template";
 
 export const slug = "maintenance-checklist";
 export const version = "1.0";

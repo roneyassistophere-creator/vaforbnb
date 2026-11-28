@@ -169,9 +169,10 @@ export function DesktopResourcesMenu({ data, isActive }: { data: HeaderResources
         </svg>
       </button>
 
-      <div id="resources-menu" ref={panel} hidden={!open} onKeyDown={onPanelKey} className="absolute inset-x-0 top-full z-40 pt-0" data-resources-menu>
+      <div id="resources-menu" ref={panel} hidden={!open} onKeyDown={onPanelKey} className="pointer-events-none absolute inset-x-0 top-full z-40 pt-0" data-resources-menu>
+        {/* Only the card itself keeps the menu open: the space beside it doesn't catch the pointer. */}
         <div className="wrap pt-3">
-          <div className="overflow-hidden rounded-[20px] border border-line bg-white shadow-[0_24px_60px_rgba(20,33,43,0.16)]">
+          <div className="pointer-events-auto overflow-hidden rounded-[20px] border border-line bg-white shadow-[0_24px_60px_rgba(20,33,43,0.16)]">
             <div className="grid grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,0.85fr)] gap-1 p-4">
               {data.columns.map((c) => (
                 <div key={c.key} className="min-w-0 p-1" data-menu-column={c.key}>
