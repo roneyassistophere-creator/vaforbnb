@@ -17,6 +17,7 @@ import * as gm from "./guestMessages";
 import * as wg from "./welcomeGuide";
 import * as cc from "./cleaningChecklist";
 import * as lin from "./linenSupplies";
+import { defaultSettings as resourceSettings, settingsKey as resourceSettingsKey } from "./resources.seed";
 
 /**
  * Seed values for figures and dates used by the tools. The live values are in
@@ -154,6 +155,7 @@ export const figuresSeed: Figure[] = [
   ...welcomeGuide(),
   ...cleaningChecklist(),
   ...linenSupplies(),
+  { key: resourceSettingsKey, value: { json: resourceSettings }, unit: null, label: "Free resources: section switch, menu new-tab setting, badge days, menu band, hub hero and FAQ (Admin › Resources › Settings)", sourceTitle: "VA for BnB editorial settings", sourceUrl: null, lastChecked: "2026-11-28", verify: false },
 ];
 
 /** AI-readiness listing scorer: scoring model v2, listing limits and the background source (structured content). */

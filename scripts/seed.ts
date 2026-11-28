@@ -9,7 +9,9 @@
 import { sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
-import { bankHolidays, complianceRules, eventCategories, eventCities, figures } from "../src/db/schema";
+import { bankHolidays, complianceRules, eventCategories, eventCities, figures, resourcePacks, resources } from "../src/db/schema";
+import { menuOrderFor, packSeed, resourceSeed } from "../src/data/resources.seed";
+import { cleanContent, cleanPackContent } from "../src/lib/resources/logic";
 import * as ev from "../src/data/events";
 import { rulesSeed } from "../src/data/compliance/rules.seed";
 import { figuresSeed } from "../src/data/figures.seed";
@@ -97,6 +99,15 @@ async function main() {
   await db
     .insert(bankHolidays)
     .values(ev.bankHolidays.map((b) => ({ ...b, source: ev.bankHolidaySource, year: Number(b.date.slice(0, 4)) })))
+    .onConflictDoNothing();
+  // Free resources: drafts only (titles, slugs, jobs, formats, menu placement). Never overwrites a record (even with --update).
+  await db
+    .insert(resources)
+    .values(resourceSeed.map((r) => ({ slug: r.slug, title: r.title, job: r.job, format: r.format, status: "draft" as const, menuColumn: r.column, menuOrder: menuOrderFor(r.slug), content: { ...cleanContent({}), h1: r.title }, createdBy: "seed", updatedBy: "seed" })))
+    .onConflictDoNothing();
+  await db
+    .insert(resourcePacks)
+    .values(packSeed.map((p) => ({ slug: p.slug, title: p.title, status: "draft" as const, menuColumn: p.column, menuOrder: p.order, content: { ...cleanPackContent({}), menuLabel: p.menuLabel ?? "", resources: p.resources }, createdBy: "seed", updatedBy: "seed" })))
     .onConflictDoNothing();
   const [{ n: nf }] = await db.execute<{ n: number }>(sql`select count(*)::int as n from figures`);
   const [{ n: nr }] = await db.execute<{ n: number }>(sql`select count(*)::int as n from compliance_rules`);

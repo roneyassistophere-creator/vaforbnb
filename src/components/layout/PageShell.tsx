@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader, type HeaderCta } from "./SiteHeader";
+import { getHeaderResources } from "@/lib/server/resources";
 import { breadcrumbSchema, faqSchema, webPageSchema, type FaqEntry, type PageSeo } from "@/lib/seo";
 
-export type Flavor = "home" | "services" | "pricing" | "tools" | "who" | "rules" | "service";
+export type Flavor = "home" | "services" | "pricing" | "tools" | "who" | "rules" | "service" | "resources";
 
 type Props = {
   /** The page's SEO definition (from its co-located seo.ts). */
@@ -26,11 +27,12 @@ type Props = {
  * description, canonical and social tags come from `createMetadata(seo)` in
  * the page's `metadata` export.
  */
-export function PageShell({ seo, flavor, faq, schema = [], headerCta, children }: Props) {
+export async function PageShell({ seo, flavor, faq, schema = [], headerCta, children }: Props) {
+  const resources = await getHeaderResources();
   return (
     <div className={`page flavor-${flavor} flex min-h-full flex-col`}>
       <JsonLd data={[webPageSchema(seo), breadcrumbSchema(seo), faq ? faqSchema(faq) : null, ...schema]} />
-      <SiteHeader active={seo.navKey} cta={headerCta} />
+      <SiteHeader active={seo.navKey} cta={headerCta} resources={resources} />
       <main id="main" className="flex-1">
         {children}
       </main>

@@ -8,6 +8,7 @@ export const routes = {
   services: "/services",
   whoWeHelp: "/who-we-help",
   freeTools: "/free-tools",
+  freeResources: "/free-resources",
   ukRules: "/uk-short-let-rules",
   pricing: "/pricing",
 } as const;
@@ -49,6 +50,8 @@ export const mainNav: NavItem[] = [
   { key: "services", label: "Services", href: routes.services, dropdown: servicesMenu },
   { key: "whoWeHelp", label: "Who we help", href: routes.whoWeHelp },
   { key: "freeTools", label: "Free tools", href: routes.freeTools },
+  /** Shown only once Admin › Free resources › Settings › Section live is on (a mega menu built from admin data). */
+  { key: "freeResources", label: "Free resources", href: routes.freeResources },
   { key: "ukRules", label: "UK rules", href: routes.ukRules },
   { key: "pricing", label: "Pricing", href: routes.pricing },
 ];

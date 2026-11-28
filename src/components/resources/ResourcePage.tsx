@@ -1,0 +1,208 @@
+import Link from "next/link";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { Faq } from "@/components/ui/Faq";
+import { serviceById, serviceHref } from "@/content/services";
+import { isLive, jobs as toolJobs, toolBySlug, toolLink } from "@/content/tools/catalog";
+import type { PageSeo } from "@/lib/seo";
+import { countLabel, currentFiles, dayMonthYear, fileSize, previews, primaryFile, toCard } from "@/lib/resources/logic";
+import { downloadPath, formats, jobs, previewPath, rulesHubHref, type Resource } from "@/lib/resources/types";
+import { Cover, FormatChip, FreeChip, JobChip, NewBadge, ResourceCard, ToolCard } from "./Cards";
+import { DownloadBox, PreviewGallery, type BoxFile } from "./ResourceParts";
+import { NextStepBand } from "./Sections";
+
+const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => (
+  <h2 id={id} className="m-0 mb-4 text-[24px] font-extrabold tracking-[-0.5px]">
+    {children}
+  </h2>
+);
+
+/** The single resource page (/free-resources/[slug]). Every word on it comes from the resource's admin record. */
+export function ResourcePage({ r, seo, related, today, emailToMe }: { r: Resource; seo: PageSeo; related: Resource[]; today: string; emailToMe: boolean }) {
+  const c = r.content;
+  const card = toCard(r, today);
+  const main = primaryFile(r);
+  const others = currentFiles(r.files).filter((f) => f.id !== main?.id);
+  const box = (f: NonNullable<typeof main>): BoxFile => ({ id: f.id, formatLabel: f.formatLabel, size: fileSize(f.size), href: downloadPath(r.slug, f.id), pdf: f.contentType === "application/pdf" });
+  const count = countLabel(r);
+  const meta = [formats[r.format].label, count, r.lastUpdated ? `Updated ${dayMonthYear(r.lastUpdated)}` : null, main ? `v${main.version}` : null].filter(Boolean).join(" · ");
+  const imgs = previews(r.files).map((p, i) => ({ src: previewPath(r.slug, p.id), width: p.width ?? 1240, height: p.height ?? 1754, alt: p.alt || `${r.title}, page ${i + 1}` }));
+  const tool = c.relatedTool ? toolBySlug(c.relatedTool) : undefined;
+  const service = c.relatedService ? serviceById(c.relatedService) : undefined;
+
+  return (
+    <>
+      <section className="border-b border-sand-line bg-sand">
+        <div className="wrap grid gap-8 pt-8 pb-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+          <div className="min-w-0">
+            <Breadcrumbs seo={seo} separator="›" className="mb-5" />
+            <div className="flex flex-wrap items-center gap-2" data-resource-chips>
+              <FormatChip format={r.format} />
+              <JobChip job={r.job} />
+              {card.isNew && <NewBadge />}
+              <FreeChip />
+            </div>
+            <h1 className="m-0 mt-4 max-w-[760px] text-[clamp(30px,4.4vw,46px)] leading-[1.08] font-extrabold tracking-[-1.2px]">{c.h1 || r.title}</h1>
+            <p className="lead m-0 mt-4 max-w-[720px]" data-short-answer>
+              {c.shortAnswer}
+            </p>
+            <p className="m-0 mt-4 flex flex-wrap gap-x-3 gap-y-1 text-[14px] font-semibold text-body" data-resource-meta>
+              <span>{formats[r.format].label}</span>
+              {count && <span>{count}</span>}
+              {main && <span>{fileSize(main.size)}</span>}
+              {r.lastUpdated && <span data-last-updated>Updated {dayMonthYear(r.lastUpdated)}</span>}
+              <span className="text-green">Free · No sign-up</span>
+            </p>
+          </div>
+          <div className="lg:sticky lg:top-6 lg:row-span-2">
+            <DownloadBox slug={r.slug} title={r.title} main={main ? box(main) : null} others={others.map(box)} emailToMe={emailToMe} meta={meta} />
+          </div>
+        </div>
+      </section>
+
+      <div className="wrap grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="grid min-w-0 gap-12">
+          <section aria-labelledby="preview" data-section="preview">
+            <H2 id="preview">Preview</H2>
+            {imgs.length ? (
+              <PreviewGallery images={imgs} sheet={r.format === "sheet"} title={r.title} />
+            ) : (
+              <div className="max-w-[240px]">
+                <Cover card={card} />
+              </div>
+            )}
+          </section>
+
+          {c.inside.length > 0 && (
+            <section aria-labelledby="inside" data-section="inside">
+              <H2 id="inside">What’s inside</H2>
+              <ul className="m-0 grid gap-2 p-0">
+                {c.inside.map((x) => (
+                  <li key={x} className="flex list-none gap-3 rounded-[12px] border border-sand-line bg-white px-4 py-3 text-[15px] leading-[1.5]">
+                    <span className="mt-1.5 size-2 flex-none rounded-full" style={{ background: jobs[r.job].c }} />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {c.howTo.length > 0 && (
+            <section aria-labelledby="how" data-section="how">
+              <H2 id="how">How to use it</H2>
+              <ol className="m-0 grid gap-3 p-0">
+                {c.howTo.map((x, i) => (
+                  <li key={x} className="flex list-none gap-3 text-[15px] leading-[1.55]">
+                    <span className="flex size-7 flex-none items-center justify-center rounded-full bg-ink text-[13px] font-extrabold text-white">{i + 1}</span>
+                    <span className="pt-0.5">{x}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+
+          {c.whoFor.length > 0 && (
+            <section aria-labelledby="who" data-section="who">
+              <H2 id="who">Who it’s for</H2>
+              <ul className="m-0 flex flex-wrap gap-2 p-0">
+                {c.whoFor.map((w) => (
+                  <li key={w} className="list-none rounded-full border border-sand-border bg-white px-3.5 py-1.5 text-[14px] font-bold">
+                    {w}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {tool && isLive(tool) && (
+            <section aria-labelledby="yours" data-section="make-it-yours">
+              <H2 id="yours">Make it yours</H2>
+              <div className="max-w-[420px]">
+                <ToolCard name={tool.name} q={tool.q} href={toolLink(tool)} icon={toolJobs[tool.job].icon} job={tool.job} cta="Build one for your property →" />
+              </div>
+            </section>
+          )}
+
+          {(c.sources.length > 0 || c.rulesAnchors.length > 0) && (
+            <section aria-labelledby="sources" className="rounded-[18px] border border-sand-line bg-white p-5" data-section="sources">
+              <H2 id="sources">Rules and sources</H2>
+              {c.sources.length > 0 && (
+                <ul className="m-0 grid gap-2 p-0">
+                  {c.sources.map((s) => (
+                    <li key={s.url} className="list-none text-[15px]">
+                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-bold text-brand">
+                        {s.title}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {c.rulesAnchors.length > 0 && (
+                <p className="m-0 mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[14px]">
+                  <span className="font-bold">UK Rules Hub:</span>
+                  {c.rulesAnchors.map((a) => (
+                    <Link key={a.anchor} href={rulesHubHref(a.anchor)} className="font-bold text-ink">
+                      {a.label}
+                    </Link>
+                  ))}
+                </p>
+              )}
+            </section>
+          )}
+
+          {c.faq.length > 0 && (
+            <section aria-labelledby="faq" data-section="faq">
+              <H2 id="faq">Questions</H2>
+              <Faq items={c.faq} variant="tools" />
+            </section>
+          )}
+
+          {r.content.changelog.length > 0 && (
+            <section aria-labelledby="changelog" data-section="changelog">
+              <H2 id="changelog">Changelog</H2>
+              <ol className="m-0 grid gap-0 border-l-2 border-sand-border p-0 pl-5" data-changelog>
+                {r.content.changelog.map((e) => (
+                  <li key={`${e.date}-${e.version}-${e.note}`} className="relative list-none pb-4 text-[15px] leading-[1.5]">
+                    <span className="absolute top-1.5 -left-[27px] size-3 rounded-full border-2 border-white bg-ink" />
+                    <strong>
+                      v{e.version}, {dayMonthYear(e.date)}
+                    </strong>
+                    : {e.note}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+
+          {c.disclaimer && (
+            <p className="m-0 border-t border-sand-line pt-5 text-[13px] leading-[1.6] text-muted" data-disclaimer>
+              {c.disclaimer}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {(related.length > 0 || service) && (
+        <section className="sec border-t border-sand-line bg-white" aria-labelledby="related" data-section="related">
+          <div className="wrap">
+            <H2 id="related">Related</H2>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
+              {related.map((x) => (
+                <ResourceCard key={x.slug} card={toCard(x, today)} from="related" />
+              ))}
+              {service && (
+                <Link href={serviceHref(service.id)} className="flex flex-col justify-center gap-2 self-stretch rounded-[18px] bg-ink p-5 text-white no-underline hover:text-white" data-related-service>
+                  <span className="text-[12px] font-extrabold tracking-[1px] text-coral-200 uppercase">Service</span>
+                  <span className="text-[19px] font-extrabold">{service.name}</span>
+                  <span className="text-[14px] leading-[1.5] text-white/80">{service.benefit}</span>
+                  <span className="mt-2 text-[14px] font-extrabold text-coral">See how it works →</span>
+                </Link>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+      <NextStepBand />
+    </>
+  );
+}

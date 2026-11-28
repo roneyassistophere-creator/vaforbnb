@@ -2,10 +2,19 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { headerCtas, mainNav, routes, type NavGroup, type NavItem, type NavKey } from "@/config/navigation";
+import {
+  headerCtas,
+  mainNav,
+  routes,
+  type NavGroup,
+  type NavItem,
+  type NavKey,
+} from "@/config/navigation";
 import { cn } from "@/lib/cn";
 import { Logo } from "@/components/ui/Logo";
 import { SmartLink } from "@/components/ui/SmartLink";
+import type { HeaderResources } from "@/lib/resources/types";
+import { DesktopResourcesMenu, MobileResources } from "./ResourcesMenu";
 
 export type HeaderCta = { label: string; href: string };
 
@@ -13,6 +22,8 @@ type Props = {
   active?: NavKey;
   /** Overrides the main header button for this page (e.g. "Free SEO check"). */
   cta?: HeaderCta;
+  /** The Free resources mega menu (null hides the item until the section is live). */
+  resources?: HeaderResources | null;
 };
 
 const linkCls = (isActive: boolean) =>
@@ -23,7 +34,7 @@ const linkCls = (isActive: boolean) =>
       : "no-underline hover:underline hover:decoration-coral hover:decoration-2 hover:underline-offset-[6px]",
   );
 
-export function SiteHeader({ active, cta }: Props) {
+export function SiteHeader({ active, cta, resources }: Props) {
   const [open, setOpen] = useState(false);
   const primary = cta ?? headerCtas.primary;
 
@@ -32,10 +43,25 @@ export function SiteHeader({ active, cta }: Props) {
       <div className="wrap flex min-h-[72px] items-center justify-between gap-5 md:min-h-[76px]">
         <Logo />
 
-        <nav aria-label="Main" className="hidden items-center gap-[30px] text-[15px] font-semibold md:flex">
+        <nav
+          aria-label="Main"
+          className="hidden items-center gap-[30px] text-[15px] font-semibold md:flex"
+        >
           {mainNav.map((item) =>
-            item.dropdown ? (
-              <DesktopDropdown key={item.key} item={item} isActive={item.key === active} />
+            item.key === "freeResources" ? (
+              resources ? (
+                <DesktopResourcesMenu
+                  key={item.key}
+                  data={resources}
+                  isActive={item.key === active}
+                />
+              ) : null
+            ) : item.dropdown ? (
+              <DesktopDropdown
+                key={item.key}
+                item={item}
+                isActive={item.key === active}
+              />
             ) : (
               <Link
                 key={item.key}
@@ -56,7 +82,10 @@ export function SiteHeader({ active, cta }: Props) {
           >
             {headerCtas.secondary.label}
           </SmartLink>
-          <SmartLink href={primary.href} className="btn btn-ink min-h-[42px] md:min-h-[44px]">
+          <SmartLink
+            href={primary.href}
+            className="btn btn-ink min-h-[42px] md:min-h-[44px]"
+          >
             {primary.label}
           </SmartLink>
           <button
@@ -69,16 +98,32 @@ export function SiteHeader({ active, cta }: Props) {
           >
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
               {open ? (
-                <path d="M6 6l12 12M18 6L6 18" stroke="#14212B" strokeWidth="2" strokeLinecap="round" />
+                <path
+                  d="M6 6l12 12M18 6L6 18"
+                  stroke="#14212B"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
               ) : (
-                <path d="M4 7h16M4 12h16M4 17h16" stroke="#14212B" strokeWidth="2" strokeLinecap="round" />
+                <path
+                  d="M4 7h16M4 12h16M4 17h16"
+                  stroke="#14212B"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
               )}
             </svg>
           </button>
         </div>
       </div>
 
-      {open && <MobileNav active={active} onNavigate={() => setOpen(false)} />}
+      {open && (
+        <MobileNav
+          active={active}
+          resources={resources ?? null}
+          onNavigate={() => setOpen(false)}
+        />
+      )}
     </header>
   );
 }
@@ -87,7 +132,13 @@ export function SiteHeader({ active, cta }: Props) {
    Desktop dropdown
    -------------------------------------------------------------------------- */
 
-function DesktopDropdown({ item, isActive }: { item: NavItem; isActive: boolean }) {
+function DesktopDropdown({
+  item,
+  isActive,
+}: {
+  item: NavItem;
+  isActive: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -96,7 +147,8 @@ function DesktopDropdown({ item, isActive }: { item: NavItem; isActive: boolean 
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     const onClick = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+      if (ref.current && !ref.current.contains(e.target as Node))
+        setOpen(false);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onClick);
@@ -125,7 +177,11 @@ function DesktopDropdown({ item, isActive }: { item: NavItem; isActive: boolean 
       }}
     >
       <div className="flex items-center gap-1">
-        <Link href={item.href} aria-current={isActive ? "page" : undefined} className={linkCls(isActive)}>
+        <Link
+          href={item.href}
+          aria-current={isActive ? "page" : undefined}
+          className={linkCls(isActive)}
+        >
           {item.label}
         </Link>
         <button
@@ -143,17 +199,31 @@ function DesktopDropdown({ item, isActive }: { item: NavItem; isActive: boolean 
             aria-hidden="true"
             className={cn("transition-transform", open && "rotate-180")}
           >
-            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M6 9l6 6 6-6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </button>
       </div>
 
       {open && item.dropdown && (
-        <div id="services-menu" className="absolute top-full left-1/2 -translate-x-1/2 pt-4">
+        <div
+          id="services-menu"
+          className="absolute top-full left-1/2 -translate-x-1/2 pt-4"
+        >
           <div className="w-[min(860px,calc(100vw-48px))] overflow-hidden rounded-[20px] border border-line bg-white shadow-[0_24px_60px_rgba(20,33,43,0.16)]">
             <div className="grid grid-cols-3 gap-2 p-5">
               {item.dropdown.map((g) => (
-                <MenuGroup key={g.heading} group={g} onNavigate={() => setOpen(false)} />
+                <MenuGroup
+                  key={g.heading}
+                  group={g}
+                  onNavigate={() => setOpen(false)}
+                />
               ))}
             </div>
             <div className="flex items-center justify-between gap-4 border-t border-line-4 bg-cloud-2 px-6 py-4">
@@ -175,11 +245,21 @@ function DesktopDropdown({ item, isActive }: { item: NavItem; isActive: boolean 
   );
 }
 
-function MenuGroup({ group, onNavigate }: { group: NavGroup; onNavigate: () => void }) {
+function MenuGroup({
+  group,
+  onNavigate,
+}: {
+  group: NavGroup;
+  onNavigate: () => void;
+}) {
   return (
     <div className="rounded-[14px] p-2">
-      <p className="m-0 px-2.5 text-xs font-extrabold tracking-[1.2px] text-muted uppercase">{group.heading}</p>
-      <p className="m-0 mt-0.5 mb-2 px-2.5 text-[13px] font-medium text-subtle">{group.line}</p>
+      <p className="m-0 px-2.5 text-xs font-extrabold tracking-[1.2px] text-muted uppercase">
+        {group.heading}
+      </p>
+      <p className="m-0 mt-0.5 mb-2 px-2.5 text-[13px] font-medium text-subtle">
+        {group.line}
+      </p>
       <ul className="m-0 grid list-none gap-0.5 p-0">
         {group.links.map((l) => (
           <li key={l.label}>
@@ -189,7 +269,9 @@ function MenuGroup({ group, onNavigate }: { group: NavGroup; onNavigate: () => v
               className="flex items-center justify-between gap-2 rounded-[10px] px-2.5 py-2 text-[15px] font-bold text-ink no-underline hover:bg-coral-50 hover:text-ink"
             >
               {l.label}
-              {l.note && <span className="pill px-2 py-0.5 text-[11px]">{l.note}</span>}
+              {l.note && (
+                <span className="pill px-2 py-0.5 text-[11px]">{l.note}</span>
+              )}
             </SmartLink>
           </li>
         ))}
@@ -202,69 +284,115 @@ function MenuGroup({ group, onNavigate }: { group: NavGroup; onNavigate: () => v
    Mobile nav
    -------------------------------------------------------------------------- */
 
-function MobileNav({ active, onNavigate }: { active?: NavKey; onNavigate: () => void }) {
+function MobileNav({
+  active,
+  resources,
+  onNavigate,
+}: {
+  active?: NavKey;
+  resources: HeaderResources | null;
+  onNavigate: () => void;
+}) {
   const [expanded, setExpanded] = useState<string | null>(null);
 
   return (
-    <nav id="mobile-nav" aria-label="Mobile" className="border-t border-[var(--line-color)] bg-white md:hidden">
+    <nav
+      id="mobile-nav"
+      aria-label="Mobile"
+      className="border-t border-[var(--line-color)] bg-white md:hidden"
+    >
       <div className="wrap flex flex-col py-2">
-        {mainNav.map((item) => (
-          <div key={item.key} className="border-b border-line-4 last:border-b-0">
-            <div className="flex items-center justify-between">
-              <Link
-                href={item.href}
-                onClick={onNavigate}
-                aria-current={item.key === active ? "page" : undefined}
-                className={cn(
-                  "flex-1 py-3.5 text-base font-semibold text-ink no-underline",
-                  item.key === active && "text-brand",
-                )}
-              >
-                {item.label}
-              </Link>
-              {item.dropdown && (
-                <button
-                  type="button"
-                  aria-expanded={expanded === item.key}
-                  aria-label={`Show ${item.label.toLowerCase()}`}
-                  onClick={() => setExpanded((v) => (v === item.key ? null : item.key))}
-                  className="flex size-10 cursor-pointer items-center justify-center rounded-lg border-none bg-cloud"
+        {mainNav.map((item) =>
+          item.key === "freeResources" ? (
+            resources ? (
+              <MobileResources
+                key={item.key}
+                data={resources}
+                onNavigate={onNavigate}
+              />
+            ) : null
+          ) : (
+            <div
+              key={item.key}
+              className="border-b border-line-4 last:border-b-0"
+            >
+              <div className="flex items-center justify-between">
+                <Link
+                  href={item.href}
+                  onClick={onNavigate}
+                  aria-current={item.key === active ? "page" : undefined}
+                  className={cn(
+                    "flex-1 py-3.5 text-base font-semibold text-ink no-underline",
+                    item.key === active && "text-brand",
+                  )}
                 >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    className={cn("transition-transform", expanded === item.key && "rotate-180")}
+                  {item.label}
+                </Link>
+                {item.dropdown && (
+                  <button
+                    type="button"
+                    aria-expanded={expanded === item.key}
+                    aria-label={`Show ${item.label.toLowerCase()}`}
+                    onClick={() =>
+                      setExpanded((v) => (v === item.key ? null : item.key))
+                    }
+                    className="flex size-10 cursor-pointer items-center justify-center rounded-lg border-none bg-cloud"
                   >
-                    <path d="M6 9l6 6 6-6" fill="none" stroke="#14212B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      className={cn(
+                        "transition-transform",
+                        expanded === item.key && "rotate-180",
+                      )}
+                    >
+                      <path
+                        d="M6 9l6 6 6-6"
+                        fill="none"
+                        stroke="#14212B"
+                        strokeWidth="2.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+                )}
+              </div>
+              {item.dropdown && expanded === item.key && (
+                <div className="grid gap-3 pb-3">
+                  {item.dropdown.map((g) => (
+                    <div key={g.heading}>
+                      <p className="m-0 mb-1 text-xs font-extrabold tracking-[1.2px] text-muted uppercase">
+                        {g.heading}
+                      </p>
+                      {g.links.map((l) => (
+                        <SmartLink
+                          key={l.label}
+                          href={l.href}
+                          onClick={onNavigate}
+                          className="flex items-center justify-between py-2 pl-3 text-[15px] font-semibold text-ink no-underline"
+                        >
+                          {l.label}
+                          {l.note && (
+                            <span className="pill px-2 py-0.5 text-[11px]">
+                              {l.note}
+                            </span>
+                          )}
+                        </SmartLink>
+                      ))}
+                    </div>
+                  ))}
+                </div>
               )}
             </div>
-            {item.dropdown && expanded === item.key && (
-              <div className="grid gap-3 pb-3">
-                {item.dropdown.map((g) => (
-                  <div key={g.heading}>
-                    <p className="m-0 mb-1 text-xs font-extrabold tracking-[1.2px] text-muted uppercase">{g.heading}</p>
-                    {g.links.map((l) => (
-                      <SmartLink
-                        key={l.label}
-                        href={l.href}
-                        onClick={onNavigate}
-                        className="flex items-center justify-between py-2 pl-3 text-[15px] font-semibold text-ink no-underline"
-                      >
-                        {l.label}
-                        {l.note && <span className="pill px-2 py-0.5 text-[11px]">{l.note}</span>}
-                      </SmartLink>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
-        <SmartLink href={headerCtas.secondary.href} className="btn btn-coral my-3">
+          ),
+        )}
+        <SmartLink
+          href={headerCtas.secondary.href}
+          className="btn btn-coral my-3"
+        >
           Get a {headerCtas.secondary.label.toLowerCase()}
         </SmartLink>
       </div>

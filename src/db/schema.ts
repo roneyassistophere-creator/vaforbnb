@@ -244,3 +244,102 @@ export type EventCategoryRow = typeof eventCategories.$inferSelect;
 export type BankHolidayRow = typeof bankHolidays.$inferSelect;
 export type SuggestionRow = typeof eventSuggestions.$inferSelect;
 export type AppUserRow = typeof appUsers.$inferSelect;
+
+/* ---- Free resources (checklists, templates, sheets, guides) -------------------------- */
+
+/**
+ * One downloadable resource (/free-resources/[slug]). Everything shown on the
+ * site comes from here: nothing about a resource is written in code.
+ * Lists (what's inside, FAQ, sources…) live in `content`.
+ */
+export const resources = pgTable(
+  "resources",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    slug: text("slug").notNull().unique(),
+    title: text("title").notNull(),
+    job: text("job").notNull(),
+    format: text("format").notNull(),
+    status: text("status").$type<"draft" | "published" | "archived">().notNull().default("draft"),
+    featured: boolean("featured").notNull().default(false),
+    /** "checklists" | "templates" | "sheets", or null for not in the menu. */
+    menuColumn: text("menu_column"),
+    menuOrder: integer("menu_order").notNull().default(0),
+    content: jsonb("content").$type<Record<string, unknown>>().notNull(),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    newUntil: date("new_until"),
+    lastUpdated: date("last_updated"),
+    /** Total downloads (all formats). No personal data is ever attached. */
+    downloads: integer("downloads").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdBy: text("created_by").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedBy: text("updated_by").notNull(),
+  },
+  (t) => [index("resources_status_idx").on(t.status)],
+);
+
+/** Every uploaded file version of a resource. Older versions are archived (kept in admin, never linked publicly). */
+export const resourceFiles = pgTable(
+  "resource_files",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    resourceId: uuid("resource_id")
+      .notNull()
+      .references(() => resources.id, { onDelete: "cascade" }),
+    /** "file" (a download) or "preview" (a preview image). */
+    kind: text("kind").$type<"file" | "preview">().notNull().default("file"),
+    /** e.g. "PDF", "Word", "Excel" (one current file per label). */
+    formatLabel: text("format_label").notNull(),
+    version: text("version").notNull(),
+    key: text("key").notNull().unique(),
+    filename: text("filename").notNull(),
+    contentType: text("content_type").notNull(),
+    size: bigint("size", { mode: "number" }).notNull(),
+    /** Pages (PDF, Word) or sheets (spreadsheet), when known. */
+    pages: integer("pages"),
+    width: integer("width"),
+    height: integer("height"),
+    alt: text("alt"),
+    sortOrder: integer("sort_order").notNull().default(0),
+    archived: boolean("archived").notNull().default(false),
+    uploadedAt: timestamp("uploaded_at", { withTimezone: true }).notNull().defaultNow(),
+    uploadedBy: text("uploaded_by").notNull(),
+  },
+  (t) => [index("resource_files_resource_idx").on(t.resourceId)],
+);
+
+/** Starter packs (/free-resources/packs/[slug]): bundles of resources. */
+export const resourcePacks = pgTable("resource_packs", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  slug: text("slug").notNull().unique(),
+  title: text("title").notNull(),
+  status: text("status").$type<"draft" | "published" | "archived">().notNull().default("draft"),
+  featured: boolean("featured").notNull().default(false),
+  menuColumn: text("menu_column"),
+  menuOrder: integer("menu_order").notNull().default(0),
+  /** description, forLine, whoFor, resources (ordered slugs), relatedTools, seoTitle, seoDescription. */
+  content: jsonb("content").$type<Record<string, unknown>>().notNull(),
+  downloads: integer("downloads").notNull().default(0),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  createdBy: text("created_by").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedBy: text("updated_by").notNull(),
+});
+
+/** "Request a resource" submissions. The email is deleted when the request is closed (done or rejected). */
+export const resourceRequests = pgTable("resource_requests", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  idea: text("idea").notNull(),
+  email: text("email"),
+  message: text("message"),
+  status: text("status").$type<"new" | "planned" | "done" | "rejected">().notNull().default("new"),
+  note: text("note"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  closedAt: timestamp("closed_at", { withTimezone: true }),
+});
+
+export type ResourceRow = typeof resources.$inferSelect;
+export type ResourceFileRow = typeof resourceFiles.$inferSelect;
+export type ResourcePackRow = typeof resourcePacks.$inferSelect;
+export type ResourceRequestRow = typeof resourceRequests.$inferSelect;

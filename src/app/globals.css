@@ -199,6 +199,18 @@
   --sec-pad: 72px;
   --sec-pad-m: 52px;
 }
+.flavor-resources {
+  --page-bg: #f7f3ec;
+  --line-color: #ece7de;
+  --h2-size: 34px;
+  --h2-size-m: 26px;
+  --h2-weight: 800;
+  --h2-tracking: -1px;
+  --h2-lh: 1.15;
+  --h2-mb: 10px;
+  --sec-pad: 72px;
+  --sec-pad-m: 52px;
+}
 .flavor-who {
   --display-font: var(--font-outfit), var(--font-manrope), sans-serif;
   --page-bg: #ffffff;

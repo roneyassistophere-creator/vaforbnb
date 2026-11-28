@@ -52,7 +52,7 @@ export async function deleteFile(key: string) {
 }
 
 /** Short-lived link a browser can download a private file from. */
-export async function getDownloadUrl(key: string, opts: { filename?: string; expiresIn?: number } = {}) {
+export async function getDownloadUrl(key: string, opts: { filename?: string; expiresIn?: number; inline?: boolean } = {}) {
   const { signer, cfg } = clients();
   return getSignedUrl(
     signer,
@@ -60,7 +60,7 @@ export async function getDownloadUrl(key: string, opts: { filename?: string; exp
       Bucket: cfg.bucket,
       Key: key,
       ResponseContentDisposition: opts.filename
-        ? `attachment; filename="${opts.filename.replace(/"/g, "")}"`
+        ? `${opts.inline ? "inline" : "attachment"}; filename="${opts.filename.replace(/"/g, "")}"`
         : undefined,
     }),
     { expiresIn: opts.expiresIn ?? 600 },
@@ -86,4 +86,12 @@ export async function checkStorage() {
   const { server, cfg } = clients();
   await server.send(new HeadBucketCommand({ Bucket: cfg.bucket }));
   return cfg.bucket;
+}
+
+/** Read a whole stored file (for building zips on the server). */
+export async function getFileBytes(key: string): Promise<Uint8Array> {
+  const { server, cfg } = clients();
+  const res = await server.send(new GetObjectCommand({ Bucket: cfg.bucket, Key: key }));
+  if (!res.Body) throw new Error(`Empty file: ${key}`);
+  return res.Body.transformToByteArray();
 }

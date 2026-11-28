@@ -35,6 +35,13 @@ export const ICONS = {
   building: "M4 21V5h7v16 M11 21V9h9v12 M7 9h1 M7 13h1 M7 17h1 M15 13h1 M15 17h1",
   manager: "M16 11a4 4 0 1 0-8 0 M4 21a8 8 0 0 1 16 0 M19 8l2 2-2 2",
   london: "M12 3l2 4h-4z M10 7h4v14h-4z M6 21V13h4 M14 13h4v8 M3 21h18",
+  /** Free resources format icons. */
+  fmtPdf: "M6 3h9l4 4v14H6z M15 3v4h4 M9 12l2 2 4-4 M9 17h6",
+  fmtTemplate: "M6 3h9l4 4v6 M15 3v4h4 M6 3v18h6 M9 9h4 M9 13h3 M14 21l1-3 5-5 2 2-5 5z",
+  fmtSheet: "M4 4h16v16H4z M4 10h16 M4 15h16 M10 4v16",
+  fmtGuide: "M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2z M20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z",
+  fmtPack: "M3 7l9-4 9 4-9 4z M3 7v10l9 4 9-4V7 M12 11v10",
+  newTab: "M14 4h6v6 M20 4l-9 9 M18 14v6H4V6h6",
 } as const;
 
 export type IconName = keyof typeof ICONS;

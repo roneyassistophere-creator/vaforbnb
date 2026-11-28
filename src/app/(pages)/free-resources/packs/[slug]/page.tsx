@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { PageShell } from "@/components/layout/PageShell";
+import { PackPage } from "@/components/resources/PackPage";
+import { packSeed } from "@/data/resources.seed";
+import { createMetadata } from "@/lib/seo";
+import { getPublicResourceData } from "@/lib/server/resources";
+import { packResources } from "@/lib/resources/logic";
+import { itemListSchema, packSeo } from "../../seo";
+
+/** /free-resources/packs/[slug]: a starter pack (its resources, each downloadable, plus "Download all"). */
+export const instant = false;
+
+export function generateStaticParams() {
+  return packSeed.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/free-resources/packs/[slug]">): Promise<Metadata> {
+  const [{ slug }, d] = await Promise.all([params, getPublicResourceData()]);
+  const p = d.packs.find((x) => x.slug === slug);
+  return p ? createMetadata(packSeo(p, d.settings)) : { title: "Pack not found", robots: { index: false } };
+}
+
+export default async function PackRoute({ params }: PageProps<"/free-resources/packs/[slug]">) {
+  const { slug } = await params;
+  const d = await getPublicResourceData();
+  const p = d.packs.find((x) => x.slug === slug);
+  if (!p) notFound();
+  const seo = packSeo(p, d.settings);
+  const list = packResources(p, d.resources);
+  return (
+    <PageShell seo={seo} flavor="resources" schema={[itemListSchema(p.title, list)]}>
+      <PackPage pack={p} list={list} seo={seo} today={d.today} />
+    </PageShell>
+  );
+}

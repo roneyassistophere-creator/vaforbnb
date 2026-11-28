@@ -1,0 +1,198 @@
+/**
+ * Free resources: shared types and fixed lists (jobs, formats, menu columns).
+ * The resources themselves (titles, copy, files) only ever come from the
+ * database, managed in Admin › Resources.
+ */
+import { jobOrder, jobs, type JobKey } from "@/content/tools/catalog";
+
+export { jobOrder, jobs, type JobKey };
+
+export const hubPath = "/free-resources";
+export const resourcePath = (slug: string) => `${hubPath}/${slug}`;
+export const packPath = (slug: string) => `${hubPath}/packs/${slug}`;
+export const jobPath = (job: JobKey) => `${hubPath}/${jobs[job].slug}`;
+export const downloadPath = (slug: string, fileId: string) => `${resourcePath(slug)}/download/${fileId}`;
+export const packDownloadPath = (slug: string) => `${packPath(slug)}/download`;
+/** A UK Rules Hub section link, e.g. "fire-safety" → /uk-short-let-rules#fire-safety. */
+export const rulesHubHref = (anchor: string) => `/uk-short-let-rules#${anchor.replace(/^#/, "")}`;
+export const previewPath = (slug: string, fileId: string) => `${resourcePath(slug)}/preview/${fileId}`;
+
+export type FormatKey = "pdf" | "template" | "sheet" | "guide" | "pack";
+export const formatOrder: FormatKey[] = ["pdf", "template", "sheet", "guide", "pack"];
+export const formats: Record<FormatKey, { label: string; chip: string; unit: "pages" | "sheets" }> = {
+  pdf: { label: "PDF checklist", chip: "PDF", unit: "pages" },
+  template: { label: "Editable template", chip: "Template", unit: "pages" },
+  sheet: { label: "Spreadsheet", chip: "Sheet", unit: "sheets" },
+  guide: { label: "Guide", chip: "Guide", unit: "pages" },
+  pack: { label: "Pack", chip: "Pack", unit: "pages" },
+};
+
+export type MenuColumn = "checklists" | "templates" | "sheets";
+export const menuColumns: { key: MenuColumn; title: string }[] = [
+  { key: "checklists", title: "Checklists" },
+  { key: "templates", title: "Templates and guides" },
+  { key: "sheets", title: "Sheets and packs" },
+];
+
+export type Status = "draft" | "published" | "archived";
+
+export const whoForOptions = ["New hosts", "Side-hustle hosts", "SA operators", "Property managers", "Cleaners"] as const;
+
+/** Paths under /free-resources that a resource slug may not use. */
+export const reservedSlugs = ["packs", "download", "preview", ...jobOrder.map((k) => jobs[k].slug)];
+
+export type FaqItem = { q: string; a: string };
+export type SourceItem = { title: string; url: string };
+export type RulesAnchor = { label: string; anchor: string };
+export type ChangeEntry = { date: string; version: string; note: string };
+
+/** The editable copy and lists of a resource (stored in `resources.content`). */
+export type ResourceContent = {
+  h1: string;
+  shortAnswer: string;
+  forLine: string;
+  keywords: string[];
+  inside: string[];
+  howTo: string[];
+  whoFor: string[];
+  relatedTool: string | null;
+  relatedResources: string[];
+  relatedService: string | null;
+  sources: SourceItem[];
+  rulesAnchors: RulesAnchor[];
+  faq: FaqItem[];
+  disclaimer: string;
+  changelog: ChangeEntry[];
+  seoTitle: string;
+  seoDescription: string;
+  /** Pages or sheets typed in by hand (Word files), used when the file can't tell us. */
+  countOverride: number | null;
+};
+
+export type FileVersion = {
+  id: string;
+  kind: "file" | "preview";
+  formatLabel: string;
+  version: string;
+  key: string;
+  filename: string;
+  contentType: string;
+  size: number;
+  pages: number | null;
+  width: number | null;
+  height: number | null;
+  alt: string | null;
+  sortOrder: number;
+  archived: boolean;
+  uploadedAt: string;
+  uploadedBy: string;
+};
+
+export type Resource = {
+  id: string;
+  slug: string;
+  title: string;
+  job: JobKey;
+  format: FormatKey;
+  status: Status;
+  featured: boolean;
+  menuColumn: MenuColumn | null;
+  menuOrder: number;
+  content: ResourceContent;
+  publishedAt: string | null;
+  newUntil: string | null;
+  lastUpdated: string | null;
+  downloads: number;
+  files: FileVersion[];
+  createdAt: string;
+  createdBy: string;
+  updatedAt: string;
+  updatedBy: string;
+};
+
+export type PackContent = {
+  /** Name in the menu, e.g. "New host starter pack" (the title is used if empty). */
+  menuLabel: string;
+  description: string;
+  forLine: string;
+  whoFor: string[];
+  resources: string[];
+  relatedTools: string[];
+  seoTitle: string;
+  seoDescription: string;
+};
+
+export type Pack = {
+  id: string;
+  slug: string;
+  title: string;
+  status: Status;
+  featured: boolean;
+  menuColumn: MenuColumn | null;
+  menuOrder: number;
+  content: PackContent;
+  downloads: number;
+  createdAt: string;
+  createdBy: string;
+  updatedAt: string;
+  updatedBy: string;
+};
+
+export type ResourceSettings = {
+  /** Off until the section launches: the menu item is hidden and the pages are kept out of search. */
+  sectionLive: boolean;
+  /** Mega menu resource links open in a new tab. */
+  menuNewTab: boolean;
+  newDays: number;
+  updatedDays: number;
+  bandLeft: string;
+  bandRight: string;
+  /** Tool slugs in the menu's "Popular free tools" column. */
+  popularTools: string[];
+  /** Tool slugs in the hub's "Pair it with a free tool" strip. */
+  pairTools: string[];
+  hero: { h1: string; answer: string; searchPlaceholder: string };
+  faq: FaqItem[];
+  /** "Email it to me": off until an email service is connected. */
+  emailToMe: boolean;
+  updatesSignup: boolean;
+  /** Job page titles and intros. */
+  jobPages: Record<JobKey, { title: string; intro: string }>;
+};
+
+export type RequestStatus = "new" | "planned" | "done" | "rejected";
+export type ResourceRequest = { id: string; idea: string; email: string | null; message: string | null; status: RequestStatus; note: string | null; createdAt: string; closedAt: string | null };
+
+export const emptyContent = (): ResourceContent => ({
+  h1: "",
+  shortAnswer: "",
+  forLine: "",
+  keywords: [],
+  inside: [],
+  howTo: [],
+  whoFor: [],
+  relatedTool: null,
+  relatedResources: [],
+  relatedService: null,
+  sources: [],
+  rulesAnchors: [],
+  faq: [],
+  disclaimer: "",
+  changelog: [],
+  seoTitle: "",
+  seoDescription: "",
+  countOverride: null,
+});
+
+export const emptyPackContent = (): PackContent => ({ menuLabel: "", description: "", forLine: "", whoFor: [], resources: [], relatedTools: [], seoTitle: "", seoDescription: "" });
+
+/** What the site header needs for the Free resources mega menu (null while the section isn't live). */
+export type HeaderResources = {
+  columns: { key: MenuColumn; title: string; items: { kind: "resource" | "pack"; slug: string; title: string; forLine: string; chip: string; format: FormatKey; href: string; badge: string | null }[] }[];
+  newTab: boolean;
+  bandLeft: string;
+  bandRight: string;
+  rulesLastChecked: string | null;
+  popular: { name: string; href: string; icon: string }[];
+  toolsCount: number;
+};

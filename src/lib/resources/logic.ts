@@ -1,0 +1,387 @@
+/** Free resources: pure logic (filters, search, badges, menu, links, validation, file versions). */
+import {
+  emptyContent,
+  emptyPackContent,
+  formatOrder,
+  formats,
+  hubPath,
+  jobOrder,
+  jobs,
+  menuColumns,
+  packPath,
+  reservedSlugs,
+  resourcePath,
+  type FileVersion,
+  type FormatKey,
+  type JobKey,
+  type MenuColumn,
+  type Pack,
+  type PackContent,
+  type Resource,
+  type ResourceContent,
+  type ResourceSettings,
+} from "./types";
+
+/* ---- Dates --------------------------------------------------------------------------- */
+
+const DAY = 86_400_000;
+const toDay = (iso: string) => Date.parse(`${iso.slice(0, 10)}T00:00:00Z`);
+export const addDays = (iso: string, n: number) => new Date(toDay(iso) + n * DAY).toISOString().slice(0, 10);
+export const daysBetween = (from: string, to: string) => Math.round((toDay(to) - toDay(from)) / DAY);
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "Mar 2027" */
+export const monthYear = (iso: string) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+/** "14 Mar 2027" */
+export const dayMonthYear = (iso: string) => `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+
+/* ---- What the public can see --------------------------------------------------------- */
+
+/** Only published resources and packs ever reach the menu, hub, packs or sitemap. */
+export const isPublic = (x: { status: string }) => x.status === "published";
+
+/** The current (newest, not archived) download for each format label, newest upload first. */
+export function currentFiles(files: FileVersion[]): FileVersion[] {
+  const out = new Map<string, FileVersion>();
+  for (const f of [...files].filter((f) => f.kind === "file" && !f.archived).sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt))) if (!out.has(f.formatLabel)) out.set(f.formatLabel, f);
+  return [...out.values()];
+}
+
+/** The main download: the first current file whose label matches the format (PDF for checklists), else the newest. */
+export function primaryFile(r: Pick<Resource, "files" | "format">): FileVersion | null {
+  const cur = currentFiles(r.files);
+  const want: Record<FormatKey, string[]> = { pdf: ["PDF"], guide: ["PDF"], template: ["Word", "DOCX", "PDF"], sheet: ["Excel", "XLSX", "Google Sheets"], pack: ["ZIP", "PDF"] };
+  return cur.find((f) => want[r.format].some((w) => f.formatLabel.toLowerCase() === w.toLowerCase())) ?? cur[0] ?? null;
+}
+
+export const previews = (files: FileVersion[]) => files.filter((f) => f.kind === "preview" && !f.archived).sort((a, b) => a.sortOrder - b.sortOrder);
+
+/** "4 pages" / "3 sheets", from the main file or the hand-typed count. */
+export function countLabel(r: Pick<Resource, "files" | "format" | "content">): string | null {
+  const n = primaryFile(r)?.pages ?? r.content.countOverride;
+  if (!n) return null;
+  const unit = formats[r.format].unit;
+  return `${n} ${n === 1 ? unit.slice(0, -1) : unit}`;
+}
+
+export function fileSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1).replace(/\.0$/, "")} MB`;
+}
+
+/* ---- Badges ---------------------------------------------------------------------------- */
+
+/** "New" until the stored date (set to publish date + the "New" badge days on first publish). */
+export const isNew = (r: Pick<Resource, "newUntil" | "status">, today: string) => r.status === "published" && !!r.newUntil && today <= r.newUntil;
+
+/** "Updated [Mon YYYY]" when the last update is within the window, after the first publish, and the resource isn't still "New". */
+export function updatedBadge(r: Pick<Resource, "newUntil" | "status" | "lastUpdated" | "publishedAt">, today: string, windowDays: number): string | null {
+  if (!r.lastUpdated || isNew(r, today)) return null;
+  const age = daysBetween(r.lastUpdated, today);
+  if (age < 0 || age > windowDays) return null;
+  if (r.publishedAt && r.lastUpdated < r.publishedAt.slice(0, 10)) return null;
+  return `Updated ${monthYear(r.lastUpdated)}`;
+}
+
+/* ---- Filters and search ---------------------------------------------------------------- */
+
+export type Filters = { job: JobKey | null; format: FormatKey | null };
+
+export const jobFromSlug = (s: string | null | undefined): JobKey | null => jobOrder.find((k) => jobs[k].slug === s || k === s) ?? null;
+export const formatFromSlug = (s: string | null | undefined): FormatKey | null => formatOrder.find((k) => k === s) ?? null;
+
+/** Reads ?job=stay-legal&format=pdf (unknown values are ignored). */
+export function parseFilters(search: string | URLSearchParams): Filters {
+  const p = typeof search === "string" ? new URLSearchParams(search) : search;
+  return { job: jobFromSlug(p.get("job")), format: formatFromSlug(p.get("format")) };
+}
+
+/** "?job=stay-legal&format=pdf", or "" for no filters. */
+export function filterQuery(f: Filters): string {
+  const p = new URLSearchParams();
+  if (f.job) p.set("job", jobs[f.job].slug);
+  if (f.format) p.set("format", f.format);
+  const s = p.toString();
+  return s ? `?${s}` : "";
+}
+
+export const filterHref = (f: Filters) => `${hubPath}${filterQuery(f)}`;
+
+export const applyFilters = <T extends Pick<Resource, "job" | "format">>(list: T[], f: Filters) => list.filter((r) => (!f.job || r.job === f.job) && (!f.format || r.format === f.format));
+
+/** Search text for a resource: title, "for…" line, short answer, keywords, job and format names. */
+export const searchText = (r: Pick<Resource, "title" | "job" | "format" | "content">) =>
+  [r.title, r.content.forLine, r.content.shortAnswer, ...r.content.keywords, jobs[r.job].t, formats[r.format].label, formats[r.format].chip].join(" ").toLowerCase();
+
+/** Every word of the query must appear (case ignored). */
+export function matchesQuery(r: Pick<Resource, "title" | "job" | "format" | "content">, query: string): boolean {
+  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  const t = searchText(r);
+  return words.every((w) => t.includes(w));
+}
+
+/** Counts for each job chip (with the format filter applied) and each format chip (with the job filter applied). */
+export function filterCounts<T extends Pick<Resource, "job" | "format" | "title" | "content">>(list: T[], f: Filters, query = "") {
+  const q = list.filter((r) => matchesQuery(r, query));
+  const job = Object.fromEntries([["all", applyFilters(q, { ...f, job: null }).length], ...jobOrder.map((k) => [k, applyFilters(q, { ...f, job: k }).length])]) as Record<"all" | JobKey, number>;
+  const format = Object.fromEntries(formatOrder.map((k) => [k, applyFilters(q, { ...f, format: k }).length])) as Record<FormatKey, number>;
+  return { job, format };
+}
+
+/* ---- Menu -------------------------------------------------------------------------------- */
+
+export type MenuItem = { kind: "resource" | "pack"; slug: string; title: string; forLine: string; chip: string; format: FormatKey; href: string; badge: string | null };
+export type MenuData = { columns: { key: MenuColumn; title: string; items: MenuItem[] }[] };
+
+/** Published resources and packs that have a menu column, in the set order per column. */
+export function buildMenu(resources: Resource[], packs: Pack[], settings: Pick<ResourceSettings, "updatedDays">, today: string): MenuData {
+  const items: (MenuItem & { column: MenuColumn; order: number })[] = [
+    ...resources
+      .filter((r) => isPublic(r) && r.menuColumn)
+      .map((r) => ({
+        kind: "resource" as const,
+        slug: r.slug,
+        title: r.title,
+        forLine: r.content.forLine,
+        chip: formats[r.format].chip,
+        format: r.format,
+        href: resourcePath(r.slug),
+        badge: isNew(r, today) ? "New" : updatedBadge(r, today, settings.updatedDays),
+        column: r.menuColumn!,
+        order: r.menuOrder,
+      })),
+    ...packs
+      .filter((p) => isPublic(p) && p.menuColumn)
+      .map((p) => ({ kind: "pack" as const, slug: p.slug, title: p.content.menuLabel || p.title, forLine: p.content.forLine, chip: "Pack", format: "pack" as const, href: packPath(p.slug), badge: null, column: p.menuColumn!, order: p.menuOrder })),
+  ];
+  return {
+    columns: menuColumns.map((c) => ({
+      ...c,
+      items: items
+        .filter((i) => i.column === c.key)
+        .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
+        .map((i): MenuItem => ({ kind: i.kind, slug: i.slug, title: i.title, forLine: i.forLine, chip: i.chip, format: i.format, href: i.href, badge: i.badge })),
+    })),
+  };
+}
+
+/** Link settings for a menu resource link: a new tab (with safe settings and accessible text) when the setting is on. */
+export function menuLinkProps(title: string, newTab: boolean): { target?: "_blank"; rel?: string; "aria-label"?: string } {
+  return newTab ? { target: "_blank", rel: "noopener noreferrer", "aria-label": `${title}, opens in a new tab` } : {};
+}
+
+/* ---- Validation ---------------------------------------------------------------------------- */
+
+export const slugOk = (s: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s) && s.length <= 80;
+
+export type Problems = Record<string, string>;
+
+/** Checks for saving any draft (slug, title). */
+export function draftProblems(r: Pick<Resource, "slug" | "title">, others: Pick<Resource, "slug" | "id">[] = [], id?: string): Problems {
+  const p: Problems = {};
+  if (!r.title.trim()) p.title = "Add a title.";
+  if (!slugOk(r.slug)) p.slug = "Use lower-case letters, numbers and single hyphens.";
+  else if (reservedSlugs.includes(r.slug)) p.slug = `“${r.slug}” is used by another page. Choose another slug.`;
+  else if (others.some((o) => o.slug === r.slug && o.id !== id)) p.slug = "Another resource already uses this slug.";
+  return p;
+}
+
+/** Publishing needs: title, short answer, "for…" line, job, format, at least one current file, and the SEO title and description. */
+export function publishProblems(r: Pick<Resource, "slug" | "title" | "job" | "format" | "content" | "files">, others: Pick<Resource, "slug" | "id">[] = [], id?: string): Problems {
+  const p = draftProblems(r, others, id);
+  if (!r.content.shortAnswer.trim()) p.shortAnswer = "Add the short answer.";
+  if (!r.content.forLine.trim()) p.forLine = "Add the one-line “for…” description.";
+  if (!jobOrder.includes(r.job)) p.job = "Choose a job.";
+  if (!formatOrder.includes(r.format)) p.format = "Choose a format.";
+  if (!currentFiles(r.files).length) p.files = "Upload at least one file.";
+  if (!r.content.seoTitle.trim()) p.seoTitle = "Add the SEO title.";
+  if (!r.content.seoDescription.trim()) p.seoDescription = "Add the meta description.";
+  for (const s of r.content.sources) if (!/^https:\/\//.test(s.url)) p.sources = "Every source needs a link starting https://.";
+  return p;
+}
+
+export function packProblems(p: Pick<Pack, "slug" | "title" | "content">, publish: boolean, resources: Pick<Resource, "slug" | "status">[]): Problems {
+  const out: Problems = {};
+  if (!p.title.trim()) out.title = "Add a title.";
+  if (!slugOk(p.slug)) out.slug = "Use lower-case letters, numbers and single hyphens.";
+  if (publish) {
+    if (!p.content.description.trim()) out.description = "Add a description.";
+    if (!p.content.resources.length) out.resources = "Add at least one resource.";
+    if (!p.content.resources.some((s) => resources.find((r) => r.slug === s && isPublic(r)))) out.resources = "Publish at least one of its resources first.";
+    if (!p.content.seoTitle.trim()) out.seoTitle = "Add the SEO title.";
+    if (!p.content.seoDescription.trim()) out.seoDescription = "Add the meta description.";
+  }
+  return out;
+}
+
+/** What a resource looks like once published: first publish sets the publish date and the "New" end date. */
+export function publish<T extends Pick<Resource, "publishedAt" | "newUntil" | "lastUpdated" | "status">>(r: T, now: string, newDays: number): T {
+  const day = now.slice(0, 10);
+  return { ...r, status: "published", publishedAt: r.publishedAt ?? now, newUntil: r.publishedAt ? r.newUntil : addDays(day, newDays), lastUpdated: r.lastUpdated ?? day };
+}
+
+/* ---- File versions ----------------------------------------------------------------------------- */
+
+/** "1.0" → "1.1"; nothing yet → "1.0". */
+export function nextVersion(files: FileVersion[], formatLabel: string): string {
+  const v = files
+    .filter((f) => f.kind === "file" && f.formatLabel === formatLabel)
+    .map((f) => f.version.split(".").map(Number))
+    .filter((a) => a.every(Number.isFinite))
+    .sort((a, b) => b[0] - a[0] || (b[1] ?? 0) - (a[1] ?? 0))[0];
+  return v ? `${v[0]}.${(v[1] ?? 0) + 1}` : "1.0";
+}
+
+export const extFor = (filename: string) => (/\.([a-z0-9]{1,6})$/i.exec(filename)?.[1] ?? "bin").toLowerCase();
+
+/** "vaforbnb-cleaning-checklist-v1-2.pdf" */
+export const downloadName = (slug: string, version: string, ext: string) => `vaforbnb-${slug}-v${version.replace(/[^0-9]+/g, "-")}.${ext}`;
+
+/**
+ * A new file version: older files with the same label are archived, "last
+ * updated" moves to today and the changelog gets the note.
+ */
+export function addFileVersion(r: Pick<Resource, "files" | "content" | "lastUpdated">, file: FileVersion, note: string, today: string): { files: FileVersion[]; content: ResourceContent; lastUpdated: string } {
+  const files = [...r.files.map((f) => (f.kind === "file" && f.formatLabel === file.formatLabel && !f.archived ? { ...f, archived: true } : f)), file];
+  const content = { ...r.content, changelog: [{ date: today, version: file.version, note: note.trim() }, ...r.content.changelog] };
+  return { files, content, lastUpdated: today };
+}
+
+/* ---- Cleaning stored values (never trust the browser or the database blindly) ------------------ */
+
+const s = (v: unknown, max = 2000) => (typeof v === "string" ? v.slice(0, max) : "");
+const list = (v: unknown, max = 40, len = 600) => (Array.isArray(v) ? v.filter((x) => typeof x === "string").map((x) => (x as string).slice(0, len)).slice(0, max) : []);
+
+export function cleanContent(x: unknown): ResourceContent {
+  const o = (x && typeof x === "object" ? x : {}) as Record<string, unknown>;
+  const d = emptyContent();
+  const pairs = <K extends string>(v: unknown, keys: [K, K], max = 30) =>
+    (Array.isArray(v) ? v : [])
+      .filter((p) => p && typeof p === "object")
+      .map((p) => Object.fromEntries(keys.map((k) => [k, s((p as Record<string, unknown>)[k], 1500).trim()])) as Record<K, string>)
+      .filter((p) => keys.some((k) => p[k]))
+      .slice(0, max);
+  const count = Number(o.countOverride);
+  return {
+    ...d,
+    h1: s(o.h1, 200),
+    shortAnswer: s(o.shortAnswer, 800),
+    forLine: s(o.forLine, 160),
+    keywords: list(o.keywords, 30, 60),
+    inside: list(o.inside),
+    howTo: list(o.howTo),
+    whoFor: list(o.whoFor, 10, 40),
+    relatedTool: s(o.relatedTool, 80) || null,
+    relatedResources: list(o.relatedResources, 3, 80),
+    relatedService: s(o.relatedService, 40) || null,
+    sources: pairs(o.sources, ["title", "url"]),
+    rulesAnchors: pairs(o.rulesAnchors, ["label", "anchor"]),
+    faq: pairs(o.faq, ["q", "a"], 12),
+    disclaimer: s(o.disclaimer, 600),
+    changelog: (Array.isArray(o.changelog) ? o.changelog : [])
+      .filter((c) => c && typeof c === "object")
+      .map((c) => ({ date: s((c as Record<string, unknown>).date, 10), version: s((c as Record<string, unknown>).version, 12), note: s((c as Record<string, unknown>).note, 300) }))
+      .filter((c) => /^\d{4}-\d{2}-\d{2}$/.test(c.date))
+      .slice(0, 200),
+    seoTitle: s(o.seoTitle, 120),
+    seoDescription: s(o.seoDescription, 320),
+    countOverride: Number.isInteger(count) && count > 0 && count < 1000 ? count : null,
+  };
+}
+
+export function cleanPackContent(x: unknown): PackContent {
+  const o = (x && typeof x === "object" ? x : {}) as Record<string, unknown>;
+  return { ...emptyPackContent(), menuLabel: s(o.menuLabel, 80), description: s(o.description, 800), forLine: s(o.forLine, 160), whoFor: list(o.whoFor, 10, 40), resources: list(o.resources, 40, 80), relatedTools: list(o.relatedTools, 6, 80), seoTitle: s(o.seoTitle, 120), seoDescription: s(o.seoDescription, 320) };
+}
+
+/** SEO field lengths shown under the fields. */
+export const seoLimits = { title: 60, description: 160 };
+
+/** Stored settings merged over the defaults, with every value checked. */
+export function cleanSettings(x: unknown, d: ResourceSettings): ResourceSettings {
+  const o = (x && typeof x === "object" ? x : {}) as Record<string, unknown>;
+  const bool = (k: keyof ResourceSettings) => (typeof o[k] === "boolean" ? (o[k] as boolean) : (d[k] as boolean));
+  const days = (k: "newDays" | "updatedDays") => {
+    const n = Number(o[k]);
+    return Number.isInteger(n) && n >= 0 && n <= 365 ? n : d[k];
+  };
+  const text = (v: unknown, def: string, max = 400) => (typeof v === "string" && v.trim() ? v.slice(0, max) : def);
+  const hero = (o.hero && typeof o.hero === "object" ? o.hero : {}) as Record<string, unknown>;
+  const jp = (o.jobPages && typeof o.jobPages === "object" ? o.jobPages : {}) as Record<string, Record<string, unknown> | undefined>;
+  const faq = Array.isArray(o.faq) ? cleanContent({ faq: o.faq }).faq : d.faq;
+  return {
+    sectionLive: bool("sectionLive"),
+    menuNewTab: bool("menuNewTab"),
+    newDays: days("newDays"),
+    updatedDays: days("updatedDays"),
+    bandLeft: text(o.bandLeft, d.bandLeft, 200),
+    bandRight: text(o.bandRight, d.bandRight, 200),
+    popularTools: Array.isArray(o.popularTools) ? list(o.popularTools, 6, 80) : d.popularTools,
+    pairTools: Array.isArray(o.pairTools) ? list(o.pairTools, 4, 80) : d.pairTools,
+    hero: { h1: text(hero.h1, d.hero.h1, 120), answer: text(hero.answer, d.hero.answer, 600), searchPlaceholder: text(hero.searchPlaceholder, d.hero.searchPlaceholder, 120) },
+    faq: faq.length ? faq : d.faq,
+    emailToMe: bool("emailToMe"),
+    updatesSignup: bool("updatesSignup"),
+    jobPages: Object.fromEntries(jobOrder.map((k) => [k, { title: text(jp[k]?.title, d.jobPages[k].title, 120), intro: text(jp[k]?.intro, d.jobPages[k].intro, 600) }])) as ResourceSettings["jobPages"],
+  };
+}
+
+/** The packs a resource belongs to, and the published resources of a pack in order. */
+export const packResources = <T extends Pick<Resource, "slug" | "status">>(p: Pick<Pack, "content">, all: T[]) => p.content.resources.map((s) => all.find((r) => r.slug === s && isPublic(r))).filter((r): r is T => !!r);
+
+/** What visitors may see: no storage keys, no admin emails, no archived files, no download counts. */
+export function publicResource(r: Resource): Resource {
+  return { ...r, downloads: 0, createdBy: "", updatedBy: "", files: r.files.filter((f) => !f.archived).map((f) => ({ ...f, key: "", uploadedBy: "" })) };
+}
+export const publicPack = (p: Pack): Pack => ({ ...p, downloads: 0, createdBy: "", updatedBy: "" });
+
+/** The only thing a download records: one more for this resource (or pack). No IP, email or time per download. */
+export const downloadIncrement = (current: number) => current + 1;
+
+/** What a card needs (hub grid, related resources, packs, job pages). */
+export type CardData = {
+  slug: string;
+  title: string;
+  forLine: string;
+  job: JobKey;
+  format: FormatKey;
+  count: string | null;
+  updated: string | null;
+  isNew: boolean;
+  featured: boolean;
+  keywords: string[];
+  shortAnswer: string;
+  href: string;
+  preview: { src: string; width: number; height: number; alt: string } | null;
+};
+
+export function toCard(r: Resource, today: string): CardData {
+  const p = previews(r.files)[0];
+  return {
+    slug: r.slug,
+    title: r.title,
+    forLine: r.content.forLine,
+    job: r.job,
+    format: r.format,
+    count: countLabel(r),
+    updated: r.lastUpdated ? `Updated ${monthYear(r.lastUpdated)}` : null,
+    isNew: isNew(r, today),
+    featured: r.featured,
+    keywords: r.content.keywords,
+    shortAnswer: r.content.shortAnswer,
+    href: resourcePath(r.slug),
+    preview: p ? { src: `${resourcePath(r.slug)}/preview/${p.id}`, width: p.width ?? 1240, height: p.height ?? 1754, alt: p.alt ?? `${r.title}: first page` } : null,
+  };
+}
+
+/** Search and filter over cards (same rules as resources). */
+export const cardMatches = (c: CardData, query: string) => matchesQuery({ title: c.title, job: c.job, format: c.format, content: { ...emptyContent(), forLine: c.forLine, shortAnswer: c.shortAnswer, keywords: c.keywords } }, query);
+
+/** Chip counts over cards: each job chip with the format filter applied, each format chip with the job filter applied. */
+export function cardCounts(cards: CardData[], f: Filters, query = "") {
+  const q = cards.filter((c) => cardMatches(c, query));
+  const job = Object.fromEntries([["all", applyFilters(q, { ...f, job: null }).length], ...jobOrder.map((k) => [k, applyFilters(q, { ...f, job: k }).length])]) as Record<"all" | JobKey, number>;
+  const format = Object.fromEntries(formatOrder.map((k) => [k, applyFilters(q, { ...f, format: k }).length])) as Record<FormatKey, number>;
+  return { job, format };
+}
