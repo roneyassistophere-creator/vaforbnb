@@ -52,6 +52,29 @@ test("while it's a draft: the page 404s, and the hub and menu show it as Coming 
   await expect(page.locator(`#resources-menu [data-menu-item='${SLUG}'][data-menu-soon]`)).toBeVisible();
 });
 
+test("live: the page, files with no sign-up, menu (Checklists, 2nd), hub card, Stay legal job page and sitemap; no VERIFY anywhere", async ({ page, request }) => {
+  test.skip(status !== "published", "Not published yet");
+  const res = await request.get(`/free-resources/${SLUG}`);
+  expect(res.status()).toBe(200);
+  const html = await res.text();
+  expect(html).toContain("UK safety checklist for Airbnb and holiday lets");
+  expect(html).not.toMatch(/<meta name="robots" content="noindex/);
+  expect(html).not.toMatch(/VERIFY/);
+  expect(html.match(/"@type":"Question"/g)).toHaveLength(6);
+  await page.goto("/free-resources");
+  await expect(page.locator(`[data-resource-card='${SLUG}'] a`)).toHaveAttribute("href", `/free-resources/${SLUG}`);
+  await page.locator("[data-resources-button]").click();
+  const items = page.locator("#resources-menu [data-menu-column='checklists'] li");
+  await expect(items.nth(1).locator("a")).toHaveAttribute("href", `/free-resources/${SLUG}`);
+  await page.goto("/free-resources/stay-legal");
+  await expect(page.locator(`[data-resource-card='${SLUG}'] a`)).toBeVisible();
+  await page.goto(`/free-resources/${SLUG}`);
+  const dl = page.waitForEvent("download");
+  await page.locator("[data-download-box] [data-download='PDF']").click();
+  expect((await dl).suggestedFilename()).toBe("vaforbnb-uk-safety-checklist-v1-0.pdf");
+  expect(await (await request.get("/sitemap.xml")).text()).toContain(`/free-resources/${SLUG}</loc>`);
+});
+
 test("signed-in preview: labels, nation table, two tools, service line, sources, files; VERIFY never shows", async ({ page }) => {
   await login(page);
   await page.goto(`/free-resources/preview/${id}`);
