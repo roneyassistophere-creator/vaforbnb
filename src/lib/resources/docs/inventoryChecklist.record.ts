@@ -111,5 +111,7 @@ export const record = {
     seoDescription: "Free Airbnb inventory checklist for UK holiday lets: room-by-room items, quantities and condition record for damage claims. PDF and editable, no sign-up.",
     countOverride: null,
     verify: [],
+    rulesSnapshot: [],
+    showRulesDate: false,
   } satisfies ResourceContent,
 };

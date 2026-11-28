@@ -77,6 +77,10 @@ export type ResourceContent = {
   verify: string[];
   /** Short notes shown after "What's inside"; `linkText` (part of the text) links to `href` (a page on this site). */
   notes: PageNote[];
+  /** Fingerprints of linked Rules Hub cards when the files were made (admin notice when one changes). */
+  rulesSnapshot: { anchor: string; hash: string }[];
+  /** Show "Rules last checked [date]" (the Rules Hub date) on the page. */
+  showRulesDate: boolean;
 };
 
 export type PageNote = { text: string; linkText: string; href: string };
@@ -203,6 +207,8 @@ export const emptyContent = (): ResourceContent => ({
   nationNotes: [],
   verify: [],
   notes: [],
+  rulesSnapshot: [],
+  showRulesDate: false,
 });
 
 export const emptyPackContent = (): PackContent => ({ menuLabel: "", description: "", forLine: "", whoFor: [], resources: [], relatedTools: [], seoTitle: "", seoDescription: "" });

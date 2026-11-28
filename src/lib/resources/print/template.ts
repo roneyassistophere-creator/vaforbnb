@@ -38,7 +38,7 @@ export class Sheet {
   pages: Page[] = [];
   constructor(
     public measure: Measure,
-    public info: { title: string; job: string; accent: RGB; version: string; site: string },
+    public info: { title: string; job: string; accent: RGB; version: string; site: string; footerNote?: string },
   ) {}
 
   get page() {
@@ -68,7 +68,7 @@ export class Sheet {
     this.pages.forEach((p, i) => {
       p.items.push(
         { k: "line", x1: M.x, y1: PAGE.A4.h - 32, x2: M.x + W, y2: PAGE.A4.h - 32, color: C.hair, width: 0.6 },
-        { k: "text", x: M.x, y: PAGE.A4.h - 20, text: `${this.info.site} · Free to use for your own properties. Please don't resell.`, font: "helvetica", style: "normal", size: T.tiny, color: C.muted },
+        { k: "text", x: M.x, y: PAGE.A4.h - 20, text: this.info.footerNote ? `${this.info.site} · ${this.info.footerNote}` : `${this.info.site} · Free to use for your own properties. Please don't resell.`, font: "helvetica", style: "normal", size: T.tiny, color: C.muted },
         { k: "text", x: M.x + W, y: PAGE.A4.h - 20, text: `${this.info.title} · v${this.info.version} · Page ${i + 1} of ${n}`, font: "helvetica", style: "normal", size: T.tiny, color: C.muted, align: "right" },
       );
     });

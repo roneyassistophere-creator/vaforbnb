@@ -2,14 +2,15 @@ import Link from "next/link";
 import { NewResourceForm } from "@/components/admin/resources/ResourceLists";
 import { StatusPill } from "@/components/admin/resources/fields";
 import { requireUser } from "@/lib/server/auth";
-import { adminResources, readResourceSettingsUncached } from "@/lib/server/resources";
+import { adminResources, checkerRules, readResourceSettingsUncached, ruleChangesFor } from "@/lib/server/resources";
 import { currentFiles } from "@/lib/resources/logic";
 import { formats, jobs, menuColumns } from "@/lib/resources/types";
 import { ResourcesTabs } from "./_nav";
 
 export default async function AdminResourcesPage() {
   const user = await requireUser();
-  const [list, settings] = await Promise.all([adminResources(), readResourceSettingsUncached()]);
+  const [list, settings, checker] = await Promise.all([adminResources(), readResourceSettingsUncached(), checkerRules()]);
+  const changed = new Set((await Promise.all(list.map(async (r) => ((await ruleChangesFor(r, checker)).length ? r.id : null)))).filter(Boolean));
   const col = (k: string | null) => menuColumns.find((m) => m.key === k)?.title ?? "–";
   return (
     <div className="grid gap-4">
@@ -42,6 +43,11 @@ export default async function AdminResourcesPage() {
                     {r.title}
                   </Link>
                   {r.featured && <span className="ml-2 text-[12px] font-bold text-brand">Featured</span>}
+                  {changed.has(r.id) && (
+                    <span className="ml-2 rounded-md bg-coral-50 px-1.5 py-[1px] text-[12px] font-bold text-brand" data-rules-changed>
+                      Rules changed
+                    </span>
+                  )}
                   <span className="block text-[12px] text-muted">/{r.slug}</span>
                 </td>
                 <td>{jobs[r.job].t}</td>

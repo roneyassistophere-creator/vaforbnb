@@ -1,7 +1,8 @@
 import "server-only";
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
-import { figures, resourceFiles, resourcePacks, resourceRequests, resources } from "@/db/schema";
+import { complianceRules, figures, resourceFiles, resourcePacks, resourceRequests, resources } from "@/db/schema";
+import { changedAnchors, type CheckerRule } from "@/lib/resources/rulesLink";
 import { defaultSettings, settingsKey } from "@/data/resources.seed";
 import { buildMenu, cleanContent, cleanPackContent, cleanSettings, isPublic, publicPack, publicResource, type MenuData } from "@/lib/resources/logic";
 import { formatOrder, jobOrder, type FormatKey, type JobKey, type MenuColumn, type Pack, type Resource, type HeaderResources, type ResourceRequest, type ResourceSettings, type Upcoming } from "@/lib/resources/types";
@@ -158,4 +159,18 @@ export async function resourceForFiles(slug: string): Promise<{ r: Resource; dra
   if (!row) return null;
   const files = await getDb().select().from(resourceFiles).where(and(eq(resourceFiles.resourceId, row.id), eq(resourceFiles.archived, false)));
   return { r: resourceFromRow(row, files.map(fileFromRow)), draftPreview: true };
+}
+
+/* ---- Linked Rules Hub cards (admin notice) --------------------------------------------- */
+
+/** The compliance checker rules (for fingerprints of linked Rules Hub cards). */
+export async function checkerRules(): Promise<CheckerRule[]> {
+  const rows = await getDb().select().from(complianceRules);
+  return rows.map((r) => ({ ruleId: r.ruleId, rulesHubAnchor: r.rulesHubAnchor, title: r.title, status: r.status, summary: r.summary, summaryOther: r.summaryOther, whatToDo: r.whatToDo, sourceTitle: r.sourceTitle, sourceUrl: r.sourceUrl, active: r.active }));
+}
+
+/** Linked Rules Hub anchors whose card or checker rule changed since this resource's files were made. */
+export async function ruleChangesFor(r: Resource, checker?: CheckerRule[]): Promise<string[]> {
+  if (!r.content.rulesSnapshot.length) return [];
+  return changedAnchors(r.content.rulesSnapshot, undefined, checker ?? (await checkerRules()));
 }

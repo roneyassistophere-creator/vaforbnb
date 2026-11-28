@@ -8,7 +8,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 function shape(it: Item): string {
   switch (it.k) {
     case "text":
-      return `<text x="${it.x}" y="${it.y}" font-family="Helvetica, Arial, sans-serif" font-weight="${it.style === "bold" ? 700 : 400}" font-size="${it.size}" fill="${rgb(it.color)}" text-anchor="${it.align === "center" ? "middle" : it.align === "right" ? "end" : "start"}" xml:space="preserve">${esc(safePdfText(it.text))}</text>`;
+      return `<text x="${it.x}" y="${it.y}" font-family="Helvetica, Arial, sans-serif" font-weight="${it.style.includes("bold") ? 700 : 400}" font-style="${it.style.includes("italic") ? "italic" : "normal"}" font-size="${it.size}" fill="${rgb(it.color)}" text-anchor="${it.align === "center" ? "middle" : it.align === "right" ? "end" : "start"}" xml:space="preserve">${esc(safePdfText(it.text))}</text>`;
     case "rect":
       return `<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="${it.r ?? 0}" fill="${it.fill ? rgb(it.fill) : "none"}" stroke="${it.stroke ? rgb(it.stroke) : "none"}" stroke-width="${it.lineWidth ?? 0.75}"/>`;
     case "line":

@@ -136,5 +136,7 @@ export const record = {
      */
     verify: [],
     notes: [],
+    rulesSnapshot: [],
+    showRulesDate: false,
   } satisfies ResourceContent,
 };

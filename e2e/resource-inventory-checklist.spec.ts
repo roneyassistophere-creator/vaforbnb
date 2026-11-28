@@ -67,9 +67,9 @@ test("signed-in preview: 4 pages, three files, the safety note link, two tools, 
   await expect(tools.nth(0)).toHaveAttribute("href", "/free-tools/linen-and-supplies-calculator");
   await expect(tools.nth(1)).toHaveAttribute("href", "/free-tools/cleaning-checklist-generator");
   await expect(page.locator("[data-related-service]")).toContainText("Your cleaner reports low stock and damage after every turnover, and we chase it");
-  // Only published resources show as related (the cleaning checklist is live; the others are drafts).
+  // Only published resources show as related (drafts such as the damage report form don't).
   await expect(page.locator("[data-section='related'] [data-resource-card='cleaning-checklist']")).toBeVisible();
-  await expect(page.locator("[data-section='related'] [data-resource-card='maintenance-checklist']")).toHaveCount(0);
+  await expect(page.locator("[data-section='related'] [data-resource-card='damage-incident-report']")).toHaveCount(0);
   await expect(page.locator("[data-section='sources'] a[href='/uk-short-let-rules#furniture-fire-safety']")).toBeVisible();
   await expect(page.locator("[data-preview-thumb]")).toHaveCount(2);
   const html = await page.content();

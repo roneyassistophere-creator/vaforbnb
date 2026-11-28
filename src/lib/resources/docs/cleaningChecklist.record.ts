@@ -104,5 +104,7 @@ export const record = {
     nationNotes: [],
     verify: [],
     notes: [],
+    rulesSnapshot: [],
+    showRulesDate: false,
   } satisfies ResourceContent,
 };

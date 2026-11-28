@@ -202,7 +202,7 @@ export function publishProblems(r: Pick<Resource, "slug" | "title" | "job" | "fo
   if (!currentFiles(r.files).length) p.files = "Upload at least one file.";
   if (!r.content.seoTitle.trim()) p.seoTitle = "Add the SEO title.";
   if (!r.content.seoDescription.trim()) p.seoDescription = "Add the meta description.";
-  for (const s of r.content.sources) if (!/^https:\/\//.test(s.url)) p.sources = "Every source needs a link starting https://.";
+  for (const s of r.content.sources) if (s.url && !/^https:\/\//.test(s.url)) p.sources = "Source links must start https:// (or leave the link empty for a text-only source).";
   if (r.content.verify.length) p.verify = `Confirm the ${r.content.verify.length} VERIFY ${r.content.verify.length === 1 ? "item" : "items"} first, then clear the list.`;
   return p;
 }
@@ -281,8 +281,9 @@ export function cleanContent(x: unknown): ResourceContent {
     relatedTool: s(o.relatedTool, 80) || null,
     relatedResources: list(o.relatedResources, 4, 80),
     relatedService: s(o.relatedService, 40) || null,
-    sources: pairs(o.sources, ["title", "url"]),
-    rulesAnchors: pairs(o.rulesAnchors, ["label", "anchor"]),
+    sources: pairs(o.sources, ["title", "url"], 60).filter((x) => x.title),
+    // (a source with an empty link is shown as text)
+    rulesAnchors: pairs(o.rulesAnchors, ["label", "anchor"], 60),
     faq: pairs(o.faq, ["q", "a"], 12),
     disclaimer: s(o.disclaimer, 600),
     changelog: (Array.isArray(o.changelog) ? o.changelog : [])
@@ -293,7 +294,7 @@ export function cleanContent(x: unknown): ResourceContent {
     seoTitle: s(o.seoTitle, 120),
     seoDescription: s(o.seoDescription, 320),
     countOverride: Number.isInteger(count) && count > 0 && count < 1000 ? count : null,
-    alsoTools: list(o.alsoTools, 3, 80),
+    alsoTools: list(o.alsoTools, 5, 80),
     serviceLine: s(o.serviceLine, 160),
     nationNotes: (Array.isArray(o.nationNotes) ? o.nationNotes : [])
       .filter((n) => n && typeof n === "object")
@@ -307,6 +308,12 @@ export function cleanContent(x: unknown): ResourceContent {
       .filter((n) => n.text)
       .map((n) => (/^\/[a-z0-9/#?=&-]*$/i.test(n.href) && n.linkText && n.text.includes(n.linkText) ? n : { ...n, linkText: "", href: "" }))
       .slice(0, 4),
+    rulesSnapshot: (Array.isArray(o.rulesSnapshot) ? o.rulesSnapshot : [])
+      .filter((x) => x && typeof x === "object")
+      .map((x) => ({ anchor: s((x as Record<string, unknown>).anchor, 60), hash: s((x as Record<string, unknown>).hash, 16) }))
+      .filter((x) => x.anchor && x.hash)
+      .slice(0, 80),
+    showRulesDate: o.showRulesDate === true,
   };
 }
 

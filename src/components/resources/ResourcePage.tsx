@@ -17,7 +17,7 @@ const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => (
 );
 
 /** The single resource page (/free-resources/[slug]). Every word on it comes from the resource's admin record. */
-export function ResourcePage({ r, seo, related, today, emailToMe }: { r: Resource; seo: PageSeo; related: Resource[]; today: string; emailToMe: boolean }) {
+export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastChecked }: { r: Resource; seo: PageSeo; related: Resource[]; today: string; emailToMe: boolean; rulesLastChecked?: string | null }) {
   const c = r.content;
   const card = toCard(r, today);
   const main = primaryFile(r);
@@ -50,6 +50,7 @@ export function ResourcePage({ r, seo, related, today, emailToMe }: { r: Resourc
               {count && <span>{count}</span>}
               {main && <span>{fileSize(main.size)}</span>}
               {r.lastUpdated && <span data-last-updated>Updated {dayMonthYear(r.lastUpdated)}</span>}
+              {c.showRulesDate && rulesLastChecked && <span data-rules-date>Rules last checked {dayMonthYear(rulesLastChecked)}</span>}
               <span className="text-green">Free · No sign-up</span>
             </p>
           </div>
@@ -187,11 +188,15 @@ export function ResourcePage({ r, seo, related, today, emailToMe }: { r: Resourc
               {c.sources.length > 0 && (
                 <ul className="m-0 grid gap-2 p-0">
                   {c.sources.map((s) => (
-                    <li key={s.url} className="list-none text-[15px]">
-                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-bold text-brand">
-                        {s.title}
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
+                    <li key={s.url || s.title} className="list-none text-[15px]">
+                      {s.url ? (
+                        <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-bold text-brand">
+                          {s.title}
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      ) : (
+                        <span className="text-body">{s.title}</span>
+                      )}
                     </li>
                   ))}
                 </ul>

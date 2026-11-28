@@ -21,7 +21,7 @@ export const PAGE: Record<"A4" | "A5" | "A6" | "PHONE", PageSize> = {
 };
 
 export type Font = "helvetica" | "times";
-export type Style = "normal" | "bold";
+export type Style = "normal" | "bold" | "italic" | "bolditalic";
 export type RGB = [number, number, number];
 
 export type Item =

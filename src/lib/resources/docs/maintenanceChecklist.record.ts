@@ -111,5 +111,7 @@ export const record = {
     seoDescription: "Free Airbnb maintenance checklist for UK holiday lets: turnover, monthly, yearly and winter tasks, plus a repairs log. PDF and editable, no sign-up.",
     countOverride: null,
     verify: [],
+    rulesSnapshot: [],
+    showRulesDate: false,
   } satisfies ResourceContent,
 };

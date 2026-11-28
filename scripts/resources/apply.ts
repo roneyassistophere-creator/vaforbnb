@@ -28,6 +28,10 @@ import { record as cleaning } from "../../src/lib/resources/docs/cleaningCheckli
 import { record as safety } from "../../src/lib/resources/docs/ukSafetyChecklist.record";
 import { record as inventory } from "../../src/lib/resources/docs/inventoryChecklist.record";
 import { record as maintenance } from "../../src/lib/resources/docs/maintenanceChecklist.record";
+import { record as compliance, linkedAnchors } from "../../src/lib/resources/docs/ukComplianceChecklist.record";
+import { rulesCheckedISO } from "../../src/lib/resources/docs/ukComplianceChecklist";
+import { makeSnapshot } from "../../src/lib/resources/rulesLink";
+import { complianceRules } from "../../src/db/schema";
 
 try {
   process.loadEnvFile();
@@ -35,7 +39,7 @@ try {
   // No .env file: rely on the environment.
 }
 
-const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance };
+const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance };
 const WHO = "script:resources-apply";
 
 const need = (k: string) => {
@@ -86,10 +90,21 @@ async function main() {
     }
     log.push(`${rec.previews.length} previews`);
 
+    // Stay legal resources linked to the Rules Hub: the files must be built against the current "rules last checked" date,
+    // and the record stores a fingerprint of each linked card (the admin area flags the resource when one changes).
+    let rulesSnapshot: { anchor: string; hash: string }[] = [];
+    if ("trackRules" in rec && rec.trackRules) {
+      const [rl] = await db.select().from(figures).where(eq(figures.key, "rulesLastChecked"));
+      if (rl && String(rl.value) !== rulesCheckedISO) throw new Error(`The Rules Hub was last checked on ${String(rl.value)}, but the files were built for ${rulesCheckedISO}. Update the seed date and rebuild first.`);
+      const checker = (await db.select().from(complianceRules)).map((r) => ({ ruleId: r.ruleId, rulesHubAnchor: r.rulesHubAnchor, title: r.title, status: r.status, summary: r.summary, summaryOther: r.summaryOther, whatToDo: r.whatToDo, sourceTitle: r.sourceTitle, sourceUrl: r.sourceUrl, active: r.active }));
+      rulesSnapshot = makeSnapshot(linkedAnchors, undefined, checker);
+      log.push(`${rulesSnapshot.length} Rules Hub fingerprints`);
+    }
+
     const before = cleanContent(row.content);
     const version = rec.files[0].version;
     const changelog = before.changelog.some((c) => c.version === version) ? before.changelog : [{ date: today, version, note: rec.changelogNote }, ...before.changelog];
-    const content = cleanContent({ ...rec.content, changelog });
+    const content = cleanContent({ ...rec.content, changelog, ...(rulesSnapshot.length ? { rulesSnapshot } : {}) });
     await db
       .update(resources)
       .set({ title: rec.title, job: rec.job, format: rec.format, menuColumn: rec.menuColumn, menuOrder: rec.menuOrder, featured: rec.featured, content, lastUpdated: changelog[0].date, updatedAt: new Date(), updatedBy: WHO })

@@ -20,6 +20,8 @@ import * as inventory from "../../src/lib/resources/docs/inventoryChecklist";
 import { inventoryDocx, inventoryWorkbook } from "../../src/lib/resources/docs/inventoryChecklistFiles";
 import * as maintenance from "../../src/lib/resources/docs/maintenanceChecklist";
 import { maintenanceDocx, maintenanceWorkbook } from "../../src/lib/resources/docs/maintenanceChecklistFiles";
+import * as compliance from "../../src/lib/resources/docs/ukComplianceChecklist";
+import { complianceDocx, complianceXlsx } from "../../src/lib/resources/docs/ukComplianceChecklistFiles";
 
 type Built = { slug: string; version: string; title: string; doc: Doc; pages: number; files: Record<string, Uint8Array>; previewPages: number[] };
 
@@ -67,7 +69,18 @@ function maintenanceChecklist(): Built {
   return { slug: maintenance.slug, version: maintenance.version, title: maintenance.title, doc, pages: pdfPages(bytes) ?? 0, files: { [`${base}.pdf`]: bytes, [`${base}.docx`]: maintenanceDocx(), [`${base}.xlsx`]: maintenanceWorkbook() }, previewPages: [0, 1] };
 }
 
-const builders: Record<string, () => Built> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist };
+function ukComplianceChecklist(): Built {
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const doc = compliance.layout(pdfMeasure(pdf));
+  renderPdf(pdf, doc);
+  pdf.setProperties({ title: compliance.title, subject: compliance.subtitle, author: "VA for BnB", creator: "VA for BnB", keywords: "Airbnb compliance checklist UK, short-term let regulations UK, holiday let compliance" });
+  pdf.setLanguage("en-GB");
+  const base = `vaforbnb-${compliance.slug}-v${compliance.version.replace(".", "-")}`;
+  const bytes = new Uint8Array(pdf.output("arraybuffer"));
+  return { slug: compliance.slug, version: compliance.version, title: compliance.title, doc, pages: pdfPages(bytes) ?? 0, files: { [`${base}.pdf`]: bytes, [`${base}.docx`]: complianceDocx(), [`${base}.xlsx`]: complianceXlsx() }, previewPages: [0, 1] };
+}
+
+const builders: Record<string, () => Built> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist };
 
 async function main() {
   const slug = process.argv[2];

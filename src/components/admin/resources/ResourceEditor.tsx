@@ -11,7 +11,7 @@ import { Field, linesToList, RowsEditor, Section, StatusPill } from "./fields";
 
 type Opt = { value: string; label: string };
 
-export function ResourceEditor({ initial, others, tools, services, role }: { initial: Resource; others: Pick<Resource, "id" | "slug" | "title" | "status">[]; tools: Opt[]; services: Opt[]; role: "admin" | "editor" }) {
+export function ResourceEditor({ initial, others, tools, services, role, ruleChanges = [] }: { initial: Resource; others: Pick<Resource, "id" | "slug" | "title" | "status">[]; tools: Opt[]; services: Opt[]; role: "admin" | "editor"; ruleChanges?: string[] }) {
   const router = useRouter();
   const [r, setR] = useState(initial);
   const [dirty, setDirty] = useState(false);
@@ -81,6 +81,12 @@ export function ResourceEditor({ initial, others, tools, services, role }: { ini
         </p>
         {!isAdmin && <p className="m-0 w-full text-[13px] text-muted">Editors save drafts. An admin publishes.</p>}
       </div>
+
+      {ruleChanges.length > 0 && (
+        <div className="rounded-[14px] border-2 border-coral bg-coral-50 px-4 py-3 text-sm" role="alert" data-rule-change>
+          <strong>A linked rule has changed. Review this resource and upload a new version.</strong> Changed: {ruleChanges.map((a) => `#${a}`).join(", ")}.
+        </div>
+      )}
 
       {Object.keys(toPublish).length > 0 && (
         <div className="rounded-[14px] bg-coral-50 px-4 py-3 text-sm" data-publish-needs>
@@ -209,7 +215,7 @@ export function ResourceEditor({ initial, others, tools, services, role }: { ini
 
       <Section title="More tools, service line and nation notes">
         <div className="grid gap-4 md:grid-cols-2">
-          {[0, 1].map((k) => (
+          {[0, 1, 2, 3].map((k) => (
             <Field key={k} id={`r-also-${k}`} label={`Another free tool ${k + 1} (“Make it yours”)`}>
               <select
                 id={`r-also-${k}`}
