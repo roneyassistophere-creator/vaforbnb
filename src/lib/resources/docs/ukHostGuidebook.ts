@@ -10,7 +10,7 @@ import { gi } from "../guide";
 import type { GuideBlock, GuideItem, GuideSection } from "../types";
 
 export const slug = "uk-host-guidebook";
-export const version = "1.0";
+export const version = "1.1";
 /** VERIFY: the live domain (brand.siteUrl still says "confirm production domain"). */
 export const site = "vaforbnb.co.uk";
 export const title = "The UK Airbnb host guide";

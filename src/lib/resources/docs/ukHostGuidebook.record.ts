@@ -19,15 +19,15 @@ export const record = {
   /** The PDF prints Rules Hub cards: build against the current Rules Hub date and fingerprint the linked cards. */
   trackRules: true,
   files: [
-    { file: "vaforbnb-uk-host-guidebook-v1-0.pdf", label: "PDF guidebook", version: "1.0" },
-    { file: "vaforbnb-uk-host-launch-plan-v1-0.docx", label: "My launch plan (editable)", version: "1.0" },
+    { file: "vaforbnb-uk-host-guidebook-v1-1.pdf", label: "PDF guidebook", version: "1.1" },
+    { file: "vaforbnb-uk-host-launch-plan-v1-1.docx", label: "My launch plan (editable)", version: "1.1" },
   ],
   previews: [
     { file: "preview-page-1.png", alt: "UK host guidebook cover preview" },
     { file: "preview-page-2.png", alt: "UK host guidebook contents preview" },
     { file: "preview-page-7.png", alt: "UK host guidebook chapter 4 preview" },
   ],
-  changelogNote: "first version",
+  changelogNote: "Making Tax Digital now shows as in force since 6 April 2026, with the next thresholds and dates.",
   content: {
     h1: "The UK Airbnb host guide: from first listing to a busy calendar",
     shortAnswer:
