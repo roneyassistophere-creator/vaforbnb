@@ -141,5 +141,6 @@ export const record = {
     showRulesDate: false,
     templates: null,
     guide: null,
+    sheet: null,
   } satisfies ResourceContent,
 };

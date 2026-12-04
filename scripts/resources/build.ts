@@ -5,7 +5,7 @@
  *
  *   npm run resources:build -- cleaning-checklist
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { jsPDF } from "jspdf";
 import { chromium } from "@playwright/test";
@@ -32,6 +32,8 @@ import * as checkIn from "../../src/lib/resources/docs/checkInCheckOutGuide";
 import { layout as checkInLayout, planDocx } from "../../src/lib/resources/docs/checkInCheckOutGuideFiles";
 import * as guidebook from "../../src/lib/resources/docs/ukHostGuidebook";
 import { launchPlanDocx, layoutWithPages as guidebookLayout } from "../../src/lib/resources/docs/ukHostGuidebookFiles";
+import * as financeSheet from "../../src/lib/resources/docs/financeSheet";
+import { layout as financeQuickStart } from "../../src/lib/resources/docs/financeSheetFiles";
 import postgres from "postgres";
 import { formatDate, londonToday } from "../../src/lib/tools/figures";
 
@@ -175,7 +177,20 @@ async function ukHostGuidebook(): Promise<Built> {
   return { slug: guidebook.slug, version: guidebook.version, title: "UK host guidebook", doc, pages: pdfPages(bytes) ?? 0, files: { [`vaforbnb-${guidebook.slug}-v${v}.pdf`]: bytes, [`vaforbnb-uk-host-launch-plan-v${v}.docx`]: launchPlanDocx() }, previewPages: [0, 1, ch4] };
 }
 
-const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook };
+/** The workbook is the supplied file (published unchanged); only the PDF quick start is built. Tab screenshots: scripts/resources/sheet-shots/run.sh. */
+function monthlyFinanceSheet(): Built {
+  const dir = join("resources", financeSheet.slug);
+  for (const f of [financeSheet.workbookFile, ...financeSheet.tabs.map((t) => t.image)]) if (!existsSync(join(dir, f))) throw new Error(`Missing ${join(dir, f)}: the workbook and its tab screenshots aren't built here.`);
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const doc = financeQuickStart(pdfMeasure(pdf), formatDate(londonToday()));
+  renderPdf(pdf, doc);
+  pdf.setProperties({ title: `${financeSheet.title}: quick start`, subject: "Track income, costs and profit for up to 5 UK short lets", author: "VA for BnB", creator: "VA for BnB", keywords: "Airbnb spreadsheet template, Airbnb income and expense tracker, holiday let accounts spreadsheet" });
+  pdf.setLanguage("en-GB");
+  const bytes = new Uint8Array(pdf.output("arraybuffer"));
+  return { slug: financeSheet.slug, version: financeSheet.version, title: financeSheet.title, doc, pages: pdfPages(bytes) ?? 0, files: { [financeSheet.quickStartFile]: bytes }, previewPages: [0] };
+}
+
+const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet };
 
 async function main() {
   const slug = process.argv[2];

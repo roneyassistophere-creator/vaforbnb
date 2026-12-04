@@ -105,5 +105,6 @@ export const record = {
     showRulesDate: false,
     templates: { cardsTitle: "", banner: null, before: [], after: [], messages, placeholders, beforeList, fillFields, emergency: null },
     guide: null,
+    sheet: null,
   } satisfies ResourceContent,
 };

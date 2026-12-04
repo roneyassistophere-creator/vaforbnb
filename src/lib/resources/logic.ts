@@ -54,7 +54,9 @@ export function primaryFile(r: Pick<Resource, "files" | "format">): FileVersion 
   const byLabel = cur.find((f) => want[r.format].some((w) => f.formatLabel.toLowerCase() === w.toLowerCase()));
   // PDFs and guides: any PDF file leads (e.g. "PDF guidebook"), ahead of an editable extra.
   const pdf = r.format === "pdf" || r.format === "guide" ? cur.find((f) => f.contentType === "application/pdf") : undefined;
-  return byLabel ?? pdf ?? cur[0] ?? null;
+  // Spreadsheets: the workbook leads (e.g. "Excel workbook"), ahead of a PDF quick start.
+  const xlsx = r.format === "sheet" ? cur.find((f) => f.contentType === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") : undefined;
+  return byLabel ?? pdf ?? xlsx ?? cur[0] ?? null;
 }
 
 export const previews = (files: FileVersion[]) => files.filter((f) => f.kind === "preview" && !f.archived).sort((a, b) => a.sortOrder - b.sortOrder);
@@ -324,6 +326,35 @@ export function cleanContent(x: unknown): ResourceContent {
     showRulesDate: o.showRulesDate === true,
     templates: cleanTemplates(o.templates),
     guide: cleanGuide(o.guide),
+    sheet: cleanSheet(o.sheet),
+  };
+}
+
+/** A spreadsheet resource's page blocks (see SheetBlock). */
+export function cleanSheet(x: unknown): ResourceContent["sheet"] {
+  if (!x || typeof x !== "object") return null;
+  const o = x as Record<string, unknown>;
+  const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
+  const tabs = (Array.isArray(o.tabs) ? o.tabs : [])
+    .filter((t) => t && typeof t === "object")
+    .map((t) => {
+      const r = t as Record<string, unknown>;
+      const kind = r.kind === "read" || r.kind === "fill" || r.kind === "auto" ? r.kind : "fill";
+      return { name: str(r.name, 60), job: str(r.job, 300), kind, image: str(r.image, 120).replace(/[^a-z0-9._-]/gi, "") } as const;
+    })
+    .filter((t) => t.name)
+    .slice(0, 16);
+  return {
+    takeaways: list(o.takeaways, 8, 300),
+    worksIn: list(o.worksIn, 6, 40),
+    tabs: tabs.map((t) => ({ ...t })),
+    steps: list(o.steps, 10, 400),
+    numbers: (Array.isArray(o.numbers) ? o.numbers : []).map((row) => list(row, 3, 300)).filter((r) => r.length === 3 && r[0]).slice(0, 20),
+    extrasTitle: str(o.extrasTitle, 120),
+    extras: list(o.extras, 12, 200),
+    heroImage: str(o.heroImage, 120).replace(/[^a-z0-9._-]/gi, ""),
+    dataNote: str(o.dataNote, 200),
+    quickCheck: o.quickCheck === true,
   };
 }
 

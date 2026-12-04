@@ -131,5 +131,6 @@ export const record = {
       emergency: { section: wb.SAFETY },
     },
     guide: null,
+    sheet: null,
   } satisfies ResourceContent,
 };

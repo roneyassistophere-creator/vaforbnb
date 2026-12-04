@@ -14,7 +14,7 @@ import { SharedTemplateCards } from "./TemplatesSection";
  * from the resource's admin record (or, for shared parts, their own source).
  */
 
-const Tick = () => (
+export const Tick = () => (
   <svg viewBox="0 0 20 20" aria-hidden="true" className="mt-0.5 size-5 flex-none text-green">
     <circle cx="10" cy="10" r="9" fill="currentColor" opacity="0.15" />
     <path d="M5.5 10.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -78,9 +78,9 @@ export function Steps({ items }: { items: { title: string; text?: string; tip?: 
 }
 
 /** A table that scrolls sideways inside its own box on phones (the page never does). */
-export function GuideTable({ columns, rows, kind }: { columns: string[]; rows: string[][]; kind: "compare" | "problems" }) {
+export function GuideTable({ columns, rows, kind }: { columns: string[]; rows: string[][]; kind: "compare" | "problems" | "numbers" }) {
   return (
-    <div className="max-w-full overflow-x-auto rounded-[16px] border border-sand-line bg-white" data-scroll-box data-guide-table={kind} tabIndex={0} role="region" aria-label={kind === "compare" ? "Comparison table" : "Problems and fixes"}>
+    <div className="max-w-full overflow-x-auto rounded-[16px] border border-sand-line bg-white" data-scroll-box data-guide-table={kind} tabIndex={0} role="region" aria-label={kind === "compare" ? "Comparison table" : kind === "numbers" ? "How the numbers work" : "Problems and fixes"}>
       <table className="w-full min-w-[640px] border-collapse text-left text-[14.5px]">
         <thead>
           <tr className="bg-sand text-[13px]">

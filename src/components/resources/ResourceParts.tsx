@@ -13,7 +13,10 @@ export type BoxFile = { id: string; formatLabel: string; size: string; href: str
  * formats and Print below, and an optional "Email it to me" that nothing
  * depends on. Sticks in view on desktop.
  */
-export function DownloadBox({ slug, title, main, others, emailToMe, meta }: { slug: string; title: string; main: BoxFile | null; others: BoxFile[]; emailToMe: boolean; meta: string }) {
+/** The spreadsheet "Download" panel's facts about the main file. */
+export type BoxDetails = { name: string; format: string; size: string; version: string; updated: string | null; note: string };
+
+export function DownloadBox({ slug, title, main, others, emailToMe, meta, details }: { slug: string; title: string; main: BoxFile | null; others: BoxFile[]; emailToMe: boolean; meta: string; details?: BoxDetails | null }) {
   const [emailOpen, setEmailOpen] = useState(false);
   const dl = (f: BoxFile) => trackResource("resource_downloaded", { slug, format: f.formatLabel.toLowerCase() });
   return (
@@ -26,12 +29,38 @@ export function DownloadBox({ slug, title, main, others, emailToMe, meta }: { sl
       ) : (
         <p className="m-0 mt-3 rounded-[12px] bg-sand px-3 py-3 text-sm font-bold">The file is being updated. Check back soon.</p>
       )}
-      <p className="m-0 mt-2 text-[12.5px] text-muted">{meta}</p>
+      {details && main ? (
+        <>
+          <dl className="m-0 mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-[13px]" data-download-details>
+            {(
+              [
+                ["File", details.name],
+                ["Format", details.format],
+                ["Size", details.size],
+                ["Version", details.version],
+                ...(details.updated ? [["Updated", details.updated]] : []),
+              ] as [string, string][]
+            ).map(([k, v]) => (
+              <div key={k} className="contents">
+                <dt className="font-bold text-muted">{k}</dt>
+                <dd className="m-0 break-all text-ink" data-detail={k.toLowerCase()}>
+                  {v}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="m-0 mt-3 text-[13.5px] font-bold text-green" data-download-note>
+            {details.note}
+          </p>
+        </>
+      ) : (
+        <p className="m-0 mt-2 text-[12.5px] text-muted">{meta}</p>
+      )}
       {(others.length > 0 || main?.pdf) && (
         <div className="mt-4 grid gap-2 border-t border-sand-line pt-4">
           {others.map((f) => (
             <a key={f.id} href={f.href} className="btn btn-outline min-h-12 w-full" onClick={() => dl(f)} data-download={f.formatLabel}>
-              Download the {f.formatLabel} version ({f.size})
+              {details ? `Download the ${f.formatLabel} (${f.size})` : `Download the ${f.formatLabel} version (${f.size})`}
             </a>
           ))}
           {main?.pdf && (
@@ -57,7 +86,7 @@ export function DownloadBox({ slug, title, main, others, emailToMe, meta }: { sl
   );
 }
 
-export type PreviewImg = { src: string; width: number; height: number; alt: string };
+export type PreviewImg = { src: string; width: number; height: number; alt: string; /** Shown under the thumbnail instead of "Page N" (e.g. a workbook tab's name). */ caption?: string };
 
 /** Page thumbnails that enlarge (keyboard accessible: Enter to open, arrows to move, Esc to close). Sheets scroll sideways. */
 export function PreviewGallery({ images, sheet, title }: { images: PreviewImg[]; sheet: boolean; title: string }) {
@@ -77,7 +106,7 @@ export function PreviewGallery({ images, sheet, title }: { images: PreviewImg[];
           <button key={img.src} type="button" onClick={() => setOpen(i)} className={cn("group cursor-zoom-in rounded-[8px] border border-sand-line bg-white p-1.5 text-left", sheet && "w-[300px] flex-none")} aria-label={`Enlarge: ${img.alt}`} data-preview-thumb={i}>
             {/* eslint-disable-next-line @next/next/no-img-element -- fixed size, lazy */}
             <img src={img.src} width={img.width} height={img.height} alt="" loading="lazy" decoding="async" className="block h-auto w-full rounded-[4px]" />
-            <span className="mt-1 block text-[12px] font-bold text-muted">Page {i + 1}</span>
+            <span className="mt-1 block text-[12px] font-bold text-muted">{img.caption ?? `Page ${i + 1}`}</span>
           </button>
         ))}
       </div>
@@ -96,7 +125,7 @@ export function PreviewGallery({ images, sheet, title }: { images: PreviewImg[];
           <div className="grid gap-2 p-3">
             <div className="flex items-center justify-between gap-2">
               <p className="m-0 text-sm font-bold">
-                Page {open + 1} of {images.length}
+                {images[open].caption ? `${images[open].caption} (${open + 1} of ${images.length})` : `Page ${open + 1} of ${images.length}`}
               </p>
               <div className="flex gap-2">
                 {images.length > 1 && (

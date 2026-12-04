@@ -6,13 +6,14 @@ import { isLive, jobs as toolJobs, toolBySlug, toolLink } from "@/content/tools/
 import type { PageSeo } from "@/lib/seo";
 import { applyEmergency, nationFills } from "@/lib/resources/emergency";
 import type { Emergency } from "@/lib/tools/welcome-guide/content";
-import { countLabel, currentFiles, dayMonthYear, fileSize, previews, primaryFile, toCard } from "@/lib/resources/logic";
+import { countLabel, currentFiles, dayMonthYear, extFor, fileSize, previews, primaryFile, toCard } from "@/lib/resources/logic";
 import { downloadPath, formats, jobs, previewPath, rulesHubHref, type Resource } from "@/lib/resources/types";
 import { Cover, FormatChip, FreeChip, JobChip, NewBadge, ResourceCard, ToolCard } from "./Cards";
 import { DownloadBox, PreviewGallery, type BoxFile } from "./ResourceParts";
 import { NextStepBand } from "./Sections";
 import { TemplatesSection } from "./TemplatesSection";
 import { GuideArticle } from "./GuideArticle";
+import { SheetArticle, WorksIn, type TabImage } from "./SheetArticle";
 import { guideText, readingMinutes, wordCount, type SharedTemplates } from "@/lib/resources/guide";
 
 const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => (
@@ -32,7 +33,15 @@ export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastCheck
   const box = (f: NonNullable<typeof main>): BoxFile => ({ id: f.id, formatLabel: f.formatLabel, size: fileSize(f.size), href: downloadPath(r.slug, f.id), pdf: f.contentType === "application/pdf" });
   const count = countLabel(r);
   const meta = [formats[r.format].label, count, r.lastUpdated ? `Updated ${dayMonthYear(r.lastUpdated)}` : null, main ? `v${main.version}` : null].filter(Boolean).join(" · ");
-  const imgs = previews(r.files).map((p, i) => ({ src: previewPath(r.slug, p.id), width: p.width ?? 1240, height: p.height ?? 1754, alt: p.alt || `${r.title}, page ${i + 1}` }));
+  const sheet = c.sheet;
+  const tabName = (file: string) => sheet?.tabs.find((t) => t.image === file)?.name;
+  const imgs = previews(r.files).map((p, i) => ({ src: previewPath(r.slug, p.id), width: p.width ?? 1240, height: p.height ?? 1754, alt: p.alt || `${r.title}, page ${i + 1}`, caption: sheet ? (tabName(p.filename) ?? (/quick start/i.test(p.alt ?? "") ? "PDF quick start" : undefined)) : undefined }));
+  const tabImages: Record<string, TabImage> = Object.fromEntries(previews(r.files).map((p) => [p.filename, { src: previewPath(r.slug, p.id), width: p.width ?? 1240, height: p.height ?? 800 }]));
+  const hero = sheet?.heroImage ? tabImages[sheet.heroImage] : undefined;
+  const details =
+    sheet && main
+      ? { name: main.filename, format: extFor(main.filename) === "xlsx" ? "Excel workbook (.xlsx)" : main.formatLabel, size: fileSize(main.size), version: `v${main.version}`, updated: r.lastUpdated ? dayMonthYear(r.lastUpdated) : null, note: sheet.dataNote || "Free, no sign-up." }
+      : null;
   const myTools = [c.relatedTool, ...c.alsoTools].filter((x): x is string => !!x).map((x) => toolBySlug(x)).filter((t): t is NonNullable<typeof t> => !!t && isLive(t));
   const service = c.relatedService ? serviceById(c.relatedService) : undefined;
 
@@ -61,12 +70,21 @@ export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastCheck
               {c.showRulesDate && rulesLastChecked && <span data-rules-date>Rules last checked {dayMonthYear(rulesLastChecked)}</span>}
               <span className="text-green">Free · No sign-up</span>
             </p>
+            {sheet && <WorksIn apps={sheet.worksIn} />}
+            {hero && (
+              <figure className="m-0 mt-6 max-w-[760px] overflow-hidden rounded-[14px] border border-sand-line bg-white shadow-[0_18px_40px_rgba(20,33,43,0.12)]" data-hero-screenshot>
+                {/* eslint-disable-next-line @next/next/no-img-element -- the main preview, above the fold */}
+                <img src={hero.src} width={hero.width} height={hero.height} alt={sheet?.tabs.find((t) => t.image === sheet.heroImage)?.name ? `${r.title} ${sheet.tabs.find((t) => t.image === sheet.heroImage)!.name} tab, with example figures` : r.title} className="block h-auto w-full" fetchPriority="high" />
+              </figure>
+            )}
           </div>
           <div className="lg:sticky lg:top-6 lg:row-span-2">
-            <DownloadBox slug={r.slug} title={r.title} main={main ? box(main) : null} others={others.map(box)} emailToMe={emailToMe} meta={meta} />
+            <DownloadBox slug={r.slug} title={r.title} main={main ? box(main) : null} others={others.map(box)} emailToMe={emailToMe} meta={meta} details={details} />
           </div>
         </div>
       </section>
+
+      {sheet && <SheetArticle sheet={sheet} images={tabImages} today={today} downloadHref={main ? downloadPath(r.slug, main.id) : null} />}
 
       {c.guide && <GuideArticle guide={c.guide} shared={shared} rulesLastChecked={rulesLastChecked ?? null} published={new Set(published)} slug={r.slug} />}
 
@@ -76,10 +94,10 @@ export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastCheck
         </div>
       )}
 
-      <div className="wrap grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="grid min-w-0 gap-12">
+      <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-12">
           <section aria-labelledby="preview" data-section="preview">
-            <H2 id="preview">Preview</H2>
+            <H2 id="preview">{sheet ? "Screenshots" : "Preview"}</H2>
             {imgs.length ? (
               <PreviewGallery images={imgs} sheet={r.format === "sheet"} title={r.title} />
             ) : (

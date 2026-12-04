@@ -87,6 +87,36 @@ export type ResourceContent = {
   templates: TemplateBlock | null;
   /** Guide resources: the article on the page (key takeaways, contents, sections). */
   guide: GuideBlock | null;
+  /** Spreadsheet resources: tab tour, "Works in", how the numbers work, the Quick month check. */
+  sheet: SheetBlock | null;
+};
+
+/**
+ * One workbook tab on the "Tab tour". `kind`: "read" (Read me), "fill" (You fill in), "auto" (Works out for you).
+ * `image` is the preview image's file name (one screenshot per tab, uploaded with the previews).
+ */
+export type SheetTab = { name: string; job: string; kind: "read" | "fill" | "auto"; image: string };
+export const sheetTabKinds: Record<SheetTab["kind"], string> = { read: "Read me", fill: "You fill in", auto: "Works out for you" };
+
+/** A spreadsheet resource's page blocks (reusable by every sheet resource). */
+export type SheetBlock = {
+  takeaways: string[];
+  /** Spreadsheet apps the workbook was tested in (only apps that passed). */
+  worksIn: string[];
+  tabs: SheetTab[];
+  /** "How to use it" steps. */
+  steps: string[];
+  /** "How the numbers work": rows of [measure, how it's worked out, example]. */
+  numbers: string[][];
+  /** "What it does that a basic sheet doesn't" (ticked list). */
+  extrasTitle: string;
+  extras: string[];
+  /** Preview image (file name) shown in the hero, e.g. the main results tab. */
+  heroImage: string;
+  /** The line in the download panel, e.g. "Free, no sign-up. Your data stays in your own copy." */
+  dataNote: string;
+  /** The in-browser Quick month check (finance sheets). */
+  quickCheck: boolean;
 };
 
 /** One message (or ready reply) on a template resource. `text` is exactly what's copied. */
@@ -320,6 +350,7 @@ export const emptyContent = (): ResourceContent => ({
   showRulesDate: false,
   templates: null,
   guide: null,
+  sheet: null,
 });
 
 export const emptyPackContent = (): PackContent => ({ menuLabel: "", description: "", forLine: "", whoFor: [], resources: [], relatedTools: [], seoTitle: "", seoDescription: "" });

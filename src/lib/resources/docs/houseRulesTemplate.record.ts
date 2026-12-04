@@ -121,5 +121,6 @@ export const record = {
       emergency: null,
     },
     guide: null,
+    sheet: null,
   } satisfies ResourceContent,
 };
