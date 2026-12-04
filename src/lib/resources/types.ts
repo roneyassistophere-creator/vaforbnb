@@ -276,6 +276,62 @@ export type PackContent = {
   relatedTools: string[];
   seoTitle: string;
   seoDescription: string;
+  /** Full pack page (empty on simple packs). */
+  h1: string;
+  shortAnswer: string;
+  /** "Who it's for" sentence in the hero. */
+  whoForLine: string;
+  keywords: string[];
+  /** Base for the pack's file names, e.g. "new-host-starter-pack" → vaforbnb-new-host-starter-pack-v1-0.zip. */
+  fileBase: string;
+  plan: PackPlan | null;
+  /** "Personalise" notes by nation, from the Rules Hub cards. */
+  nations: PackNation[];
+  howTo: string[];
+  faq: FaqItem[];
+  /** One quiet line near the end, e.g. a link to the free audit. */
+  serviceLine: { text: string; linkText: string; href: string } | null;
+  /** May contain "[Rules Hub date]", filled in from the Rules Hub. */
+  disclaimer: string;
+  changelog: ChangeEntry[];
+  /** The cached "Download all" build (set by the system, never typed). */
+  build: PackBuild | null;
+  /** Preview image (a file in /public), used when the page is shared. */
+  preview: { src: string; alt: string } | null;
+};
+
+/** A launch plan: stages (e.g. weeks) of numbered steps. */
+export type PackPlan = { intro: string; stages: { title: string; steps: PackStep[] }[]; /** Tinted box shown when every available step is ticked. */ doneText: string };
+
+/**
+ * One step. `refs`: "resource:slug" or "tool:slug" (a button each, labelled by `labels`). `kind` sets the chip.
+ * `time`: shown as given, or "reading:<resource slug>:<section id>,<section id>" for a guide's own reading time.
+ * `fallback`: shown while a resource step isn't published yet. `nationNote`: show the Personalise note on this step.
+ */
+export type PackStep = { title: string; why: string; kind: "read" | "tool" | "resource"; refs: string[]; labels: string[]; time: string; fallback: { label: string; href: string } | null; nationNote: boolean };
+
+export type PackNationKey = "england" | "london" | "scotland" | "wales" | "ni";
+/** A nation's note: the status lines of its Rules Hub cards (`cards`), links to more cards (`links`) and tools. */
+export type PackNation = { key: PackNationKey; label: string; cards: string[]; links: string[]; tools: string[] };
+
+/** One file in the "Download all" zip. */
+export type PackBuildFile = { name: string; slug: string; title: string; version: string; size: number; root: boolean };
+export type PackBuild = {
+  version: string;
+  /** Fingerprint of what went in (members' files and versions, the plan and its Rules Hub lines). */
+  hash: string;
+  builtAt: string;
+  /** Built while the pack was published (versions only move on from published builds). */
+  published: boolean;
+  zipKey: string;
+  zipName: string;
+  zipSize: number;
+  planKey: string;
+  planName: string;
+  planSize: number;
+  files: PackBuildFile[];
+  /** Members not published yet (left out of the zip). */
+  soon: { slug: string; title: string }[];
 };
 
 export type Pack = {
@@ -353,7 +409,7 @@ export const emptyContent = (): ResourceContent => ({
   sheet: null,
 });
 
-export const emptyPackContent = (): PackContent => ({ menuLabel: "", description: "", forLine: "", whoFor: [], resources: [], relatedTools: [], seoTitle: "", seoDescription: "" });
+export const emptyPackContent = (): PackContent => ({ menuLabel: "", description: "", forLine: "", whoFor: [], resources: [], relatedTools: [], seoTitle: "", seoDescription: "", h1: "", shortAnswer: "", whoForLine: "", keywords: [], fileBase: "", plan: null, nations: [], howTo: [], faq: [], serviceLine: null, disclaimer: "", changelog: [], build: null, preview: null });
 
 /** What the site header needs for the Free resources mega menu (null while the section isn't live). */
 export type HeaderResources = {

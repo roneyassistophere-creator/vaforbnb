@@ -69,6 +69,9 @@ export function packSeo(p: Pack, s: ResourceSettings): PageSeo {
     path: packPath(p.slug),
     title: p.content.seoTitle || p.title,
     description: p.content.seoDescription || p.content.description,
+    keywords: p.content.keywords.slice(0, 8),
+    schemaType: "CollectionPage",
+    ...(p.content.preview ? { ogImage: p.content.preview.src, ogImageAlt: p.content.preview.alt } : {}),
     navKey: "freeResources",
     breadcrumbs: [
       { name: "Free resources", path: hubPath },

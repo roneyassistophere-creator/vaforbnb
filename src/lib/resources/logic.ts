@@ -405,7 +405,114 @@ export function cleanGuide(x: unknown): ResourceContent["guide"] {
 
 export function cleanPackContent(x: unknown): PackContent {
   const o = (x && typeof x === "object" ? x : {}) as Record<string, unknown>;
-  return { ...emptyPackContent(), menuLabel: s(o.menuLabel, 80), description: s(o.description, 800), forLine: s(o.forLine, 160), whoFor: list(o.whoFor, 10, 40), resources: list(o.resources, 40, 80), relatedTools: list(o.relatedTools, 6, 80), seoTitle: s(o.seoTitle, 120), seoDescription: s(o.seoDescription, 320) };
+  const obj = (v: unknown) => (v && typeof v === "object" ? (v as Record<string, unknown>) : null);
+  const plan = obj(o.plan);
+  const kinds = ["read", "tool", "resource"] as const;
+  const nationKeys = ["england", "london", "scotland", "wales", "ni"] as const;
+  const href = (v: unknown) => {
+    const h = s(v, 300);
+    return /^(\/[a-z0-9/#?=&_-]*|https:\/\/\S+|brand:freeAudit|brand:bookCall)$/i.test(h) ? h : "";
+  };
+  const sl = obj(o.serviceLine);
+  const b = obj(o.build);
+  const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : 0);
+  return {
+    ...emptyPackContent(),
+    menuLabel: s(o.menuLabel, 80),
+    description: s(o.description, 800),
+    forLine: s(o.forLine, 160),
+    whoFor: list(o.whoFor, 10, 40),
+    resources: list(o.resources, 40, 80),
+    relatedTools: list(o.relatedTools, 6, 80),
+    seoTitle: s(o.seoTitle, 120),
+    seoDescription: s(o.seoDescription, 320),
+    h1: s(o.h1, 160),
+    shortAnswer: s(o.shortAnswer, 600),
+    whoForLine: s(o.whoForLine, 300),
+    keywords: list(o.keywords, 30, 60),
+    fileBase: s(o.fileBase, 60).replace(/[^a-z0-9-]/g, ""),
+    plan: plan
+      ? {
+          intro: s(plan.intro, 300),
+          doneText: s(plan.doneText, 300),
+          stages: (Array.isArray(plan.stages) ? plan.stages : [])
+            .map((st) => obj(st))
+            .filter((st): st is Record<string, unknown> => !!st)
+            .map((st) => ({
+              title: s(st.title, 120),
+              steps: (Array.isArray(st.steps) ? st.steps : [])
+                .map((x) => obj(x))
+                .filter((x): x is Record<string, unknown> => !!x)
+                .map((x) => {
+                  const fb = obj(x.fallback);
+                  return {
+                    title: s(x.title, 160),
+                    why: s(x.why, 300),
+                    kind: kinds.includes(x.kind as (typeof kinds)[number]) ? (x.kind as (typeof kinds)[number]) : "resource",
+                    refs: list(x.refs, 4, 120).filter((r) => /^(resource|tool):[a-z0-9-]+$/.test(r)),
+                    labels: list(x.labels, 4, 60),
+                    time: s(x.time, 120),
+                    fallback: fb && s(fb.label, 160) && href(fb.href) ? { label: s(fb.label, 160), href: href(fb.href) } : null,
+                    nationNote: x.nationNote === true,
+                  };
+                })
+                .filter((x) => x.title)
+                .slice(0, 20),
+            }))
+            .filter((st) => st.title && st.steps.length)
+            .slice(0, 8),
+        }
+      : null,
+    nations: (Array.isArray(o.nations) ? o.nations : [])
+      .map((n) => obj(n))
+      .filter((n): n is Record<string, unknown> => !!n && nationKeys.includes(n.key as (typeof nationKeys)[number]))
+      .map((n) => ({ key: n.key as (typeof nationKeys)[number], label: s(n.label, 40), cards: list(n.cards, 6, 60), links: list(n.links, 6, 60), tools: list(n.tools, 4, 80) })),
+    howTo: list(o.howTo, 6, 400),
+    faq: (Array.isArray(o.faq) ? o.faq : [])
+      .map((f) => obj(f))
+      .filter((f): f is Record<string, unknown> => !!f)
+      .map((f) => ({ q: s(f.q, 300).trim(), a: s(f.a, 1500).trim() }))
+      .filter((f) => f.q && f.a)
+      .slice(0, 12),
+    serviceLine: sl && s(sl.text, 200) && s(sl.linkText, 120) && href(sl.href) && s(sl.text, 200).includes(s(sl.linkText, 120)) ? { text: s(sl.text, 200), linkText: s(sl.linkText, 120), href: href(sl.href) } : null,
+    disclaimer: s(o.disclaimer, 600),
+    changelog: (Array.isArray(o.changelog) ? o.changelog : [])
+      .map((c) => obj(c))
+      .filter((c): c is Record<string, unknown> => !!c)
+      .map((c) => ({ date: s(c.date, 10), version: s(c.version, 12), note: s(c.note, 300) }))
+      .filter((c) => /^\d{4}-\d{2}-\d{2}$/.test(c.date))
+      .slice(0, 200),
+    preview: (() => {
+      const pv = obj(o.preview);
+      const src = pv ? s(pv.src, 200) : "";
+      return pv && /^\/images\/[a-z0-9/_-]+\.(png|jpg|webp)$/.test(src) && s(pv.alt, 200) ? { src, alt: s(pv.alt, 200) } : null;
+    })(),
+    build:
+      b && s(b.zipKey, 300) && s(b.version, 12)
+        ? {
+            version: s(b.version, 12),
+            hash: s(b.hash, 40),
+            builtAt: s(b.builtAt, 40),
+            published: b.published === true,
+            zipKey: s(b.zipKey, 300),
+            zipName: s(b.zipName, 160),
+            zipSize: num(b.zipSize),
+            planKey: s(b.planKey, 300),
+            planName: s(b.planName, 160),
+            planSize: num(b.planSize),
+            files: (Array.isArray(b.files) ? b.files : [])
+              .map((f) => obj(f))
+              .filter((f): f is Record<string, unknown> => !!f)
+              .map((f) => ({ name: s(f.name, 200), slug: s(f.slug, 80), title: s(f.title, 160), version: s(f.version, 12), size: num(f.size), root: f.root === true }))
+              .slice(0, 100),
+            soon: (Array.isArray(b.soon) ? b.soon : [])
+              .map((f) => obj(f))
+              .filter((f): f is Record<string, unknown> => !!f)
+              .map((f) => ({ slug: s(f.slug, 80), title: s(f.title, 160) }))
+              .slice(0, 40),
+          }
+        : null,
+  };
 }
 
 /** SEO field lengths shown under the fields. */
@@ -448,7 +555,8 @@ export const packResources = <T extends Pick<Resource, "slug" | "status">>(p: Pi
 export function publicResource(r: Resource): Resource {
   return { ...r, downloads: 0, createdBy: "", updatedBy: "", content: { ...r.content, verify: [] }, files: r.files.filter((f) => !f.archived).map((f) => ({ ...f, key: "", uploadedBy: "" })) };
 }
-export const publicPack = (p: Pack): Pack => ({ ...p, downloads: 0, createdBy: "", updatedBy: "" });
+/** Storage keys stay on the server: the routes read the build from the database. */
+export const publicPack = (p: Pack): Pack => ({ ...p, downloads: 0, createdBy: "", updatedBy: "", content: { ...p.content, build: p.content.build ? { ...p.content.build, zipKey: "", planKey: "" } : null } });
 
 /** The only thing a download records: one more for this resource (or pack). No IP, email or time per download. */
 export const downloadIncrement = (current: number) => current + 1;

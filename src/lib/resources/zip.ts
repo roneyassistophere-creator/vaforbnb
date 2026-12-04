@@ -116,3 +116,25 @@ export function readZipEntry(zip: Uint8Array, wanted: string): Uint8Array | null
   }
   return null;
 }
+
+/** The names of every file in a zip, in order. */
+export function zipNames(zip: Uint8Array): string[] {
+  const v = new DataView(zip.buffer, zip.byteOffset, zip.byteLength);
+  let end = -1;
+  for (let i = zip.length - 22; i >= Math.max(0, zip.length - 65_557); i--) {
+    if (v.getUint32(i, true) === 0x06054b50) {
+      end = i;
+      break;
+    }
+  }
+  if (end < 0) return [];
+  const count = v.getUint16(end + 10, true);
+  let p = v.getUint32(end + 16, true);
+  const out: string[] = [];
+  for (let n = 0; n < count && p + 46 <= zip.length && v.getUint32(p, true) === 0x02014b50; n++) {
+    const nameLen = v.getUint16(p + 28, true);
+    out.push(new TextDecoder().decode(zip.subarray(p + 46, p + 46 + nameLen)));
+    p += 46 + nameLen + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+  }
+  return out;
+}

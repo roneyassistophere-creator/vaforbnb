@@ -6,10 +6,12 @@ import { countLabel, fileSize, primaryFile, toCard } from "@/lib/resources/logic
 import { downloadPath, formats, packDownloadPath, type Pack, type Resource } from "@/lib/resources/types";
 import { Cover, FormatChip, FreeChip, ToolCard } from "./Cards";
 import { PackDownloadAll, TrackedDownload } from "./PackParts";
+import { PlanPack } from "./PlanPack";
 import { NextStepBand } from "./Sections";
 
-/** A starter pack page: who it's for, each resource with its own download, "Download all" (one zip), related tools. */
-export function PackPage({ pack, list, seo, today }: { pack: Pack; list: Resource[]; seo: PageSeo; today: string }) {
+/** A starter pack page. Packs with a launch plan get the full layout (PlanPack); others list their resources. */
+export function PackPage({ pack, list, seo, today, published = list, titles = {}, rulesLastChecked = null }: { pack: Pack; list: Resource[]; seo: PageSeo; today: string; /** Every published resource (step links, reading times). */ published?: Resource[]; /** Every member's title, drafts too ("Coming soon"). */ titles?: Record<string, string>; rulesLastChecked?: string | null }) {
+  if (pack.content.plan) return <PlanPack pack={pack} published={published} titles={titles} seo={seo} rulesLastChecked={rulesLastChecked} />;
   const c = pack.content;
   const tools = c.relatedTools.map((s) => toolBySlug(s)).filter((t) => t && isLive(t));
   const withFiles = list.filter((r) => primaryFile(r));

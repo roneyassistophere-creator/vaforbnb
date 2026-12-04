@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/PageShell";
 import { PackPage } from "@/components/resources/PackPage";
-import { packSeed } from "@/data/resources.seed";
+import { packSeed, resourceSeed } from "@/data/resources.seed";
 import { createMetadata } from "@/lib/seo";
 import { getPublicResourceData } from "@/lib/server/resources";
 import { packResources } from "@/lib/resources/logic";
@@ -28,9 +28,10 @@ export default async function PackRoute({ params }: PageProps<"/free-resources/p
   if (!p) notFound();
   const seo = packSeo(p, d.settings);
   const list = packResources(p, d.resources);
+  const titles = { ...Object.fromEntries(resourceSeed.map((r) => [r.slug, r.title])), ...Object.fromEntries(d.upcoming.map((u) => [u.slug, u.title])) };
   return (
-    <PageShell seo={seo} flavor="resources" schema={[itemListSchema(p.title, list)]}>
-      <PackPage pack={p} list={list} seo={seo} today={d.today} />
+    <PageShell seo={seo} flavor="resources" faq={p.content.faq.length ? p.content.faq : undefined} schema={[itemListSchema(p.title, list)]}>
+      <PackPage pack={p} list={list} seo={seo} today={d.today} published={d.resources} titles={titles} rulesLastChecked={d.rulesLastChecked} />
     </PageShell>
   );
 }

@@ -386,10 +386,11 @@ test("pack page: publish a pack in admin, each resource downloads, and Download 
   const dl = page.waitForEvent("download");
   await page.locator("[data-download-all]").click();
   const file = await dl;
-  expect(file.suggestedFilename()).toBe(`vaforbnb-${PACK}.zip`);
+  expect(file.suggestedFilename()).toBe(`vaforbnb-${PACK}-v1-0.zip`);
   const zip = readFileSync(await file.path());
   expect(zip.subarray(0, 2).toString("latin1")).toBe("PK");
-  expect(zip.toString("latin1")).toContain("vaforbnb-e2e-pet-policy-checklist-v1-1.pdf");
+  expect(zip.toString("latin1")).toContain("01-e2e-pet-policy-checklist-v1-1.pdf");
+  expect(zip.toString("latin1")).toContain("README.txt");
   await page.goto("/free-resources");
   await expect(page.locator(`[data-pack-card='/free-resources/packs/${PACK}']`)).toBeVisible();
 });

@@ -11,6 +11,7 @@
  *   npm run resources:apply -- cleaning-checklist --publish
  *   npm run resources:apply -- uk-safety-checklist --replace   (a draft whose files changed before first publish: the old copy is archived)
  */
+import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -18,7 +19,7 @@ import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { and, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
-import { auditLog, figures, resourceFiles, resources } from "../../src/db/schema";
+import { auditLog, figures, resourceFiles, resourcePacks, resources } from "../../src/db/schema";
 import { defaultSettings, settingsKey } from "../../src/data/resources.seed";
 import { countFor, downloadTypes, imageSize } from "../../src/lib/resources/fileInfo";
 import { cleanContent, cleanSettings, downloadName, extFor, publish, publishProblems } from "../../src/lib/resources/logic";
@@ -50,6 +51,8 @@ try {
 
 const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance, "guest-message-templates": templates, "house-rules-template": houseRules, "welcome-book-template": welcomeBook, "check-in-check-out-guide": checkInGuide, "uk-host-guidebook": guidebook, "short-let-finance-sheet": financeSheet };
 const WHO = "script:resources-apply";
+/** Packs with a record in scripts/resources/apply-pack.ts. */
+const packRecords = ["new-host-pack"];
 
 const need = (k: string) => {
   const v = process.env[k];
@@ -147,6 +150,11 @@ async function main() {
       status = "published";
     }
     console.log(`“${rec.title}” (${status}): ${log.join("; ")}. Page copy, menu placement and changelog written.${status === "published" ? " The live site shows it within a minute." : ""}`);
+    // Packs that include this resource rebuild their "Download all" if it's now out of date (new version or newly published).
+    const packs = await db.select({ slug: resourcePacks.slug, content: resourcePacks.content, status: resourcePacks.status }).from(resourcePacks);
+    for (const p of packs.filter((p) => p.status !== "archived" && Array.isArray(p.content.resources) && (p.content.resources as string[]).includes(slug) && packRecords.includes(p.slug))) {
+      execFileSync("npx", ["tsx", "scripts/resources/apply-pack.ts", p.slug], { stdio: "inherit" });
+    }
   } finally {
     await client.end();
   }

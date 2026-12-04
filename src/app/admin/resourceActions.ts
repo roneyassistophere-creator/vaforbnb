@@ -11,6 +11,7 @@ import { adminPacks, adminResource, adminResources, readResourceSettingsUncached
 import { cleanContent, cleanPackContent, cleanSettings, draftProblems, packProblems, publish, publishProblems, type Problems } from "@/lib/resources/logic";
 import { formatOrder, jobOrder, type FormatKey, type JobKey, type MenuColumn, type RequestStatus, type ResourceContent, type ResourceSettings, type Status } from "@/lib/resources/types";
 import { londonToday } from "@/lib/tools/figures";
+import { syncPack, syncPacksFor } from "@/lib/server/packs";
 
 type Result = { ok: boolean; message: string; problems?: Problems; id?: string };
 
@@ -112,6 +113,8 @@ export async function setResourceStatusAction(id: string, to: Status): Promise<R
     .set({ ...set, updatedAt: new Date(), updatedBy: user.email })
     .where(eq(resources.id, id));
   await audit(user.email, target === "published" ? "publish" : target === "archived" ? "archive" : "unpublish", "resource", id, `“${r.title}”: ${r.status} → ${target}`, { status: r.status }, { status: target });
+  // Packs that include it rebuild their "Download all" (a newly published member is added, an unpublished one left out).
+  await syncPacksFor(r.slug);
   refresh();
   return { ok: true, message: target === "published" ? "Published. It’s on the live site now." : target === "archived" ? "Archived. It no longer shows anywhere on the site." : "Moved back to draft. It no longer shows on the site." };
 }
@@ -147,7 +150,10 @@ export async function savePackAction(id: string | null, patch: PackPatch): Promi
   const packs = await adminPacks();
   const before = id ? packs.find((p) => p.id === id) : undefined;
   if (id && !before) return { ok: false, message: "That pack no longer exists." };
-  const next = { title: String(patch.title ?? "").trim().slice(0, 160), slug: String(patch.slug ?? "").trim().toLowerCase(), featured: !!patch.featured, menuColumn: column(patch.menuColumn), menuOrder: order(patch.menuOrder), content: cleanPackContent(patch.content) };
+  const cleaned = cleanPackContent(patch.content);
+  // The build and the automatic changelog belong to the system: never overwritten from the form.
+  const content = { ...cleaned, build: before?.content.build ?? null, changelog: before?.content.changelog ?? [] };
+  const next = { title: String(patch.title ?? "").trim().slice(0, 160), slug: String(patch.slug ?? "").trim().toLowerCase(), featured: !!patch.featured, menuColumn: column(patch.menuColumn), menuOrder: order(patch.menuOrder), content };
   const all = await adminResources();
   const p = packProblems(next, before?.status === "published", all);
   if (packs.some((x) => x.slug === next.slug && x.id !== id)) p.slug = "Another pack already uses this slug.";
@@ -157,6 +163,8 @@ export async function savePackAction(id: string | null, patch: PackPatch): Promi
   if (before) await db.update(resourcePacks).set({ ...next, updatedAt: new Date(), updatedBy: user.email }).where(eq(resourcePacks.id, before.id));
   else [{ id: savedId }] = await db.insert(resourcePacks).values({ ...next, createdBy: user.email, updatedBy: user.email }).returning({ id: resourcePacks.id });
   await audit(user.email, before ? "edit" : "create", "resource-pack", savedId, `${before ? "Edited" : "Created"} pack “${next.title}” (${next.content.resources.length} resources)`);
+  const saved = (await adminPacks()).find((x) => x.id === savedId);
+  if (saved && saved.content.resources.length) await syncPack(saved).catch((e) => console.error("[packs] build failed:", e));
   refresh();
   return { ok: true, message: before ? "Pack saved." : "Pack created as a draft.", id: savedId ?? undefined };
 }
@@ -172,8 +180,25 @@ export async function setPackStatusAction(id: string, to: Status): Promise<Resul
   }
   await getDb().update(resourcePacks).set({ status: target, updatedAt: new Date(), updatedBy: user.email }).where(eq(resourcePacks.id, id));
   await audit(user.email, target === "published" ? "publish" : target, "resource-pack", id, `Pack “${pack.title}”: ${pack.status} → ${target}`);
+  if (target !== "archived") await syncPack({ ...pack, status: target }).catch((e) => console.error("[packs] build failed:", e));
   refresh();
   return { ok: true, message: target === "published" ? "Pack published." : `Pack moved to ${target}.` };
+}
+
+/** "Rebuild now": build the pack's zip and plan again, even if nothing changed (the version moves on only if something did). */
+export async function rebuildPackAction(id: string): Promise<Result> {
+  const user = await requireUser("admin");
+  const pack = (await adminPacks()).find((p) => p.id === id);
+  if (!pack) return { ok: false, message: "That pack no longer exists." };
+  try {
+    const r = await syncPack(pack, { force: true });
+    await audit(user.email, "edit", "resource-pack", id, `Rebuilt “${pack.title}” v${r.build.version}: ${r.build.files.length} files, ${r.build.zipSize} bytes`);
+    refresh();
+    return { ok: true, message: `Rebuilt: v${r.build.version}, ${r.build.files.length} files.` };
+  } catch (e) {
+    console.error("[packs] rebuild failed:", e);
+    return { ok: false, message: "The rebuild failed. Check the members' files and try again." };
+  }
 }
 
 /* ---- Settings ------------------------------------------------------------------------------ */

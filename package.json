@@ -21,7 +21,8 @@
     "admin:create": "tsx scripts/admin-create.ts",
     "db:seed:sample-events": "tsx scripts/seed-sample-events.ts",
     "resources:build": "tsx scripts/resources/build.ts",
-    "resources:apply": "tsx scripts/resources/apply.ts"
+    "resources:apply": "tsx scripts/resources/apply.ts",
+    "resources:apply-pack": "tsx scripts/resources/apply-pack.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1176.0",

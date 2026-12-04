@@ -21,6 +21,8 @@ export type PageSeo = {
   ogDescription?: string;
   /** Absolute or root-relative image URL. Defaults to the generated /opengraph-image. */
   ogImage?: string;
+  /** Alt text for ogImage. */
+  ogImageAlt?: string;
   /** Set true to keep a page out of search results. */
   noIndex?: boolean;
   /** Which main-nav item is highlighted. */
@@ -49,7 +51,7 @@ export function createMetadata(seo: PageSeo): Metadata {
   const title = fullTitle(seo);
   const ogTitle = seo.ogTitle ?? title;
   const ogDescription = seo.ogDescription ?? seo.description;
-  const images = seo.ogImage ? [{ url: seo.ogImage }] : undefined;
+  const images = seo.ogImage ? [{ url: seo.ogImage, ...(seo.ogImageAlt ? { alt: seo.ogImageAlt } : {}) }] : undefined;
 
   return {
     title: seo.absoluteTitle ? { absolute: seo.title } : seo.title,

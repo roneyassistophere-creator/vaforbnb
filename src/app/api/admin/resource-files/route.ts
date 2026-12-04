@@ -7,6 +7,7 @@ import { getDb } from "@/lib/server/db";
 import { audit } from "@/lib/server/events";
 import { adminResource, resourcesTag } from "@/lib/server/resources";
 import { putFile } from "@/lib/server/storage";
+import { syncPacksFor } from "@/lib/server/packs";
 import { countFor, downloadTypes, imageSize, MAX_UPLOAD, previewTypes } from "@/lib/resources/fileInfo";
 import { addFileVersion, downloadName, extFor, fileSize, nextVersion } from "@/lib/resources/logic";
 import { londonToday } from "@/lib/tools/figures";
@@ -74,6 +75,8 @@ export async function POST(request: Request) {
   await db.insert(resourceFiles).values({ ...row, resourceId: resource.id, uploadedAt: new Date(row.uploadedAt) });
   await db.update(resources).set({ content: next.content, lastUpdated: next.lastUpdated, updatedAt: new Date(), updatedBy: user.email }).where(eq(resources.id, resource.id));
   await audit(user.email, "upload", "resource", resource.id, `Uploaded ${formatLabel} v${version} of “${resource.title}” (${fileSize(file.size)}${pages ? `, ${pages} ${ext === "xlsx" ? "sheets" : "pages"}` : ""})${existing.length ? `; v${existing[0].version} archived` : ""}: ${note || "First version"}`);
+  // A published resource's new version goes into the packs that include it (each pack moves on one minor version).
+  if (resource.status === "published") await syncPacksFor(resource.slug);
   revalidateTag(resourcesTag, { expire: 0 });
   return Response.json({ ok: true, message: `Uploaded ${formatLabel} v${version}.${pages ? ` ${pages} ${ext === "xlsx" ? "sheets" : "pages"} found.` : ext === "docx" ? " Type the page count in the resource if Word didn’t save one." : ""}`, version, pages });
 }

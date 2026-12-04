@@ -85,7 +85,8 @@ export const packSeed: SeedPack[] = [
     title: "New host pack",
     menuLabel: "New host starter pack",
     slug: "new-host-pack",
-    resources: ["uk-short-let-compliance-checklist", "uk-safety-checklist", "house-rules-template", "welcome-book-template", "check-in-check-out-guide", "short-let-finance-sheet", "new-listing-launch-checklist"],
+    // The launch plan's order (Pack 1).
+    resources: ["uk-host-guidebook", "uk-short-let-compliance-checklist", "uk-safety-checklist", "house-rules-template", "welcome-book-template", "guest-message-templates", "check-in-check-out-guide", "new-listing-launch-checklist", "short-let-finance-sheet"],
     column: "sheets",
     order: 40,
   },

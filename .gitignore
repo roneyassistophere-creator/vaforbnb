@@ -48,3 +48,4 @@ next-env.d.ts
 
 # Free resources: review copies made by npm run resources:build
 /resources/*/review/
+/resources/packs/*/review/

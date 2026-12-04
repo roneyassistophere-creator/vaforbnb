@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { createResourceAction, savePackAction, setPackStatusAction, setRequestStatusAction } from "@/app/admin/resourceActions";
 import { packProblems, seoLimits, type Problems } from "@/lib/resources/logic";
-import { formatOrder, formats, jobOrder, jobs, menuColumns, packPath, whoForOptions, type Pack, type RequestStatus, type Resource, type ResourceRequest } from "@/lib/resources/types";
+import { emptyPackContent, formatOrder, formats, jobOrder, jobs, menuColumns, packPath, whoForOptions, type Pack, type RequestStatus, type Resource, type ResourceRequest } from "@/lib/resources/types";
 import { Field, Section, StatusPill } from "./fields";
 
 /* ---- New resource ------------------------------------------------------------------- */
@@ -68,7 +68,7 @@ export function NewResourceForm() {
 /* ---- Packs --------------------------------------------------------------------------- */
 
 export function PacksEditor({ packs, resources, tools, role }: { packs: Pack[]; resources: Pick<Resource, "slug" | "title" | "status">[]; tools: { value: string; label: string }[]; role: "admin" | "editor" }) {
-  const blank: Pack = { id: "", slug: "", title: "", status: "draft", featured: false, menuColumn: null, menuOrder: 0, content: { menuLabel: "", description: "", forLine: "", whoFor: [], resources: [], relatedTools: [], seoTitle: "", seoDescription: "" }, downloads: 0, createdAt: "", createdBy: "", updatedAt: "", updatedBy: "" };
+  const blank: Pack = { id: "", slug: "", title: "", status: "draft", featured: false, menuColumn: null, menuOrder: 0, content: emptyPackContent(), downloads: 0, createdAt: "", createdBy: "", updatedAt: "", updatedBy: "" };
   return (
     <div className="grid gap-4">
       {packs.map((p) => (

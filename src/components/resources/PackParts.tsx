@@ -2,10 +2,10 @@
 
 import { trackResource } from "@/lib/resources/analytics";
 
-export function PackDownloadAll({ slug, href, count }: { slug: string; href: string; count: number }) {
+export function PackDownloadAll({ slug, href, count, label }: { slug: string; href: string; count?: number; label?: string }) {
   return (
-    <a href={href} className="btn btn-coral min-h-12" onClick={() => trackResource("pack_downloaded", { slug })} data-download-all>
-      Download all ({count} {count === 1 ? "file" : "files"}, one zip)
+    <a href={href} className={label ? "btn btn-coral mt-3 min-h-14 w-full text-[16px]" : "btn btn-coral min-h-12"} onClick={() => trackResource("pack_downloaded", { slug })} data-download-all>
+      {label ?? `Download all (${count} ${count === 1 ? "file" : "files"}, one zip)`}
     </a>
   );
 }
