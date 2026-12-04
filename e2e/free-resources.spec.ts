@@ -310,8 +310,8 @@ test("hub: search, filters in the URL, clear, the empty state; the HTML has the 
   expect(sitemap).toContain(`${PATH}</loc>`);
   expect(sitemap).toContain("/free-resources/stay-legal</loc>");
   // Drafts ("Coming soon") are never in the sitemap.
-  expect(sitemap).not.toContain("/free-resources/fire-safety-pack</loc>");
-  expect(html).toMatch(/data-resource-card="fire-safety-pack" data-job="legal" data-format="pack" data-coming-soon/);
+  expect(sitemap).not.toContain("/free-resources/certificate-and-renewal-log</loc>");
+  expect(html).toMatch(/data-resource-card="certificate-and-renewal-log" data-job="legal" data-format="sheet" data-coming-soon/);
 });
 
 test("resource page: download with no sign-up (counted, no personal data), optional email with consent, preview enlarges, changelog, structured data", async ({ page, request }) => {

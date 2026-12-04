@@ -39,18 +39,18 @@ describe("cleaning checklist PDF", () => {
     for (const h of ["Deep clean list", "Damage, issues and low stock report", "Sign-off", "Make it yours"]) expect(words[2]).toContain(h);
   });
 
-  it("icons: the right one on each task; all 6 safety items have the shield", () => {
+  it("icons: the right one on each task; all 7 safety items have the shield", () => {
     const icons = (p: number) => d.pages[p].items.filter((i): i is Extract<Item, { k: "icon" }> => i.k === "icon").map((i) => i.name);
     const want = (secs: typeof cc.page1) => secs.flatMap((s) => s.tasks.filter((t) => t.icon).map((t) => t.icon));
     // Page 1: the 3 legend icons, then the task icons in order.
     expect(icons(0)).toEqual(["camera", "shield", "star", ...want(cc.page1)]);
     expect(icons(1)).toEqual([...want(cc.page2Left), ...want([cc.safety]), ...want([cc.finalWalk])]);
-    expect(cc.safety.tasks).toHaveLength(6);
+    expect(cc.safety.tasks).toHaveLength(7);
     expect(cc.safety.tasks.every((t) => t.icon === "shield")).toBe(true);
   });
 
   it("the legionella line keeps the risk assessment wording and has no time or day figures", () => {
-    const line = cc.safety.tasks[5].text;
+    const line = cc.safety.tasks.find((t) => t.text.includes("legionella"))!.text;
     expect(line).toContain("follow your legionella risk assessment");
     expect(line).not.toMatch(/\d/);
   });

@@ -179,7 +179,7 @@ describe("accuracy and copy", () => {
     expect([c.relatedTool, ...c.alsoTools]).toEqual(["uk-short-let-compliance-checker", "holiday-let-certificate-reminders", "welcome-guide-builder"]);
     expect(record).toMatchObject({ job: "legal", format: "pack", menuColumn: "sheets" });
     expect(cleanContent(c).pack!.plan!.stages.map((s) => s.steps.map((x) => x.refs[0]))).toEqual([["item:a", "item:b", "item:c", "item:e", "tool:holiday-let-certificate-reminders"], ["item:f"], ["item:d"]]);
-    expect(c.rulesAnchors.map((a) => a.anchor)).toEqual(["fire-risk-assessment", "furniture-fire-safety", "gas-safety", "scotland-licence"]);
-    expect(findCard("smoke-co-alarms")).toBeUndefined();
+    expect(c.rulesAnchors.map((a) => a.anchor)).toEqual(["fire-risk-assessment", "smoke-co-alarms", "furniture-fire-safety", "gas-safety", "scotland-licence"]);
+    expect(findCard("smoke-co-alarms")!.a).toContain("Carbon monoxide detectors should be provided");
   });
 });

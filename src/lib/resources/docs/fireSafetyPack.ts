@@ -179,12 +179,12 @@ export const furnitureNote = "Buying second-hand? Check for permanent fire label
 /* Item F: changeover card ---------------------------------------------------------------------------- */
 
 export const cardTitle = "Fire checks before every new guest";
-/** Lines shared with the Cleaning checklist's safety checks use its stored text (alarms in place, escape routes). */
+/** Lines shared with the Cleaning checklist's safety checks use its stored text (alarm test, alarms, fire kit, escape routes). */
 export const cardLines = [
-  "Press the test button on every smoke and heat alarm",
+  safetyText.alarmTest,
   safetyText.escape,
   "Exit doors open from inside without a key",
-  "Fire blanket and torch in place (if provided)",
+  safetyText.fireKit,
   "Fire action notice and escape plan in place",
   safetyText.alarms,
   "Report anything wrong to {Host contact} before the guest arrives",

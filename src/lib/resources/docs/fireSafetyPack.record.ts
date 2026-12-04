@@ -7,8 +7,8 @@ import { findCard } from "../rulesLink";
 import type { ResourceContent } from "../types";
 import * as fp from "./fireSafetyPack";
 
-/** Rules Hub cards this pack links to. (The brief's #smoke-co-alarms has no card on the Rules Hub.) */
-const cards = ["fire-risk-assessment", "furniture-fire-safety", "gas-safety", "scotland-licence"];
+/** Rules Hub cards this pack links to. */
+const cards = ["fire-risk-assessment", "smoke-co-alarms", "furniture-fire-safety", "gas-safety", "scotland-licence"];
 
 export const record = {
   slug: fp.slug,
