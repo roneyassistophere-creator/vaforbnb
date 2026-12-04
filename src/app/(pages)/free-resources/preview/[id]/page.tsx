@@ -5,7 +5,7 @@ import { ResourcePage } from "@/components/resources/ResourcePage";
 import { currentUser, requireUser } from "@/lib/server/auth";
 import { createMetadata } from "@/lib/seo";
 import { adminResource, getPublicResourceData } from "@/lib/server/resources";
-import { documentSchema, resourceSeo } from "../../seo";
+import { documentSchema, packItemsSchema, resourceSeo } from "../../seo";
 
 /**
  * /free-resources/preview/[id]: the resource page exactly as it will look,
@@ -30,7 +30,7 @@ export default async function ResourcePreview({ params }: PageProps<"/free-resou
   const seo = { ...resourceSeo(r, d.settings), noIndex: true };
   const related = r.content.relatedResources.map((s) => d.resources.find((x) => x.slug === s)).filter((x) => x !== undefined).slice(0, 3);
   return (
-    <PageShell seo={seo} flavor="resources" faq={r.content.faq.length ? r.content.faq : undefined} schema={[documentSchema(r)]}>
+    <PageShell seo={seo} flavor="resources" faq={r.content.faq.length ? r.content.faq : undefined} schema={[documentSchema(r), packItemsSchema(r)].filter((v) => v !== null)}>
       <div className="bg-ink px-4 py-2.5 text-center text-[14px] font-bold text-white" data-preview-banner>
         Preview · status: {r.status}
         {r.status !== "published" ? " · visitors can’t see this page yet" : ""}

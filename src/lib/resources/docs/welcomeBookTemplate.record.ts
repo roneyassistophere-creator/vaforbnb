@@ -132,5 +132,6 @@ export const record = {
     },
     guide: null,
     sheet: null,
+    pack: null,
   } satisfies ResourceContent,
 };

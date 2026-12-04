@@ -14,6 +14,7 @@ import { NextStepBand } from "./Sections";
 import { TemplatesSection } from "./TemplatesSection";
 import { GuideArticle } from "./GuideArticle";
 import { SheetArticle, WorksIn, type TabImage } from "./SheetArticle";
+import { PackResource } from "./PackResource";
 import { guideText, readingMinutes, wordCount, type SharedTemplates } from "@/lib/resources/guide";
 
 const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => (
@@ -29,7 +30,8 @@ export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastCheck
   const minutes = c.guide ? readingMinutes(wordCount(guideText(c.guide, shared, [c.shortAnswer]))) : null;
   const card = toCard(r, today);
   const main = primaryFile(r);
-  const others = currentFiles(r.files).filter((f) => f.id !== main?.id);
+  // Pack-format resources list their items' downloads in What's inside; the box offers "Download all".
+  const others = c.pack ? [] : currentFiles(r.files).filter((f) => f.id !== main?.id);
   const box = (f: NonNullable<typeof main>): BoxFile => ({ id: f.id, formatLabel: f.formatLabel, size: fileSize(f.size), href: downloadPath(r.slug, f.id), pdf: f.contentType === "application/pdf" });
   const count = countLabel(r);
   const meta = [formats[r.format].label, count, r.lastUpdated ? `Updated ${dayMonthYear(r.lastUpdated)}` : null, main ? `v${main.version}` : null].filter(Boolean).join(" · ");
@@ -71,6 +73,11 @@ export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastCheck
               <span className="text-green">Free · No sign-up</span>
             </p>
             {sheet && <WorksIn apps={sheet.worksIn} />}
+            {c.pack?.counts && (
+              <p className="m-0 mt-3 text-[15px] font-extrabold" data-pack-counts>
+                {c.pack.counts}
+              </p>
+            )}
             {hero && (
               <figure className="m-0 mt-6 max-w-[760px] overflow-hidden rounded-[14px] border border-sand-line bg-white shadow-[0_18px_40px_rgba(20,33,43,0.12)]" data-hero-screenshot>
                 {/* eslint-disable-next-line @next/next/no-img-element -- the main preview, above the fold */}
@@ -79,10 +86,12 @@ export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastCheck
             )}
           </div>
           <div className="lg:sticky lg:top-6 lg:row-span-2">
-            <DownloadBox slug={r.slug} title={r.title} main={main ? box(main) : null} others={others.map(box)} emailToMe={emailToMe} meta={meta} details={details} />
+            <DownloadBox slug={r.slug} title={r.title} main={main ? box(main) : null} others={others.map(box)} emailToMe={emailToMe} meta={meta} details={details} mainLabel={c.pack && main ? `Download all (ZIP, ${fileSize(main.size)})` : undefined} />
           </div>
         </div>
       </section>
+
+      {c.pack && <PackResource r={r} />}
 
       {sheet && <SheetArticle sheet={sheet} images={tabImages} today={today} downloadHref={main ? downloadPath(r.slug, main.id) : null} />}
 

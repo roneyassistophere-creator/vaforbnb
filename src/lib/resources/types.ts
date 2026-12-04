@@ -89,6 +89,23 @@ export type ResourceContent = {
   guide: GuideBlock | null;
   /** Spreadsheet resources: tab tour, "Works in", how the numbers work, the Quick month check. */
   sheet: SheetBlock | null;
+  /** Pack-format resources made of their own items: routine, Personalise, what's inside. */
+  pack: ResourcePack | null;
+};
+
+/** One item in a pack-format resource; `files` are its download labels (e.g. "Fire action notice (PDF)"). */
+export type ResourcePackItem = { key: string; title: string; what: string; files: string[] };
+export type ResourcePack = {
+  /** Hero line, e.g. "6 items · 5-step routine". */
+  counts: string;
+  /** Coral-outline warning under the hero. */
+  warning: string;
+  fitsTitle: string;
+  fits: string;
+  /** Steps' refs: "item:a" (downloads the item's first file) or "tool:slug". */
+  plan: PackPlan | null;
+  nations: PackNation[];
+  items: ResourcePackItem[];
 };
 
 /**
@@ -312,7 +329,21 @@ export type PackStep = { title: string; why: string; kind: "read" | "tool" | "re
 
 export type PackNationKey = "england" | "london" | "scotland" | "wales" | "ni";
 /** A nation's note: the status lines of its Rules Hub cards (`cards`), links to more cards (`links`) and tools. */
-export type PackNation = { key: PackNationKey; label: string; cards: string[]; links: string[]; tools: string[] };
+export type PackNation = {
+  key: PackNationKey;
+  label: string;
+  /** Cards shown with their status and opening sentences. */
+  cards: string[];
+  /** Cards shown with their status and question only (when the opening sentences don't fit this nation). */
+  brief?: string[];
+  /** "See also" card links. */
+  links: string[];
+  tools: string[];
+  /** Typed lines with their source (only where a card can't say it). */
+  extra?: { text: string; source: string; href: string }[];
+  /** Outside guidance, e.g. a government page. */
+  external?: { label: string; href: string }[];
+};
 
 /** One file in the "Download all" zip. */
 export type PackBuildFile = { name: string; slug: string; title: string; version: string; size: number; root: boolean };
@@ -407,6 +438,7 @@ export const emptyContent = (): ResourceContent => ({
   templates: null,
   guide: null,
   sheet: null,
+  pack: null,
 });
 
 export const emptyPackContent = (): PackContent => ({ menuLabel: "", description: "", forLine: "", whoFor: [], resources: [], relatedTools: [], seoTitle: "", seoDescription: "", h1: "", shortAnswer: "", whoForLine: "", keywords: [], fileBase: "", plan: null, nations: [], howTo: [], faq: [], serviceLine: null, disclaimer: "", changelog: [], build: null, preview: null });

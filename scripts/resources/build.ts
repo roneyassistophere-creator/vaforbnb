@@ -34,6 +34,8 @@ import * as guidebook from "../../src/lib/resources/docs/ukHostGuidebook";
 import { launchPlanDocx, layoutWithPages as guidebookLayout } from "../../src/lib/resources/docs/ukHostGuidebookFiles";
 import * as financeSheet from "../../src/lib/resources/docs/financeSheet";
 import { layout as financeQuickStart } from "../../src/lib/resources/docs/financeSheetFiles";
+import * as firePack from "../../src/lib/resources/docs/fireSafetyPack";
+import { editables as fireEditables, layouts as fireLayouts, packZip as fireZip } from "../../src/lib/resources/docs/fireSafetyPackFiles";
 import postgres from "postgres";
 import { formatDate, londonToday } from "../../src/lib/tools/figures";
 
@@ -50,7 +52,7 @@ async function publishedSlugs(): Promise<Set<string>> {
   return new Set(rows.map((r) => r.slug));
 }
 
-type Built = { slug: string; version: string; title: string; doc: Doc; pages: number; files: Record<string, Uint8Array>; previewPages: number[]; /** Extra preview images drawn from their own layout (e.g. an open booklet). */ extraPreviews?: { file: string; doc: Doc }[] };
+type Built = { slug: string; version: string; title: string; doc: Doc; pages: number; files: Record<string, Uint8Array>; previewPages: number[]; /** Extra preview images drawn from their own layout (e.g. an open booklet). */ extraPreviews?: { file: string; doc: Doc }[]; /** More documents to write review copies of (every page). */ reviewDocs?: { name: string; doc: Doc }[] };
 
 function cleaningChecklist(): Built {
   const pdf = new jsPDF({ unit: "pt", format: "a4" });
@@ -190,7 +192,43 @@ function monthlyFinanceSheet(): Built {
   return { slug: financeSheet.slug, version: financeSheet.version, title: financeSheet.title, doc, pages: pdfPages(bytes) ?? 0, files: { [financeSheet.quickStartFile]: bytes }, previewPages: [0] };
 }
 
-const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet };
+/** The fire safety pack: six items (PDF + Word/Excel), Start here, README, and the "Download all" zip. */
+function fireSafetyPack(): Built {
+  const updated = formatDate(londonToday());
+  const render = (doc: Doc, title: string) => {
+    const pdf = new jsPDF({ unit: "pt", format: "a4" });
+    renderPdf(pdf, doc);
+    pdf.setProperties({ title, author: "VA for BnB", creator: "VA for BnB", keywords: "holiday let fire risk assessment template, fire action notice, fire safety log book" });
+    pdf.setLanguage("en-GB");
+    return new Uint8Array(pdf.output("arraybuffer"));
+  };
+  const L = fireLayouts(pdfMeasure(new jsPDF({ unit: "pt", format: "a4" })), updated);
+  const startHere = render(L.startHere, `${firePack.title}: start here`);
+  const pdfs = L.items.map((d, n) => render(d, firePack.items[n].title));
+  const eds = fireEditables();
+  const files: Record<string, Uint8Array> = { [firePack.zipFile]: fireZip({ startHere, pdfs, editables: eds }, updated) };
+  firePack.items.forEach((it, n) => {
+    files[firePack.fileName(it, "pdf")] = pdfs[n];
+    files[firePack.fileName(it, it.editable)] = eds[n];
+  });
+  return {
+    slug: firePack.slug,
+    version: firePack.version,
+    title: firePack.title,
+    doc: L.startHere,
+    pages: pdfPages(startHere) ?? 0,
+    files,
+    previewPages: [],
+    extraPreviews: [
+      { file: "preview-notice.png", doc: L.items[1] },
+      { file: "preview-risk-assessment.png", doc: L.items[0] },
+      { file: "preview-log-book.png", doc: L.items[3] },
+    ],
+    reviewDocs: L.items.map((doc, n) => ({ name: firePack.items[n].base, doc })),
+  };
+}
+
+const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack };
 
 async function main() {
   const slug = process.argv[2];
@@ -209,6 +247,13 @@ async function main() {
     const png = await page.locator("svg").screenshot({ type: "png" });
     writeFileSync(join(dir, "review", `page-${i + 1}.png`), png);
     if (b.previewPages.includes(i)) writeFileSync(join(dir, `preview-page-${i + 1}.png`), png);
+  }
+  for (const r of b.reviewDocs ?? []) {
+    for (let i = 0; i < r.doc.pages.length; i++) {
+      await page.setViewportSize({ width: 1240, height: Math.round((1240 * r.doc.size.h) / r.doc.size.w) });
+      await page.setContent(`<html><body style="margin:0">${pageSvg(r.doc, i, 1240)}</body></html>`);
+      writeFileSync(join(dir, "review", `${r.name}-${i + 1}.png`), await page.locator("svg").screenshot({ type: "png" }));
+    }
   }
   for (const x of b.extraPreviews ?? []) {
     const wpx = 1240;

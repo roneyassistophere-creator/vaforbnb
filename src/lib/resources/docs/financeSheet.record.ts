@@ -109,5 +109,6 @@ export const record = {
     templates: null,
     guide: null,
     sheet: fs.sheet,
+    pack: null,
   } satisfies ResourceContent,
 };

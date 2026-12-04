@@ -327,7 +327,25 @@ export function cleanContent(x: unknown): ResourceContent {
     templates: cleanTemplates(o.templates),
     guide: cleanGuide(o.guide),
     sheet: cleanSheet(o.sheet),
+    pack: cleanResourcePack(o.pack),
   };
+}
+
+/** A pack-format resource's own block (see ResourcePack). */
+export function cleanResourcePack(x: unknown): ResourceContent["pack"] {
+  if (!x || typeof x !== "object") return null;
+  const o = x as Record<string, unknown>;
+  const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
+  const base = cleanPackContent({ plan: o.plan, nations: o.nations });
+  const items = (Array.isArray(o.items) ? o.items : [])
+    .filter((i) => i && typeof i === "object")
+    .map((i) => {
+      const r = i as Record<string, unknown>;
+      return { key: str(r.key, 4).replace(/[^a-z0-9]/g, ""), title: str(r.title, 120), what: str(r.what, 300), files: list(r.files, 4, 40) };
+    })
+    .filter((i) => i.key && i.title)
+    .slice(0, 20);
+  return { counts: str(o.counts, 80), warning: str(o.warning, 400), fitsTitle: str(o.fitsTitle, 120), fits: str(o.fits, 900), plan: base.plan, nations: base.nations, items };
 }
 
 /** A spreadsheet resource's page blocks (see SheetBlock). */
@@ -449,7 +467,7 @@ export function cleanPackContent(x: unknown): PackContent {
                     title: s(x.title, 160),
                     why: s(x.why, 300),
                     kind: kinds.includes(x.kind as (typeof kinds)[number]) ? (x.kind as (typeof kinds)[number]) : "resource",
-                    refs: list(x.refs, 4, 120).filter((r) => /^(resource|tool):[a-z0-9-]+$/.test(r)),
+                    refs: list(x.refs, 4, 120).filter((r) => /^(resource|tool|item):[a-z0-9-]+$/.test(r)),
                     labels: list(x.labels, 4, 60),
                     time: s(x.time, 120),
                     fallback: fb && s(fb.label, 160) && href(fb.href) ? { label: s(fb.label, 160), href: href(fb.href) } : null,
@@ -466,7 +484,26 @@ export function cleanPackContent(x: unknown): PackContent {
     nations: (Array.isArray(o.nations) ? o.nations : [])
       .map((n) => obj(n))
       .filter((n): n is Record<string, unknown> => !!n && nationKeys.includes(n.key as (typeof nationKeys)[number]))
-      .map((n) => ({ key: n.key as (typeof nationKeys)[number], label: s(n.label, 40), cards: list(n.cards, 6, 60), links: list(n.links, 6, 60), tools: list(n.tools, 4, 80) })),
+      .map((n) => ({
+        key: n.key as (typeof nationKeys)[number],
+        label: s(n.label, 40),
+        cards: list(n.cards, 6, 60),
+        brief: list(n.brief, 6, 60),
+        links: list(n.links, 6, 60),
+        tools: list(n.tools, 4, 80),
+        extra: (Array.isArray(n.extra) ? n.extra : [])
+          .map((e) => obj(e))
+          .filter((e): e is Record<string, unknown> => !!e)
+          .map((e) => ({ text: s(e.text, 400), source: s(e.source, 200), href: href(e.href) }))
+          .filter((e) => e.text && e.source)
+          .slice(0, 4),
+        external: (Array.isArray(n.external) ? n.external : [])
+          .map((e) => obj(e))
+          .filter((e): e is Record<string, unknown> => !!e)
+          .map((e) => ({ label: s(e.label, 160), href: href(e.href) }))
+          .filter((e) => e.label && e.href.startsWith("https://"))
+          .slice(0, 4),
+      })),
     howTo: list(o.howTo, 6, 400),
     faq: (Array.isArray(o.faq) ? o.faq : [])
       .map((f) => obj(f))

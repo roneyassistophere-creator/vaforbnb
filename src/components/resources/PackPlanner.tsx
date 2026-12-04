@@ -38,7 +38,34 @@ function writeStore(key: string, v: unknown) {
   }
 }
 
-export function PackPlanner({ slug, intro, stages, steps, nations, doneText }: { slug: string; intro: string; stages: string[]; steps: PlannerStep[]; nations: NationNote[]; doneText: string }) {
+export function PackPlanner({
+  slug,
+  intro,
+  stages,
+  steps,
+  nations,
+  doneText,
+  planTitle,
+  eyebrow = "Launch plan",
+  pickerHint = "Choose a nation to see what’s different for you on steps 2 and 4, from our UK Rules Hub. Remembered on this device only.",
+  noteInPicker = false,
+  between,
+}: {
+  slug: string;
+  intro: string;
+  stages: string[];
+  steps: PlannerStep[];
+  nations: NationNote[];
+  doneText: string;
+  /** Default: "Your N-week plan, step by step". */
+  planTitle?: string;
+  eyebrow?: string;
+  pickerHint?: string;
+  /** Show the chosen nation's note under the picker (instead of on steps). */
+  noteInPicker?: boolean;
+  /** Shown between the picker and the plan (e.g. "Who this guidance fits"). */
+  between?: React.ReactNode;
+}) {
   const doneKey = `vaforbnb:pack:${slug}:done:v1`;
   const nationKey = `vaforbnb:pack:${slug}:nation:v1`;
   const [done, setDone] = useState<number[]>([]);
@@ -78,7 +105,7 @@ export function PackPlanner({ slug, intro, stages, steps, nations, doneText }: {
         <h2 id="personalise" className="m-0 text-[22px] font-extrabold tracking-[-0.4px]">
           Where’s your property?
         </h2>
-        <p className="m-0 mt-1 text-[14.5px] text-body">Choose a nation to see what’s different for you on steps 2 and 4, from our UK Rules Hub. Remembered on this device only.</p>
+        <p className="m-0 mt-1 text-[14.5px] text-body">{pickerHint}</p>
         <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Where’s your property?">
           {nations.map((n) => (
             <button key={n.key} type="button" role="radio" aria-checked={nation === n.key} onClick={() => setNation(nation === n.key ? "" : n.key)} className={cn("btn min-h-11 rounded-full px-4", nation === n.key ? "btn-ink" : "btn-outline")} data-nation={n.key}>
@@ -86,14 +113,21 @@ export function PackPlanner({ slug, intro, stages, steps, nations, doneText }: {
             </button>
           ))}
         </div>
+        {noteInPicker && note && (
+          <div className="mt-4">
+            <NoteBox note={note} />
+          </div>
+        )}
       </section>
+
+      {between}
 
       <section aria-labelledby="plan" data-launch-plan>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="eyebrow m-0">Launch plan</p>
+            <p className="eyebrow m-0">{eyebrow}</p>
             <h2 id="plan" className="h2 m-0">
-              Your {stages.length}-week plan, step by step
+              {planTitle ?? `Your ${stages.length}-week plan, step by step`}
             </h2>
           </div>
           <button type="button" className="btn btn-outline min-h-11 px-4" onClick={() => setDone([])} disabled={!done.length} data-reset-progress>
@@ -160,39 +194,7 @@ export function PackPlanner({ slug, intro, stages, steps, nations, doneText }: {
                               </Link>
                             </p>
                           )}
-                          {s.nationNote && note && (
-                            <div className="mt-1 grid gap-2 rounded-[14px] bg-violet-50 p-3 text-[14.5px] leading-[1.5]" data-nation-note={note.key}>
-                              <p className="m-0 text-[13px] font-extrabold">For {note.label}</p>
-                              {note.cards.map((c) => (
-                                <p key={c.anchor} className="m-0" data-note-card={c.anchor}>
-                                  <span className="font-extrabold" data-note-status>
-                                    {c.status}
-                                  </span>
-                                  {": "}
-                                  {c.line}{" "}
-                                  <Link href={c.href} className="font-bold whitespace-nowrap text-brand">
-                                    Rules Hub →
-                                  </Link>
-                                </p>
-                              ))}
-                              {note.links.map((l) => (
-                                <p key={l.href} className="m-0">
-                                  See also:{" "}
-                                  <Link href={l.href} className="font-bold text-brand" data-note-link>
-                                    {l.label}
-                                  </Link>
-                                </p>
-                              ))}
-                              {note.tools.map((t) => (
-                                <p key={t.href} className="m-0">
-                                  Free tool:{" "}
-                                  <Link href={t.href} className="font-bold text-brand" data-note-tool>
-                                    {t.label}
-                                  </Link>
-                                </p>
-                              ))}
-                            </div>
-                          )}
+                          {s.nationNote && note && <NoteBox note={note} />}
                         </div>
                         <div className="grid gap-2 md:min-w-[200px]">
                           {s.buttons.map((b) =>
@@ -230,6 +232,72 @@ export function PackPlanner({ slug, intro, stages, steps, nations, doneText }: {
           </div>
         )}
       </section>
+    </div>
+  );
+}
+
+/** A nation's note: card status lines (and opening sentences), typed lines with their source, and links. */
+function NoteBox({ note }: { note: NationNote }) {
+  return (
+    <div className="mt-1 grid gap-2 rounded-[14px] bg-violet-50 p-3 text-[14.5px] leading-[1.5]" data-nation-note={note.key}>
+      <p className="m-0 text-[13px] font-extrabold">For {note.label}</p>
+      {note.cards.map((c) => (
+        <p key={c.anchor} className="m-0" data-note-card={c.anchor}>
+          <span className="font-extrabold" data-note-status>
+            {c.status}
+          </span>
+          {": "}
+          {c.line}{" "}
+          <Link href={c.href} className="font-bold whitespace-nowrap text-brand">
+            Rules Hub →
+          </Link>
+        </p>
+      ))}
+      {note.brief.map((c) => (
+        <p key={c.anchor} className="m-0" data-note-card={c.anchor}>
+          <span className="font-extrabold" data-note-status>
+            {c.status}
+          </span>
+          {": "}
+          <Link href={c.href} className="font-bold text-brand">
+            {c.q}
+          </Link>
+        </p>
+      ))}
+      {note.extra.map((e) => (
+        <p key={e.text} className="m-0" data-note-extra>
+          {e.text}{" "}
+          <a href={e.href} target="_blank" rel="noopener noreferrer" className="text-[13px] font-bold text-brand">
+            Source: {e.source}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
+      ))}
+      {note.links.map((l) => (
+        <p key={l.href} className="m-0">
+          See also:{" "}
+          <Link href={l.href} className="font-bold text-brand" data-note-link>
+            {l.label}
+          </Link>
+        </p>
+      ))}
+      {note.tools.map((t) => (
+        <p key={t.href} className="m-0">
+          Free tool:{" "}
+          <Link href={t.href} className="font-bold text-brand" data-note-tool>
+            {t.label}
+          </Link>
+        </p>
+      ))}
+      {note.external.map((e) => (
+        <p key={e.href} className="m-0">
+          Guidance:{" "}
+          <a href={e.href} target="_blank" rel="noopener noreferrer" className="font-bold text-brand" data-note-external>
+            {e.label}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
+      ))}
     </div>
   );
 }

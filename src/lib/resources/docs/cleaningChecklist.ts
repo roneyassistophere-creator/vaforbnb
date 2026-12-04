@@ -111,12 +111,19 @@ export const page2Left: Section[] = [
   },
 ];
 
+/** Safety lines shared with the Fire safety pack's changeover card (one stored text, used in both). */
+export const safetyText = {
+  alarms: "Smoke and carbon monoxide alarms are in place and not covered or removed",
+  fireKit: "Fire blanket and fire extinguisher are in place",
+  escape: "Escape routes and doors are clear",
+} as const;
+
 export const safety: Section = {
   title: "Safety checks",
   tasks: [
-    t("Smoke and carbon monoxide alarms are in place and not covered or removed", "shield"),
-    t("Fire blanket and fire extinguisher are in place", "shield"),
-    t("Escape routes and doors are clear", "shield"),
+    t(safetyText.alarms, "shield"),
+    t(safetyText.fireKit, "shield"),
+    t(safetyText.escape, "shield"),
     t("First aid kit is in place and stocked", "shield"),
     t("No trip hazards, such as loose cables or rugs", "shield"),
     t("If the property has been empty for a while, run all taps and showers before guests arrive (follow your legionella risk assessment)", "shield"),

@@ -44,7 +44,7 @@ export function stepTime(step: PackStep, published: Pick<Resource, "slug" | "con
 }
 
 export type NationCardLine = { anchor: string; status: string; where: string; q: string; line: string; href: string };
-export type NationNote = { key: PackNation["key"]; label: string; cards: NationCardLine[]; links: { label: string; href: string }[]; tools: { label: string; href: string }[] };
+export type NationNote = { key: PackNation["key"]; label: string; cards: NationCardLine[]; /** Status and question only. */ brief: NationCardLine[]; links: { label: string; href: string }[]; tools: { label: string; href: string }[]; extra: { text: string; source: string; href: string }[]; external: { label: string; href: string }[] };
 
 /** A nation's note, straight from the live Rules Hub cards (a changed card changes the note). */
 export function nationNote(n: PackNation): NationNote {
@@ -53,6 +53,10 @@ export function nationNote(n: PackNation): NationNote {
     .map((a) => findCard(a))
     .filter((c): c is NonNullable<typeof c> => !!c && !!c.anchor && !seen.has(c.anchor) && !!seen.add(c.anchor))
     .map((c) => ({ anchor: c.anchor!, status: c.status, where: c.where, q: c.q, line: summaryLine(c), href: rulesHubHref(c.anchor!) }));
+  const brief = (n.brief ?? [])
+    .map((a) => findCard(a))
+    .filter((c): c is NonNullable<typeof c> => !!c && !!c.anchor && !seen.has(c.anchor) && !!seen.add(c.anchor))
+    .map((c) => ({ anchor: c.anchor!, status: c.status, where: c.where, q: c.q, line: "", href: rulesHubHref(c.anchor!) }));
   const links = n.links
     .map((a) => findCard(a))
     .filter((c): c is NonNullable<typeof c> => !!c && !!c.anchor && !seen.has(c.anchor))
@@ -61,7 +65,7 @@ export function nationNote(n: PackNation): NationNote {
     .map((s) => toolBySlug(s))
     .filter((t): t is NonNullable<typeof t> => !!t && isLive(t))
     .map((t) => ({ label: t.name, href: toolLink(t) }));
-  return { key: n.key, label: n.label, cards, links, tools };
+  return { key: n.key, label: n.label, cards, brief, links, tools, extra: n.extra ?? [], external: n.external ?? [] };
 }
 
 /** Counts for the hero: members, distinct free tools in the plan, stages. */

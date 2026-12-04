@@ -116,3 +116,16 @@ export function itemListSchema(name: string, list: Resource[]): Record<string, u
     itemListElement: list.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: absoluteUrl(resourcePath(r.slug)), name: r.title })),
   };
 }
+
+/** ItemList of a pack-format resource's own items (the What's inside rows). */
+export function packItemsSchema(r: Resource): Record<string, unknown> | null {
+  const items = r.content.pack?.items ?? [];
+  if (!items.length) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${r.title}: what's inside`,
+    numberOfItems: items.length,
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.title, description: it.what, url: absoluteUrl(`${resourcePath(r.slug)}#item-${it.key}`) })),
+  };
+}

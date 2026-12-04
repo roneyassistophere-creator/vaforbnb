@@ -16,7 +16,7 @@ export type BoxFile = { id: string; formatLabel: string; size: string; href: str
 /** The spreadsheet "Download" panel's facts about the main file. */
 export type BoxDetails = { name: string; format: string; size: string; version: string; updated: string | null; note: string };
 
-export function DownloadBox({ slug, title, main, others, emailToMe, meta, details }: { slug: string; title: string; main: BoxFile | null; others: BoxFile[]; emailToMe: boolean; meta: string; details?: BoxDetails | null }) {
+export function DownloadBox({ slug, title, main, others, emailToMe, meta, details, mainLabel }: { slug: string; title: string; main: BoxFile | null; others: BoxFile[]; emailToMe: boolean; meta: string; details?: BoxDetails | null; /** Overrides "Download free (format, size)", e.g. "Download all (ZIP, 524 KB)". */ mainLabel?: string }) {
   const [emailOpen, setEmailOpen] = useState(false);
   const dl = (f: BoxFile) => trackResource("resource_downloaded", { slug, format: f.formatLabel.toLowerCase() });
   return (
@@ -24,7 +24,7 @@ export function DownloadBox({ slug, title, main, others, emailToMe, meta, detail
       <p className="m-0 text-[13px] font-extrabold tracking-[1px] text-green uppercase">Free · No sign-up</p>
       {main ? (
         <a href={main.href} className="btn btn-coral mt-3 min-h-14 w-full text-[16px]" onClick={() => dl(main)} data-download={main.formatLabel}>
-          Download free ({main.formatLabel}, {main.size})
+          {mainLabel ?? `Download free (${main.formatLabel}, ${main.size})`}
         </a>
       ) : (
         <p className="m-0 mt-3 rounded-[12px] bg-sand px-3 py-3 text-sm font-bold">The file is being updated. Check back soon.</p>

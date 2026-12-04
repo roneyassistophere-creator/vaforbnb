@@ -22,7 +22,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 /** The file a member leads with in the zip: a spreadsheet's workbook, otherwise its PDF (else its main file). */
 export function rootFile(r: Pick<Resource, "files" | "format">): FileVersion | null {
-  if (r.format === "sheet") return primaryFile(r);
+  // Spreadsheets lead with the workbook; a pack-format member with its own zip ("Download all").
+  if (r.format === "sheet" || r.format === "pack") return primaryFile(r);
   return currentFiles(r.files).find((f) => f.contentType === "application/pdf") ?? primaryFile(r);
 }
 
@@ -41,7 +42,9 @@ export function zipEntries(pack: Pick<Pack, "content">, published: Resource[], t
     }
     const nn = pad(i + 1);
     const strip = (n: string) => n.replace(/^vaforbnb-/, "");
-    for (const f of [root, ...currentFiles(r.files).filter((f) => f.id !== root.id)]) {
+    // A pack-format member (e.g. the Fire safety pack) goes in as its own zip only: its items are all inside it.
+    const rest = r.format === "pack" && root.contentType === "application/zip" ? [] : currentFiles(r.files).filter((f) => f.id !== root.id);
+    for (const f of [root, ...rest]) {
       const isRoot = f.id === root.id;
       const name = isRoot || f.contentType === "application/pdf" ? `${nn}-${strip(f.filename)}` : `editable/${f.filename}`;
       entries.push({ name, slug, title: r.title, version: f.version, size: f.size, root: isRoot, key: f.key, fileId: f.id });
