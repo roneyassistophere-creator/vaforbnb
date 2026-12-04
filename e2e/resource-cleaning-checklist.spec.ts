@@ -65,7 +65,7 @@ test("live: the page, the files with no sign-up, the menu (Checklists, 1st), the
   await page.goto(`/free-resources/${SLUG}`);
   const dl = page.waitForEvent("download");
   await page.locator("[data-download-box] [data-download='PDF']").click();
-  expect((await dl).suggestedFilename()).toBe("vaforbnb-cleaning-checklist-v1-1.pdf");
+  expect((await dl).suggestedFilename()).toBe("vaforbnb-cleaning-checklist-v1-2.pdf");
   expect(await (await request.get("/sitemap.xml")).text()).toContain(`/free-resources/${SLUG}</loc>`);
 });
 
@@ -84,7 +84,7 @@ test("signed-in preview: header, download box with PDF, Word and Excel, previews
   await expect(box.locator("[data-download='Word']")).toBeVisible();
   await expect(box.locator("[data-download='Excel']")).toBeVisible();
   await expect(box.locator("[data-print]")).toBeVisible();
-  for (const [label, name, magic] of [["PDF", "vaforbnb-cleaning-checklist-v1-1.pdf", "%PDF"], ["Word", "vaforbnb-cleaning-checklist-v1-1.docx", "PK"], ["Excel", "vaforbnb-cleaning-checklist-v1-1.xlsx", "PK"]]) {
+  for (const [label, name, magic] of [["PDF", "vaforbnb-cleaning-checklist-v1-2.pdf", "%PDF"], ["Word", "vaforbnb-cleaning-checklist-v1-2.docx", "PK"], ["Excel", "vaforbnb-cleaning-checklist-v1-2.xlsx", "PK"]]) {
     const dl = page.waitForEvent("download");
     await box.locator(`[data-download='${label}']`).click();
     const file = await dl;

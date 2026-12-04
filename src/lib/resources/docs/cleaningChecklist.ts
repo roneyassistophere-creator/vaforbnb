@@ -8,7 +8,7 @@ import type { Doc, Measure } from "@/lib/tools/print-layout";
 import { BOTTOM, C, M, Sheet, T, W, type Section, type Task } from "../print/template";
 
 export const slug = "cleaning-checklist";
-export const version = "1.1";
+export const version = "1.2";
 /** VERIFY: the live domain (brand.siteUrl still says "confirm production domain"). */
 export const site = "vaforbnb.co.uk";
 export const generatorUrl = `https://www.${site}/free-tools/cleaning-checklist-generator`;
@@ -125,6 +125,8 @@ export const safety: Section = {
     t(safetyText.alarmTest, "shield"),
     t(safetyText.alarms, "shield"),
     t(safetyText.fireKit, "shield"),
+    // Cleaning checklist only (the fire pack's changeover card doesn't include it).
+    t("Fire extinguisher in place (if provided)", "shield"),
     t(safetyText.escape, "shield"),
     t("First aid kit is in place and stocked", "shield"),
     t("No trip hazards, such as loose cables or rugs", "shield"),
