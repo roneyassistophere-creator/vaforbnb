@@ -107,11 +107,11 @@ export default function FinanceCheckPage() {
       <section className="bg-coral">
         <div className={cn(W, "flex flex-wrap items-center justify-between gap-4 py-[18px]")}>
           <p className="m-0 text-base font-bold text-ink">
-            Free: the Short-Let Monthly Finance Sheet. Excel and Google Sheets. Up to 5 properties.
+            Free: the Short-Let Monthly Finance Sheet. For Excel. Up to 5 properties.
           </p>
           <div className="flex flex-wrap gap-2.5">
             <SmartLink href={sheet} className="btn btn-ink min-h-[44px] rounded-[10px]">
-              Download (.xlsx)
+              Get the free sheet
             </SmartLink>
             {sheetGoogle && (
               <SmartLink href={sheetGoogle} className="btn btn-white min-h-[44px] rounded-[10px]">
@@ -363,13 +363,13 @@ export default function FinanceCheckPage() {
             </h2>
             <p className="m-0 mb-6 text-base leading-[1.7] text-mist">
               The same sheet our team uses. Log bookings and costs per property and it works out your profit or loss,
-              occupancy, average nightly rate, commission costs and channel mix for any month, plus a year overview with
-              a chart.
+              occupancy, average nightly rate, RevPAR, fees and channel mix for any month, plus a 12-month view with a
+              chart. Try a month in your browser first on the sheet’s page.
             </p>
             <div className="mb-[18px] flex flex-wrap gap-3">
               <SmartLink href={sheet} className="btn btn-coral rounded-[10px]">
                 <DownloadIcon color="#14212B" />
-                Download (.xlsx)
+                Get the free sheet
               </SmartLink>
               {sheetGoogle && (
                 <SmartLink

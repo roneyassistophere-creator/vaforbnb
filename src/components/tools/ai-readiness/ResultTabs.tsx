@@ -8,7 +8,6 @@ import { cn } from "@/lib/cn";
 import { fill, type CheckId, type Content, type HistoryEntry, type Score, type SimRow, type Simulation } from "@/lib/tools/ai-readiness";
 import type { Analysis } from "@/lib/tools/listing-text";
 import { CopyButton } from "../CopyButton";
-import { BandPill } from "./ScorePanel";
 
 export type ResultTab = "fixes" | "simulator" | "text" | "breakdown" | "history";
 export const TABS: ResultTab[] = ["fixes", "simulator", "text", "breakdown", "history"];

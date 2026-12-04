@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { brand } from "@/config/brand";
+import { workbookFile } from "@/lib/resources/docs/financeSheet";
 import { cn } from "@/lib/cn";
 import { faq, reports, sheetGrids, type SheetTab } from "../content";
 
-const fileName = brand.downloads.financeSheet.split("/").pop();
+const fileName = workbookFile;
 
 /** Hero spreadsheet window with clickable sheet tabs. */
 export function SheetPreview() {

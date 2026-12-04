@@ -107,9 +107,10 @@ export const brand = {
     rulesLastCheckedISO: "2026-11-17",
   },
 
-  /** Downloadable files in /public */
+  /** Free downloads. */
   downloads: {
-    financeSheet: "/downloads/VAforBnB-Short-Let-Finance-Sheet.xlsx",
+    /** The Monthly finance sheet's page (Free resources): the workbook, quick start and Quick month check. The old /downloads file redirects here. */
+    financeSheet: "/free-resources/short-let-finance-sheet",
     /** Google Sheets copy of the finance sheet. Leave empty to hide the "Open in Google Sheets" buttons. */
     financeSheetGoogle: "", // TODO
   },

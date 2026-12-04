@@ -17,7 +17,7 @@ export const copy = {
     title: "Get this done for you every month",
     text: "Our Finance check builds a profit and loss report for each property every month, from your real payouts, fees and bills.",
     cta: "Finance check",
-    sheet: "Download the free finance sheet",
+    sheet: "Get the free finance sheet",
   },
   kit: {
     newHost: { badge: "New host kit · step 2", eyebrow: "New host kit · step 2 of 5", title: "Next in your kit: House rules generator", text: "You know your numbers. Next, set clear house rules that protect your property and your reviews." },
