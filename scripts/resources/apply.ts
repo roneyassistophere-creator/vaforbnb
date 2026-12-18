@@ -38,6 +38,7 @@ import { record as checkInGuide } from "../../src/lib/resources/docs/checkInChec
 import { record as guidebook } from "../../src/lib/resources/docs/ukHostGuidebook.record";
 import { record as financeSheet } from "../../src/lib/resources/docs/financeSheet.record";
 import { record as fireSafetyPack } from "../../src/lib/resources/docs/fireSafetyPack.record";
+import { record as setupBudget } from "../../src/lib/resources/docs/setupBudget.record";
 import { EMERGENCY_KEY, emergencyHash } from "../../src/lib/resources/emergency";
 import { storedEmergency } from "../../src/lib/resources/docs/welcomeBookTemplate";
 import type { Emergency } from "../../src/lib/tools/welcome-guide/content";
@@ -50,7 +51,7 @@ try {
   // No .env file: rely on the environment.
 }
 
-const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance, "guest-message-templates": templates, "house-rules-template": houseRules, "welcome-book-template": welcomeBook, "check-in-check-out-guide": checkInGuide, "uk-host-guidebook": guidebook, "short-let-finance-sheet": financeSheet, "fire-safety-pack": fireSafetyPack };
+const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance, "guest-message-templates": templates, "house-rules-template": houseRules, "welcome-book-template": welcomeBook, "check-in-check-out-guide": checkInGuide, "uk-host-guidebook": guidebook, "short-let-finance-sheet": financeSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupBudget };
 const WHO = "script:resources-apply";
 /** Packs with a record in scripts/resources/apply-pack.ts. */
 const packRecords = ["new-host-pack"];

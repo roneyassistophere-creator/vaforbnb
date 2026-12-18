@@ -36,6 +36,8 @@ import * as financeSheet from "../../src/lib/resources/docs/financeSheet";
 import { layout as financeQuickStart } from "../../src/lib/resources/docs/financeSheetFiles";
 import * as firePack from "../../src/lib/resources/docs/fireSafetyPack";
 import { editables as fireEditables, layouts as fireLayouts, packZip as fireZip } from "../../src/lib/resources/docs/fireSafetyPackFiles";
+import * as setupBudget from "../../src/lib/resources/docs/setupBudget";
+import { budgetWorkbook, quickStartLayout as budgetQuickStart } from "../../src/lib/resources/docs/setupBudgetFiles";
 import postgres from "postgres";
 import { formatDate, londonToday } from "../../src/lib/tools/figures";
 
@@ -228,7 +230,18 @@ function fireSafetyPack(): Built {
   };
 }
 
-const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack };
+/** The set-up budget: the workbook and its 1-page quick start. Tab screenshots: scripts/resources/sheet-shots/run.sh (after this build). */
+function setupAndFurnishingBudget(): Built {
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const doc = budgetQuickStart(pdfMeasure(pdf), formatDate(londonToday()));
+  renderPdf(pdf, doc);
+  pdf.setProperties({ title: `${setupBudget.title}: quick start`, author: "VA for BnB", creator: "VA for BnB", keywords: "Airbnb setup budget, Airbnb furnishing checklist, holiday let furnishing budget" });
+  pdf.setLanguage("en-GB");
+  const bytes = new Uint8Array(pdf.output("arraybuffer"));
+  return { slug: setupBudget.slug, version: setupBudget.version, title: setupBudget.title, doc, pages: pdfPages(bytes) ?? 0, files: { [setupBudget.workbookFile]: budgetWorkbook(), [setupBudget.quickStartFile]: bytes }, previewPages: [0] };
+}
+
+const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupAndFurnishingBudget };
 
 async function main() {
   const slug = process.argv[2];

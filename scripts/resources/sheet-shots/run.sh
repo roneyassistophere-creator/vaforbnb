@@ -20,9 +20,19 @@ names = re.findall(r'<sheet [^>]*name="([^"]+)"', wb)
 dn = ""
 for i, n in enumerate(names):
     p = f"{root}/xl/worksheets/sheet{i+1}.xml"; x = open(p, encoding="utf-8").read()
-    x = re.sub(r"<pageSetUpPr[^>]*/>", '<pageSetUpPr fitToPage="1"/>', x, 1)
+    # Fit each tab to one landscape page (adding the settings if the workbook has none).
+    if "<pageSetUpPr" in x:
+        x = re.sub(r"<pageSetUpPr[^>]*/>", '<pageSetUpPr fitToPage="1"/>', x, 1)
+    elif "<sheetPr>" in x:
+        x = x.replace("<sheetPr>", '<sheetPr><pageSetUpPr fitToPage="1"/>', 1)
+    else:
+        x = re.sub(r"(<worksheet[^>]*>)", r'\1<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>', x, 1)
     x = re.sub(r"<pageSetup[^>]*/>", "", x)
-    x = re.sub(r"<pageMargins[^>]*/>", '<pageMargins left="0.25" right="0.25" top="0.25" bottom="0.25" header="0" footer="0"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1"/>', x, 1)
+    setup = '<pageMargins left="0.25" right="0.25" top="0.25" bottom="0.25" header="0" footer="0"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1"/>'
+    if "<pageMargins" in x:
+        x = re.sub(r"<pageMargins[^>]*/>", setup, x, 1)
+    else:
+        x = x.replace("</worksheet>", setup + "</worksheet>", 1)
     open(p, "w", encoding="utf-8").write(x)
     for s in specs:
         if s[0] == n: dn += f"<definedName name=\"_xlnm.Print_Area\" localSheetId=\"{i}\">'{n}'!{s[1]}</definedName>"

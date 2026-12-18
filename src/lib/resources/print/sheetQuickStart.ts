@@ -82,18 +82,20 @@ export function sheetQuickStart(measure: Measure, q: QuickStart): Doc {
   });
   y += 8;
 
-  // Colour key.
-  y = s.heading(x, y, W, { title: "Colour key" });
-  const kw = (W - gap) / 2;
-  q.colourKey.forEach((k, i) => {
-    const cx = x + (i % 2) * (kw + gap);
-    const cy = y + Math.floor(i / 2) * 24;
-    const sw = SW[k.swatch];
-    s.add({ k: "rect", x: cx, y: cy, w: 46, h: 17, fill: sw.fill, stroke: sw.stroke, lineWidth: 0.7, r: 2 });
-    if (sw.sample) s.add({ k: "text", x: cx + 23, y: cy + 11.6, text: sw.sample, font: "helvetica", style: "bold", size: T.tiny, color: sw.text, align: "center" });
-    s.add({ k: "text", x: cx + 54, y: cy + 11.8, text: k.label, font: "helvetica", style: "normal", size: T.body, color: C.ink });
-  });
-  y += Math.ceil(q.colourKey.length / 2) * 24 + 12;
+  // Colour key (only for workbooks that use one).
+  if (q.colourKey.length) {
+    y = s.heading(x, y, W, { title: "Colour key" });
+    const kw = (W - gap) / 2;
+    q.colourKey.forEach((k, i) => {
+      const cx = x + (i % 2) * (kw + gap);
+      const cy = y + Math.floor(i / 2) * 24;
+      const sw = SW[k.swatch];
+      s.add({ k: "rect", x: cx, y: cy, w: 46, h: 17, fill: sw.fill, stroke: sw.stroke, lineWidth: 0.7, r: 2 });
+      if (sw.sample) s.add({ k: "text", x: cx + 23, y: cy + 11.6, text: sw.sample, font: "helvetica", style: "bold", size: T.tiny, color: sw.text, align: "center" });
+      s.add({ k: "text", x: cx + 54, y: cy + 11.8, text: k.label, font: "helvetica", style: "normal", size: T.body, color: C.ink });
+    });
+    y += Math.ceil(q.colourKey.length / 2) * 24 + 12;
+  }
 
   // Make it yours: a tinted panel with the page address and a QR code.
   const web = `${q.site}${q.panel.path}`;
