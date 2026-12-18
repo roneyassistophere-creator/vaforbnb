@@ -11,7 +11,7 @@ import { gi } from "../guide";
 import type { GuideBlock, GuideItem, GuideSection } from "../types";
 
 export const slug = "uk-host-guidebook";
-export const version = "1.3";
+export const version = "1.4";
 export const site = brand.domain;
 export const title = "The UK Airbnb host guide";
 export const subtitle = "From first listing to a busy calendar, in 10 chapters";
