@@ -3,6 +3,7 @@ import { seo as home } from "@/app/(pages)/(home)/seo";
 import { seo as services } from "@/app/(pages)/services/(hub)/seo";
 import { seo as whoWeHelp } from "@/app/(pages)/who-we-help/seo";
 import { seo as pricing } from "@/app/(pages)/pricing/seo";
+import { seo as about } from "@/app/(pages)/about/seo";
 import { seo as freeTools } from "@/app/(pages)/free-tools/(hub)/seo";
 import { seo as complianceChecker } from "@/app/(pages)/free-tools/uk-short-let-compliance-checker/seo";
 import { seo as businessRatesChecker } from "@/app/(pages)/free-tools/holiday-let-business-rates-checker/seo";
@@ -46,6 +47,7 @@ export const allPages: PageSeo[] = [
   services,
   whoWeHelp,
   pricing,
+  about,
   freeTools,
   complianceChecker,
   businessRatesChecker,

@@ -45,7 +45,7 @@ export function SiteHeader({ active, cta, resources }: Props) {
 
         <nav
           aria-label="Main"
-          className="hidden items-center gap-[30px] text-[15px] font-semibold md:flex"
+          className="hidden items-center gap-4 text-[14.5px] font-semibold whitespace-nowrap lg:flex xl:gap-[30px] xl:text-[15px]"
         >
           {mainNav.map((item) =>
             item.key === "freeResources" ? (
@@ -78,13 +78,13 @@ export function SiteHeader({ active, cta, resources }: Props) {
         <div className="flex items-center gap-2.5">
           <SmartLink
             href={headerCtas.secondary.href}
-            className="mr-2 hidden text-[15px] font-bold text-ink no-underline hover:text-ink lg:inline"
+            className="mr-2 hidden text-[15px] font-bold whitespace-nowrap text-ink no-underline hover:text-ink xl:inline"
           >
             {headerCtas.secondary.label}
           </SmartLink>
           <SmartLink
             href={primary.href}
-            className="btn btn-ink min-h-[42px] md:min-h-[44px]"
+            className="btn btn-ink min-h-[42px] md:min-h-[44px] lg:whitespace-nowrap"
           >
             {primary.label}
           </SmartLink>
@@ -94,7 +94,7 @@ export function SiteHeader({ active, cta, resources }: Props) {
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
-            className="flex size-[42px] cursor-pointer items-center justify-center rounded-[10px] border border-line-strong bg-white md:hidden"
+            className="flex size-[42px] cursor-pointer items-center justify-center rounded-[10px] border border-line-strong bg-white lg:hidden"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
               {open ? (
@@ -299,7 +299,7 @@ function MobileNav({
     <nav
       id="mobile-nav"
       aria-label="Mobile"
-      className="border-t border-[var(--line-color)] bg-white md:hidden"
+      className="border-t border-[var(--line-color)] bg-white lg:hidden"
     >
       <div className="wrap flex flex-col py-2">
         {mainNav.map((item) =>

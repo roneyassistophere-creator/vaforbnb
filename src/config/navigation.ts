@@ -11,6 +11,7 @@ export const routes = {
   freeResources: "/free-resources",
   ukRules: "/uk-short-let-rules",
   pricing: "/pricing",
+  about: "/about",
 } as const;
 
 export type NavKey = keyof typeof routes;
@@ -54,6 +55,7 @@ export const mainNav: NavItem[] = [
   { key: "freeResources", label: "Free resources", href: routes.freeResources },
   { key: "ukRules", label: "UK rules", href: routes.ukRules },
   { key: "pricing", label: "Pricing", href: routes.pricing },
+  { key: "about", label: "About", href: routes.about },
 ];
 
 export const headerCtas = {
@@ -96,6 +98,7 @@ export const footerColumns: FooterColumn[] = [
   {
     heading: "Company",
     links: [
+      { label: "About", href: routes.about },
       { label: "Pricing", href: routes.pricing },
       { label: "Who we help", href: routes.whoWeHelp },
       { label: "All services", href: routes.services },
