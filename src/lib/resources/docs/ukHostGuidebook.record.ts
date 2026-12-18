@@ -19,15 +19,15 @@ export const record = {
   /** The PDF prints Rules Hub cards: build against the current Rules Hub date and fingerprint the linked cards. */
   trackRules: true,
   files: [
-    { file: "vaforbnb-uk-host-guidebook-v1-2.pdf", label: "PDF guidebook", version: "1.2" },
-    { file: "vaforbnb-uk-host-launch-plan-v1-2.docx", label: "My launch plan (editable)", version: "1.2" },
+    { file: "vaforbnb-uk-host-guidebook-v1-3.pdf", label: "PDF guidebook", version: "1.3" },
+    { file: "vaforbnb-uk-host-launch-plan-v1-3.docx", label: "My launch plan (editable)", version: "1.3" },
   ],
   previews: [
     { file: "preview-page-1.png", alt: "UK host guidebook cover preview" },
     { file: "preview-page-2.png", alt: "UK host guidebook contents preview" },
     { file: "preview-page-7.png", alt: "UK host guidebook chapter 4 preview" },
   ],
-  changelogNote: "Web addresses in the files now use vaforbnb.com.",
+  changelogNote: "Chapter 3 now links to the Set-up and furnishing budget, now it’s published.",
   content: {
     h1: "The UK Airbnb host guide: from first listing to a busy calendar",
     shortAnswer:
