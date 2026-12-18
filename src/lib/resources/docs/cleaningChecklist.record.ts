@@ -15,15 +15,15 @@ export const record = {
   featured: false,
   /** Files in resources/cleaning-checklist/, with their format labels. */
   files: [
-    { file: "vaforbnb-cleaning-checklist-v1-2.pdf", label: "PDF", version: "1.2" },
-    { file: "vaforbnb-cleaning-checklist-v1-2.docx", label: "Word", version: "1.2" },
-    { file: "vaforbnb-cleaning-checklist-v1-2.xlsx", label: "Excel", version: "1.2" },
+    { file: "vaforbnb-cleaning-checklist-v1-3.pdf", label: "PDF", version: "1.3" },
+    { file: "vaforbnb-cleaning-checklist-v1-3.docx", label: "Word", version: "1.3" },
+    { file: "vaforbnb-cleaning-checklist-v1-3.xlsx", label: "Excel", version: "1.3" },
   ],
   previews: [
     { file: "preview-page-1.png", alt: "Airbnb cleaning checklist page 1 preview" },
     { file: "preview-page-2.png", alt: "Airbnb cleaning checklist page 2 preview" },
   ],
-  changelogNote: "Safety checks: the fire extinguisher check is back (if provided).",
+  changelogNote: "Web addresses in the files now use vaforbnb.com.",
   content: {
     h1: "Airbnb cleaning checklist: free printable PDF for every turnover",
     shortAnswer:

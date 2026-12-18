@@ -75,7 +75,7 @@ test("live: the page, files with no sign-up, menu (Checklists, 2nd), hub card, S
   await page.goto(`/free-resources/${SLUG}`);
   const dl = page.waitForEvent("download");
   await page.locator("[data-download-box] [data-download='PDF']").click();
-  expect((await dl).suggestedFilename()).toBe("vaforbnb-uk-safety-checklist-v1-0.pdf");
+  expect((await dl).suggestedFilename()).toBe("vaforbnb-uk-safety-checklist-v1-1.pdf");
   expect(await (await request.get("/sitemap.xml")).text()).toContain(`/free-resources/${SLUG}</loc>`);
 });
 
@@ -103,7 +103,7 @@ test("signed-in preview: labels, nation table, two tools, service line, sources,
   const dl = page.waitForEvent("download");
   await page.locator("[data-download-box] [data-download='PDF']").click();
   const file = await dl;
-  expect(file.suggestedFilename()).toBe("vaforbnb-uk-safety-checklist-v1-0.pdf");
+  expect(file.suggestedFilename()).toBe("vaforbnb-uk-safety-checklist-v1-1.pdf");
   expect(readFileSync(await file.path(), "latin1").startsWith("%PDF")).toBe(true);
   const html = await page.content();
   expect(html).not.toMatch(/VERIFY/);

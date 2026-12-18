@@ -5,14 +5,14 @@
  * "Qty set" from their maximum guests (linen and stock: the Linen and
  * supplies calculator). 4 pages, A4 portrait.
  */
+import { brand } from "@/config/brand";
 import QRCode from "qrcode";
 import type { Doc, Measure } from "@/lib/tools/print-layout";
 import { BOTTOM, C, M, Sheet, T, W, type Task } from "../print/template";
 
 export const slug = "inventory-checklist";
-export const version = "1.0";
-/** VERIFY: the live domain (brand.siteUrl still says "confirm production domain"). */
-export const site = "vaforbnb.co.uk";
+export const version = "1.1";
+export const site = brand.domain;
 export const violet: [number, number, number] = [91, 63, 160];
 
 export const title = "Airbnb inventory checklist";

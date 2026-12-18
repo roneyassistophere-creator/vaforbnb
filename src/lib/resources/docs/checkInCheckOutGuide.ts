@@ -5,15 +5,15 @@
  * check-out messages are the Guest message templates resource's stored text
  * (never copied here), and the guest register text is the Rules Hub card.
  */
+import { brand } from "@/config/brand";
 import { figuresSeed } from "@/data/figures.seed";
 import { formatDate } from "@/lib/tools/figures";
 import { gi } from "../guide";
 import type { GuideBlock, GuideSection } from "../types";
 
 export const slug = "check-in-check-out-guide";
-export const version = "1.0";
-/** VERIFY: the live domain (brand.siteUrl still says "confirm production domain"). */
-export const site = "vaforbnb.co.uk";
+export const version = "1.1";
+export const site = brand.domain;
 export const title = "Check-in and check-out guide";
 export const subtitle = "A workbook for UK holiday lets";
 

@@ -5,14 +5,14 @@
  * safety check, the fire risk assessment review and the legionella risk
  * assessment review. No temperatures, costs or extra frequency claims.
  */
+import { brand } from "@/config/brand";
 import QRCode from "qrcode";
 import type { Doc, Measure } from "@/lib/tools/print-layout";
 import { C, M, Sheet, T, W, type IconKey } from "../print/template";
 
 export const slug = "maintenance-checklist";
-export const version = "1.0";
-/** VERIFY: the live domain (brand.siteUrl still says "confirm production domain"). */
-export const site = "vaforbnb.co.uk";
+export const version = "1.1";
+export const site = brand.domain;
 export const violet: [number, number, number] = [91, 63, 160];
 
 export const title = "Holiday let maintenance checklist";

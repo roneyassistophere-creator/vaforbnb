@@ -20,7 +20,7 @@ export const record = {
   featured: false,
   files: [
     { file: fs.workbookFile, label: "Excel workbook", version: fs.version },
-    { file: fs.quickStartFile, label: "PDF quick start", version: fs.version },
+    { file: fs.quickStartFile, label: "PDF quick start", version: fs.quickStartVersion },
   ],
   /** The first three are the brief's previews; the rest complete one screenshot per tab (tab tour and gallery). */
   previews: [
@@ -34,7 +34,7 @@ export const record = {
     { file: "tab-regular-costs.png", alt: "Monthly finance sheet Regular costs tab, with example monthly costs" },
     { file: "tab-blocked-nights.png", alt: "Monthly finance sheet Blocked nights tab, with an example owner stay" },
   ],
-  changelogNote: "first version, rebuilt from our earlier sheet: multiple properties, stays split by night, regular costs, blocked nights, mistake checks and a 12-month view.",
+  changelogNote: "The PDF quick start’s web addresses now use vaforbnb.com (the workbook is unchanged).",
   content: {
     h1: "Free Airbnb spreadsheet template: track income, costs and profit every month",
     // "and Google Sheets" only once the Google Sheets test passes (see VERIFY).

@@ -1,0 +1,73 @@
+WELCOME TO {PROPERTY NAME}
+
+We're so glad you're here. These few house rules help keep the property lovely for you, our neighbours and the guests who come after you. Thank you for looking after our home as if it were your own.
+
+CHECK-IN AND CHECK-OUT
+Check-in is from {Check-in Time} and check-out is by {Check-out Time}. If you'd like to arrive earlier or leave later, just ask. We'll always try to help.
+
+GUESTS AND VISITORS
+The property sleeps a maximum of {Maximum Guests} guests. Only guests named on the booking may stay overnight. Please check with us before inviting visitors.
+
+NOISE AND NEIGHBOURS
+Our neighbours live here all year round, so please keep noise down, especially between {Quiet Hours Start} and {Quiet Hours End}. Please close doors gently and keep music at a level that can't be heard outside.
+
+NO PARTIES OR EVENTS
+Parties and events aren't allowed. Thank you for understanding.
+
+SMOKING AND VAPING
+Please don't smoke or vape anywhere inside the property. {Outdoor Smoking Rule, for example: You're welcome to smoke in the garden. Please use the ashtray provided.}
+
+PETS
+{Choose one:
+Pets aren't allowed, sorry. Assistance dogs are always welcome.
+OR
+Well-behaved dogs are welcome (maximum {Number of Dogs}). Please keep them off the beds and sofas, and don't leave them alone in the property. Assistance dogs are always welcome.}
+
+LOOKING AFTER THE HOME
+Please treat the property with care and let us know straight away if anything is broken or not working. Accidents happen, and we'd always rather know, so we can fix it for the next guest.
+Please don't move furniture between rooms, and use the coasters and chopping boards provided.
+
+HEATING AND FRESH AIR
+Please use the extractor fan when showering and cooking, and open a window for a few minutes each day. It keeps the property fresh and free of condensation.
+
+KITCHEN, RUBBISH AND RECYCLING
+Please put rubbish and recycling in the indoor bins provided. {Recycling Rule, for example: Glass, cans and plastic go in the blue bin.} Our team will take everything out after you leave.
+
+SAFETY
+Please don't cover, remove or disconnect any smoke or carbon monoxide alarms. For fire safety, candles, tea lights and incense aren't allowed. Please don't prop open fire doors.
+In an emergency, call 999 and give our address: {Full Address including Postcode}.
+
+SECURITY
+Please lock the front door and close the windows whenever you go out. If you lose a key or fob, let us know straight away.
+
+{IF YOU HAVE OUTDOOR CAMERAS} CAMERAS
+For security, there is {Camera Description, for example: a doorbell camera at the front door}. It only covers {Area Covered}. There are no cameras inside the property.
+
+{FOR FLATS} SHARED AREAS
+Please keep corridors and stairways clear, and don't leave bags or bikes in shared areas. {Building Rule, for example: Please don't use the residents' parking bays.}
+
+PARKING
+{Parking Rule, for example: Please park only in bay 12. The street is a permit zone, and visitors without a permit may get a fine from the council.}
+
+BEFORE YOU CHECK OUT
+There's no need to clean. Our team takes care of that. We'd just ask you to:
+1. Leave used dishes in the sink or dishwasher
+2. Gather used towels in the bathroom
+3. Put rubbish in the indoor bins
+4. Turn off the lights and heating, close the windows, and lock up. Please leave the keys {Key Return Instructions}.
+
+Thank you for staying with us. If you need anything at all, message us or call {Contact Phone} ({Support Hours}).
+
+Warm regards,
+{Host or Company Name}
+
+----------------------------------------
+
+Welcome to {Property Name}! A few things to keep everyone happy:
+- Our neighbours live here full time, so please keep noise down between {Quiet Hours Start} and {Quiet Hours End}.
+- No smoking or vaping inside, and no candles (fire safety).
+- Please don't cover or remove the smoke and carbon monoxide alarms.
+- {Recycling Rule}
+- Before you leave: dishes in the sink or dishwasher, towels in the bathroom, lights off and the door locked. Keys {Key Return Instructions}.
+- Anything broken? Just tell us. Accidents happen, and we'd rather know.
+Thank you, and enjoy your stay!

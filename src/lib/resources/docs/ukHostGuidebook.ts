@@ -4,15 +4,15 @@
  * Hub card (never written here); tools, resources and services are references
  * that link once live and show "(coming soon)" until then.
  */
+import { brand } from "@/config/brand";
 import { figuresSeed } from "@/data/figures.seed";
 import { formatDate } from "@/lib/tools/figures";
 import { gi } from "../guide";
 import type { GuideBlock, GuideItem, GuideSection } from "../types";
 
 export const slug = "uk-host-guidebook";
-export const version = "1.1";
-/** VERIFY: the live domain (brand.siteUrl still says "confirm production domain"). */
-export const site = "vaforbnb.co.uk";
+export const version = "1.2";
+export const site = brand.domain;
 export const title = "The UK Airbnb host guide";
 export const subtitle = "From first listing to a busy calendar, in 10 chapters";
 

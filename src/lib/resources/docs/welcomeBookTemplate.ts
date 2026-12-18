@@ -9,6 +9,7 @@
  * seed copy of it; `npm run resources:apply` refuses to upload them if the
  * database copy differs, and stores a fingerprint for the admin notice.
  */
+import { brand } from "@/config/brand";
 import * as wg from "@/data/welcomeGuide";
 import type { Emergency, Nation } from "@/lib/tools/welcome-guide/content";
 import { formatDate } from "@/lib/tools/figures";
@@ -16,9 +17,8 @@ import { numbersChecked, safetyImportant, safetyText } from "../emergency";
 import type { TemplateExtra, TemplateMessage } from "../types";
 
 export const slug = "welcome-book-template";
-export const version = "1.0";
-/** VERIFY: the live domain (brand.siteUrl still says "confirm production domain"). */
-export const site = "vaforbnb.co.uk";
+export const version = "1.1";
+export const site = brand.domain;
 export const title = "Welcome book template";
 export const subtitle = "12 sections for UK holiday lets, with starter text";
 

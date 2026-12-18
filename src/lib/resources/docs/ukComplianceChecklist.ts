@@ -5,6 +5,7 @@
  * checker's words: MUST DO, CHECK YOUR CONTRACT, COMING, IF IT APPLIES, ADVISED.
  * 4 pages, A4 portrait.
  */
+import { brand } from "@/config/brand";
 import QRCode from "qrcode";
 import { timeline } from "@/app/(pages)/uk-short-let-rules/content";
 import { figuresSeed } from "@/data/figures.seed";
@@ -13,9 +14,8 @@ import { formatDate } from "@/lib/tools/figures";
 import { C, M, Sheet, T, W } from "../print/template";
 
 export const slug = "uk-short-let-compliance-checklist";
-export const version = "1.0";
-/** VERIFY: the live domain (brand.siteUrl still says "confirm production domain"). */
-export const site = "vaforbnb.co.uk";
+export const version = "1.1";
+export const site = brand.domain;
 export const navy: RGB = [20, 33, 43];
 
 /** The Rules Hub "last checked" date the files are built against (the apply script checks it matches the database). */
@@ -26,7 +26,7 @@ export const title = "UK compliance checklist for short lets";
 export const subtitle = "Airbnb, holiday lets and serviced accommodation in England, Scotland, Wales and Northern Ireland";
 export const fields = ["Property", "Postcode", "Council", "Checked by", "Date"];
 export const nations = ["England", "London", "Scotland", "Wales", "Northern Ireland"];
-export const codeNote = "Codes like #gas-safety match a card on vaforbnb.co.uk/uk-short-let-rules, with the official source.";
+export const codeNote = `Codes like #gas-safety match a card on ${site}/uk-short-let-rules, with the official source.`;
 export const warning = "Rules change. If this sheet is more than 3 months old, download the latest version or check the Rules Hub.";
 
 export type StatusKind = "must" | "contract" | "coming" | "applies" | "advised";

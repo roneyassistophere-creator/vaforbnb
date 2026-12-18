@@ -57,7 +57,7 @@ describe("cleaning checklist PDF", () => {
 
   it("the disclaimer and the generator link (with a QR code) are on the last page", () => {
     expect(words[2]).toContain(cc.disclaimer);
-    expect(words[2]).toContain("vaforbnb.co.uk/free-tools/cleaning-checklist-generator");
+    expect(words[2]).toContain("vaforbnb.com/free-tools/cleaning-checklist-generator");
     expect(d.pages[2].items.some((i) => i.k === "qr")).toBe(true);
     for (const p of words) expect(p).toMatch(/Page \d of 3/);
   });

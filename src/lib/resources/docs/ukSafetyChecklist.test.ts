@@ -78,7 +78,7 @@ describe("UK safety checklist PDF", () => {
   });
 
   it("page 3 has the dates log, actions, sign-off, the QR panel and the disclaimer with the sources line", () => {
-    for (const t of ["Certificate and dates log", "Actions needed", "Sign-off", "Make it yours", "Checked 28 November 2026", "Full sources: vaforbnb.co.uk/free-resources/uk-safety-checklist"]) expect(words[2]).toContain(t);
+    for (const t of ["Certificate and dates log", "Actions needed", "Sign-off", "Make it yours", "Checked 28 November 2026", "Full sources: vaforbnb.com/free-resources/uk-safety-checklist"]) expect(words[2]).toContain(t);
     expect(words[2]).toContain(norm(us.disclaimer));
     expect(d.pages[2].items.some((x) => x.k === "qr")).toBe(true);
     // No VERIFY markers ever print.

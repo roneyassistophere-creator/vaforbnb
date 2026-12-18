@@ -62,7 +62,7 @@ describe("10 chapters, on the page and in the PDF", () => {
     const qrs = doc.pages.flatMap((p) => p.items.filter((i) => i.k === "qr"));
     expect(qrs.length).toBe(10);
     const urls = doc.pages.flatMap((p) => p.items.filter((i): i is Extract<Item, { k: "link" }> => i.k === "link" && !!i.url).map((i) => i.url!));
-    expect(urls).toContain("https://www.vaforbnb.co.uk/free-tools/uk-short-let-compliance-checker");
+    expect(urls).toContain("https://www.vaforbnb.com/free-tools/uk-short-let-compliance-checker");
     const last = pageText(doc.pages.at(-1)!);
     for (const t of ["Your next 3 steps", ...hg.nextSteps, "My launch plan", ...hg.launchPlan.map((r) => r[0])]) expect(last).toContain(t);
     expect(squash(last)).toContain(squash(hg.disclaimer));
@@ -81,7 +81,7 @@ describe("Rules Hub cards", () => {
       expect(c, a).toBeTruthy();
       expect(pdf, a).toContain(squash(c.status));
       expect(pdf, a).toContain(squash(summaryLine(c)));
-      expect(pdf, a).toContain(squash(`vaforbnb.co.uk/uk-short-let-rules#${c.anchor}`));
+      expect(pdf, a).toContain(squash(`vaforbnb.com/uk-short-let-rules#${c.anchor}`));
     }
     expect(pdf).toContain(squash(`Checked ${hg.rulesChecked}`));
   });

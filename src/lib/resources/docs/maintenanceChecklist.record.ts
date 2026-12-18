@@ -14,15 +14,15 @@ export const record = {
   menuOrder: 4,
   featured: false,
   files: [
-    { file: "vaforbnb-maintenance-checklist-v1-0.pdf", label: "PDF", version: "1.0" },
-    { file: "vaforbnb-maintenance-checklist-v1-0.docx", label: "Word", version: "1.0" },
-    { file: "vaforbnb-maintenance-checklist-v1-0.xlsx", label: "Excel", version: "1.0" },
+    { file: "vaforbnb-maintenance-checklist-v1-1.pdf", label: "PDF", version: "1.1" },
+    { file: "vaforbnb-maintenance-checklist-v1-1.docx", label: "Word", version: "1.1" },
+    { file: "vaforbnb-maintenance-checklist-v1-1.xlsx", label: "Excel", version: "1.1" },
   ],
   previews: [
     { file: "preview-page-1.png", alt: "Holiday let maintenance checklist page 1 preview" },
     { file: "preview-page-2.png", alt: "Holiday let maintenance checklist page 2 preview" },
   ],
-  changelogNote: "first version",
+  changelogNote: "Web addresses in the files now use vaforbnb.com.",
   content: {
     h1: "Holiday let maintenance checklist for Airbnb and short lets",
     shortAnswer:

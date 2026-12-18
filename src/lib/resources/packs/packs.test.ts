@@ -39,7 +39,7 @@ function deps(store: Map<string, Uint8Array>, today = "2026-12-04"): BuildDeps {
     getBytes: async (key) => new TextEncoder().encode(`bytes of ${key}`),
     putBytes: async (key, data) => void store.set(key, data),
     planPdf: () => new TextEncoder().encode("%PDF plan"),
-    site: "vaforbnb.co.uk",
+    site: "vaforbnb.com",
     rulesChecked: "17 November 2026",
     titles,
     today,
@@ -128,7 +128,7 @@ describe("Download all", () => {
     for (const f of r.build.files) expect(readme).toContain(`${f.name}  ${f.title}, v${f.version}`);
     expect(readme).toContain("COMING SOON");
     expect(readme).toContain("- New listing launch checklist");
-    expect(readme).toContain("https://www.vaforbnb.co.uk/free-resources/packs/new-host-pack");
+    expect(readme).toContain("https://www.vaforbnb.com/free-resources/packs/new-host-pack");
   });
   it("cached: nothing changed, nothing rebuilt", async () => {
     const store = new Map<string, Uint8Array>();
@@ -170,13 +170,13 @@ describe("the plan PDF", () => {
     const p = pack();
     const r = await runBuild(p, published(), deps(store));
     const pdf = new jsPDF({ unit: "pt", format: "a4" });
-    const doc = planLayout(pdfMeasure(pdf), { pack: p, published: published(), titles, version: "1.0", updated: "4 December 2026", rulesChecked: "17 November 2026", site: "vaforbnb.co.uk", files: r.build.files, soon: r.build.soon });
+    const doc = planLayout(pdfMeasure(pdf), { pack: p, published: published(), titles, version: "1.0", updated: "4 December 2026", rulesChecked: "17 November 2026", site: "vaforbnb.com", files: r.build.files, soon: r.build.soon });
     renderPdf(pdf, doc);
     expect(pdfPages(new Uint8Array(pdf.output("arraybuffer")))).toBe(2);
     const text = (i: number) => doc.pages[i].items.filter((x): x is Extract<Item, { k: "text" }> => x.k === "text").map((x) => x.text).join(" ");
     expect(text(0)).toContain("New host starter pack: your 4-week launch plan");
     for (const s of allSteps(p.content.plan!)) expect(text(0)).toContain(`${s.n}. ${s.title}`);
-    expect(text(0)).toContain("vaforbnb.co.uk/free-tools/uk-short-let-compliance-checker");
+    expect(text(0)).toContain("vaforbnb.com/free-tools/uk-short-let-compliance-checker");
     expect(text(0)).toContain("New listing launch checklist (coming soon)");
     expect(doc.pages[0].items.filter((x) => x.k === "qr")).toHaveLength(1);
     for (const f of r.build.files.filter((f) => f.root)) expect(text(1)).toContain(f.name);

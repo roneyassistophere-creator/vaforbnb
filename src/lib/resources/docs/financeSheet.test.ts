@@ -36,9 +36,9 @@ describe("the PDF quick start", () => {
     expect(pdfPages(new Uint8Array(pdf.output("arraybuffer")))).toBe(1);
     expect(text).toContain("Monthly finance sheet: quick start");
     for (const t of fs.tabs) expect(text).toContain(t.name);
-    for (const k of ["Read me", "Works out for you", "You fill in", "Yellow cells: type here", "White cells: work out for you", "Blue text: examples to delete", "Red Check message: fix this row", "Make it yours", "Check a month in your browser first:", "vaforbnb.co.uk/free-resources/short-let-finance-sheet"]) expect(text).toContain(k);
+    for (const k of ["Read me", "Works out for you", "You fill in", "Yellow cells: type here", "White cells: work out for you", "Blue text: examples to delete", "Red Check message: fix this row", "Make it yours", "Check a month in your browser first:", "vaforbnb.com/free-resources/short-let-finance-sheet"]) expect(text).toContain(k);
     expect(doc.pages[0].items.filter((i) => i.k === "qr")).toHaveLength(1);
-    expect(doc.pages[0].items.some((i) => i.k === "link" && i.url === "https://www.vaforbnb.co.uk/free-resources/short-let-finance-sheet")).toBe(true);
+    expect(doc.pages[0].items.some((i) => i.k === "link" && i.url === "https://www.vaforbnb.com/free-resources/short-let-finance-sheet")).toBe(true);
   });
 });
 

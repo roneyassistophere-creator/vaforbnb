@@ -69,7 +69,7 @@ describe("PDF guide", () => {
     const labels = d.pages[m6].items.filter((i) => i.k === "text" && /^(MESSAGE \d+ OF 10|REPLY \d)$/.test(i.text));
     expect(labels).toHaveLength(1);
     const last = d.pages[d.pages.length - 1].items.filter((x): x is Extract<Item, { k: "text" }> => x.k === "text").map((x) => x.text).join(" ");
-    for (const t of ["Placeholder guide", "Before you switch them on", "Make it yours", "vaforbnb.co.uk/free-tools/guest-message-generator"]) expect(last).toContain(t);
+    for (const t of ["Placeholder guide", "Before you switch them on", "Make it yours", "vaforbnb.com/free-tools/guest-message-generator"]) expect(last).toContain(t);
     expect(d.pages[d.pages.length - 1].items.some((i) => i.k === "qr")).toBe(true);
   });
   it("message boxes: text at least 10.5pt, placeholders bold on a tint", () => {

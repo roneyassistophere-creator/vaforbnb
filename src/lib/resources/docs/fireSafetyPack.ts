@@ -5,15 +5,15 @@
  * updated 20 January 2025) and the GOV.UK page on section 156 of the Building
  * Safety Act 2022. Nothing is added to those requirements.
  */
+import { brand } from "@/config/brand";
 import { figuresSeed } from "@/data/figures.seed";
 import { formatDate } from "@/lib/tools/figures";
 import type { PackNation, PackPlan, PackStep, ResourcePack } from "../types";
 import { safetyText } from "./cleaningChecklist";
 
 export const slug = "fire-safety-pack";
-export const version = "1.0";
-/** VERIFY: the live domain (brand.siteUrl still says "confirm production domain"). */
-export const site = "vaforbnb.co.uk";
+export const version = "1.1";
+export const site = brand.domain;
 export const title = "Fire safety pack for holiday lets";
 /** When the GOV.UK guidance was last checked for this pack. */
 export const guidanceCheckedISO = "2026-12-04";

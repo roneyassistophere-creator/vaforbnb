@@ -15,15 +15,15 @@ export const record = {
   menuOrder: 2,
   featured: false,
   files: [
-    { file: "vaforbnb-house-rules-template-v1-0.docx", label: "Word", version: "1.0" },
-    { file: "vaforbnb-house-rules-template-v1-0.txt", label: "Plain text", version: "1.0" },
-    { file: "vaforbnb-house-rules-template-v1-0.pdf", label: "PDF", version: "1.0" },
+    { file: "vaforbnb-house-rules-template-v1-1.docx", label: "Word", version: "1.1" },
+    { file: "vaforbnb-house-rules-template-v1-1.txt", label: "Plain text", version: "1.1" },
+    { file: "vaforbnb-house-rules-template-v1-1.pdf", label: "PDF", version: "1.1" },
   ],
   previews: [
     { file: "preview-page-5.png", alt: "House rules template printable sign preview" },
     { file: "preview-page-2.png", alt: "House rules template page 2 preview" },
   ],
-  changelogNote: "first version, updated from our earlier template",
+  changelogNote: "Web addresses in the files now use vaforbnb.com.",
   content: {
     h1: "Airbnb house rules template for UK hosts",
     shortAnswer:

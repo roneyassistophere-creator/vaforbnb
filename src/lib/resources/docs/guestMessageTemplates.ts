@@ -4,12 +4,12 @@
  * the admin record), the PDF, the Word document and the plain text pack, so
  * the words are identical everywhere.
  */
+import { brand } from "@/config/brand";
 import type { TemplateMessage } from "../types";
 
 export const slug = "guest-message-templates";
-export const version = "1.0";
-/** VERIFY: the live domain (brand.siteUrl still says "confirm production domain"). */
-export const site = "vaforbnb.co.uk";
+export const version = "1.1";
+export const site = brand.domain;
 export const title = "Guest message templates";
 export const subtitle = "10 scheduled messages and 5 ready replies for UK holiday lets";
 

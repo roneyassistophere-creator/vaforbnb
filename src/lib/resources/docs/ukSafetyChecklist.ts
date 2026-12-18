@@ -6,14 +6,14 @@
  * Never upgrade GOOD PRACTICE to LAW. Items marked `verify` are listed in the
  * record's VERIFY list, which blocks publishing until they're confirmed.
  */
+import { brand } from "@/config/brand";
 import QRCode from "qrcode";
 import type { Doc, Measure } from "@/lib/tools/print-layout";
 import { BOTTOM, C, M, Sheet, T, W, type Badge, type Task } from "../print/template";
 
 export const slug = "uk-safety-checklist";
-export const version = "1.0";
-/** VERIFY: the live domain (brand.siteUrl still says "confirm production domain"). */
-export const site = "vaforbnb.co.uk";
+export const version = "1.1";
+export const site = brand.domain;
 export const checkedOn = "28 November 2026";
 export const navy: [number, number, number] = [20, 33, 43];
 

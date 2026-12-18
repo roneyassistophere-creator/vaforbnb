@@ -5,12 +5,12 @@
  * text file, so the words are identical everywhere. Airbnb policy points are
  * presented as "Airbnb says…" and are on the record's VERIFY list.
  */
+import { brand } from "@/config/brand";
 import type { TemplateExtra, TemplateMessage } from "../types";
 
 export const slug = "house-rules-template";
-export const version = "1.0";
-/** VERIFY: the live domain (brand.siteUrl still says "confirm production domain"). */
-export const site = "vaforbnb.co.uk";
+export const version = "1.1";
+export const site = brand.domain;
 export const title = "House rules template";
 export const subtitle = "Friendly, reasonable house rules for UK holiday lets";
 

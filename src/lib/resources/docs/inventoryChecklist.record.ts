@@ -14,15 +14,15 @@ export const record = {
   menuOrder: 3,
   featured: false,
   files: [
-    { file: "vaforbnb-inventory-checklist-v1-0.pdf", label: "PDF", version: "1.0" },
-    { file: "vaforbnb-inventory-checklist-v1-0.docx", label: "Word", version: "1.0" },
-    { file: "vaforbnb-inventory-checklist-v1-0.xlsx", label: "Excel", version: "1.0" },
+    { file: "vaforbnb-inventory-checklist-v1-1.pdf", label: "PDF", version: "1.1" },
+    { file: "vaforbnb-inventory-checklist-v1-1.docx", label: "Word", version: "1.1" },
+    { file: "vaforbnb-inventory-checklist-v1-1.xlsx", label: "Excel", version: "1.1" },
   ],
   previews: [
     { file: "preview-page-1.png", alt: "Airbnb inventory checklist page 1 preview" },
     { file: "preview-page-4.png", alt: "Airbnb inventory checklist page 4 preview" },
   ],
-  changelogNote: "first version",
+  changelogNote: "Web addresses in the files now use vaforbnb.com.",
   content: {
     h1: "Airbnb inventory checklist for UK holiday lets",
     shortAnswer:

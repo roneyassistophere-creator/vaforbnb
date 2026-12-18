@@ -55,7 +55,7 @@ test("signed-in preview: 3 pages, three files, the LAW note link, two tools, rel
   await expect(page.locator("h1")).toHaveText("Holiday let maintenance checklist for Airbnb and short lets");
   await expect(page.locator("[data-resource-meta]")).toContainText("3 pages");
   const box = page.locator("[data-download-box]");
-  for (const [label, name, magic] of [["PDF", "vaforbnb-maintenance-checklist-v1-0.pdf", "%PDF"], ["Word", "vaforbnb-maintenance-checklist-v1-0.docx", "PK"], ["Excel", "vaforbnb-maintenance-checklist-v1-0.xlsx", "PK"]]) {
+  for (const [label, name, magic] of [["PDF", "vaforbnb-maintenance-checklist-v1-1.pdf", "%PDF"], ["Word", "vaforbnb-maintenance-checklist-v1-1.docx", "PK"], ["Excel", "vaforbnb-maintenance-checklist-v1-1.xlsx", "PK"]]) {
     const dl = page.waitForEvent("download");
     await box.locator(`[data-download='${label}']`).click();
     const file = await dl;

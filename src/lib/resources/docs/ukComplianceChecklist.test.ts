@@ -88,14 +88,14 @@ describe("UK compliance checklist PDF", () => {
     expect(rows.length).toBe(timeline.filter((t) => !t.live && !/to be confirmed/i.test(t.d)).length);
     for (const r of rows) expect(words[3]).toContain(norm(r.t));
     for (const r of timeline.filter((t) => t.live)) expect(words[3]).not.toContain(norm(r.t));
-    expect(words[3]).toContain("Full, current timeline: vaforbnb.co.uk/uk-short-let-rules");
+    expect(words[3]).toContain("Full, current timeline: vaforbnb.com/uk-short-let-rules");
   });
 
   it("“Rules last checked” equals the Rules Hub date, on page 1 and in every footer", () => {
     const iso = String(figuresSeed.find((f) => f.key === "rulesLastChecked")!.value);
     expect(uc.rulesCheckedISO).toBe(iso);
     expect(words[0]).toContain(`Rules last checked: ${uc.rulesChecked}`);
-    for (let p = 0; p < 4; p++) expect(texts(p).some((t) => t.text === `vaforbnb.co.uk · Rules last checked: ${uc.rulesChecked}`)).toBe(true);
+    for (let p = 0; p < 4; p++) expect(texts(p).some((t) => t.text === `vaforbnb.com · Rules last checked: ${uc.rulesChecked}`)).toBe(true);
     expect(words[3]).toContain(norm(uc.disclaimer));
     expect(words[3]).toContain(uc.sourcesLine);
   });
@@ -143,7 +143,7 @@ describe("UK compliance checklist editable files and page copy", () => {
     const sheet = new TextDecoder().decode(readZipEntry(x, "xl/worksheets/sheet1.xml")!);
     for (const h of ["Section", "Nation", "Item", "Status", "Rules Hub code", "Rules Hub link", "Applies to me (Y/N)", "Done (Y/N)", "Due date", "Notes"]) expect(sheet).toContain(`>${h}</t>`);
     expect(sheet).toContain(`>${hubLink("gas-safety")}</t>`);
-    expect(hubLink("gas-safety")).toBe("vaforbnb.co.uk/uk-short-let-rules#gas-safety");
+    expect(hubLink("gas-safety")).toBe("vaforbnb.com/uk-short-let-rules#gas-safety");
     expect((sheet.match(/<row /g) ?? []).length).toBe(uc.allLines().length + 1);
   });
 

@@ -15,6 +15,7 @@ import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { jsPDF } from "jspdf";
 import postgres from "postgres";
+import { brand } from "../../src/config/brand";
 import { auditLog, figures, resourceFiles, resourcePacks, resources } from "../../src/db/schema";
 import { cleanPackContent, packProblems } from "../../src/lib/resources/logic";
 import { fileFromRow, packFromRow, resourceFromRow } from "../../src/lib/resources/rows";
@@ -33,7 +34,7 @@ try {
 
 const records = { "new-host-pack": newHost };
 const WHO = "script:resources-apply-pack";
-const SITE = "vaforbnb.co.uk";
+const SITE = brand.domain;
 const need = (k: string) => {
   const v = process.env[k];
   if (!v) throw new Error(`Missing ${k} (see .env.example).`);

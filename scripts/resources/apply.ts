@@ -127,7 +127,9 @@ async function main() {
     }
 
     const before = cleanContent(row.content);
-    const version = rec.files[0].version;
+    // The newest file version (a resource can update one file, e.g. a quick start, and keep another).
+    const num = (v: string) => v.split(".").map(Number);
+    const version = rec.files.map((f) => f.version).sort((a, b) => num(b)[0] - num(a)[0] || (num(b)[1] ?? 0) - (num(a)[1] ?? 0))[0];
     const changelog = before.changelog.some((c) => c.version === version) ? before.changelog : [{ date: today, version, note: rec.changelogNote }, ...before.changelog];
     const content = cleanContent({ ...rec.content, changelog, ...(rulesSnapshot.length ? { rulesSnapshot } : {}), linkedSnapshot });
     await db
@@ -153,7 +155,7 @@ async function main() {
     console.log(`“${rec.title}” (${status}): ${log.join("; ")}. Page copy, menu placement and changelog written.${status === "published" ? " The live site shows it within a minute." : ""}`);
     // Packs that include this resource rebuild their "Download all" if it's now out of date (new version or newly published).
     const packs = await db.select({ slug: resourcePacks.slug, content: resourcePacks.content, status: resourcePacks.status }).from(resourcePacks);
-    for (const p of packs.filter((p) => p.status !== "archived" && Array.isArray(p.content.resources) && (p.content.resources as string[]).includes(slug) && packRecords.includes(p.slug))) {
+    for (const p of packs.filter((p) => !process.argv.includes("--no-packs") && p.status !== "archived" && Array.isArray(p.content.resources) && (p.content.resources as string[]).includes(slug) && packRecords.includes(p.slug))) {
       execFileSync("npx", ["tsx", "scripts/resources/apply-pack.ts", p.slug], { stdio: "inherit" });
     }
   } finally {

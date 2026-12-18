@@ -133,7 +133,7 @@ describe("inventory checklist PDF", () => {
     expect(words[2]).toContain(norm(inv.sections.find((s) => s.after)!.after!));
     expect(words[3]).toContain(norm(inv.reportTip));
     expect(words[3]).toContain(norm(inv.disclaimer));
-    expect(words[3]).toContain("vaforbnb.co.uk/free-tools/linen-and-supplies-calculator");
+    expect(words[3]).toContain("vaforbnb.com/free-tools/linen-and-supplies-calculator");
     expect(d.pages[3].items.some((x) => x.k === "qr")).toBe(true);
   });
 });

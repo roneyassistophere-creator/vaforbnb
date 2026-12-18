@@ -65,9 +65,9 @@ export const record = {
   /** The apply script stores Rules Hub fingerprints for these anchors. */
   trackRules: true,
   files: [
-    { file: "vaforbnb-uk-short-let-compliance-checklist-v1-0.pdf", label: "PDF", version: "1.0" },
-    { file: "vaforbnb-uk-short-let-compliance-checklist-v1-0.docx", label: "Word", version: "1.0" },
-    { file: "vaforbnb-uk-short-let-compliance-checklist-v1-0.xlsx", label: "Excel", version: "1.0" },
+    { file: "vaforbnb-uk-short-let-compliance-checklist-v1-1.pdf", label: "PDF", version: "1.1" },
+    { file: "vaforbnb-uk-short-let-compliance-checklist-v1-1.docx", label: "Word", version: "1.1" },
+    { file: "vaforbnb-uk-short-let-compliance-checklist-v1-1.xlsx", label: "Excel", version: "1.1" },
   ],
   previews: [
     { file: "preview-page-1.png", alt: "UK compliance checklist for short lets page 1 preview" },

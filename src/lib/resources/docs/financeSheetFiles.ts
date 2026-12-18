@@ -16,7 +16,7 @@ export function layout(measure: Measure, updated: string): Doc {
     job: "Know my numbers",
     accent: green,
     tint: greenTint,
-    version: fs.version,
+    version: fs.quickStartVersion,
     updated,
     site: fs.site,
     tabs: fs.tabs,

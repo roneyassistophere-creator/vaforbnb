@@ -185,7 +185,7 @@ test("admin: members with status and version, the zip's last build and size, Reb
   const panel = page.locator(`[data-pack-build='${SLUG}']`);
   await expect(panel.locator("[data-member]")).toHaveCount(9);
   await expect(panel.locator("[data-member='new-listing-launch-checklist']")).toHaveAttribute("data-member-status", "draft");
-  await expect(panel.locator("[data-member='uk-host-guidebook']")).toContainText("v1.1");
+  await expect(panel.locator("[data-member='uk-host-guidebook']")).toContainText(/v1\.\d+/);
   await expect(panel.locator("[data-build-info]")).toContainText(/Download all: v1\.\d+ · vaforbnb-new-host-starter-pack-v1-\d+\.zip · [\d.]+ MB/);
   const before = await panel.locator("[data-build-info]").textContent();
   await panel.locator("[data-rebuild]").click();

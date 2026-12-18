@@ -169,7 +169,7 @@ test("downloads with no sign-up: the workbook byte for byte, and the 1-page PDF 
   dl = page.waitForEvent("download");
   await box.locator("[data-download='PDF quick start']").click();
   file = await dl;
-  expect(file.suggestedFilename()).toBe("vaforbnb-short-let-finance-sheet-quick-start-v1-0.pdf");
+  expect(file.suggestedFilename()).toBe("vaforbnb-short-let-finance-sheet-quick-start-v1-1.pdf");
   const pdf = readFileSync(await file.path(), "latin1");
   expect(pdf.startsWith("%PDF")).toBe(true);
   expect(pdf.match(/\/Type\s*\/Page[^s]/g)).toHaveLength(1);

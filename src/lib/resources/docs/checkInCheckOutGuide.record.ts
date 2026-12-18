@@ -17,14 +17,14 @@ export const record = {
   /** The files print the guest register card: build against the current Rules Hub date and fingerprint the linked cards. */
   trackRules: true,
   files: [
-    { file: "vaforbnb-check-in-check-out-guide-v1-0.pdf", label: "PDF workbook", version: "1.0" },
-    { file: "vaforbnb-check-in-check-out-plan-v1-0.docx", label: "My check-in plan (editable)", version: "1.0" },
+    { file: "vaforbnb-check-in-check-out-guide-v1-1.pdf", label: "PDF workbook", version: "1.1" },
+    { file: "vaforbnb-check-in-check-out-plan-v1-1.docx", label: "My check-in plan (editable)", version: "1.1" },
   ],
   previews: [
     { file: "preview-page-1.png", alt: "Check-in and check-out guide page 1 preview" },
     { file: "preview-page-2.png", alt: "Check-in and check-out guide page 2 preview" },
   ],
-  changelogNote: "first version",
+  changelogNote: "Web addresses in the files now use vaforbnb.com.",
   content: {
     h1: "Airbnb check-in instructions and check-out: a guide for UK hosts",
     shortAnswer:

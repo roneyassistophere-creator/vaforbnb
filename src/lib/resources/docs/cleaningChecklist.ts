@@ -3,14 +3,14 @@
  * (PDF, Word and spreadsheet) and its 3-page A4 layout. The resource PAGE
  * copy is in ./cleaningChecklist.record.ts and goes into the admin record.
  */
+import { brand } from "@/config/brand";
 import QRCode from "qrcode";
 import type { Doc, Measure } from "@/lib/tools/print-layout";
 import { BOTTOM, C, M, Sheet, T, W, type Section, type Task } from "../print/template";
 
 export const slug = "cleaning-checklist";
-export const version = "1.2";
-/** VERIFY: the live domain (brand.siteUrl still says "confirm production domain"). */
-export const site = "vaforbnb.co.uk";
+export const version = "1.3";
+export const site = brand.domain;
 export const generatorUrl = `https://www.${site}/free-tools/cleaning-checklist-generator`;
 export const generatorLabel = `${site}/free-tools/cleaning-checklist-generator`;
 export const violet: [number, number, number] = [91, 63, 160];
