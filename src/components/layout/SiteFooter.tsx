@@ -16,11 +16,39 @@ export function SiteFooter() {
             <p className="m-0 text-sm leading-[1.6]">
               {brand.shortDescription} {brand.hours.label}.
             </p>
-            {brand.contact.email && (
-              <p className="mt-3 mb-0 text-sm">
-                <a href={`mailto:${brand.contact.email}`} className="text-white no-underline hover:text-coral-200">
-                  {brand.contact.email}
-                </a>
+            <ul className="m-0 mt-3 grid list-none gap-1.5 p-0 text-sm" data-footer-contact>
+              {brand.contact.email && (
+                <li>
+                  <a href={`mailto:${brand.contact.email}`} className="text-white no-underline hover:text-coral-200">
+                    {brand.contact.email}
+                  </a>
+                </li>
+              )}
+              {brand.contact.phone && (
+                <li>
+                  <a href={brand.contact.phoneHref} className="text-white no-underline hover:text-coral-200">
+                    {brand.contact.phone}
+                  </a>{" "}
+                  (UK)
+                </li>
+              )}
+              {brand.contact.whatsapp && (
+                <li>
+                  <a href={brand.contact.whatsapp} target="_blank" rel="noopener noreferrer" className="text-white no-underline hover:text-coral-200">
+                    WhatsApp {brand.contact.whatsappDisplay}
+                  </a>
+                </li>
+              )}
+            </ul>
+            {Object.values(brand.social).some(Boolean) && (
+              <p className="m-0 mt-3 flex flex-wrap gap-3 text-sm" data-footer-social>
+                {(Object.entries(brand.social) as [string, string][])
+                  .filter(([, href]) => href)
+                  .map(([k, href]) => (
+                    <a key={k} href={href} target="_blank" rel="noopener noreferrer" className="text-mist capitalize hover:text-white">
+                      {k === "linkedin" ? "LinkedIn" : k === "tiktok" ? "TikTok" : k}
+                    </a>
+                  ))}
               </p>
             )}
           </div>

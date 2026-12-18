@@ -30,7 +30,7 @@ export type PageSeo = {
   /** Breadcrumb trail after "Home". Omit on the home page. */
   breadcrumbs?: { name: string; path?: string }[];
   /** schema.org type for the page node. */
-  schemaType?: "WebPage" | "CollectionPage" | "AboutPage" | "FAQPage";
+  schemaType?: "WebPage" | "CollectionPage" | "AboutPage" | "FAQPage" | "ContactPage";
   /** Sitemap hints. */
   changeFrequency?: "daily" | "weekly" | "monthly" | "yearly";
   priority?: number;
@@ -101,7 +101,7 @@ export function organizationSchema(): Json {
     logo: `${brand.siteUrl}/icon.svg`,
     description: brand.shortDescription,
     email: brand.contact.email,
-    ...(brand.contact.phone ? { telephone: brand.contact.phone } : {}),
+    ...(brand.contact.phone ? { telephone: brand.contact.phone.replace(/\s/g, "") } : {}),
     areaServed: brand.areaServed.map((name) => ({ "@type": "Place", name })),
     openingHoursSpecification: [
       {

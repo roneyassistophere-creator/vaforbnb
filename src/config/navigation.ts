@@ -12,6 +12,7 @@ export const routes = {
   ukRules: "/uk-short-let-rules",
   pricing: "/pricing",
   about: "/about",
+  contact: "/contact",
 } as const;
 
 export type NavKey = keyof typeof routes;
@@ -102,7 +103,7 @@ export const footerColumns: FooterColumn[] = [
       { label: "Pricing", href: routes.pricing },
       { label: "Who we help", href: routes.whoWeHelp },
       { label: "All services", href: routes.services },
-      { label: "Contact", href: brand.links.contact },
+      { label: "Contact", href: routes.contact },
     ],
   },
 ];

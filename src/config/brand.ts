@@ -8,10 +8,16 @@
  */
 
 const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.vaforbnb.com" // TODO: confirm production domain
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.vaforbnb.com"
 ).replace(/\/$/, "");
 
-const email = "hello@vaforbnb.com"; // TODO: confirm inbox
+/** The live domain, printed in downloadable files (PDF footers, QR codes, web addresses). */
+const domain = "vaforbnb.com";
+
+const email = "kazi.vaforbnb@gmail.com";
+
+/** Booking page (e.g. Calendly). Leave empty until it's ready: "Book a call" then opens an email. */
+const calendly = "";
 
 const mailto = (subject: string) =>
   `mailto:${email}?subject=${encodeURIComponent(subject)}`;
@@ -25,6 +31,7 @@ export const brand = {
   shortDescription:
     "The Airbnb virtual assistant team for UK hosts and property managers.",
   siteUrl,
+  domain,
   locale: "en_GB",
   language: "en-GB",
   country: "GB",
@@ -41,8 +48,18 @@ export const brand = {
 
   contact: {
     email,
-    phone: "", // TODO: add if you want a phone number shown
-    whatsapp: "", // TODO: e.g. "https://wa.me/44..."
+    /** UK number, as shown and as dialled. */
+    phone: "+44 7868 782100",
+    phoneHref: "tel:+447868782100",
+    whatsapp: "https://wa.me/8801612944000",
+    whatsappDisplay: "+880 1612 944000",
+  },
+
+  /** The operations office (shown on the Contact page). */
+  office: {
+    label: "Operations office",
+    lines: ["38/1, Road 12, Bank Town Road", "Savar 1340, Dhaka", "Bangladesh"],
+    country: "BD",
   },
 
   hours: {
@@ -77,17 +94,18 @@ export const brand = {
 
   /** Primary calls to action. Swap the mailto links for a booking page or form when ready. */
   links: {
-    bookCall: mailto("Book a 20-minute call"), // TODO: e.g. a Calendly / Cal.com URL
+    bookCall: calendly || mailto("Book a 20-minute call"),
     freeAudit: mailto("Free listing audit"), // TODO: e.g. an audit request form
     quote: mailto("Quote request"),
     contact: `mailto:${email}`,
+    calendly,
   },
 
   /** Leave empty to hide. */
   social: {
-    instagram: "",
-    facebook: "",
-    linkedin: "",
+    instagram: "https://www.instagram.com/vaforbnb",
+    facebook: "https://www.facebook.com/share/19D6mhA1ie/",
+    linkedin: "https://www.linkedin.com/in/kazi-vaforbnb-268341222",
     tiktok: "",
   },
 
