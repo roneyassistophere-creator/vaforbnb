@@ -50,7 +50,7 @@ export function Tiles({ k, cmp, vs = "vs last year" }: { k: Kpis | null; cmp: Co
     );
   const extra = [k.netRevpar !== null ? `Net RevPAR ${money(k.netRevpar)}` : "", k.trevpar !== null ? `TRevPAR ${money(k.trevpar)}` : "", k.alos !== null ? `Avg stay ${k.alos.toFixed(1)} nights` : ""].filter(Boolean);
   return (
-    <section aria-label="Your numbers" className="grid gap-3 rounded-[22px] border border-ink bg-white p-5" data-tiles>
+    <section aria-label="Your numbers" className="grid gap-3 rounded-[28px] border border-white bg-white p-5 shadow-[0_10px_40px_rgba(20,33,43,0.10)]" data-tiles>
       <div className="grid grid-cols-3 gap-2" aria-live="polite" aria-atomic="true">
         {(
           [

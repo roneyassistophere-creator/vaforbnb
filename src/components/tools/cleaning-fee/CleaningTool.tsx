@@ -370,7 +370,7 @@ export function CleaningTool({ figures }: { figures: Figures }) {
               {errors.fees ? "Fees take the whole cleaning fee. Check your percentages." : "Fix the fields marked in red to see your fee."}
             </p>
           ) : (
-            <section aria-label="Your cleaning fee" className="grid gap-4 rounded-[22px] border border-ink bg-white p-5" data-result>
+            <section aria-label="Your cleaning fee" className="grid gap-4 rounded-[28px] border border-white bg-white p-5 shadow-[0_10px_40px_rgba(20,33,43,0.10)]" data-result>
               <div aria-live="polite" aria-atomic="true" className="grid gap-1">
                 <p className="m-0 text-[13px] font-semibold text-muted">Suggested cleaning fee</p>
                 <p className="m-0 text-[40px] leading-[1.05] font-bold tracking-[-1px] tabular-nums" data-fee>

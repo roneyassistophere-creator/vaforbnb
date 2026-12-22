@@ -71,7 +71,7 @@ export function NextStepCard({ regular, kit }: { regular: Regular; kit: KitCopy 
   if (inKit && next) {
     const live = isLive(next);
     return (
-      <div className="flex flex-col rounded-[20px] bg-ink p-6 text-white md:p-8" data-next-step="kit">
+      <div className="ui-dark flex flex-col rounded-[28px] p-7 md:p-10" data-next-step="kit">
         <p className="eyebrow text-coral-200">{kit.eyebrow}</p>
         <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-bold tracking-[-0.5px] text-white">{kit.title}</h2>
         <p className="m-0 mb-5 flex-1 text-[15px] leading-[1.6] text-white/85">{live ? kit.live : kit.soon}</p>
@@ -107,7 +107,7 @@ export function NextStepCard({ regular, kit }: { regular: Regular; kit: KitCopy 
   }
 
   return (
-    <div className="flex flex-col rounded-[20px] bg-coral-50 p-6 md:p-8" data-next-step="service">
+    <div className="ui-dark flex flex-col rounded-[28px] p-7 md:p-10" data-next-step="service">
       <p className="eyebrow text-brand">{regular.eyebrow}</p>
       <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-bold tracking-[-0.5px]">{regular.title}</h2>
       <p className="m-0 mb-5 flex-1 text-[15px] leading-[1.6] text-ink-copy">{regular.text}</p>

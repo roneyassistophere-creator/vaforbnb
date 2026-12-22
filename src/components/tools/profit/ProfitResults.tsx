@@ -37,7 +37,7 @@ const toneBg = (r: Result) => (r.status === "loss" ? "bg-coral-50" : r.status ==
 
 export function Headline({ r, onSeeResults }: { r: Result; onSeeResults?: () => void }) {
   return (
-    <section aria-label="Your result" className="grid gap-4 rounded-[22px] border border-ink bg-white p-5 md:p-6" data-headline>
+    <section aria-label="Your result" className="grid gap-4 rounded-[28px] border border-white bg-white p-5 shadow-[0_10px_40px_rgba(20,33,43,0.10)] md:p-6" data-headline>
       <div aria-live="polite" aria-atomic="true" className="grid gap-1">
         <p className="m-0 text-[13px] font-semibold text-muted">Profit at your figures</p>
         <p className={cn("m-0 text-[32px] leading-[1.1] font-bold tracking-[-1px] tabular-nums md:text-[38px]", tone(r))} data-profit>

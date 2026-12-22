@@ -90,7 +90,7 @@ export default async function GuestRegisterPage() {
             <h2 className="h2">What this means</h2>
             <WhatThisMeans className="m-0 text-base leading-[1.7] text-ink-copy" fallback="Record each booking’s adult guests at check-in. It takes about a minute per guest." />
           </div>
-          <div className="flex flex-col rounded-[20px] bg-coral-50 p-6 md:p-8">
+          <div className="ui-dark flex flex-col rounded-[28px] p-7 md:p-10">
             <p className="eyebrow">{nextStep.eyebrow}</p>
             <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-bold tracking-[-0.5px]">{nextStep.title}</h2>
             <p className="m-0 mb-5 flex-1 text-[15px] leading-[1.6] text-ink-copy">{nextStep.text}</p>

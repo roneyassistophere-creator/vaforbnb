@@ -58,7 +58,7 @@ export default async function VisitorLevyPage() {
               fallback="Each area sets its own rate, night cap and start date. Pick an area and enter the stay to see the levy to add to the guest’s total."
             />
           </div>
-          <div className="flex flex-col rounded-[20px] bg-coral-50 p-6 md:p-8">
+          <div className="ui-dark flex flex-col rounded-[28px] p-7 md:p-10">
             <p className="eyebrow">{nextStep.eyebrow}</p>
             <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-bold tracking-[-0.5px]">{nextStep.title}</h2>
             <p className="m-0 mb-5 flex-1 text-[15px] leading-[1.6] text-ink-copy">{nextStep.text}</p>

@@ -204,3 +204,21 @@ export function Changelog({ items, children, title = "Changelog" }: { items?: { 
     </div>
   );
 }
+
+/** Small tag that marks one of our own assumptions in "How it works". */
+export function AssumptionTag({ className }: { className?: string }) {
+  return <span className={cn("mr-2 inline-block rounded-full bg-white px-2 py-[2px] align-[1px] text-[10px] font-semibold tracking-[0.06em] text-navy ring-1 ring-grey-200", className)}>ASSUMPTION</span>;
+}
+
+/** "Your figures stay on your device" line under the hero. */
+export function PrivacyLine({ children }: { children: ReactNode }) {
+  return (
+    <p className="m-0 mt-5 inline-flex items-center gap-2 text-[14px] text-grey-500">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="4" y="11" width="16" height="10" rx="2" />
+        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+      </svg>
+      {children}
+    </p>
+  );
+}

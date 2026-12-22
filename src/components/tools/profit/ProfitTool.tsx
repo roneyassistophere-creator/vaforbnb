@@ -366,7 +366,7 @@ export function ProfitTool({ figures }: { figures: Figures }) {
           </p>
         </div>
         {kit === "new-host" ? (
-          <div className="flex flex-col rounded-[20px] bg-ink p-6 text-white md:p-8" data-next-step="kit">
+          <div className="ui-dark flex flex-col rounded-[28px] p-7 md:p-10" data-next-step="kit">
             <p className="eyebrow text-coral-200">{copy.kit.newHost.eyebrow}</p>
             <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-bold text-white">{copy.kit.newHost.title}</h2>
             <p className="m-0 mb-5 flex-1 text-[15px] leading-[1.6] text-white/85">{copy.kit.newHost.text}</p>
@@ -380,7 +380,7 @@ export function ProfitTool({ figures }: { figures: Figures }) {
             </div>
           </div>
         ) : (
-          <div className="flex flex-col rounded-[20px] bg-coral-50 p-6 md:p-8" data-next-step="service">
+          <div className="ui-dark flex flex-col rounded-[28px] p-7 md:p-10" data-next-step="service">
             <p className="eyebrow text-brand">{copy.nextStep.eyebrow}</p>
             <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-bold">{copy.nextStep.title}</h2>
             <p className="m-0 mb-5 flex-1 text-[15px] leading-[1.6] text-ink-copy">{copy.nextStep.text}</p>

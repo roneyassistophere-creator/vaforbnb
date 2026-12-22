@@ -895,3 +895,23 @@
     -webkit-print-color-adjust: exact;
   }
 }
+
+/* Tool pages (redesign): text and buttons inside the navy panels. Unlayered so it
+   wins over the colour utilities the older tool components set. */
+.flavor-tools .ui-dark .eyebrow {
+  color: var(--color-grey-400);
+}
+.flavor-tools .ui-dark :is(.text-ink, .text-brand, .text-green, .text-violet) {
+  color: #ffffff;
+}
+.flavor-tools .ui-dark :is(.text-ink-copy, .text-body, .text-muted) {
+  color: var(--color-grey-400);
+}
+.flavor-tools .ui-dark :is(.btn-ink, .btn-coral) {
+  background: var(--color-pink);
+  color: var(--color-navy);
+}
+.flavor-tools .ui-dark :is(.btn-ink, .btn-coral):hover {
+  background: #ffffff;
+  color: var(--color-navy);
+}
