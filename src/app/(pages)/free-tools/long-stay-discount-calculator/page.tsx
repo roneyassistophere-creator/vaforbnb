@@ -1,16 +1,14 @@
-import Link from "next/link";
 import { InfoBadge } from "@/components/tools/Badges";
 import { KitBadge, LongStayResultProvider, NextStepCard, WhatThisMeans } from "@/components/tools/long-stay/ResultContext";
 import { LongStaySection } from "@/components/tools/long-stay/LongStaySection";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Faq } from "@/components/ui/Faq";
-import { routes } from "@/config/navigation";
-import { isLive, toolById, toolLink } from "@/content/tools/catalog";
+import { toolById } from "@/content/tools/catalog";
 import { getFigures } from "@/lib/server/figures";
 import { formatDate } from "@/lib/tools/figures";
 import { readContent } from "@/lib/tools/long-stay";
 import { changelogNotes, faqFor, hero, howItWorks, howItWorksSections, kitDone, limits, nextStep, related, whatThisMeansFallback } from "./content";
 import { seo } from "./seo";
+import { Changelog, PrivacyLine, RelatedTools, ToolArea, ToolFaq, ToolHero, ToolNote, ToolSectionHead, WhiteSection, infoCard } from "@/components/tools/page/ToolPage";
 
 /** Stored figures, read on the server so How it works, the FAQ and the dates are in the page's HTML. */
 async function content() {
@@ -28,12 +26,12 @@ async function HowItWorks() {
     <>
       <div className="grid gap-4 md:grid-cols-2">
         {howItWorksSections(c).map((s) => (
-          <div key={s.id} className="rounded-[18px] border border-line p-5" data-how={s.id}>
-            <h3 className="m-0 mb-2 text-lg font-bold text-ink">{s.title}</h3>
-            <p className="m-0 text-[15px] leading-[1.65] text-ink-copy">{s.text}</p>
+          <div key={s.id} className={`grid content-start gap-3 ${infoCard}`} data-how={s.id}>
+            <h3 className="ui-h3 mb-1">{s.title}</h3>
+            <p className="m-0 text-[15px] leading-[1.65] text-grey-700">{s.text}</p>
             {s.list && (
               <>
-                <ul className="m-0 grid list-disc gap-1 pl-5 text-sm leading-[1.55] text-ink-copy">
+                <ul className="m-0 grid list-disc gap-1 pl-5 text-[14px] leading-[1.55] text-grey-700 marker:text-pink">
                   {s.list.map((l) => (
                     <li key={l}>{l}</li>
                   ))}
@@ -43,7 +41,7 @@ async function HowItWorks() {
           </div>
         ))}
       </div>
-      <p className="m-0 mt-4 text-[13px] text-muted">
+      <p className="m-0 mt-5 text-[13px] text-grey-500">
         Figures last checked {c.lastChecked ? formatDate(c.lastChecked) : ""}. Settings v{c.settings.version}.
       </p>
     </>
@@ -51,22 +49,22 @@ async function HowItWorks() {
 }
 
 async function FaqSection() {
-  return <Faq items={faqFor(await content())} variant="tools" />;
+  return <Faq items={faqFor(await content())} variant="home" />;
 }
 
-async function Changelog() {
+async function ChangelogText() {
   const c = await content();
   return (
     <ul className="m-0 grid list-none gap-2 p-0">
-      <li className="flex flex-wrap gap-x-3 text-sm leading-[1.6] text-ink-copy" data-rules-version>
-        <time dateTime={c.settings.versionDate} className="font-bold text-ink">
+      <li className="flex flex-wrap gap-x-3 text-[14px] leading-[1.6] text-grey-500" data-rules-version>
+        <time dateTime={c.settings.versionDate} className="font-semibold text-navy">
           {formatDate(c.settings.versionDate)}
         </time>
         <span>Settings v{c.settings.version}</span>
       </li>
       {changelogNotes.map((n) => (
-        <li key={n.date + n.note} className="flex flex-wrap gap-x-3 text-sm leading-[1.6] text-ink-copy">
-          <time dateTime={n.date} className="font-bold text-ink">
+        <li key={n.date + n.note} className="flex flex-wrap gap-x-3 text-[14px] leading-[1.6] text-grey-500">
+          <time dateTime={n.date} className="font-semibold text-navy">
             {formatDate(n.date)}
           </time>
           <span>{n.note}</span>
@@ -80,107 +78,66 @@ export default function LongStayPage() {
   const relatedTools = related.ids.map(toolById).filter((t) => !!t);
   return (
     <LongStayResultProvider>
-      {/* 1. HERO */}
-      <section className="border-b border-line bg-white">
-        <div className="wrap pt-10 pb-10 md:pt-12">
-          <Breadcrumbs seo={seo} separator="›" />
-          <h1 className="m-0 mt-5 mb-4 max-w-[900px] text-[34px] leading-[1.08] font-bold tracking-[-1.6px] md:text-[52px]">
-            Should I discount a <span className="text-brand">long stay?</span>
-          </h1>
-          <p className="m-0 max-w-[800px] text-[17px] leading-[1.65] text-ink-copy md:text-lg">{hero.shortAnswer}</p>
-          <div className="mt-5 flex flex-wrap gap-2">
+      <ToolHero
+        seo={seo}
+        title={
+          <>
+            Should I discount a <span className="ui-accent">long stay?</span>
+          </>
+        }
+        lead={hero.shortAnswer}
+        badges={
+          <>
             <InfoBadge dot="#F0595A">{hero.badges[0]}</InfoBadge>
-            <InfoBadge dot="#14212B">{hero.badges[1]}</InfoBadge>
+            <InfoBadge>{hero.badges[1]}</InfoBadge>
             <LastUpdatedBadge />
             <KitBadge label={hero.kitBadge} />
-          </div>
-          <p className="m-0 mt-4 flex items-center gap-2 text-sm font-semibold text-ink-copy">
-            <span aria-hidden="true">🔒</span>
-            {hero.privacy}
-          </p>
-        </div>
-      </section>
-
-      {/* 2–3. THE CALCULATOR, RESULT, CHART AND TABLE */}
-      <section className="pt-8 pb-14 md:pt-10">
-        <div className="wrap">
-          <LongStaySection />
-        </div>
-      </section>
+          </>
+        }
+      >
+        <PrivacyLine>{hero.privacy}</PrivacyLine>
+      </ToolHero>
+      <ToolArea>
+        <LongStaySection />
+      </ToolArea>
 
       {/* 4. WHAT THIS MEANS + 5. NEXT STEP */}
-      <section className="pb-14">
+      <section className="pb-14 md:pb-20">
         <div className="wrap grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          <div className="rounded-[28px] border border-white bg-white p-6 md:p-8">
-            <h2 className="h2">What this means</h2>
-            <WhatThisMeans className="m-0 text-base leading-[1.7] text-ink-copy" fallback={whatThisMeansFallback} />
+          <div className="rounded-[28px] bg-white p-7 md:p-10">
+            <p className="ui-eyebrow">In plain English</p>
+            <h2 className="ui-h3 mb-3 text-[24px]">What this means</h2>
+            <WhatThisMeans className="m-0 text-[16px] leading-[1.7] text-grey-700" fallback={whatThisMeansFallback} />
           </div>
           <NextStepCard regular={nextStep} kit={kitDone} />
         </div>
       </section>
-
-      {/* 6. HOW IT WORKS + 7. LIMITS */}
-      <section className="scroll-mt-4 border-y border-line bg-white" id="how-it-works">
-        <div className="wrap sec">
-          <h2 className="h2 mb-2">How it works</h2>
-          <p className="m-0 mb-6 max-w-[760px] text-[15px] leading-[1.65] text-ink-copy">{howItWorks.intro}</p>
-          <HowItWorks />
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-            <div>
-              <h2 className="h2 mb-4">{limits.title}</h2>
-              <ul className="m-0 grid list-disc gap-2 pl-5 text-[15px] leading-[1.65] text-ink-copy">
-                {limits.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </div>
-            <p className="m-0 self-start rounded-[14px] bg-amber-25 px-[18px] py-4 text-sm leading-[1.6] font-semibold text-ink-copy" data-disclaimer>
-              {limits.disclaimer}
-            </p>
+      <WhiteSection id="how-it-works">
+        <ToolSectionHead eyebrow="The maths" title="How it works" intro={<>{howItWorks.intro}</>} />
+        <HowItWorks />
+        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-12">
+          <div>
+            <h2 className="ui-h2 mb-5 text-[clamp(28px,3vw,36px)]">{limits.title}</h2>
+            <ul className="m-0 grid list-disc gap-2 pl-5 text-[16px] leading-[1.65] text-grey-700 marker:text-pink">
+              {limits.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
           </div>
+          <ToolNote className="self-start" data-disclaimer>
+            {limits.disclaimer}
+          </ToolNote>
         </div>
-      </section>
-
-      {/* 8. FAQ */}
-      <section className="sec">
-        <div className="wrap max-w-[860px]">
-          <p className="eyebrow">FAQ</p>
-          <h2 className="h2 mb-5">Questions about long-stay discounts</h2>
-          <FaqSection />
-        </div>
-      </section>
-
-      {/* 9. RELATED TOOLS + 10. CHANGELOG */}
-      <section className="pb-[110px] md:pb-[72px]">
-        <div className="wrap">
-          <h2 className="h2 mb-5">{related.title}</h2>
-          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-4">
-            {relatedTools.map((t) => (
-              <Link
-                key={t.id}
-                href={toolLink(t)}
-                className="flex min-h-[150px] flex-col gap-2 rounded-[18px] border border-line bg-white p-5 text-ink no-underline hover:border-ink hover:text-ink"
-                data-related={t.id}
-              >
-                <span className={`pill self-start ${isLive(t) ? "bg-green-100 text-green" : "bg-fog text-muted"}`}>{isLive(t) ? "Free" : "Coming soon"}</span>
-                <span className="text-[17px] font-bold">{t.name}</span>
-                <span className="text-sm text-body">{t.q}</span>
-              </Link>
-            ))}
-            <Link
-              href={routes.freeTools}
-              className="flex min-h-[150px] flex-col justify-center gap-2 rounded-[18px] border border-dashed border-line-strong p-5 text-ink no-underline hover:border-ink hover:text-ink"
-            >
-              <span className="text-[17px] font-bold">All free tools →</span>
-              <span className="text-sm text-body">Rules, bookings, numbers and time savers.</span>
-            </Link>
-          </div>
-          <div className="mt-10 max-w-[860px]">
-            <h2 className="m-0 mb-3 text-lg font-bold">Changelog</h2>
-            <Changelog />
-          </div>
-        </div>
-      </section>
+      </WhiteSection>
+      <ToolFaq title="Questions about long-stay discounts">
+        <FaqSection />
+      </ToolFaq>
+      <WhiteSection>
+        <RelatedTools title={related.title} tools={relatedTools} />
+        <Changelog>
+          <ChangelogText />
+        </Changelog>
+      </WhiteSection>
     </LongStayResultProvider>
   );
 }
