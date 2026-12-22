@@ -1,6 +1,6 @@
 /**
  * Put a pack's copy, members and launch plan on its admin record and build
- * its "Download all" (zip + plan PDF). The record keeps its status unless you
+ * its "Download all" (zip + plan PDF; simple packs have no plan, so zip only). The record keeps its status unless you
  * add --publish (then it runs the publishing checks). Review images of the
  * plan go to resources/packs/<slug>/review/ (not uploaded).
  *
@@ -24,6 +24,8 @@ import { planLayout } from "../../src/lib/resources/packs/planPdf";
 import { pageSvg } from "../../src/lib/resources/print/svg";
 import { pdfMeasure, renderPdf } from "../../src/lib/tools/print-layout";
 import { formatDate, londonToday } from "../../src/lib/tools/figures";
+import * as compliance from "../../src/lib/resources/packs/compliancePack";
+import * as growing from "../../src/lib/resources/packs/growingHostPack";
 import * as newHost from "../../src/lib/resources/packs/newHostPack";
 
 try {
@@ -32,7 +34,7 @@ try {
   // No .env file: rely on the environment.
 }
 
-const records = { "new-host-pack": newHost };
+const records = { "new-host-pack": newHost, "compliance-pack": compliance, "growing-host-pack": growing };
 const WHO = "script:resources-apply-pack";
 const SITE = brand.domain;
 const need = (k: string) => {
@@ -75,7 +77,8 @@ async function main() {
     const result = await runBuild(pack, published, {
       getBytes: async (key) => new Uint8Array(await (await s3.send(new GetObjectCommand({ Bucket: bucket, Key: key }))).Body!.transformToByteArray()),
       putBytes: async (key, data, contentType) => void (await s3.send(new PutObjectCommand({ Bucket: bucket, Key: key, Body: data, ContentType: contentType }))),
-      planPdf: ({ version, date, files, soon }) => {
+      // Simple packs (no launch plan) have no plan PDF.
+      planPdf: !rec.content.plan ? () => null : ({ version, date, files, soon }) => {
         const pdf = new jsPDF({ unit: "pt", format: "a4" });
         const doc = planLayout(pdfMeasure(pdf), { pack, published, titles, version, updated: formatDate(date), rulesChecked, site: SITE, files, soon });
         docs.push(doc);
@@ -107,7 +110,7 @@ async function main() {
       await browser.close();
     }
     const b = result.build;
-    console.log(`“${rec.title}” (${status}): v${b.version}, ${result.changed ? "built" : "unchanged"}; zip ${b.zipName} ${b.zipSize} bytes (${b.files.length} files); plan ${b.planName} ${b.planSize} bytes; coming soon: ${b.soon.map((x) => x.slug).join(", ") || "none"}.`);
+    console.log(`“${rec.title}” (${status}): v${b.version}, ${result.changed ? "built" : "unchanged"}; zip ${b.zipName} ${b.zipSize} bytes (${b.files.length} files); ${b.planName ? `plan ${b.planName} ${b.planSize} bytes` : "no plan (simple pack)"}; coming soon: ${b.soon.map((x) => x.slug).join(", ") || "none"}.`);
   } finally {
     await client.end();
   }
