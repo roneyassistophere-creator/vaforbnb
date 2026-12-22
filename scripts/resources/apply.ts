@@ -47,6 +47,7 @@ import { record as damageReport } from "../../src/lib/resources/docs/damageIncid
 import { record as cleanerPack } from "../../src/lib/resources/docs/cleanerOnboardingPack.record";
 import { record as sopPack } from "../../src/lib/resources/docs/sopStarterPack.record";
 import { record as listingAudit } from "../../src/lib/resources/docs/listingAudit.record";
+import { record as launchList } from "../../src/lib/resources/docs/newListingLaunch.record";
 import { record as photoPrep } from "../../src/lib/resources/docs/photoShootPrep.record";
 import { EMERGENCY_KEY, emergencyHash } from "../../src/lib/resources/emergency";
 import { storedEmergency } from "../../src/lib/resources/docs/welcomeBookTemplate";
@@ -60,7 +61,7 @@ try {
   // No .env file: rely on the environment.
 }
 
-const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance, "guest-message-templates": templates, "house-rules-template": houseRules, "welcome-book-template": welcomeBook, "check-in-check-out-guide": checkInGuide, "uk-host-guidebook": guidebook, "short-let-finance-sheet": financeSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupBudget, "photo-shoot-prep-checklist": photoPrep, "certificate-and-renewal-log": certificateLog, "guest-register-template-printable": guestRegister, "damage-incident-report": damageReport, "cleaner-onboarding-pack": cleanerPack, "sop-starter-pack": sopPack, "listing-audit-checklist": listingAudit };
+const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance, "guest-message-templates": templates, "house-rules-template": houseRules, "welcome-book-template": welcomeBook, "check-in-check-out-guide": checkInGuide, "uk-host-guidebook": guidebook, "short-let-finance-sheet": financeSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupBudget, "photo-shoot-prep-checklist": photoPrep, "certificate-and-renewal-log": certificateLog, "guest-register-template-printable": guestRegister, "damage-incident-report": damageReport, "cleaner-onboarding-pack": cleanerPack, "sop-starter-pack": sopPack, "listing-audit-checklist": listingAudit, "new-listing-launch-checklist": launchList };
 const WHO = "script:resources-apply";
 /** Packs with a record in scripts/resources/apply-pack.ts. */
 const packRecords = ["new-host-pack"];

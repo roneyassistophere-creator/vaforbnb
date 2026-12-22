@@ -52,6 +52,8 @@ import * as sopPack from "../../src/lib/resources/docs/sopStarterPack";
 import { editables as sopEditables, layouts as sopLayouts, packZip as sopZip } from "../../src/lib/resources/docs/sopStarterPackFiles";
 import * as listingAudit from "../../src/lib/resources/docs/listingAudit";
 import { auditDocx, auditXlsx } from "../../src/lib/resources/docs/listingAuditFiles";
+import * as launchList from "../../src/lib/resources/docs/newListingLaunch";
+import { launchDocx, launchXlsx } from "../../src/lib/resources/docs/newListingLaunchFiles";
 import postgres from "postgres";
 import { formatDate, londonToday } from "../../src/lib/tools/figures";
 
@@ -288,6 +290,16 @@ function listingAuditChecklist(): Built {
   return { slug: listingAudit.slug, version: listingAudit.version, title: listingAudit.title, doc, pages: pdfPages(bytes) ?? 0, files: { [listingAudit.files.pdf]: bytes, [listingAudit.files.docx]: auditDocx(), [listingAudit.files.xlsx]: auditXlsx() }, previewPages: [0, 1, 2] };
 }
 
+function newListingLaunchChecklist(): Built {
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const doc = launchList.layout(pdfMeasure(pdf));
+  renderPdf(pdf, doc);
+  pdf.setProperties({ title: launchList.title, subject: launchList.subtitle, author: "VA for BnB", creator: "VA for BnB", keywords: "Airbnb launch checklist, new Airbnb listing checklist, holiday let launch" });
+  pdf.setLanguage("en-GB");
+  const bytes = new Uint8Array(pdf.output("arraybuffer"));
+  return { slug: launchList.slug, version: launchList.version, title: launchList.title, doc, pages: pdfPages(bytes) ?? 0, files: { [launchList.files.pdf]: bytes, [launchList.files.docx]: launchDocx(), [launchList.files.xlsx]: launchXlsx() }, previewPages: [0, 1] };
+}
+
 function guestRegisterTemplate(): Built {
   const pdf = new jsPDF({ unit: "pt", format: "a4" });
   const doc = guestRegisterLayout(pdfMeasure(pdf));
@@ -382,7 +394,7 @@ function sopStarterPack(): Built {
   };
 }
 
-const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupAndFurnishingBudget, "photo-shoot-prep-checklist": photoShootPrepChecklist, "certificate-and-renewal-log": certificateAndRenewalLog, "guest-register-template-printable": guestRegisterTemplate, "damage-incident-report": damageIncidentReport, "cleaner-onboarding-pack": cleanerOnboardingPack, "sop-starter-pack": sopStarterPack, "listing-audit-checklist": listingAuditChecklist };
+const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupAndFurnishingBudget, "photo-shoot-prep-checklist": photoShootPrepChecklist, "certificate-and-renewal-log": certificateAndRenewalLog, "guest-register-template-printable": guestRegisterTemplate, "damage-incident-report": damageIncidentReport, "cleaner-onboarding-pack": cleanerOnboardingPack, "sop-starter-pack": sopStarterPack, "listing-audit-checklist": listingAuditChecklist, "new-listing-launch-checklist": newListingLaunchChecklist };
 
 async function main() {
   const slug = process.argv[2];
