@@ -2,7 +2,10 @@
  * Seasonal pricing and events planner page copy, applied to the admin record by
  * `npm run resources:apply -- seasonal-pricing-planner` (the record stays a draft).
  * The tab screenshots are rendered by Excel (scripts/resources/sheet-shots/run.sh)
- * and added to `previews` once they exist.
+ * from a copy with example values typed in through Excel: base price 100,
+ * weekend +20%, bank holiday +10%, lowest 95, minimum stay 2, January Low −10%,
+ * July and August High +25% (3 nights), one example event 6–8 August (+30%, 4 nights).
+ * The published workbook has no prices filled in.
  */
 import type { ResourceContent } from "../types";
 import * as sp from "./seasonalPricing";
@@ -19,8 +22,17 @@ export const record = {
     { file: sp.workbookFile, label: "Excel workbook", version: sp.version },
     { file: sp.quickStartFile, label: "PDF quick start", version: sp.version },
   ],
-  previews: [{ file: "preview-page-1.png", alt: "Seasonal pricing and events planner quick start preview" }],
-  changelogNote: "first version",
+  previews: [
+    { file: "tab-calendar.png", alt: "Seasonal pricing planner Calendar tab: every night of January with its season, weekend flag, price change, suggested price and minimum stay, using example values" },
+    { file: "tab-summary.png", alt: "Seasonal pricing planner Summary tab: lowest and highest price, weekend, bank holiday and event nights for each month, using example values" },
+    { file: "preview-page-1.png", alt: "Seasonal pricing and events planner quick start preview" },
+    { file: "tab-start-here.png", alt: "Seasonal pricing planner Start here tab, with the steps, how each price is worked out and the pricing levers" },
+    { file: "tab-settings.png", alt: "Seasonal pricing planner Settings tab, with the nation, year, base price, weekend and bank holiday changes, using example values" },
+    { file: "tab-seasons.png", alt: "Seasonal pricing planner Seasons tab, with a season, price change and minimum stay for each month, using example values" },
+    { file: "tab-events.png", alt: "Seasonal pricing planner Events tab, with one example event, its nights, price change and minimum stay" },
+    { file: "tab-bank-holidays.png", alt: "Seasonal pricing planner Bank holidays tab: UK bank holidays for 2026 and 2027 from GOV.UK, by nation" },
+  ],
+  changelogNote: "The Summary’s lowest price, highest price and longest minimum stay now show in Microsoft Excel, and the Calendar headings fit their columns.",
   content: {
     h1: "Airbnb seasonal pricing planner: a price for every night of the year",
     shortAnswer:

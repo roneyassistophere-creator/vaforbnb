@@ -33,13 +33,22 @@ export type SheetSpec = {
   colStyles?: Record<number, number>;
 };
 
+/**
+ * Functions added to Excel after 2007 must be stored with the "_xlfn." prefix
+ * (Excel shows them without it). Unprefixed, Excel silently drops the formula
+ * when it opens the file. Formulas are written plainly and prefixed here.
+ */
+export const FUTURE_FUNCTIONS = ["MINIFS", "MAXIFS", "IFS", "SWITCH", "IFNA", "XLOOKUP", "TEXTJOIN", "CONCAT", "DAYS", "ISOWEEKNUM", "FILTER", "SORT", "UNIQUE", "SEQUENCE", "LET"];
+const futureRe = new RegExp(`(?<![A-Za-z0-9_.])(${FUTURE_FUNCTIONS.join("|")})\\(`, "g");
+export const fileFormula = (f: string) => f.replace(futureRe, "_xlfn.$1(");
+
 function cellXml(c: Cell, r: number, col: number, header: boolean): string {
   const ref = `${colName(col)}${r}`;
   if (c === null || c === "") return "";
   if (typeof c === "string") return `<c r="${ref}" t="inlineStr"${header && r === 1 ? ` s="${S.header}"` : ""}><is><t xml:space="preserve">${esc(c)}</t></is></c>`;
   if (typeof c === "number") return `<c r="${ref}"><v>${c}</v></c>`;
   const s = c.s ? ` s="${c.s}"` : "";
-  if ("f" in c) return `<c r="${ref}"${s}><f>${esc(c.f)}</f></c>`;
+  if ("f" in c) return `<c r="${ref}"${s}><f>${esc(fileFormula(c.f))}</f></c>`;
   return typeof c.v === "number" ? `<c r="${ref}"${s}><v>${c.v}</v></c>` : `<c r="${ref}" t="inlineStr"${s}><is><t xml:space="preserve">${esc(c.v)}</t></is></c>`;
 }
 

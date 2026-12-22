@@ -4,6 +4,7 @@ import { bankHolidays, categories } from "@/data/events";
 import { pdfMeasure, renderPdf } from "@/lib/tools/print-layout";
 import { pdfPages } from "../fileInfo";
 import { readZipEntry } from "../zip";
+import { fileFormula } from "../print/workbook";
 import * as sp from "./seasonalPricing";
 import { record } from "./seasonalPricing.record";
 import { calFormula, calendarHead, CAL_LAST, plannerWorkbook, quickStartLayout, serial, summaryHead } from "./seasonalPricingFiles";
@@ -57,6 +58,13 @@ describe("seasonal pricing and events planner", () => {
   it("only portable functions: no TEXT() month names (they follow the language), no LOOKUP/array-entry tricks or newer-only functions in the Calendar", () => {
     const x = sheet("Calendar");
     expect(x).not.toMatch(/TEXT\(|LOOKUP\(|LET\(|FILTER\(|XLOOKUP\(/);
+  });
+  it("Summary: MINIFS and MAXIFS are stored with Excel's _xlfn. prefix (unprefixed, Excel drops the formula)", () => {
+    const s = sheet("Summary");
+    expect(s.match(/_xlfn\.MINIFS\(/g)).toHaveLength(12);
+    expect(s.match(/_xlfn\.MAXIFS\(/g)).toHaveLength(36);
+    expect(s).not.toMatch(/(?<!_xlfn\.)(MINIFS|MAXIFS)\(/);
+    expect(fileFormula("IFNA(A1,0)+SUMIFS(B:B,C:C,1)+_xlfn.IFS(1,2)")).toBe("_xlfn.IFNA(A1,0)+SUMIFS(B:B,C:C,1)+_xlfn.IFS(1,2)");
   });
   it("shares the event calendar's tips and the guidebook's pricing levers (one source)", () => {
     const start = sheet("Start here");

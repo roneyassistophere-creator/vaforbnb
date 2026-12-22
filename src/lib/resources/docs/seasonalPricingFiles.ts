@@ -109,7 +109,7 @@ export function plannerWorkbook(): Uint8Array {
     { name: "Seasons", rows: seasonRows, widths: [14, 12, 14, 22, 60], header: true, colStyles: { 2: S.percent }, lists: [{ col: 1, values: sp.seasons, rows: 13 }] },
     { name: "Events", rows: eventRows, widths: [34, 13, 13, 20, 26, 13, 22, 40, 13, 30], header: true, colStyles: { 1: S.date, 2: S.date, 5: S.percent, 8: S.date }, lists: [{ col: 4, values: sp.eventTypes, rows: EV_LAST }] },
     { name: "Bank holidays", rows: holidayRows, widths: [14, 40, 20, 12, 18, 34], header: true, colStyles: { 0: S.date }, lists: sp.nations.map((_, i) => ({ col: i + 2, values: ["Y"], rows: BH_LAST })) },
-    { name: "Calendar", rows: calRows, widths: [13, 6, 11, 9, 10, 26, 26, 11, 13, 10, 14, 13, 30], header: true, colStyles: { 10: S.money } },
+    { name: "Calendar", rows: calRows, widths: [13, 6, 11, 9, 15, 26, 26, 14, 19, 14, 24, 15, 30], header: true, colStyles: { 10: S.money } },
     { name: "Summary", rows: sumRows, widths: [12, 9, 8, 15, 15, 15, 19, 13, 21], header: true },
   ]);
 }

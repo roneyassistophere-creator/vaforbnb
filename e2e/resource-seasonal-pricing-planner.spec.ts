@@ -74,12 +74,12 @@ test("downloads with no sign-up: the workbook and the quick start", async ({ pag
   let dl = page.waitForEvent("download");
   await box.locator("[data-download='Excel workbook']").click();
   let file = await dl;
-  expect(file.suggestedFilename()).toBe("vaforbnb-seasonal-pricing-planner-v1-0.xlsx");
+  expect(file.suggestedFilename()).toBe("vaforbnb-seasonal-pricing-planner-v1-1.xlsx");
   expect(readFileSync(await file.path()).subarray(0, 2).toString("latin1")).toBe("PK");
   dl = page.waitForEvent("download");
   await box.locator("[data-download='PDF quick start']").click();
   file = await dl;
-  expect(file.suggestedFilename()).toBe("vaforbnb-seasonal-pricing-planner-quick-start-v1-0.pdf");
+  expect(file.suggestedFilename()).toBe("vaforbnb-seasonal-pricing-planner-quick-start-v1-1.pdf");
   await expect(page.locator("[data-email-signup]")).toHaveCount(0);
 });
 
