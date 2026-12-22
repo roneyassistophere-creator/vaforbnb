@@ -308,8 +308,7 @@ export function MessagesTool({ figures }: { figures: Figures }) {
                 <ul className="m-0 grid list-none gap-1 p-0">
                   {items.map((x) => (
                     <li key={x.id}>
-                      <button type="button" onClick={() => choose(x.id)} aria-pressed={x.id === s.id} data-situation={x.id} className={cn("flex min-h-11 w-full items-start gap-2 rounded-[10px] px-2.5 py-2 text-left", x.id === s.id ? "bg-violet-50 ring-2 ring-violet" : "hover:bg-fog")}>
-                        <span aria-hidden="true">{x.icon}</span>
+                      <button type="button" onClick={() => choose(x.id)} aria-pressed={x.id === s.id} data-situation={x.id} className={cn("flex min-h-11 w-full items-start gap-2 rounded-[10px] px-2.5 py-2 text-left", x.id === s.id ? "bg-grey-50 ring-2 ring-navy" : "hover:bg-grey-50")}>
                         <span className="grid">
                           <span className="text-sm font-bold">{x.label}</span>
                           <span className="text-[12px] text-muted">{x.useWhen}</span>
@@ -344,7 +343,7 @@ export function MessagesTool({ figures }: { figures: Figures }) {
           </label>
           <div>
             <h2 className="m-0 text-[18px] font-bold" data-current-situation>
-              <span aria-hidden="true">{s.icon}</span> {s.label}
+              {s.label}
             </h2>
             <p className="m-0 mt-1 text-sm text-ink-copy">{s.useWhen}</p>
           </div>

@@ -1,15 +1,12 @@
-import Link from "next/link";
 import { InfoBadge } from "@/components/tools/Badges";
 import { MessagesSection } from "@/components/tools/guest-messages/MessagesSection";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Faq } from "@/components/ui/Faq";
-import { routes } from "@/config/navigation";
-import { isLive, toolById, toolLink } from "@/content/tools/catalog";
+import { toolById } from "@/content/tools/catalog";
 import { getFigures } from "@/lib/server/figures";
 import { formatDate } from "@/lib/tools/figures";
 import { readContent } from "@/lib/tools/guest-messages";
 import { checks, faq, hero, limits, related, standards } from "./content";
 import { seo } from "./seo";
+import { Changelog, PrivacyLine, RelatedTools, ToolArea, ToolFaq, ToolHero, ToolNote, ToolSectionHead, WhiteSection, infoCard } from "@/components/tools/page/ToolPage";
 
 /** Every situation with its one-line description, in the page HTML for search engines. */
 async function SituationList() {
@@ -18,14 +15,14 @@ async function SituationList() {
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-situation-list>
       {c.groups.map((g) => (
         <div key={g.id}>
-          <h3 className="m-0 mb-2 text-lg font-bold">{g.label}</h3>
+          <h4 className="m-0 mb-1 text-[17px] font-semibold tracking-[-0.01em] text-navy">{g.label}</h4>
           <ul className="m-0 grid list-none gap-2 p-0">
             {c.situations
               .filter((s) => s.group === g.id)
               .map((s) => (
                 <li key={s.id} className="text-[15px] leading-[1.5]">
                   <b>{s.label}</b>
-                  <span className="text-ink-copy">: {s.useWhen}</span>
+                  <span className="text-grey-500">: {s.useWhen}</span>
                 </li>
               ))}
           </ul>
@@ -35,15 +32,16 @@ async function SituationList() {
   );
 }
 
-async function Changelog() {
+async function ChangelogText() {
   const c = readContent(await getFigures());
   const l = c.library;
   return (
     <p className="m-0 text-sm leading-[1.6] text-ink-copy" data-library-version>
-      <time dateTime={l.versionDate} className="font-bold text-ink">
+      <time dateTime={l.versionDate} className="font-semibold text-navy">
         {formatDate(l.versionDate)}
       </time>{" "}
-      · Template library version {l.version}: {c.situations.length} situations and {c.templates.length} templates, the safety checker, SMS counter, message plan and saved versions. Last reviewed {formatDate(l.lastReviewed)}.
+      · Template library version {l.version}: {c.situations.length} situations and {c.templates.length} templates, the safety checker, SMS counter, message plan and saved versions. Last reviewed{" "}
+      {formatDate(l.lastReviewed)}.
     </p>
   );
 }
@@ -52,95 +50,69 @@ export default function GuestMessagesPage() {
   const relatedTools = related.ids.map(toolById).filter((t) => !!t);
   return (
     <>
-      <section className="border-b border-line bg-white">
-        <div className="wrap pt-10 pb-10 md:pt-12">
-          <Breadcrumbs seo={seo} separator="›" />
-          <h1 className="m-0 mt-5 mb-4 max-w-[900px] text-[34px] leading-[1.08] font-bold tracking-[-1.6px] md:text-[52px]">
-            What do I say to <span className="text-violet">this guest?</span>
-          </h1>
-          <p className="m-0 max-w-[820px] text-[17px] leading-[1.65] text-ink-copy md:text-lg">{hero.shortAnswer}</p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <InfoBadge dot="#14212B">Save time</InfoBadge>
-            <InfoBadge dot="#14212B">All UK</InfoBadge>
-          </div>
-          <p className="m-0 mt-4 flex items-center gap-2 text-sm font-semibold text-ink-copy">
-            <span aria-hidden="true">🔒</span>
-            {hero.privacy}
-          </p>
-        </div>
-      </section>
+      <ToolHero
+        seo={seo}
+        title={
+          <>
+            What do I say to <span className="ui-accent">this guest?</span>
+          </>
+        }
+        lead={hero.shortAnswer}
+        badges={
+          <>
+            <InfoBadge dot="#A1A1A6">Save time</InfoBadge>
+            <InfoBadge>All UK</InfoBadge>
+          </>
+        }
+      >
+        <PrivacyLine>{hero.privacy}</PrivacyLine>
+      </ToolHero>
 
-      <section className="pt-8 pb-14 md:pt-10">
-        <div className="wrap">
-          <MessagesSection />
-        </div>
-      </section>
+      <ToolArea>
+        <MessagesSection />
+      </ToolArea>
 
-      <section className="scroll-mt-4 border-y border-line bg-white" id="how-it-works">
-        <div className="wrap sec">
-          <h2 className="h2 mb-6">How it works</h2>
-          <div className="grid gap-4 md:grid-cols-2">
-            {standards.map((s) => (
-              <div key={s.id} className="grid content-start gap-2 rounded-[18px] border border-line p-5" data-how={s.id}>
-                <h3 className="m-0 text-lg font-bold">{s.title}</h3>
-                <p className="m-0 text-[15px] leading-[1.65] text-ink-copy">{s.text}</p>
-              </div>
-            ))}
-          </div>
-          <h3 className="m-0 mt-8 mb-3 text-xl font-bold">What the checker looks for</h3>
-          <ul className="m-0 grid list-disc gap-2 pl-5 text-[15px] leading-[1.65] text-ink-copy" data-checks>
-            {checks.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
-          <h3 className="m-0 mt-8 mb-4 text-xl font-bold">Every situation</h3>
-          <SituationList />
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-            <div>
-              <h2 className="h2 mb-4">{limits.title}</h2>
-              <ul className="m-0 grid list-disc gap-2 pl-5 text-[15px] leading-[1.65] text-ink-copy">
-                {limits.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
+      <WhiteSection id="how-it-works">
+        <ToolSectionHead eyebrow="The method" title="How it works" />
+        <div className="grid gap-4 md:grid-cols-2">
+          {standards.map((s) => (
+            <div key={s.id} className={`grid content-start gap-3 ${infoCard}`} data-how={s.id}>
+              <h3 className="ui-h3">{s.title}</h3>
+              <p className="m-0 text-[15px] leading-[1.65] text-grey-700">{s.text}</p>
             </div>
-            <p className="m-0 self-start rounded-[14px] bg-amber-25 px-[18px] py-4 text-sm leading-[1.6] font-semibold text-ink-copy" data-disclaimer>
-              {limits.disclaimer}
-            </p>
-          </div>
+          ))}
         </div>
-      </section>
+        <h3 className="ui-h3 m-0 mt-12 mb-4">What the checker looks for</h3>
+        <ul className="m-0 grid list-disc gap-2 pl-5 text-[15px] leading-[1.65] text-grey-700 marker:text-pink" data-checks>
+          {checks.map((c) => (
+            <li key={c}>{c}</li>
+          ))}
+        </ul>
+        <h3 className="ui-h3 m-0 mt-12 mb-4">Every situation</h3>
+        <SituationList />
+        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-12">
+          <div>
+            <h2 className="ui-h2 mb-5 text-[clamp(28px,3vw,36px)]">{limits.title}</h2>
+            <ul className="m-0 grid list-disc gap-2 pl-5 text-[16px] leading-[1.65] text-grey-700 marker:text-pink">
+              {limits.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </div>
+          <ToolNote className="self-start" data-disclaimer>
+            {limits.disclaimer}
+          </ToolNote>
+        </div>
+      </WhiteSection>
 
-      <section className="sec">
-        <div className="wrap max-w-[860px]">
-          <p className="eyebrow">FAQ</p>
-          <h2 className="h2 mb-5">Questions about guest messages</h2>
-          <Faq items={faq} variant="tools" />
-        </div>
-      </section>
+      <ToolFaq title="Questions about guest messages" items={faq} />
 
-      <section className="pb-[110px] md:pb-[72px]">
-        <div className="wrap">
-          <h2 className="h2 mb-5">{related.title}</h2>
-          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-4">
-            {relatedTools.map((t) => (
-              <Link key={t.id} href={toolLink(t)} className="flex min-h-[150px] flex-col gap-2 rounded-[18px] border border-line bg-white p-5 text-ink no-underline hover:border-ink hover:text-ink" data-related={t.id}>
-                <span className={`pill self-start ${isLive(t) ? "bg-green-100 text-green" : "bg-fog text-muted"}`}>{isLive(t) ? "Free" : "Coming soon"}</span>
-                <span className="text-[17px] font-bold">{t.name}</span>
-                <span className="text-sm text-body">{t.q}</span>
-              </Link>
-            ))}
-            <Link href={routes.freeTools} className="flex min-h-[150px] flex-col justify-center gap-2 rounded-[18px] border border-dashed border-line-strong p-5 text-ink no-underline hover:border-ink hover:text-ink">
-              <span className="text-[17px] font-bold">All free tools →</span>
-              <span className="text-sm text-body">Rules, bookings, numbers and time savers.</span>
-            </Link>
-          </div>
-          <div className="mt-10 max-w-[860px]">
-            <h2 className="m-0 mb-3 text-lg font-bold">Changelog</h2>
-            <Changelog />
-          </div>
-        </div>
-      </section>
+      <WhiteSection>
+        <RelatedTools title={related.title} tools={relatedTools} />
+        <Changelog>
+          <ChangelogText />
+        </Changelog>
+      </WhiteSection>
     </>
   );
 }
