@@ -67,7 +67,7 @@ test("hero: title, who it's for, counts, Download all with size, version and dat
   await expect(page.locator("[data-print-plan]")).toHaveAttribute("href", `/free-resources/packs/${SLUG}/plan`);
 });
 
-test("launch plan: 13 steps in 4 weeks, chips, the given times only, working links, the coming-soon step's fallback", async ({ page }) => {
+test("launch plan: 13 steps in 4 weeks, chips, the given times only, working links, step 12 downloads the launch checklist", async ({ page }) => {
   await open(page);
   await expect(page.locator("[data-stage]")).toHaveCount(4);
   await expect(page.locator("[data-step]")).toHaveCount(13);
@@ -80,8 +80,9 @@ test("launch plan: 13 steps in 4 weeks, chips, the given times only, working lin
   await expect(page.locator("[data-step='1'] [data-step-button='read']")).toHaveAttribute("href", "/free-resources/uk-host-guidebook");
   for (const [n, tool] of [[2, "uk-short-let-compliance-checker"], [3, "short-let-profit-calculator"], [6, "holiday-let-certificate-reminders"], [7, "guest-register-template"], [11, "airbnb-ai-readiness-score"]] as const) await expect(page.locator(`[data-step='${n}'] [data-step-button='open']`)).toHaveAttribute("href", `/free-tools/${tool}`);
   await expect(page.locator("[data-step='10'] [data-step-button='download']")).toHaveText(["Messages", "Check-in guide"]);
-  await expect(page.locator("[data-step='12'] [data-coming-soon]")).toBeVisible();
-  await expect(page.locator("[data-step='12'] [data-step-fallback]")).toHaveAttribute("href", "/free-resources/uk-host-guidebook#listing");
+  await expect(page.locator("[data-step] [data-coming-soon]")).toHaveCount(0);
+  await expect(page.locator("[data-step='12'] [data-step-button='download']")).toHaveAttribute("href", /\/free-resources\/new-listing-launch-checklist\/download\//);
+  await expect(page.locator("[data-step='12'] [data-step-fallback]")).toHaveCount(0);
   // Every link on the plan works.
   const hrefs = await page.locator("[data-launch-plan] a[href^='/']").evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute("href")!.split("#")[0]))]);
   for (const h of hrefs) expect((await page.request.get(h)).status(), h).toBe(200);
@@ -129,8 +130,8 @@ test("progress: counted, remembered on this device, reset, nothing sent, fine wi
   await page.reload();
   await expect(page.locator("[data-progress-count]")).toHaveText("5 of 13 steps done");
   await expect(page.locator("[data-plan-done]")).toHaveCount(0);
-  // Every available step ticked (step 12 is coming soon): the final box.
-  for (const n of [6, 7, 8, 9, 10, 11, 13]) await page.locator(`[data-step-tick='${n}']`).check();
+  // Every step ticked: the final box.
+  for (const n of [6, 7, 8, 9, 10, 11, 12, 13]) await page.locator(`[data-step-tick='${n}']`).check();
   await expect(page.locator("[data-plan-done]")).toHaveText("Done all 13? You're ready for your first guests. Keep the guidebook handy for pricing, reviews and growing.");
   await page.locator("[data-reset-progress]").click();
   await expect(page.locator("[data-progress-count]")).toHaveText("0 of 13 steps done");
@@ -151,8 +152,9 @@ test("What's inside matches the zip; the zip is cached; README; the 2-page plan"
   await open(page);
   const rows = page.locator("[data-inside-row]");
   await expect(rows).toHaveCount(9);
-  await expect(page.locator("[data-inside-row='new-listing-launch-checklist'] [data-coming-soon]")).toBeVisible();
-  await expect(page.locator("[data-inside-row='new-listing-launch-checklist'] a")).toHaveCount(0);
+  // Every member is published now: none is "coming soon", and each one downloads.
+  await expect(page.locator("[data-inside-row] [data-coming-soon]")).toHaveCount(0);
+  await expect(page.locator("[data-inside-row='new-listing-launch-checklist'] a").first()).toBeVisible();
   const table = await rows.evaluateAll((els) => els.map((e) => ({ slug: e.getAttribute("data-inside-row")!, version: e.querySelector("[data-inside-version]")?.textContent ?? null })));
   const res1 = await page.request.get(`/free-resources/packs/${SLUG}/download`);
   expect(res1.status()).toBe(200);
@@ -168,7 +170,7 @@ test("What's inside matches the zip; the zip is cached; README; the 2-page plan"
   const published = table.filter((t) => t.version);
   expect(roots.map((n) => n.slice(0, 2))).toEqual(published.map((t) => String(table.indexOf(t) + 1).padStart(2, "0")));
   for (const [i, t] of published.entries()) expect(roots[i]).toContain(`${t.slug.replace(/^short-let-finance-sheet$/, "short-let-finance-sheet")}-${t.version!.replace(".", "-")}.`);
-  expect(names.some((n) => n.includes("new-listing-launch-checklist"))).toBe(false);
+  expect(names.some((n) => n.includes("new-listing-launch-checklist"))).toBe(true);
   const readme = new TextDecoder().decode(readZipEntry(zip, "README.txt")!);
   for (const n of names.filter((n) => n !== "README.txt")) expect(readme).toContain(n);
   expect(readme).toContain("New listing launch checklist");
@@ -184,7 +186,7 @@ test("admin: members with status and version, the zip's last build and size, Reb
   await page.goto("/admin/resources/packs");
   const panel = page.locator(`[data-pack-build='${SLUG}']`);
   await expect(panel.locator("[data-member]")).toHaveCount(9);
-  await expect(panel.locator("[data-member='new-listing-launch-checklist']")).toHaveAttribute("data-member-status", "draft");
+  await expect(panel.locator("[data-member='new-listing-launch-checklist']")).toHaveAttribute("data-member-status", "published");
   await expect(panel.locator("[data-member='uk-host-guidebook']")).toContainText(/v1\.\d+/);
   await expect(panel.locator("[data-build-info]")).toContainText(/Download all: v1\.\d+ · vaforbnb-new-host-starter-pack-v1-\d+\.zip · [\d.]+ MB/);
   const before = await panel.locator("[data-build-info]").textContent();
