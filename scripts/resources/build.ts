@@ -48,6 +48,8 @@ import * as damageReport from "../../src/lib/resources/docs/damageIncidentReport
 import { layout as damageLayout, logXlsx as damageXlsx, reportDocx as damageDocx } from "../../src/lib/resources/docs/damageIncidentReportFiles";
 import * as cleanerPack from "../../src/lib/resources/docs/cleanerOnboardingPack";
 import { editables as cleanerEditables, layouts as cleanerLayouts, packZip as cleanerZip } from "../../src/lib/resources/docs/cleanerOnboardingPackFiles";
+import * as sopPack from "../../src/lib/resources/docs/sopStarterPack";
+import { editables as sopEditables, layouts as sopLayouts, packZip as sopZip } from "../../src/lib/resources/docs/sopStarterPackFiles";
 import postgres from "postgres";
 import { formatDate, londonToday } from "../../src/lib/tools/figures";
 
@@ -331,7 +333,44 @@ function cleanerOnboardingPack(): Built {
   };
 }
 
-const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupAndFurnishingBudget, "photo-shoot-prep-checklist": photoShootPrepChecklist, "certificate-and-renewal-log": certificateAndRenewalLog, "guest-register-template-printable": guestRegisterTemplate, "damage-incident-report": damageIncidentReport, "cleaner-onboarding-pack": cleanerOnboardingPack };
+/** The SOP starter pack: seven items (PDF + Word/Excel), Start here, README, and the "Download all" zip. */
+function sopStarterPack(): Built {
+  const updated = formatDate(londonToday());
+  const render = (doc: Doc, title: string) => {
+    const pdf = new jsPDF({ unit: "pt", format: "a4" });
+    renderPdf(pdf, doc);
+    pdf.setProperties({ title, author: "VA for BnB", creator: "VA for BnB", keywords: "Airbnb SOP template, short let standard operating procedures, holiday let SOPs" });
+    pdf.setLanguage("en-GB");
+    return new Uint8Array(pdf.output("arraybuffer"));
+  };
+  const L = sopLayouts(pdfMeasure(new jsPDF({ unit: "pt", format: "a4" })), updated);
+  const startHere = render(L.startHere, `${sopPack.title}: start here`);
+  const pdfs = L.items.map((d, n) => render(d, sopPack.items[n].title));
+  const eds = sopEditables();
+  const files: Record<string, Uint8Array> = { [sopPack.zipFile]: sopZip({ startHere, pdfs, editables: eds }, updated) };
+  sopPack.items.forEach((it, n) => {
+    files[sopPack.fileName(it, "pdf")] = pdfs[n];
+    files[sopPack.fileName(it, it.editable)] = eds[n];
+  });
+  return {
+    slug: sopPack.slug,
+    version: sopPack.version,
+    title: sopPack.title,
+    doc: L.startHere,
+    pages: pdfPages(startHere) ?? 0,
+    files,
+    previewPages: [],
+    extraPreviews: [
+      { file: "preview-turnover-sop.png", doc: L.items[4] },
+      { file: "preview-guest-issue-sop.png", doc: L.items[3] },
+      { file: "preview-sop-template.png", doc: L.items[0] },
+      { file: "preview-start-here.png", doc: L.startHere },
+    ],
+    reviewDocs: L.items.map((doc, n) => ({ name: sopPack.items[n].base, doc })),
+  };
+}
+
+const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupAndFurnishingBudget, "photo-shoot-prep-checklist": photoShootPrepChecklist, "certificate-and-renewal-log": certificateAndRenewalLog, "guest-register-template-printable": guestRegisterTemplate, "damage-incident-report": damageIncidentReport, "cleaner-onboarding-pack": cleanerOnboardingPack, "sop-starter-pack": sopStarterPack };
 
 async function main() {
   const slug = process.argv[2];
