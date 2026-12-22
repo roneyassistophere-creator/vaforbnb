@@ -135,13 +135,13 @@ export const sizes = [
   { n: "20+", l: "properties", h: "Scaling operator", pts: ["Custom set-up in your systems", "Owner or investor reporting", "Direct booking growth"], pkg: "Custom" },
 ];
 
-/** Flags: England for London and the rest of England; the Union Flag is Northern Ireland's official flag. */
+/** Flags for each nation; London and Northern Ireland use custom brand-colour tiles (skyline, Giant's Causeway). */
 export const nations = [
-  { t: "London", flag: "/flags/england.svg", r: "Whole-home short lets are limited to 90 nights a calendar year without planning permission." },
+  { t: "London", flag: "/flags/london.svg", r: "Whole-home short lets are limited to 90 nights a calendar year without planning permission." },
   { t: "Rest of England", flag: "/flags/england.svg", r: "A national short-let register is planned. Safety, guest records and business rates rules apply now." },
   { t: "Scotland", flag: "/flags/scotland.svg", r: "A short-term let licence is needed, and the licence number must appear in your listings." },
   { t: "Wales", flag: "/flags/wales.svg", r: "A national registration scheme is coming, plus local tax premiums in some areas." },
-  { t: "Northern Ireland", flag: "/flags/union.svg", r: "Short lets need a Tourism NI certificate." },
+  { t: "Northern Ireland", flag: "/flags/ni.svg", r: "Short lets need a Tourism NI certificate." },
 ];
 
 export const stack = ["Airbnb", "Booking.com", "Vrbo", "Your channel manager", "Your pricing tool", "Your property management system", "WhatsApp and email", "Shared documents and drives"];

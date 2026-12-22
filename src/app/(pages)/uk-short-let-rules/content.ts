@@ -10,10 +10,10 @@ export type TopicKey = "all" | "permission" | "safety" | "guests" | "money" | "r
 export type StatusKind = "law" | "coming" | "platform" | "contract";
 
 export const statusStyles: Record<StatusKind, { bg: string; fg: string }> = {
-  law: { bg: "#E8EEF3", fg: "#14212B" },
-  coming: { bg: "#FFF1CC", fg: "#6B4A00" },
-  platform: { bg: "#EEEAF6", fg: "#4B3A75" },
-  contract: { bg: "#F2F3F5", fg: "#3A4650" },
+  law: { bg: "#14212B", fg: "#FFFFFF" },
+  coming: { bg: "#F0595A", fg: "#14212B" },
+  platform: { bg: "#ECECEF", fg: "#14212B" },
+  contract: { bg: "#FFFFFF", fg: "#424245" },
 };
 
 export const statusKey: { kind: StatusKind; t: string; d: string }[] = [
@@ -44,12 +44,12 @@ export const nations: { key: NationKey; t: string }[] = [
   { key: "ni", t: "N. Ireland" },
 ];
 
-export const heroNations: { key: NationKey; t: string }[] = [
-  { key: "england", t: "England" },
-  { key: "london", t: "London" },
-  { key: "scotland", t: "Scotland" },
-  { key: "wales", t: "Wales" },
-  { key: "ni", t: "Northern Ireland" },
+export const heroNations: { key: NationKey; t: string; flag: string }[] = [
+  { key: "england", t: "England", flag: "/flags/england.svg" },
+  { key: "london", t: "London", flag: "/flags/london.svg" },
+  { key: "scotland", t: "Scotland", flag: "/flags/scotland.svg" },
+  { key: "wales", t: "Wales", flag: "/flags/wales.svg" },
+  { key: "ni", t: "Northern Ireland", flag: "/flags/ni.svg" },
 ];
 
 export const topics: { key: TopicKey; t: string }[] = [

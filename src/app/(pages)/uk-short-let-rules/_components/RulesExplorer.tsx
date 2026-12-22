@@ -81,10 +81,12 @@ export function RulesExplorer() {
 
   return (
     <>
-      <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
+      <div className="mb-12 flex flex-wrap items-end justify-between gap-5">
         <div>
-          <p className="eyebrow">All rules</p>
-          <h2 className="h2 m-0">Find the rules that apply to you</h2>
+          <p className="ui-eyebrow">All rules</p>
+          <h2 className="ui-h2 m-0">
+            Find the rules <span className="ui-accent">that apply to you</span>
+          </h2>
         </div>
         <button
           type="button"
@@ -92,16 +94,16 @@ export function RulesExplorer() {
             setAll((v) => !v);
             setOpen({});
           }}
-          className="min-h-[44px] cursor-pointer rounded-[10px] border border-line-6 bg-white px-4 text-sm font-bold text-ink"
+          className="ui-btn ui-btn-sm ui-btn-secondary min-h-[44px] bg-white"
         >
           {all ? "Collapse all" : "Expand all"}
         </button>
       </div>
 
-      <div className="flex flex-wrap items-start gap-8">
+      <div className="flex flex-wrap items-start gap-10">
         {/* Filters */}
-        <div className="grid w-full max-w-none gap-[26px] md:w-auto md:max-w-[280px] md:flex-[1_1_240px]">
-          <label className="flex min-h-12 items-center gap-2.5 rounded-[10px] border border-line-6 px-3.5">
+        <div className="grid w-full max-w-none gap-[26px] md:sticky md:top-6 md:w-auto md:max-w-[280px] md:flex-[1_1_240px]">
+          <label className="flex min-h-[52px] items-center gap-2.5 rounded-full bg-white px-5 ring-1 ring-grey-200 focus-within:ring-2 focus-within:ring-navy">
             <SearchIcon />
             <span className="sr-only-label">Search rules</span>
             <input
@@ -109,11 +111,11 @@ export function RulesExplorer() {
               placeholder="Search: gas, levy, EPC…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="min-h-[46px] min-w-0 flex-1 border-none bg-transparent text-[15px] outline-none"
+              className="min-h-[46px] min-w-0 flex-1 border-none bg-transparent text-[15px] text-navy outline-none placeholder:text-grey-400"
             />
           </label>
           <div>
-            <p className="eyebrow mb-2.5">Nation</p>
+            <p className="m-0 mb-3 text-[14px] font-semibold text-navy">Nation</p>
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by nation">
               {nations.map((n) => {
                 const on = nation === n.key;
@@ -124,8 +126,8 @@ export function RulesExplorer() {
                     aria-pressed={on}
                     onClick={() => setNation(n.key)}
                     className={cn(
-                      "min-h-10 cursor-pointer rounded-full border px-3.5 text-[13px] font-bold",
-                      on ? "border-ink bg-ink text-white" : "border-line-6 bg-white text-ink",
+                      "min-h-10 cursor-pointer rounded-full px-4 text-[13px] font-semibold transition-colors",
+                      on ? "bg-navy text-white" : "bg-white text-navy hover:bg-grey-100",
                     )}
                   >
                     {n.t}
@@ -135,7 +137,7 @@ export function RulesExplorer() {
             </div>
           </div>
           <div>
-            <p className="eyebrow mb-2.5">Topic</p>
+            <p className="m-0 mb-3 text-[14px] font-semibold text-navy">Topic</p>
             <div className="grid gap-0.5" role="group" aria-label="Filter by topic">
               {topics.map((t) => {
                 const on = topic === t.key;
@@ -147,23 +149,23 @@ export function RulesExplorer() {
                     aria-pressed={on}
                     onClick={() => setTopic(t.key)}
                     className={cn(
-                      "flex min-h-[42px] cursor-pointer items-center justify-between rounded-lg border-none px-3 text-left text-sm text-ink",
-                      on ? "bg-coral-50 font-extrabold" : "bg-transparent font-semibold",
+                      "flex min-h-[42px] cursor-pointer items-center justify-between rounded-[12px] border-none px-3.5 text-left text-[14px] text-navy transition-colors",
+                      on ? "bg-white font-semibold shadow-[0_2px_10px_rgba(20,33,43,0.06)]" : "bg-transparent font-medium hover:bg-white/60",
                     )}
                   >
                     {t.t}
-                    <span className="font-mono text-xs text-muted">{c}</span>
+                    <span className="text-[12px] text-grey-500">{c}</span>
                   </button>
                 );
               })}
             </div>
           </div>
           <div>
-            <p className="eyebrow mb-2.5">Status key</p>
-            <div className="grid gap-2 text-[13px] text-body">
+            <p className="m-0 mb-3 text-[14px] font-semibold text-navy">Status key</p>
+            <div className="grid gap-2.5 text-[13px] text-grey-500">
               {statusKey.map((k) => (
                 <span key={k.kind} className="flex items-center gap-2.5">
-                  <span className="badge-mono" style={{ background: statusStyles[k.kind].bg, color: statusStyles[k.kind].fg }}>
+                  <span className="rounded-full px-2.5 py-1 text-[12px] font-semibold whitespace-nowrap ring-1 ring-grey-200" style={{ background: statusStyles[k.kind].bg, color: statusStyles[k.kind].fg }}>
                     {k.t}
                   </span>
                   {k.d}
@@ -175,11 +177,11 @@ export function RulesExplorer() {
 
         {/* List */}
         <div className="min-w-0 flex-[999_1_560px]">
-          <p className="font-mono m-0 mb-3 text-[13px] text-muted" aria-live="polite">
+          <p className="m-0 mb-3 text-[14px] text-grey-500" aria-live="polite">
             {list.length} {list.length === 1 ? "rule" : "rules"}
             {nation === "all" ? "" : ` for ${nationLabel}`}
           </p>
-          <div className="border-t border-line-3">
+          <div className="overflow-hidden rounded-[24px] bg-white px-2 md:px-4">
             {list.map((r) => {
               const o = isOpen(r.i);
               const st = statusStyles[r.kind];
@@ -188,8 +190,8 @@ export function RulesExplorer() {
                   key={r.i}
                   id={r.anchor}
                   className={cn(
-                    "scroll-mt-24 border-b border-line-3 transition-[background-color,box-shadow] duration-700",
-                    highlight === r.i && "rounded-[12px] bg-coral-50 shadow-[0_0_0_3px_#F0595A]",
+                    "scroll-mt-24 border-b border-grey-100 transition-[background-color,box-shadow] duration-700 last:border-b-0",
+                    highlight === r.i && "rounded-[16px] bg-grey-50 shadow-[0_0_0_3px_#F0595A]",
                   )}
                 >
                   {r.aliases?.map((a) => (
@@ -201,41 +203,41 @@ export function RulesExplorer() {
                       aria-expanded={o}
                       aria-controls={`rule-${r.i}`}
                       onClick={() => toggle(r.i)}
-                      className="flex w-full cursor-pointer items-start gap-4 border-none bg-transparent px-1 py-[18px] text-left text-ink"
+                      className="flex w-full cursor-pointer items-start gap-4 border-none bg-transparent px-3 py-5 text-left text-navy"
                     >
                       <span className="min-w-0 flex-1">
-                        <span className="mb-2 block text-[17px] leading-[1.4] font-bold">{r.q}</span>
+                        <span className="mb-2.5 block text-[17px] leading-[1.4] font-semibold tracking-[-0.01em]">{r.q}</span>
                         <span className="flex flex-wrap items-center gap-2">
-                          <span className="badge-mono" style={{ background: st.bg, color: st.fg }}>
+                          <span className="rounded-full px-2.5 py-1 text-[12px] font-semibold whitespace-nowrap ring-1 ring-grey-200" style={{ background: st.bg, color: st.fg }}>
                             {r.status}
                           </span>
-                          <span className="text-[13px] font-normal text-muted">{r.where}</span>
+                          <span className="text-[13px] font-normal text-grey-500">{r.where}</span>
                         </span>
                       </span>
-                      <span className="flex size-7 flex-none items-center justify-center rounded-full border border-line-6 text-base font-semibold text-body">
+                      <span className={cn("flex size-8 flex-none items-center justify-center rounded-full text-lg", o ? "bg-navy text-white" : "bg-grey-100 text-navy")}>
                         {o ? "−" : "+"}
                       </span>
                     </button>
                   </h3>
-                  <div id={`rule-${r.i}`} hidden={!o} className="pt-0 pr-4 pb-6 pl-1 md:pr-[52px]">
-                    <p className="m-0 mb-4 text-[15px] leading-[1.7] text-ink-prose">{r.a}</p>
+                  <div id={`rule-${r.i}`} hidden={!o} className="px-3 pt-0 pb-7 md:pr-[60px]">
+                    <p className="m-0 mb-5 text-[16px] leading-[1.7] text-grey-700">{r.a}</p>
                     {r.todo.length > 0 && (
-                      <div className="mb-4 rounded-[10px] bg-cream-2 px-[18px] py-4">
-                        <p className="m-0 mb-2 text-[13px] font-extrabold">What to do</p>
+                      <div className="mb-5 rounded-[18px] bg-grey-50 px-5 py-4">
+                        <p className="m-0 mb-2 text-[14px] font-semibold text-navy">What to do</p>
                         {r.todo.map((t) => (
-                          <p key={t} className="m-0 flex gap-2.5 py-1 text-sm leading-[1.55]">
-                            <span className="font-extrabold text-brand">→</span>
+                          <p key={t} className="m-0 flex gap-2.5 py-1 text-[15px] leading-[1.55] text-navy">
+                            <span className="font-bold text-pink" aria-hidden="true">›</span>
                             <span>{t}</span>
                           </p>
                         ))}
                       </div>
                     )}
                     {r.tool && isToolLive(r.tool) && (
-                      <Link href={toolBySlug(r.tool)!.href! + (r.toolQuery ?? "")} className="btn btn-ink mb-4">
-                        {r.toolLabel ?? "Check if you qualify"} →
+                      <Link href={toolBySlug(r.tool)!.href! + (r.toolQuery ?? "")} className="ui-btn ui-btn-sm ui-btn-primary mb-5">
+                        {r.toolLabel ?? "Check if you qualify"}
                       </Link>
                     )}
-                    <p className="font-mono m-0 text-xs leading-[1.6] text-muted">
+                    <p className="m-0 text-[12.5px] leading-[1.6] text-grey-500">
                       Source: {r.src} · Last checked {brand.content.rulesLastCheckedShort}
                     </p>
                   </div>
@@ -243,7 +245,7 @@ export function RulesExplorer() {
               );
             })}
           </div>
-          {list.length === 0 && <p className="py-10 text-[15px] text-muted">No rules match. Try another word, or clear the filters.</p>}
+          {list.length === 0 && <p className="py-10 text-[15px] text-grey-500">No rules match. Try another word, or clear the filters.</p>}
         </div>
       </div>
     </>
