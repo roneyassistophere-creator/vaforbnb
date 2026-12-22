@@ -436,7 +436,8 @@ test("390px: no sideways scroll on the hub, a job page, the resource page and th
     await page.goto(url);
     await page.waitForLoadState("networkidle");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), url).toBeLessThanOrEqual(0);
-    const small = await page.locator("main a:visible, main button:visible").evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().height < 44 && !e.closest("nav[aria-label='Breadcrumb']") && !e.closest("p, li:not([data-pack-item])")).map((e) => e.textContent?.trim()));
+    // A card title's link stretches over the whole card, so the card is its tap target.
+    const small = await page.locator("main a:visible, main button:visible").evaluateAll((els) => els.filter((e) => (e.closest("[data-resource-card]") ?? e).getBoundingClientRect().height < 44 && !e.closest("nav[aria-label='Breadcrumb']") && !e.closest("p, li:not([data-pack-item])")).map((e) => e.textContent?.trim()));
     expect(small, url).toEqual([]);
   }
   // On mobile the download box sits under the header.
