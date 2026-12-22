@@ -20,6 +20,7 @@ import {
   type Resource,
   type ResourceContent,
   type ResourceSettings,
+  type SheetCompare,
   type Upcoming,
 } from "./types";
 
@@ -357,7 +358,7 @@ export function cleanSheet(x: unknown): ResourceContent["sheet"] {
     .filter((t) => t && typeof t === "object")
     .map((t) => {
       const r = t as Record<string, unknown>;
-      const kind = r.kind === "read" || r.kind === "fill" || r.kind === "auto" ? r.kind : "fill";
+      const kind = r.kind === "read" || r.kind === "fill" || r.kind === "auto" || r.kind === "edit" ? r.kind : "fill";
       return { name: str(r.name, 60), job: str(r.job, 300), kind, image: str(r.image, 120).replace(/[^a-z0-9._-]/gi, "") } as const;
     })
     .filter((t) => t.name)
@@ -373,7 +374,19 @@ export function cleanSheet(x: unknown): ResourceContent["sheet"] {
     heroImage: str(o.heroImage, 120).replace(/[^a-z0-9._-]/gi, ""),
     dataNote: str(o.dataNote, 200),
     quickCheck: o.quickCheck === true,
+    ...(cleanCompare(o.compare) ? { compare: cleanCompare(o.compare) } : {}),
+    ...(o.intervals === true ? { intervals: true } : {}),
+    ...(typeof o.numbersNote === "string" && o.numbersNote ? { numbersNote: o.numbersNote.slice(0, 200) } : {}),
   };
+}
+
+function cleanCompare(x: unknown): SheetCompare | null {
+  if (!x || typeof x !== "object") return null;
+  const o = x as Record<string, unknown>;
+  const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
+  const columns = list(o.columns, 4, 60);
+  const rows = (Array.isArray(o.rows) ? o.rows : []).map((r) => list(r, 4, 300)).filter((r) => r.length === columns.length && r[0]).slice(0, 6);
+  return columns.length && rows.length ? { title: str(o.title, 120), columns, rows, note: str(o.note, 300) } : null;
 }
 
 const guideKinds = ["text", "steps", "tip", "compare", "problems", "dodont", "plan", "checklist", "callout", "templates", "rule", "link", "list", "links", "rules", "rulecards", "service"] as const;

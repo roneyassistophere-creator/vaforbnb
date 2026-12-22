@@ -35,6 +35,8 @@ export type PropertyData = {
   eicrNext?: string;
   /** PAT interval chosen by the host (months). */
   patMonths?: number;
+  /** Next due dates imported from the Certificate and renewal log (used until the host edits that check's date). */
+  logDue?: Partial<Record<ItemKey, string>>;
   custom: CustomItem[];
   example?: boolean;
 };

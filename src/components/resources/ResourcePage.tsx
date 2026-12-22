@@ -16,6 +16,7 @@ import { GuideArticle } from "./GuideArticle";
 import { SheetArticle, WorksIn, type TabImage } from "./SheetArticle";
 import { PackResource } from "./PackResource";
 import { guideText, readingMinutes, wordCount, type SharedTemplates } from "@/lib/resources/guide";
+import type { IntervalRow } from "@/lib/tools/certificates/intervals";
 
 const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => (
   <h2 id={id} className="m-0 mb-4 text-[24px] font-extrabold tracking-[-0.5px]">
@@ -24,7 +25,7 @@ const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => (
 );
 
 /** The single resource page (/free-resources/[slug]). Every word on it comes from the resource's admin record. */
-export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastChecked, emergency, shared = {}, published = [] }: { r: Resource; seo: PageSeo; related: Resource[]; today: string; emailToMe: boolean; rulesLastChecked?: string | null; /** The stored emergency numbers (shared with the Welcome guide builder). */ emergency?: Emergency | null; /** Template resources' stored cards, by slug, for guides that show them. */ shared?: SharedTemplates; /** Published resource slugs: guide links to these are live, the rest say "(coming soon)". */ published?: string[] }) {
+export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastChecked, emergency, shared = {}, published = [], intervals = [] }: { r: Resource; seo: PageSeo; related: Resource[]; today: string; emailToMe: boolean; rulesLastChecked?: string | null; /** The stored emergency numbers (shared with the Welcome guide builder). */ emergency?: Emergency | null; /** Template resources' stored cards, by slug, for guides that show them. */ shared?: SharedTemplates; /** Published resource slugs: guide links to these are live, the rest say "(coming soon)". */ published?: string[]; /** The stored usual intervals (sheets with an intervals table). */ intervals?: IntervalRow[] }) {
   const c = r.content;
   const linked = c.templates?.emergency && emergency ? emergency : null;
   const minutes = c.guide ? readingMinutes(wordCount(guideText(c.guide, shared, [c.shortAnswer]))) : null;
@@ -93,7 +94,7 @@ export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastCheck
 
       {c.pack && <PackResource r={r} />}
 
-      {sheet && <SheetArticle sheet={sheet} images={tabImages} today={today} downloadHref={main ? downloadPath(r.slug, main.id) : null} />}
+      {sheet && <SheetArticle sheet={sheet} images={tabImages} today={today} downloadHref={main ? downloadPath(r.slug, main.id) : null} intervals={intervals} />}
 
       {c.guide && <GuideArticle guide={c.guide} shared={shared} rulesLastChecked={rulesLastChecked ?? null} published={new Set(published)} slug={r.slug} />}
 

@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { cn } from "@/lib/cn";
-import { sheetTabKinds, type SheetBlock, type SheetTab } from "@/lib/resources/types";
+import { rulesHubHref, sheetTabKinds, type SheetBlock, type SheetCompare, type SheetTab } from "@/lib/resources/types";
+import type { IntervalRow } from "@/lib/tools/certificates/intervals";
 import { GuideTable, KeyTakeaways, Tick } from "./GuideArticle";
 import { QuickMonthCheck } from "./QuickMonthCheck";
 
@@ -33,14 +35,14 @@ export function WorksIn({ apps }: { apps: string[] }) {
   );
 }
 
-const chip: Record<SheetTab["kind"], string> = { read: "bg-sand text-ink", fill: "bg-amber-50 text-ink", auto: "bg-green-50 text-green" };
+const chip: Record<SheetTab["kind"], string> = { read: "bg-sand text-ink", fill: "bg-amber-50 text-ink", auto: "bg-green-50 text-green", edit: "border border-sand-line bg-white text-ink" };
 
 /** One card per tab: a grid on desktop, a sideways-scrolling row on phones (inside its own box). */
 export function TabTour({ tabs, images }: { tabs: SheetTab[]; images: Record<string, TabImage> }) {
   return (
     <section aria-labelledby="tab-tour" data-tab-tour>
       <H2 id="tab-tour">Tab tour</H2>
-      <div className="relative flex snap-x gap-3 overflow-x-auto pb-3 md:grid md:grid-cols-2 lg:grid-cols-4" data-scroll-box tabIndex={0} role="region" aria-label="Workbook tabs, scroll sideways on small screens">
+      <div className={cn("relative flex snap-x gap-3 overflow-x-auto pb-3 md:grid md:grid-cols-2", tabs.length % 3 === 0 && tabs.length % 4 !== 0 ? "lg:grid-cols-3" : "lg:grid-cols-4")} data-scroll-box tabIndex={0} role="region" aria-label="Workbook tabs, scroll sideways on small screens">
         {tabs.map((t, i) => {
           const img = images[t.image];
           return (
@@ -89,18 +91,78 @@ export function SheetSteps({ steps }: { steps: string[] }) {
   );
 }
 
-/** The spreadsheet page: key takeaways, Quick month check, tab tour, steps, the numbers, what it does. */
-export function SheetArticle({ sheet, images, today, downloadHref }: { sheet: SheetBlock; images: Record<string, TabImage>; today: string; downloadHref: string | null }) {
+/** "Log or reminders? Use both": which one to use, as a table. */
+export function SheetCompareBlock({ compare }: { compare: SheetCompare }) {
+  return (
+    <section aria-labelledby="compare" data-section="compare">
+      <H2 id="compare">{compare.title}</H2>
+      <GuideTable columns={compare.columns} rows={compare.rows} kind="compare" />
+      {compare.note && <p className="m-0 mt-3 text-[15px] leading-[1.55] text-body">{compare.note}</p>}
+    </section>
+  );
+}
+
+/** The usual intervals, read from the stored figures (shared with the Certificate reminders tool). */
+export function IntervalsTable({ rows }: { rows: IntervalRow[] }) {
+  return (
+    <section aria-labelledby="intervals" data-section="intervals">
+      <H2 id="intervals">Usual intervals</H2>
+      <p className="m-0 mb-4 text-[15px] leading-[1.55] text-body">The starting points the sheet uses when you don’t enter your own interval or a due date. Always follow the date on your certificate if it differs.</p>
+      <div className="max-w-full overflow-x-auto rounded-[16px] border border-sand-line bg-white" data-scroll-box tabIndex={0} role="region" aria-label="Usual intervals">
+        <table className="w-full min-w-[680px] border-collapse text-left text-[14.5px]" data-intervals-table>
+          <thead>
+            <tr className="bg-sand text-[13px]">
+              {["Item", "Usual interval", "Basis", "Rules Hub"].map((c) => (
+                <th key={c} scope="col" className="px-4 py-2.5 font-extrabold">
+                  {c}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.item} className="border-t border-sand-line align-top" data-interval-row={r.item}>
+                <th scope="row" className="w-[24%] px-4 py-3 font-bold">
+                  {r.item}
+                </th>
+                <td className={cn("w-[16%] px-4 py-3 leading-[1.55]", r.months ? "font-bold text-ink" : "text-body")} data-interval={r.months ?? ""}>
+                  {r.interval}
+                </td>
+                <td className="px-4 py-3 leading-[1.55] text-body">{r.basis}</td>
+                <td className="w-[14%] px-4 py-3">
+                  {r.anchor ? (
+                    <Link href={rulesHubHref(r.anchor)} className="font-bold text-brand" data-interval-rules={r.anchor}>
+                      #{r.anchor}
+                      <span className="sr-only"> (UK Rules Hub card for {r.item})</span>
+                    </Link>
+                  ) : (
+                    <span className="text-muted">–</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+/** The spreadsheet page: key takeaways, compare, Quick month check, tab tour, intervals, steps, the numbers, what it does. */
+export function SheetArticle({ sheet, images, today, downloadHref, intervals = [] }: { sheet: SheetBlock; images: Record<string, TabImage>; today: string; downloadHref: string | null; intervals?: IntervalRow[] }) {
   return (
     <div className="wrap grid max-w-[1080px] grid-cols-[minmax(0,1fr)] gap-12 pt-12" data-sheet-article>
       {sheet.takeaways.length > 0 && <KeyTakeaways items={sheet.takeaways} />}
+      {sheet.compare && <SheetCompareBlock compare={sheet.compare} />}
       {sheet.quickCheck && <QuickMonthCheck today={today} downloadHref={downloadHref} />}
       {sheet.tabs.length > 0 && <TabTour tabs={sheet.tabs} images={images} />}
+      {sheet.intervals && intervals.length > 0 && <IntervalsTable rows={intervals} />}
       {sheet.steps.length > 0 && <SheetSteps steps={sheet.steps} />}
       {sheet.numbers.length > 0 && (
         <section aria-labelledby="numbers" data-section="numbers">
           <H2 id="numbers">How the numbers work</H2>
           <GuideTable columns={["Measure", "How it’s worked out", "Example"]} rows={sheet.numbers} kind="numbers" />
+          {sheet.numbersNote && <p className="m-0 mt-3 text-[14px] text-muted" data-numbers-note>{sheet.numbersNote}</p>}
         </section>
       )}
       {sheet.extras.length > 0 && (

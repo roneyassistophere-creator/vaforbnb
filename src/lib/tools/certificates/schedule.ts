@@ -32,6 +32,8 @@ export function dueDate(item: ItemKey | CustomItem, p: PropertyData, figures: Fi
 
   const def = itemDefs.find((d) => d.key === item)!;
   const entered = p.dates[item];
+  const fromLog = p.logDue?.[item];
+  if (isValidDate(fromLog)) return { due: fromLog, basis: "Next due from your log" };
 
   if (def.kind === "fixed") return isValidDate(entered) ? { due: entered, basis: "The renewal or expiry date you entered" } : none;
 

@@ -6,14 +6,16 @@
 #
 #   scripts/resources/sheet-shots/run.sh <slug> <workbook.xlsx> "<tab>=<A1:H39>=<file-name>" ...
 #   e.g. "This month=\$A\$1:\$H\$39=this-month"
+# Optional: SET="Settings!C4=46360" puts a number in an existing empty cell of the
+# COPY first (e.g. a "today's date" cell, so the screenshots show a fixed date).
 set -e
 slug=$1; book=$2; shift 2
 here=${0:A:h}; out="resources/$slug"
 work=~/Library/Containers/com.microsoft.Excel/Data/vaf-shots   # a folder Excel's sandbox can read
 rm -rf $work && mkdir -p $work/x
 (cd $work/x && unzip -q "$OLDPWD/$book")
-python3 - "$work/x" "$@" <<'PY'
-import re, sys
+SET=${SET:-} python3 - "$work/x" "$@" <<'PY'
+import os, re, sys
 root, specs = sys.argv[1], [s.split("=") for s in sys.argv[2:]]
 wb = open(f"{root}/xl/workbook.xml", encoding="utf-8").read()
 names = re.findall(r'<sheet [^>]*name="([^"]+)"', wb)
@@ -28,6 +30,12 @@ for i, n in enumerate(names):
     else:
         x = re.sub(r"(<worksheet[^>]*>)", r'\1<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>', x, 1)
     x = re.sub(r"<pageSetup[^>]*/>", "", x)
+    for st in filter(None, os.environ.get("SET", "").split(";")):
+        ref, val = st.split("=")
+        tab, cell = ref.split("!")
+        if tab != n: continue
+        x, k = re.subn(rf'<c r="{cell}"( s="\d+")?( t="n")?\s*(?:/>|></c>)', rf'<c r="{cell}"\1><v>{val}</v></c>', x, 1)
+        if not k: sys.exit(f"SET: {ref} isn't an empty cell in the workbook")
     setup = '<pageMargins left="0.25" right="0.25" top="0.25" bottom="0.25" header="0" footer="0"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1"/>'
     if "<pageMargins" in x:
         x = re.sub(r"<pageMargins[^>]*/>", setup, x, 1)

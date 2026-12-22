@@ -1,0 +1,76 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { jsPDF } from "jspdf";
+import { describe, expect, it } from "vitest";
+import { pdfMeasure, renderPdf, type Item } from "@/lib/tools/print-layout";
+import { pdfPages } from "../fileInfo";
+import { cleanContent } from "../logic";
+import { hubAnchors } from "../rulesLink";
+import * as cl from "./certificateLog";
+import { record } from "./certificateLog.record";
+import { quickStartLayout } from "./certificateLogFiles";
+
+const dir = "resources/certificate-and-renewal-log";
+const doc = quickStartLayout(pdfMeasure(new jsPDF({ unit: "pt", format: "a4" })), "22 December 2026");
+const pdfText = doc.pages.flatMap((p) => p.items.filter((i): i is Extract<Item, { k: "text" }> => i.k === "text").map((i) => i.text)).join(" ").replace(/\s+/g, " ");
+
+describe("certificate and renewal log", () => {
+  it("publishes the supplied workbook byte for byte (v1.0)", () => {
+    const bytes = readFileSync(`${dir}/${cl.workbookFile}`);
+    expect(bytes.length).toBe(50265);
+    expect(createHash("sha256").update(bytes).digest("hex")).toBe("7fd1a3205950b01388c1ac3dc7307269fa42c06daf446480926911c02b1ff071");
+  });
+
+  it("the quick start: 1 A4 page, 6 tabs, 5 steps, the 4 statuses and the reminders tool's QR code", () => {
+    const pdf = new jsPDF({ unit: "pt", format: "a4" });
+    renderPdf(pdf, doc);
+    expect(pdfPages(new Uint8Array(pdf.output("arraybuffer")))).toBe(1);
+    for (const t of cl.tabs) expect(pdfText).toContain(t.name);
+    expect(pdfText).toContain("You can edit");
+    for (const s of ["Overdue", "Due soon", "OK", "Add dates"]) expect(pdfText).toContain(s);
+    expect(pdfText).toContain("vaforbnb.com/free-tools/holiday-let-certificate-reminders");
+    expect(doc.pages[0].items.some((i) => i.k === "qr")).toBe(true);
+  });
+
+  it("record: Stay legal sheet, Sheets and packs 3, 6 tabs with screenshots, previews in the brief's order", () => {
+    expect(record).toMatchObject({ job: "legal", format: "sheet", menuColumn: "sheets", menuOrder: 3, trackRules: true });
+    expect(record.content.sheet.tabs.map((t) => t.name)).toEqual(["Start here", "Dashboard", "Settings", "Certificates", "History", "Lists"]);
+    expect(record.previews.slice(0, 3).map((p) => p.alt)).toEqual(["Certificate and renewal log Dashboard preview", "Certificate and renewal log Certificates tab preview", "Certificate and renewal log quick start preview"]);
+    for (const t of cl.tabs) expect(record.previews.some((p) => p.file === t.image), t.image).toBe(true);
+    const anchors = hubAnchors();
+    for (const a of record.content.rulesAnchors) expect(anchors.has(a.anchor), a.anchor).toBe(true);
+  });
+
+  it("the compare block, intervals flag and numbers note survive saving to the database", () => {
+    const c = cleanContent(JSON.parse(JSON.stringify(record.content)));
+    expect(c.sheet!.compare!.rows).toHaveLength(2);
+    expect(c.sheet!.intervals).toBe(true);
+    expect(c.sheet!.numbersNote).toBe("Example figures from the template as at 4 December 2026.");
+    expect(c.sheet!.tabs[5].kind).toBe("edit");
+  });
+
+  it("copy: SEO lengths, FAQ 40–80 words, never “you're compliant/covered”, no statistics, brand names or 24/7", () => {
+    const c = record.content;
+    expect(`${c.seoTitle} | VA for BnB`.length).toBeLessThanOrEqual(60);
+    expect(c.seoDescription.length).toBeLessThanOrEqual(155);
+    expect(c.faq.map((f) => f.q)).toEqual([
+      "What certificates does a holiday let need to keep?",
+      "How do I keep track of holiday let certificate renewals?",
+      "What should I do if a safety check is overdue?",
+      "How long should I keep certificates and records?",
+      "Can I track several properties in one log?",
+      "Can I get reminders on my phone or calendar?",
+    ]);
+    for (const f of c.faq) {
+      const n = f.a.split(/\s+/).length;
+      expect(n, f.q).toBeGreaterThanOrEqual(40);
+      expect(n, f.q).toBeLessThanOrEqual(80);
+    }
+    const all = JSON.stringify(c) + pdfText;
+    expect(all).not.toMatch(/(you'?re|you are|stay|keeps? you) (fully )?(compliant|covered)|\d+\s?%|24\/7|guarantee|background check|Gas Safe Register®/i);
+    expect(all).not.toMatch(/Google|Apple|Microsoft Outlook|Numbers app/);
+    // FAQ 4 states no period that isn't on a Rules Hub card (12 months: #guest-register).
+    expect(c.faq[3].a).not.toMatch(/two years|2 years|\d+ years/);
+    expect(c.verify.length).toBeGreaterThan(0);
+  });
+});

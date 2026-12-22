@@ -68,6 +68,7 @@ export const rulesLinks = [
 export const related = { title: "Related tools", ids: ["uk-compliance-checker", "cleaning-checklist-generator"] };
 
 export const changelog: { date: string; note: string }[] = [
+  { date: "2026-12-22", note: "Import from your log: bring in the dates from our Certificate and renewal log. The legionella risk assessment is now tagged Required, to match the UK Rules Hub." },
   { date: "2026-11-25", note: "First version: due dates for gas, EICR, fire risk assessment, PAT, legionella, licences and insurance, with calendar reminders." },
 ];
 

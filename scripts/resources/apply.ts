@@ -16,7 +16,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { auditLog, figures, resourceFiles, resourcePacks, resources } from "../../src/db/schema";
@@ -39,6 +39,9 @@ import { record as guidebook } from "../../src/lib/resources/docs/ukHostGuideboo
 import { record as financeSheet } from "../../src/lib/resources/docs/financeSheet.record";
 import { record as fireSafetyPack } from "../../src/lib/resources/docs/fireSafetyPack.record";
 import { record as setupBudget } from "../../src/lib/resources/docs/setupBudget.record";
+import { record as certificateLog } from "../../src/lib/resources/docs/certificateLog.record";
+import { intervalHash, intervalKeys, INTERVALS_KEY, INTERVALS_LABEL } from "../../src/lib/tools/certificates/intervals";
+import { figuresSeed } from "../../src/data/figures.seed";
 import { record as photoPrep } from "../../src/lib/resources/docs/photoShootPrep.record";
 import { EMERGENCY_KEY, emergencyHash } from "../../src/lib/resources/emergency";
 import { storedEmergency } from "../../src/lib/resources/docs/welcomeBookTemplate";
@@ -52,7 +55,7 @@ try {
   // No .env file: rely on the environment.
 }
 
-const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance, "guest-message-templates": templates, "house-rules-template": houseRules, "welcome-book-template": welcomeBook, "check-in-check-out-guide": checkInGuide, "uk-host-guidebook": guidebook, "short-let-finance-sheet": financeSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupBudget, "photo-shoot-prep-checklist": photoPrep };
+const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance, "guest-message-templates": templates, "house-rules-template": houseRules, "welcome-book-template": welcomeBook, "check-in-check-out-guide": checkInGuide, "uk-host-guidebook": guidebook, "short-let-finance-sheet": financeSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupBudget, "photo-shoot-prep-checklist": photoPrep, "certificate-and-renewal-log": certificateLog };
 const WHO = "script:resources-apply";
 /** Packs with a record in scripts/resources/apply-pack.ts. */
 const packRecords = ["new-host-pack"];
@@ -88,6 +91,18 @@ async function main() {
       if (!live || emergencyHash(live) !== emergencyHash(storedEmergency)) throw new Error("The stored emergency numbers (Admin → Emergency numbers) differ from the copy the files were built from (src/data/welcomeGuide.ts). Update the seed to match and rebuild first.");
       linkedSnapshot.push({ key: EMERGENCY_KEY, label: "Emergency numbers (shared with the Welcome guide builder)", hash: emergencyHash(live) });
       log.push("emergency numbers fingerprint");
+    }
+
+    // The certificate log's workbook was built from the stored intervals: the database values must match the seed
+    // (which matches the workbook's Lists tab, see intervals.test.ts); the record keeps a fingerprint for the admin notice.
+    if ("linkedIntervals" in rec) {
+      const rows = await db.select().from(figures).where(inArray(figures.key, intervalKeys));
+      const live = Object.fromEntries(rows.map((r) => [r.key, r.value]));
+      const seed = Object.fromEntries(figuresSeed.filter((f) => intervalKeys.includes(f.key)).map((f) => [f.key, f.value]));
+      const differ = intervalKeys.filter((k) => JSON.stringify(live[k] ?? null) !== JSON.stringify(seed[k] ?? null));
+      if (differ.length) throw new Error(`These stored intervals differ from the workbook (or are missing: run npm run db:seed): ${differ.map((k) => `${k} = ${JSON.stringify(live[k] ?? null)}`).join(", ")}.`);
+      linkedSnapshot.push({ key: INTERVALS_KEY, label: INTERVALS_LABEL, hash: intervalHash(live) });
+      log.push("intervals fingerprint");
     }
 
     for (const f of rec.files) {

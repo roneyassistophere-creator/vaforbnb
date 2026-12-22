@@ -112,8 +112,11 @@ export type ResourcePack = {
  * One workbook tab on the "Tab tour". `kind`: "read" (Read me), "fill" (You fill in), "auto" (Works out for you).
  * `image` is the preview image's file name (one screenshot per tab, uploaded with the previews).
  */
-export type SheetTab = { name: string; job: string; kind: "read" | "fill" | "auto"; image: string };
-export const sheetTabKinds: Record<SheetTab["kind"], string> = { read: "Read me", fill: "You fill in", auto: "Works out for you" };
+export type SheetTab = { name: string; job: string; kind: "read" | "fill" | "auto" | "edit"; image: string };
+export const sheetTabKinds: Record<SheetTab["kind"], string> = { read: "Read me", fill: "You fill in", auto: "Works out for you", edit: "You can edit" };
+
+/** A "which one to use" table on a sheet page (e.g. the log or the reminders tool). */
+export type SheetCompare = { title: string; columns: string[]; rows: string[][]; note: string };
 
 /** A spreadsheet resource's page blocks (reusable by every sheet resource). */
 export type SheetBlock = {
@@ -125,6 +128,8 @@ export type SheetBlock = {
   steps: string[];
   /** "How the numbers work": rows of [measure, how it's worked out, example]. */
   numbers: string[][];
+  /** A line under "How the numbers work", e.g. the date the examples were worked out. */
+  numbersNote?: string;
   /** "What it does that a basic sheet doesn't" (ticked list). */
   extrasTitle: string;
   extras: string[];
@@ -134,6 +139,10 @@ export type SheetBlock = {
   dataNote: string;
   /** The in-browser Quick month check (finance sheets). */
   quickCheck: boolean;
+  /** Shown after the key takeaways. */
+  compare?: SheetCompare | null;
+  /** The "Usual intervals" table, read from the stored figures when the page is shown (certificate log). */
+  intervals?: boolean;
 };
 
 /** One message (or ready reply) on a template resource. `text` is exactly what's copied. */

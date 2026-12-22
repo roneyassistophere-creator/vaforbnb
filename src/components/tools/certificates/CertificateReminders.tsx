@@ -23,6 +23,7 @@ import {
   eventCount,
   googleLinkFor,
   itemByParam,
+  importIntoStore,
   itemsFor,
   monthsText,
   nationLabels,
@@ -37,6 +38,7 @@ import {
   upsertCustom,
   withExample,
   withoutExample,
+  withoutLogDue,
   type CustomItem,
   type ItemKey,
   type Nation,
@@ -52,6 +54,7 @@ import { ActionsPanel } from "./Actions";
 import { CheckCard } from "./CheckCard";
 import { CustomForm } from "./CustomForm";
 import { useCertificateResult } from "./ResultContext";
+import { ImportLog } from "./ImportLog";
 import { DueTable, SummaryPanel, Timeline } from "./Results";
 
 const fileSlug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "property";
@@ -59,7 +62,7 @@ const chip =
   "flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-[1.5px] border-line px-4 text-sm font-semibold has-checked:border-ink has-checked:bg-sand has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink";
 const linkBtn = "min-h-11 cursor-pointer border-none bg-transparent p-0 text-sm font-bold underline underline-offset-2";
 
-export function CertificateReminders({ figures, site }: { figures: Figures; site: Site }) {
+export function CertificateReminders({ figures, site, logHref = null }: { figures: Figures; site: Site; /** The Certificate and renewal log page, once it's published. */ logHref?: string | null }) {
   const [store, setStore] = useState<Store>(emptyStore);
   const [ready, setReady] = useState(false);
   const [today, setToday] = useState<string | null>(null);
@@ -272,16 +275,16 @@ export function CertificateReminders({ figures, site }: { figures: Figures; site
                     label={C.gasPrevDue}
                     hint={fillTemplate(C.gasPrevDueHint, figures)}
                     value={property.gasPrevDue ?? ""}
-                    onChange={(v) => update((p) => ({ ...p, gasPrevDue: v || undefined }))}
+                    onChange={(v) => update((p) => ({ ...withoutLogDue(p, "gas"), gasPrevDue: v || undefined }))}
                   />
                 </div>
               </details>
             )}
-            {def.key === "eicr" && <DateField label={C.eicrNext} value={property.eicrNext ?? ""} onChange={(v) => update((p) => ({ ...p, eicrNext: v || undefined }))} />}
+            {def.key === "eicr" && <DateField label={C.eicrNext} value={property.eicrNext ?? ""} onChange={(v) => update((p) => ({ ...withoutLogDue(p, "eicr"), eicrNext: v || undefined }))} />}
             {def.key === "pat" && (
               <label className="grid max-w-[260px] gap-1.5 text-sm font-bold">
                 {C.patEvery}
-                <select className="field min-h-12" value={patMonths(property, figures)} onChange={(e) => update((p) => ({ ...p, patMonths: Number(e.target.value) }))}>
+                <select className="field min-h-12" value={patMonths(property, figures)} onChange={(e) => update((p) => ({ ...withoutLogDue(p, "pat"), patMonths: Number(e.target.value) }))}>
                   {patOptions.map((m) => (
                     <option key={m} value={m}>
                       {monthsText(m)}
@@ -377,6 +380,7 @@ export function CertificateReminders({ figures, site }: { figures: Figures; site
   return (
     <div data-tool={toolSlug} data-ready>
       {setup}
+      <ImportLog today={today} logHref={logHref} onImport={(r) => (setStore((s) => importIntoStore(s, r.rows, today)), setCustomMode(null))} />
       {saveFailed && (
         <p className="mb-4 rounded-[12px] bg-coral-50 px-4 py-3 text-sm font-bold text-brand" role="alert">
           {copy.storageFailed}

@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, desc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import { complianceRules, figures, resourceFiles, resourcePacks, resourceRequests, resources } from "@/db/schema";
 import { changedAnchors, type CheckerRule } from "@/lib/resources/rulesLink";
@@ -12,6 +12,7 @@ import { EMERGENCY_KEY, emergencyHash, LINKED_CONTENT_NOTICE } from "@/lib/resou
 import { isLive, toolBySlug, toolLink, tools, jobs as toolJobs } from "@/content/tools/catalog";
 import { getDb } from "./db";
 import { getFigures } from "./figures";
+import { intervalHash, intervalKeys, intervalRows, INTERVALS_KEY, INTERVALS_LABEL, type IntervalRow } from "@/lib/tools/certificates/intervals";
 import { currentUser } from "./auth";
 
 /** Saving anything in Admin › Resources refreshes this tag (menu, hub and pages update straight away). */
@@ -44,6 +45,8 @@ export type PublicResourceData = {
   emergency: Emergency | null;
   /** Drafts shown as "Coming soon" (empty when the setting is off). Name, job, format and menu place only. */
   upcoming: Upcoming[];
+  /** The usual intervals, from the stored figures (the certificate log's page; shared with the reminders tool). */
+  intervals: IntervalRow[];
 };
 
 /** The stored emergency figure's content, if it's well formed. */
@@ -62,7 +65,8 @@ export async function getPublicResourceData(): Promise<PublicResourceData> {
   const rl = fig.rulesLastChecked?.value;
   const rulesLastChecked = typeof rl === "string" ? rl : null;
   const emergency = validEmergency(fig[EMERGENCY_KEY]?.value);
-  const fallback: PublicResourceData = { today, settings: defaultSettings, resources: [], packs: [], menu: buildMenu([], [], defaultSettings, today), rulesLastChecked, emergency, upcoming: [] };
+  const intervals = intervalRows(fig);
+  const fallback: PublicResourceData = { today, settings: defaultSettings, resources: [], packs: [], menu: buildMenu([], [], defaultSettings, today), rulesLastChecked, emergency, upcoming: [], intervals };
   if (process.env.NEXT_PHASE === "phase-production-build") return fallback;
   try {
     const db = getDb();
@@ -86,7 +90,7 @@ export async function getPublicResourceData(): Promise<PublicResourceData> {
         ]
       : [];
     const menuUpcoming = upcoming.map((u) => (u.kind === "pack" ? { ...u, title: cleanPackContent(draftPacks.find((p) => p.slug === u.slug)?.content).menuLabel || u.title } : u));
-    return { today, settings, resources: list, packs, menu: buildMenu(list, packs, settings, today, menuUpcoming), rulesLastChecked, emergency, upcoming };
+    return { today, settings, resources: list, packs, menu: buildMenu(list, packs, settings, today, menuUpcoming), rulesLastChecked, emergency, upcoming, intervals };
   } catch (error) {
     console.error("[resources] Using fallback data, database read failed:", error);
     return fallback;
@@ -186,6 +190,12 @@ export async function linkedChangesFor(r: Resource): Promise<string[]> {
   if (!snap.length) return [];
   const out: string[] = [];
   for (const s of snap) {
+    if (s.key === INTERVALS_KEY) {
+      // The certificate log's workbook was built from these stored intervals.
+      const rows = await getDb().select().from(figures).where(inArray(figures.key, intervalKeys));
+      if (intervalHash(Object.fromEntries(rows.map((r) => [r.key, r.value]))) !== s.hash) out.push(INTERVALS_LABEL);
+      continue;
+    }
     const [row] = await getDb().select().from(figures).where(eq(figures.key, s.key));
     const e = s.key === EMERGENCY_KEY ? validEmergency(row?.value) : null;
     if (!e || emergencyHash(e) !== s.hash) out.push(s.label);

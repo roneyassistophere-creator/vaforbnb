@@ -36,11 +36,21 @@ export function deleteProperty(s: Store, id: string): Store {
   return { ...s, properties: rest, activePropertyId: s.activePropertyId === id ? rest[0].id : s.activePropertyId };
 }
 
+/** Editing a check's date by hand replaces any due date imported from the log. */
 export const setDate = (p: PropertyData, key: ItemKey, iso: string): PropertyData => {
   const dates = { ...p.dates };
   if (iso) dates[key] = iso;
   else delete dates[key];
-  return { ...p, dates };
+  return { ...withoutLogDue(p, key), dates };
+};
+
+export const withoutLogDue = (p: PropertyData, key: ItemKey): PropertyData => {
+  if (!p.logDue?.[key]) return p;
+  const logDue = { ...p.logDue };
+  delete logDue[key];
+  const { logDue: _old, ...rest } = p;
+  void _old;
+  return Object.keys(logDue).length ? { ...rest, logDue } : rest;
 };
 
 export const upsertCustom = (p: PropertyData, c: CustomItem): PropertyData => ({
@@ -124,6 +134,10 @@ function cleanProperty(x: unknown): PropertyData | null {
   if (date(o.gasPrevDue)) p.gasPrevDue = date(o.gasPrevDue);
   if (date(o.eicrNext)) p.eicrNext = date(o.eicrNext);
   if (int(o.patMonths, 120)) p.patMonths = int(o.patMonths, 120);
+  const rawLog = (o.logDue && typeof o.logDue === "object" ? o.logDue : {}) as Record<string, unknown>;
+  const logDue: PropertyData["logDue"] = {};
+  for (const k of KEYS) if (date(rawLog[k])) logDue[k] = date(rawLog[k]);
+  if (Object.keys(logDue).length) p.logDue = logDue;
   if (o.example === true) p.example = true;
   return p;
 }

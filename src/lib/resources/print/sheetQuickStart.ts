@@ -22,6 +22,8 @@ export type QuickStart = {
   tabs: SheetTab[];
   steps: string[];
   colourKey: { label: string; swatch: Swatch }[];
+  /** Status key (e.g. Overdue · Due soon · OK · Add dates): the label as the workbook shows it, and what it means. Readable in black and white. */
+  statusKey?: { label: string; meaning: string; fill: RGB | null; text: RGB; italic?: boolean }[];
   panel: { title: string; text: string; path: string };
   disclaimer: string;
 };
@@ -65,7 +67,7 @@ export function sheetQuickStart(measure: Measure, q: QuickStart): Doc {
       const chip = sheetTabKinds[t.kind];
       const chipW = measure.width(chip, "helvetica", "bold", T.tiny) + 10;
       const auto = t.kind === "auto";
-      s.add({ k: "rect", x: cx + cw - 9 - chipW, y: y + 6, w: chipW, h: 12, fill: auto ? q.tint : t.kind === "fill" ? ([255, 244, 214] as RGB) : C.cream, r: 6 });
+      s.add({ k: "rect", x: cx + cw - 9 - chipW, y: y + 6, w: chipW, h: 12, fill: auto ? q.tint : t.kind === "fill" ? ([255, 244, 214] as RGB) : t.kind === "edit" ? C.white : C.cream, ...(t.kind === "edit" ? { stroke: C.line, lineWidth: 0.7 } : {}), r: 6 });
       s.add({ k: "text", x: cx + cw - 9 - chipW / 2, y: y + 14.4, text: chip, font: "helvetica", style: "bold", size: T.tiny, color: auto ? q.accent : C.ink, align: "center" });
       jobLines[j].forEach((l, k) => s.add({ k: "text", x: cx + 9, y: y + 28 + k * 10, text: l, font: "helvetica", style: "normal", size: T.small, color: C.body }));
     });
@@ -95,6 +97,24 @@ export function sheetQuickStart(measure: Measure, q: QuickStart): Doc {
       s.add({ k: "text", x: cx + 54, y: cy + 11.8, text: k.label, font: "helvetica", style: "normal", size: T.body, color: C.ink });
     });
     y += Math.ceil(q.colourKey.length / 2) * 24 + 12;
+  }
+
+  // Status key: each status as the workbook shows it (bold label in its colours) and what it means.
+  if (q.statusKey?.length) {
+    y = s.heading(x, y, W, { title: "What each status means" });
+    const kw = (W - gap) / 2;
+    const lw = 62;
+    for (let i = 0; i < q.statusKey.length; i += 2) {
+      let rowEnd = y + 22;
+      q.statusKey.slice(i, i + 2).forEach((k, j) => {
+        const cx = x + j * (kw + gap);
+        s.add({ k: "rect", x: cx, y, w: lw, h: 17, fill: k.fill ?? C.white, stroke: k.fill ? k.text : C.line, lineWidth: 0.9, r: 3 });
+        s.add({ k: "text", x: cx + lw / 2, y: y + 11.6, text: k.label, font: "helvetica", style: k.italic ? "bolditalic" : "bold", size: T.small, color: k.text, align: "center" });
+        rowEnd = Math.max(rowEnd, s.text(cx + lw + 8, y + 2, kw - lw - 8, k.meaning, { size: T.small + 0.5, color: C.ink }) + 6);
+      });
+      y = rowEnd;
+    }
+    y += 8;
   }
 
   // Make it yours: a tinted panel with the page address and a QR code.

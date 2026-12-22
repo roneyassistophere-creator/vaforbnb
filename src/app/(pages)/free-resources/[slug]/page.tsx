@@ -50,7 +50,7 @@ export default async function FreeResourcePage({ params }: PageProps<"/free-reso
   const related = x.r.content.relatedResources.map((s) => d.resources.find((r) => r.slug === s)).filter((r) => r !== undefined).slice(0, 3);
   return (
     <PageShell seo={x.seo} flavor="resources" faq={x.r.content.faq.length ? x.r.content.faq : undefined} schema={[documentSchema(x.r), packItemsSchema(x.r)].filter((v) => v !== null)}>
-      <ResourcePage r={x.r} seo={x.seo} related={related} today={d.today} emailToMe={d.settings.emailToMe} rulesLastChecked={d.rulesLastChecked} emergency={d.emergency} shared={Object.fromEntries(d.resources.map((x) => [x.slug, x.content.templates]))} published={d.resources.map((x) => x.slug)} />
+      <ResourcePage r={x.r} seo={x.seo} related={related} today={d.today} emailToMe={d.settings.emailToMe} rulesLastChecked={d.rulesLastChecked} emergency={d.emergency} shared={Object.fromEntries(d.resources.map((x) => [x.slug, x.content.templates]))} published={d.resources.map((x) => x.slug)} intervals={d.intervals} />
     </PageShell>
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { INTERVAL_NOTICE, INTERVALS_LABEL } from "@/lib/tools/certificates/intervals";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -88,9 +90,14 @@ export function ResourceEditor({ initial, others, tools, services, role, ruleCha
         </div>
       )}
 
-      {linkedChanges.length > 0 && (
+      {linkedChanges.includes(INTERVALS_LABEL) && (
+        <div className="rounded-[14px] border-2 border-coral bg-coral-50 px-4 py-3 text-sm" role="alert" data-interval-change>
+          <strong>{INTERVAL_NOTICE}</strong>
+        </div>
+      )}
+      {linkedChanges.some((l) => l !== INTERVALS_LABEL) && (
         <div className="rounded-[14px] border-2 border-coral bg-coral-50 px-4 py-3 text-sm" role="alert" data-linked-change>
-          <strong>Linked content has changed. Review this resource and upload a new version.</strong> Changed: {linkedChanges.join(", ")}.
+          <strong>Linked content has changed. Review this resource and upload a new version.</strong> Changed: {linkedChanges.filter((l) => l !== INTERVALS_LABEL).join(", ")}.
         </div>
       )}
 

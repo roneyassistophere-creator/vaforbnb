@@ -37,6 +37,8 @@ import { layout as financeQuickStart } from "../../src/lib/resources/docs/financ
 import * as firePack from "../../src/lib/resources/docs/fireSafetyPack";
 import { editables as fireEditables, layouts as fireLayouts, packZip as fireZip } from "../../src/lib/resources/docs/fireSafetyPackFiles";
 import * as setupBudget from "../../src/lib/resources/docs/setupBudget";
+import * as certificateLog from "../../src/lib/resources/docs/certificateLog";
+import { quickStartLayout as certificateLogQuickStart } from "../../src/lib/resources/docs/certificateLogFiles";
 import { budgetWorkbook, quickStartLayout as budgetQuickStart } from "../../src/lib/resources/docs/setupBudgetFiles";
 import * as photoPrep from "../../src/lib/resources/docs/photoShootPrep";
 import { prepDocx, prepXlsx } from "../../src/lib/resources/docs/photoShootPrepFiles";
@@ -196,6 +198,19 @@ function monthlyFinanceSheet(): Built {
   return { slug: financeSheet.slug, version: financeSheet.version, title: financeSheet.title, doc, pages: pdfPages(bytes) ?? 0, files: { [financeSheet.quickStartFile]: bytes }, previewPages: [0] };
 }
 
+/** The certificate log: the workbook is the supplied file (published unchanged); only the PDF quick start is built. Tab screenshots: scripts/resources/sheet-shots/run.sh. */
+function certificateAndRenewalLog(): Built {
+  const dir = join("resources", certificateLog.slug);
+  for (const f of [certificateLog.workbookFile, ...certificateLog.tabs.map((t) => t.image)]) if (!existsSync(join(dir, f))) throw new Error(`Missing ${join(dir, f)}: the workbook and its tab screenshots aren't here.`);
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const doc = certificateLogQuickStart(pdfMeasure(pdf), formatDate(londonToday()));
+  renderPdf(pdf, doc);
+  pdf.setProperties({ title: `${certificateLog.title}: quick start`, subject: "Every check, certificate and renewal for up to 5 UK short lets", author: "VA for BnB", creator: "VA for BnB", keywords: "holiday let certificate tracker, certificate renewal log, holiday let safety certificates" });
+  pdf.setLanguage("en-GB");
+  const bytes = new Uint8Array(pdf.output("arraybuffer"));
+  return { slug: certificateLog.slug, version: certificateLog.version, title: certificateLog.title, doc, pages: pdfPages(bytes) ?? 0, files: { [certificateLog.quickStartFile]: bytes }, previewPages: [0] };
+}
+
 /** The fire safety pack: six items (PDF + Word/Excel), Start here, README, and the "Download all" zip. */
 function fireSafetyPack(): Built {
   const updated = formatDate(londonToday());
@@ -253,7 +268,7 @@ function photoShootPrepChecklist(): Built {
   return { slug: photoPrep.slug, version: photoPrep.version, title: photoPrep.title, doc, pages: pdfPages(bytes) ?? 0, files: { [photoPrep.files.pdf]: bytes, [photoPrep.files.docx]: prepDocx(), [photoPrep.files.xlsx]: prepXlsx() }, previewPages: [0, 1] };
 }
 
-const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupAndFurnishingBudget, "photo-shoot-prep-checklist": photoShootPrepChecklist };
+const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupAndFurnishingBudget, "photo-shoot-prep-checklist": photoShootPrepChecklist, "certificate-and-renewal-log": certificateAndRenewalLog };
 
 async function main() {
   const slug = process.argv[2];

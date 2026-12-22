@@ -411,6 +411,8 @@ function certificates(): Figure[] {
   };
   const hseLeg = { sourceTitle: "HSE: Legionnaires’ disease", sourceUrl: "https://www.hse.gov.uk/legionnaires/" };
   const ours = { sourceTitle: "VA for BnB assumption (editable)", sourceUrl: null };
+  const suggestion = { sourceTitle: "Our suggestion", sourceUrl: null };
+  const logChecked = "2026-12-22";
   const row = (key: string, value: Figure["value"], unit: string | null, label: string, src: { sourceTitle: string; sourceUrl: string | null }, verify: boolean): Figure => ({
     key,
     value,
@@ -439,10 +441,21 @@ function certificates(): Figure[] {
     row("cert.tag.eicr", { england: "recommended", scotland: "required", wales: "recommended", ni: "recommended" }, null, `EICR: ${tagLabel}`, scotOrder, true),
     row("cert.tag.fra", { england: "required", scotland: "required", wales: "required", ni: "required" }, null, `Fire risk assessment: ${tagLabel}`, fire, false),
     row("cert.tag.pat", { england: "recommended", scotland: "required", wales: "recommended", ni: "recommended" }, null, `PAT: ${tagLabel}`, scotOrder, true),
-    row("cert.tag.legionella", { england: "recommended", scotland: "recommended", wales: "recommended", ni: "recommended" }, null, `Legionella: ${tagLabel}`, hseLeg, true),
+    // Matches the UK Rules Hub card #legionella (Law now: a legionella risk assessment is a legal duty everywhere; a licence condition in Scotland).
+    { ...row("cert.tag.legionella", { england: "required", scotland: "required", wales: "required", ni: "required" }, null, `Legionella: ${tagLabel}`, { sourceTitle: "UK Rules Hub #legionella: HSE legionella guidance; Scotland Order 2022, Schedule 3", sourceUrl: "https://www.hse.gov.uk/legionnaires/" }, false), lastChecked: logChecked },
     row("cert.tag.licence", { scotland: "required" }, null, `Short-term let licence renewal: ${tagLabel}`, scotOrder, false),
     row("cert.tag.niCert", { ni: "required" }, null, `Tourism NI certificate: ${tagLabel}`, { sourceTitle: "Tourism NI: certification", sourceUrl: "https://www.tourismni.com" }, true),
     row("cert.tag.insurance", { england: "recommended", scotland: "recommended", wales: "recommended", ni: "recommended" }, null, `Insurance renewal: ${tagLabel}`, ours, true),
+    // Usual intervals for the Certificate and renewal log's other items (the resource page's interval table reads these).
+    { ...row("cert.extinguisher.months", 12, "months", "Fire extinguisher service (if provided): months between services", fire, true), lastChecked: logChecked },
+    { ...row("cert.emergencyLighting.months", 12, "months", "Emergency lighting service (if fitted): months between services", fire, true), lastChecked: logChecked },
+    { ...row("cert.smokeAlarm.replaceMonths", 120, "months", "Smoke and heat alarm replacement: typically around 10 years, or as the manufacturer says", fire, true), lastChecked: logChecked },
+    { ...row("cert.boiler.months", 12, "months", "Boiler service: months between services (heating and hot water systems: annual maintenance)", fire, false), lastChecked: logChecked },
+    { ...row("cert.chimney.months", 12, "months", "Chimney sweep (open fire or stove): months between sweeps", suggestion, false), lastChecked: logChecked },
+    { ...row("cert.insurance.months", 12, "months", "Holiday let insurance: months between renewals (use your policy's renewal date)", suggestion, false), lastChecked: logChecked },
+    { ...row("cert.epc.months", 120, "months", "Energy Performance Certificate: months it's valid for", { sourceTitle: "GOV.UK: Energy Performance Certificates", sourceUrl: "https://www.gov.uk/buy-sell-your-home/energy-performance-certificates" }, false), lastChecked: logChecked },
+    { ...row("cert.tvLicence.months", 12, "months", "TV licence: months between renewals", { sourceTitle: "TV Licensing", sourceUrl: "https://www.tvlicensing.co.uk" }, true), lastChecked: logChecked },
+    { ...row("cert.businessRates.checkMonths", 12, "months", "Business rates or council tax: months between checks that the property still meets the rules it's assessed under", suggestion, false), lastChecked: logChecked },
   ];
 }
 
