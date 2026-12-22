@@ -14,11 +14,11 @@ export function RelatedForResult() {
     <Link
       key={t!.id}
       href={t!.href!}
-      className="flex min-h-[150px] flex-col gap-2 rounded-[18px] border-[1.5px] border-ink bg-white p-5 text-ink no-underline hover:text-ink"
+      className="flex min-h-[150px] flex-col gap-2 rounded-[24px] bg-white p-6 text-[#14212B] no-underline shadow-[0_10px_40px_rgba(20,33,43,0.10)] hover:text-[#14212B]"
     >
-      <span className="pill self-start bg-green-100 text-green">For your result</span>
+      <span className="self-start rounded-full bg-[#FDECEC] px-3 py-1 text-[13px] font-semibold text-[#14212B]">For your result</span>
       <span className="text-[17px] font-bold">{t!.name}</span>
-      <span className="text-sm text-body">{t!.q}</span>
+      <span className="text-sm text-[#6E6E73]">{t!.q}</span>
     </Link>
   ));
 }

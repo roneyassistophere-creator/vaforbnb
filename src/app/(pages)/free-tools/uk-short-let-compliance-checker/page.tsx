@@ -1,47 +1,42 @@
 import Link from "next/link";
 import { brand } from "@/config/brand";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Faq } from "@/components/ui/Faq";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { InfoBadge } from "@/components/tools/Badges";
+import { RelatedForResult } from "@/components/tools/compliance-checker/RelatedForResult";
+import { isLive, toolById, toolLink } from "@/content/tools/catalog";
 import { TrackedLink } from "@/components/tools/TrackedLink";
 import { ComplianceCheckerSection, RulesLastCheckedBadge } from "@/components/tools/compliance-checker/ComplianceCheckerSection";
 import { ComplianceResultProvider, WhatThisMeans } from "@/components/tools/compliance-checker/ResultContext";
-import { RelatedForResult } from "@/components/tools/compliance-checker/RelatedForResult";
 import { toolSlug } from "@/content/tools/complianceChecker";
-import { isLive, toolById, toolLink } from "@/content/tools/catalog";
 import { faq, hero, howItWorks, limits, nextStep, related, rulesHubCta } from "./content";
 import { seo } from "./seo";
+import { ToolArea, ToolFaq, ToolHero, ToolNote, WhiteSection } from "@/components/tools/page/ToolPage";
 
 export default function ComplianceCheckerPage() {
   return (
     <ComplianceResultProvider>
-      {/* 1. HERO */}
-      <section className="border-b border-line bg-white">
-        <div className="wrap pt-10 pb-10 md:pt-12">
-          <Breadcrumbs seo={seo} separator="›" />
-          <h1 className="m-0 mt-5 mb-4 max-w-[860px] text-[34px] leading-[1.08] font-bold tracking-[-1.6px] md:text-[52px]">{hero.title}</h1>
-          <p className="m-0 max-w-[780px] text-[17px] leading-[1.65] text-ink-copy md:text-lg">{hero.shortAnswer}</p>
-          <div className="mt-5 flex flex-wrap gap-2">
+      <ToolHero
+        seo={seo}
+        title={hero.title}
+        lead={hero.shortAnswer}
+        badges={
+          <>
             <RulesLastCheckedBadge />
             <InfoBadge dot="#F0595A">{hero.kitBadge}</InfoBadge>
-          </div>
-        </div>
-      </section>
-
-      {/* 2–3. THE TOOL (questions, live tally, results) */}
-      <section className="pt-8 pb-14 md:pt-10" id="checker">
-        <div className="wrap">
-          <ComplianceCheckerSection />
-        </div>
-      </section>
+          </>
+        }
+      />
+      <ToolArea id="checker">
+        <ComplianceCheckerSection />
+      </ToolArea>
 
       {/* 4. WHAT THIS MEANS + 5. NEXT STEP */}
-      <section className="pb-14">
+      <section className="pb-14 md:pb-20">
         <div className="wrap grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          <div className="rounded-[28px] border border-white bg-white p-6 md:p-8">
-            <h2 className="h2">What this means</h2>
-            <WhatThisMeans className="m-0 text-base leading-[1.7] text-ink-copy" />
+          <div className="rounded-[28px] bg-white p-7 md:p-10">
+            <p className="ui-eyebrow">In plain English</p>
+            <h2 className="ui-h3 mb-3 text-[24px]">What this means</h2>
+            <WhatThisMeans className="m-0 text-[16px] leading-[1.7] text-grey-700" />
           </div>
           <div className="ui-dark flex flex-col rounded-[28px] p-7 md:p-10">
             <p className="eyebrow">{nextStep.eyebrow}</p>
@@ -55,71 +50,63 @@ export default function ComplianceCheckerPage() {
       </section>
 
       {/* 6. HOW IT WORKS + 7. LIMITS */}
-      <section className="border-y border-line bg-white">
-        <div className="wrap sec grid grid-cols-1 gap-10 md:grid-cols-2">
+      <WhiteSection id="how-it-works">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
           <div>
-            <h2 className="h2 mb-4">{howItWorks.title}</h2>
+            <p className="ui-eyebrow">The rules</p>
+            <h2 className="ui-h2 mb-6 text-[clamp(28px,3vw,36px)]">{howItWorks.title}</h2>
             <ul className="m-0 grid list-none gap-3 p-0">
               {howItWorks.points.map((p) => (
-                <li key={p} className="flex gap-3 text-[15px] leading-[1.65] text-ink-copy">
-                  <span aria-hidden="true" className="mt-[9px] size-2 flex-none rounded-full bg-coral" />
+                <li key={p} className="flex gap-3 text-[15px] leading-[1.65] text-grey-700">
+                  <span aria-hidden="true" className="mt-[9px] size-2 flex-none rounded-full bg-pink" />
                   <span>{p}</span>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h2 className="h2 mb-4">{limits.title}</h2>
-            <p className="m-0 mb-4 text-[15px] leading-[1.65] text-ink-copy">{limits.text}</p>
-            <p className="m-0 rounded-[14px] bg-amber-25 px-[18px] py-4 text-sm leading-[1.6] font-semibold text-ink-copy">{limits.disclaimer}</p>
-            <p className="m-0 mt-5 text-[15px] leading-[1.6] text-ink-copy">
+            <h2 className="ui-h2 mb-5 text-[clamp(28px,3vw,36px)]">{limits.title}</h2>
+            <p className="m-0 mb-4 text-[15px] leading-[1.65] text-grey-700">{limits.text}</p>
+            <ToolNote>{limits.disclaimer}</ToolNote>
+            <p className="m-0 mt-5 text-[15px] leading-[1.6] text-grey-700">
               {rulesHubCta.text}{" "}
-              <Link href={rulesHubCta.href} className="font-bold text-brand">
-                {rulesHubCta.label} →
+              <Link href={rulesHubCta.href} className="ui-link text-[15px]">
+                {rulesHubCta.label}
               </Link>
             </p>
           </div>
         </div>
-      </section>
-
-      {/* 8. FAQ */}
-      <section className="sec">
-        <div className="wrap max-w-[860px]">
-          <p className="eyebrow">FAQ</p>
-          <h2 className="h2 mb-5">Questions about UK short-let rules</h2>
-          <Faq items={faq} variant="tools" />
-        </div>
-      </section>
-
-      {/* 9. RELATED TOOLS + AUDIT */}
-      <section className="pb-[72px]">
-        <div className="wrap">
-          <h2 className="h2 mb-5">{related.title}</h2>
-          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
-            <RelatedForResult />
-            {[...related.whenLive.map(toolById).filter((t) => isLive(t)), ...related.ids.map(toolById)]
-              .filter((t) => !!t)
-              .map((t) => (
+      </WhiteSection>
+      <ToolFaq title="Questions about UK short-let rules" items={faq} />
+      <WhiteSection>
+        <h2 className="ui-h2 mb-8 text-[clamp(28px,3vw,36px)]">{related.title}</h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <RelatedForResult />
+          {[...related.whenLive.map(toolById).filter((t) => isLive(t)), ...related.ids.map(toolById)]
+            .filter((t) => !!t)
+            .map((t) => (
               <Link
                 key={t.id}
                 href={toolLink(t)}
-                className="flex min-h-[150px] flex-col gap-2 rounded-[18px] border border-line bg-white p-5 text-ink no-underline hover:border-ink hover:text-ink"
+                className="group flex min-h-[168px] flex-col gap-2 rounded-[24px] bg-grey-50 p-6 text-navy no-underline transition-colors hover:bg-grey-100 hover:text-navy"
               >
-                <span className={`pill self-start ${isLive(t) ? "bg-green-100 text-green" : "bg-fog text-muted"}`}>{isLive(t) ? "Free" : "Coming soon"}</span>
-                <span className="text-[17px] font-bold">{t.name}</span>
-                <span className="text-sm text-body">{t.q}</span>
+                <span className={`self-start rounded-full bg-white px-2.5 py-[3px] text-[12px] font-semibold ${isLive(t) ? "text-navy" : "text-grey-500"}`}>{isLive(t) ? "Free" : "Coming soon"}</span>
+                <span className="mt-1 text-[18px] leading-[1.25] font-semibold tracking-[-0.02em]">{t.name}</span>
+                <span className="flex-1 text-[15px] leading-[1.5] text-grey-500">{t.q}</span>
+                <span aria-hidden="true" className="text-[20px] leading-none text-pink transition-transform group-hover:translate-x-1">
+                  ›
+                </span>
               </Link>
             ))}
-            <div className="flex min-h-[150px] flex-col gap-2 rounded-[18px] bg-ink p-5 text-white">
-              <span className="text-[17px] font-bold">Want us to check your listing too?</span>
-              <span className="flex-1 text-sm text-mist">Our team reviews your listing, pricing and guest messages for free.</span>
-              <SmartLink href={brand.links.freeAudit} className="btn btn-coral self-start">
-                Get a free listing audit
-              </SmartLink>
-            </div>
+          <div className="ui-dark flex min-h-[168px] flex-col gap-2 rounded-[24px] p-6">
+            <span className="text-[18px] font-semibold tracking-[-0.02em]">Want us to check your listing too?</span>
+            <span className="flex-1 text-[15px] text-grey-400">Our team reviews your listing, pricing and guest messages for free.</span>
+            <SmartLink href={brand.links.freeAudit} className="ui-btn ui-btn-pink ui-btn-sm self-start">
+              Get a free listing audit
+            </SmartLink>
           </div>
         </div>
-      </section>
+      </WhiteSection>
     </ComplianceResultProvider>
   );
 }
