@@ -13,13 +13,13 @@ export const prices = {
   /** Build package, from (one-off) */
   build: 100,
   /** SEO for short lets, per month */
-  seoMonthly: 0,
+  seoMonthly: 350,
   /** Social media, per month */
-  socialMonthly: 0,
+  socialMonthly: 350,
   /** Direct booking website, one-off */
-  websiteOneOff: 0,
+  websiteOneOff: 350,
   /** SOP library, one-off */
-  sopOneOff: 0,
+  sopOneOff: 100,
   /** Tailored SOPs, one-off (from) */
   sopTailored: 0,
   /** SOPs built from scratch, one-off (from) */
@@ -44,9 +44,16 @@ export const singleServicePrices: Record<string, number> = {
   website: 350,
   seo: 350,
   social: 350,
-  sops: 0,
+  sops: 100,
   cohost: 0,
 };
+
+/**
+ * One-off onboarding fee per property for the Run package: one month of Run.
+ * Charged once per property, including each new property added later
+ * (listing it on every platform, optimising it and setting up its pricing).
+ */
+export const onboardingFee = prices.run;
 
 export const PRICE_PLACEHOLDER = "£[PRICE]";
 

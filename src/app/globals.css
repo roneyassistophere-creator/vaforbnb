@@ -200,9 +200,10 @@
   --sec-pad: 80px;
   --sec-pad-m: 56px;
 }
+/* Pricing: white page, sections set their own grey (redesign). */
 .flavor-pricing {
   --display-font: var(--font-plus-jakarta), var(--font-manrope), sans-serif;
-  --page-bg: #fbfaf7;
+  --page-bg: #ffffff;
   --w-max: 1160px;
   --line-color: #e8e4dc;
   --h2-size: 38px;
