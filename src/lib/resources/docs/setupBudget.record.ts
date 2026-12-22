@@ -75,14 +75,14 @@ export const record = {
       },
       {
         q: "Does it work in Google Sheets?",
-        a: "We've tested it in Microsoft Excel, where the quantities, totals, drop-downs and summary all work. We haven't finished testing it in Google Sheets yet, so we don't list it. It's a standard .xlsx file, so you can open it in any spreadsheet app; check the example totals update before you rely on it.",
+        a: "Yes. We've tested it in Microsoft Excel and Google Sheets: the quantities, planned costs, Summary totals, contingency, what's left and the drop-downs all work, and every figure matches between the two. In Google Sheets, use File, then Import, to open the .xlsx file, or upload it to Google Drive.",
       },
     ],
     disclaimer: sb.disclaimer,
     changelog: [],
     /** "| VA for BnB" is added by the site: "Airbnb Setup Budget Spreadsheet (UK, Free) | VA for BnB". */
     seoTitle: "Airbnb Setup Budget Spreadsheet (UK, Free)",
-    seoDescription: "Free Airbnb set-up budget for UK hosts: what to buy room by room, quantities from your beds and guests, your total and what's left. Excel, no sign-up.",
+    seoDescription: "Free Airbnb set-up budget for UK hosts: what to buy room by room, quantities from your beds and guests, your total and what's left. Excel or Google Sheets.",
     countOverride: null,
     verify: [],
     rulesSnapshot: [],

@@ -51,7 +51,7 @@ test("while it's a draft: the page 404s", async ({ request }) => {
 test("the page: hero, Works in, tab tour (4), steps, numbers, list, structured data", async ({ page }) => {
   await open(page);
   await expect(page.locator("h1")).toHaveText("Airbnb set-up budget: what to buy and what it costs, room by room");
-  await expect(page.locator("[data-works-in-app]")).toHaveText(["Microsoft Excel"]);
+  await expect(page.locator("[data-works-in-app]")).toHaveText(["Microsoft Excel", "Google Sheets"]);
   await expect(page.locator("[data-tab-card]")).toHaveCount(4);
   await expect(page.locator("[data-tab-card] img")).toHaveCount(4);
   await expect(page.locator("[data-section='how'] [data-step]")).toHaveCount(5);

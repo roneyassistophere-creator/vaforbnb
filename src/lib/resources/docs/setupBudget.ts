@@ -178,7 +178,7 @@ export const howTo = [
 
 export const disclaimer = "A planning template, not financial advice. Prices are yours to fill in: we don't suggest any. Legal and safety items point to our UK Rules Hub; check the current rules for your property and nation.";
 
-export const worksIn = ["Microsoft Excel"];
+export const worksIn = ["Microsoft Excel", "Google Sheets"];
 
 export const sheet: SheetBlock = {
   takeaways,
