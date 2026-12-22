@@ -1,5 +1,6 @@
 "use client";
 
+import { LockIcon } from "@/components/tools/page/LockIcon";
 import Link from "next/link";
 import { useId, useState } from "react";
 import { copy, toolSlug } from "@/content/tools/certificateReminders";
@@ -45,7 +46,7 @@ export function ImportLog({ today, logHref, onImport }: { today: string; logHref
           )}
         </p>
         <p className="m-0 flex items-center gap-2 text-sm font-semibold text-ink-copy">
-          <span aria-hidden="true">🔒</span>
+          <LockIcon />
           {C.privacy}
         </p>
         <div>

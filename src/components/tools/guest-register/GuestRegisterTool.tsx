@@ -1,5 +1,6 @@
 "use client";
 
+import { LockIcon } from "@/components/tools/page/LockIcon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { autoLockMinutes, copy, storageKey, toolSlug } from "@/content/tools/guestRegister";
 import { track } from "@/lib/analytics";
@@ -263,10 +264,8 @@ export function GuestRegisterTool({ figures }: { figures: Figures }) {
 
   /* ---- Screens ---- */
   const privacyBanner = (
-    <p className="m-0 mb-5 flex items-center gap-3 rounded-[14px] border border-green/20 bg-green-100 px-4 py-3 text-[15px] font-bold text-green" role="note">
-      <span aria-hidden="true" className="text-lg">
-        🔒
-      </span>
+    <p className="m-0 mb-5 flex items-center gap-3 rounded-[20px] bg-white px-5 py-3.5 text-[15px] font-semibold text-navy" role="note">
+      <LockIcon />
       {copy.privacy}
     </p>
   );
@@ -292,7 +291,7 @@ export function GuestRegisterTool({ figures }: { figures: Figures }) {
             void unlock();
           }}
         >
-          <h2 className="m-0 text-xl font-bold">🔒 {U.title}</h2>
+          <h2 className="m-0 text-xl font-bold"><LockIcon className="mr-2" />{U.title}</h2>
           <p className="m-0 text-[15px] text-ink-copy">{U.text}</p>
           <label className="grid gap-1.5 text-[15px] font-bold">
             {U.label}

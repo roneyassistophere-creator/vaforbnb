@@ -1,5 +1,6 @@
 "use client";
 
+import { LockIcon } from "@/components/tools/page/LockIcon";
 import { useState, type ReactNode } from "react";
 import { copy, homeToggles, presetLocations, presetTasks, sectionTitles } from "@/content/tools/houseRules";
 import { cn } from "@/lib/cn";
@@ -11,7 +12,7 @@ import { WarningNote } from "./WarningNote";
 
 const lockNote = (label: string, why: string) => (
   <p className="m-0 flex items-start gap-2 rounded-[12px] bg-cloud px-3.5 py-2.5 text-sm text-ink">
-    <span aria-hidden="true">🔒</span>
+    <LockIcon />
     <span>
       <strong>Always included:</strong> “{label}” <span className="text-ink-copy">{why}</span>
     </span>

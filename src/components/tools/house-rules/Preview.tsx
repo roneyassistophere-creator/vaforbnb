@@ -1,5 +1,6 @@
 "use client";
 
+import { LockIcon } from "@/components/tools/page/LockIcon";
 import { copy } from "@/content/tools/houseRules";
 import { cn } from "@/lib/cn";
 import type { ChecklistItem, Line, Rules } from "@/lib/tools/house-rules";
@@ -110,7 +111,7 @@ export function Preview({
                           {l.text}
                           {l.locked && (
                             <span className="ml-1.5 inline-flex items-center gap-1 rounded-full bg-cloud px-2 py-0.5 align-middle text-[11px] font-bold text-ink-copy">
-                              <span aria-hidden="true">🔒</span> Always included
+                              <LockIcon /> Always included
                             </span>
                           )}
                         </span>

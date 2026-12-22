@@ -1,5 +1,6 @@
 "use client";
 
+import { LockIcon } from "@/components/tools/page/LockIcon";
 import { useState } from "react";
 import { copy } from "@/content/tools/guestRegister";
 import { cn } from "@/lib/cn";
@@ -54,7 +55,7 @@ export function SettingsPanel({
           className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-3 border-none bg-transparent px-5 text-left text-lg font-bold text-ink md:px-6"
         >
           <span>
-            <span aria-hidden="true">🔒 </span>
+            <LockIcon className="mr-1" />
             {C.title}
             {locked && <span className="ml-2 rounded-full bg-green-100 px-2.5 py-1 text-[12px] font-bold text-green">Passcode on</span>}
           </span>

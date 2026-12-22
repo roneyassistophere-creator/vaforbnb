@@ -1,5 +1,6 @@
 "use client";
 
+import { LockIcon } from "@/components/tools/page/LockIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { compareKey, copy, propertyTypeLabels, storageKey, toolSlug } from "@/content/tools/titleChecker";
 import { toolSlug as scorerSlug } from "@/content/tools/aiReadinessId";
@@ -235,7 +236,7 @@ export function TitleCheckerTool({ figures }: { figures: Figures }) {
               placeholder={copy.title.placeholder}
             />
             <p id="tc-privacy" className="m-0 flex items-center gap-1.5 text-[13px] font-semibold text-muted">
-              <span aria-hidden="true">🔒</span>
+              <LockIcon />
               {copy.privacy}
             </p>
             <p className="sr-only-label" aria-live="polite" aria-atomic="true" data-live>
