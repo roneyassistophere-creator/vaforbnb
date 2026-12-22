@@ -53,7 +53,7 @@ test("the page: hero, Works in, compare, tab tour (6), intervals from stored fig
   await expect(page.locator("h1")).toHaveText("Holiday let certificate tracker and renewal log");
   await expect(page.locator("[data-short-answer]")).toContainText("keeps every UK holiday let check in one place");
   await expect(page.locator("[data-resource-chips]")).toContainText("Stay legal");
-  await expect(page.locator("[data-works-in-app]")).toHaveText(["Microsoft Excel"]);
+  await expect(page.locator("[data-works-in-app]")).toHaveText(["Microsoft Excel", "Google Sheets"]);
   await expect(page.locator("[data-key-takeaways] li")).toHaveCount(5);
   // Log or reminders? Use both
   await expect(page.locator("[data-section='compare'] h2")).toHaveText("Log or reminders? Use both");

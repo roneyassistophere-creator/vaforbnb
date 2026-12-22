@@ -77,7 +77,9 @@ describe("certificate and renewal log", () => {
       expect(n, f.q).toBeGreaterThanOrEqual(40);
       expect(n, f.q).toBeLessThanOrEqual(80);
     }
-    const all = JSON.stringify(c) + pdfText;
+    // The apps it works in are named only in "Works in".
+    expect(cl.worksIn).toEqual(["Microsoft Excel", "Google Sheets"]);
+    const all = JSON.stringify({ ...c, sheet: { ...c.sheet, worksIn: [] } }) + pdfText;
     expect(all).not.toMatch(/(you'?re|you are|stay|keeps? you) (fully )?(compliant|covered)|\d+\s?%|24\/7|guarantee|background check|Gas Safe Register®/i);
     expect(all).not.toMatch(/Google|Apple|Microsoft Outlook|Numbers app/);
     // FAQ 4 states only periods that are on a Rules Hub card (2 years: #gas-safety; 12 months: #guest-register).

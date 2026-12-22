@@ -81,9 +81,10 @@ export const disclaimer = "A record-keeping template, not legal advice. The inte
 
 /**
  * Apps the workbook was opened and checked in (Dashboard figures as at 4 December 2026, statuses and colours,
- * Next 10 list, drop-downs, no formula errors). Only apps that passed. Google Sheets: not tested yet, so not listed.
+ * Next 10 list, drop-downs, no formula errors). Only apps that passed. Google Sheets passed on 22 December 2026:
+ * every result matched Excel, before and after changing a due date, a nation, today's date and the warning window.
  */
-export const worksIn = ["Microsoft Excel"];
+export const worksIn = ["Microsoft Excel", "Google Sheets"];
 
 export const sheet: SheetBlock = {
   takeaways,
