@@ -117,6 +117,8 @@ export const pricingLevers = {
 };
 /** The pricing chapter's steps and the reviews chapter's do's and don'ts (shared text: the New listing launch checklist uses them too). */
 export const pricingSteps = ["Look at similar listings nearby for the dates you want to price.", "Set a base price, then higher prices for weekends, holidays and events.", "Set your cleaning fee from your real cleaning costs.", "Add weekly and monthly discounts if longer stays suit you.", "Set a minimum stay that fits your cleaning costs and your calendar.", "Check your occupancy, average daily rate and RevPAR every month, and adjust."];
+/** The money chapter's steps (the Tax year records checklist uses them too). */
+export const moneySteps = ["Record income and costs every month.", "Keep receipts and invoices, and your certificates.", "Check whether your property pays business rates or council tax.", "Check whether Making Tax Digital applies to you, and when.", "Speak to an accountant before the tax year ends."];
 export const reviewAdvice = {
   do: ["Make the listing match reality, so there are no surprises", "Check in on the first morning, to catch small problems early", "Fix problems fast, and tell the guest what you're doing", "Ask every guest for a review in the same words", "Reply to every review, calmly and briefly"],
   dont: ["Offer discounts or gifts for reviews", "Ask only happy guests (review gating)", "Argue in public replies", "Ask guests to change a review"],
@@ -249,7 +251,7 @@ export const chapters: GuideSection[] = [
     items: [
       text("Keep a simple monthly record of income and costs, and keep receipts. Here's the current tax and business rates position, from our UK Rules Hub. Speak to an accountant about your own situation."),
       cards("fhl-abolished", "property-income-tax", "making-tax-digital", "vat", "business-rates-england", "business-rates-scotland", "business-rates-wales"),
-      steps("Record income and costs every month.", "Keep receipts and invoices, and your certificates.", "Check whether your property pays business rates or council tax.", "Check whether Making Tax Digital applies to you, and when.", "Speak to an accountant before the tax year ends."),
+      steps(...moneySteps),
       tools(R.finance, R.taxYear, T.rates, T.profit),
       service("finance"),
     ],

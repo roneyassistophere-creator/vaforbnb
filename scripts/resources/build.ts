@@ -54,6 +54,8 @@ import * as listingAudit from "../../src/lib/resources/docs/listingAudit";
 import { auditDocx, auditXlsx } from "../../src/lib/resources/docs/listingAuditFiles";
 import * as launchList from "../../src/lib/resources/docs/newListingLaunch";
 import { launchDocx, launchXlsx } from "../../src/lib/resources/docs/newListingLaunchFiles";
+import * as taxYear from "../../src/lib/resources/docs/taxYearRecords";
+import { taxYearDocx, taxYearXlsx } from "../../src/lib/resources/docs/taxYearRecordsFiles";
 import * as seasonal from "../../src/lib/resources/docs/seasonalPricing";
 import { plannerWorkbook, quickStartLayout as plannerQuickStart } from "../../src/lib/resources/docs/seasonalPricingFiles";
 import postgres from "postgres";
@@ -406,7 +408,17 @@ function sopStarterPack(): Built {
   };
 }
 
-const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupAndFurnishingBudget, "photo-shoot-prep-checklist": photoShootPrepChecklist, "certificate-and-renewal-log": certificateAndRenewalLog, "guest-register-template-printable": guestRegisterTemplate, "damage-incident-report": damageIncidentReport, "cleaner-onboarding-pack": cleanerOnboardingPack, "sop-starter-pack": sopStarterPack, "listing-audit-checklist": listingAuditChecklist, "new-listing-launch-checklist": newListingLaunchChecklist, "seasonal-pricing-planner": seasonalPricingPlanner };
+function taxYearRecordsChecklist(): Built {
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const doc = taxYear.layout(pdfMeasure(pdf));
+  renderPdf(pdf, doc);
+  pdf.setProperties({ title: taxYear.title, subject: taxYear.subtitle, author: "VA for BnB", creator: "VA for BnB", keywords: "Airbnb tax records UK, holiday let tax checklist, Airbnb record keeping" });
+  pdf.setLanguage("en-GB");
+  const bytes = new Uint8Array(pdf.output("arraybuffer"));
+  return { slug: taxYear.slug, version: taxYear.version, title: taxYear.title, doc, pages: pdfPages(bytes) ?? 0, files: { [taxYear.files.pdf]: bytes, [taxYear.files.docx]: taxYearDocx(), [taxYear.files.xlsx]: taxYearXlsx() }, previewPages: [0, 1] };
+}
+
+const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupAndFurnishingBudget, "photo-shoot-prep-checklist": photoShootPrepChecklist, "certificate-and-renewal-log": certificateAndRenewalLog, "guest-register-template-printable": guestRegisterTemplate, "damage-incident-report": damageIncidentReport, "cleaner-onboarding-pack": cleanerOnboardingPack, "sop-starter-pack": sopStarterPack, "listing-audit-checklist": listingAuditChecklist, "new-listing-launch-checklist": newListingLaunchChecklist, "seasonal-pricing-planner": seasonalPricingPlanner, "tax-year-records-checklist": taxYearRecordsChecklist };
 
 async function main() {
   const slug = process.argv[2];
