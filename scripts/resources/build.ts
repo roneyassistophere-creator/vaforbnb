@@ -42,6 +42,8 @@ import { quickStartLayout as certificateLogQuickStart } from "../../src/lib/reso
 import { budgetWorkbook, quickStartLayout as budgetQuickStart } from "../../src/lib/resources/docs/setupBudgetFiles";
 import * as photoPrep from "../../src/lib/resources/docs/photoShootPrep";
 import { prepDocx, prepXlsx } from "../../src/lib/resources/docs/photoShootPrepFiles";
+import * as guestRegister from "../../src/lib/resources/docs/guestRegisterTemplate";
+import { layout as guestRegisterLayout, registerDocx, registerXlsx } from "../../src/lib/resources/docs/guestRegisterTemplateFiles";
 import postgres from "postgres";
 import { formatDate, londonToday } from "../../src/lib/tools/figures";
 
@@ -268,7 +270,17 @@ function photoShootPrepChecklist(): Built {
   return { slug: photoPrep.slug, version: photoPrep.version, title: photoPrep.title, doc, pages: pdfPages(bytes) ?? 0, files: { [photoPrep.files.pdf]: bytes, [photoPrep.files.docx]: prepDocx(), [photoPrep.files.xlsx]: prepXlsx() }, previewPages: [0, 1] };
 }
 
-const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupAndFurnishingBudget, "photo-shoot-prep-checklist": photoShootPrepChecklist, "certificate-and-renewal-log": certificateAndRenewalLog };
+function guestRegisterTemplate(): Built {
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const doc = guestRegisterLayout(pdfMeasure(pdf));
+  renderPdf(pdf, doc);
+  pdf.setProperties({ title: guestRegister.title, subject: guestRegister.subtitle, author: "VA for BnB", creator: "VA for BnB", keywords: "guest register template, holiday let guest register, Immigration (Hotel Records) Order 1972" });
+  pdf.setLanguage("en-GB");
+  const bytes = new Uint8Array(pdf.output("arraybuffer"));
+  return { slug: guestRegister.slug, version: guestRegister.version, title: guestRegister.title, doc, pages: pdfPages(bytes) ?? 0, files: { [guestRegister.files.pdf]: bytes, [guestRegister.files.docx]: registerDocx(), [guestRegister.files.xlsx]: registerXlsx() }, previewPages: [1, 2, 0] };
+}
+
+const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupAndFurnishingBudget, "photo-shoot-prep-checklist": photoShootPrepChecklist, "certificate-and-renewal-log": certificateAndRenewalLog, "guest-register-template-printable": guestRegisterTemplate };
 
 async function main() {
   const slug = process.argv[2];

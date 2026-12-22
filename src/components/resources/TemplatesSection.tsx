@@ -85,7 +85,7 @@ export function TemplatesSection({ block, today, nations = [] }: { block: Templa
   const all = [...messages, ...replies];
 
   return (
-    <div className="grid gap-12" data-templates>
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12" data-templates>
       <p className="sr-only" role="status" aria-live="polite" data-copy-status>
         {live}
       </p>
