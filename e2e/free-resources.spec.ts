@@ -400,8 +400,13 @@ test("pack page: publish a pack in admin, each resource downloads, and Download 
   expect(zip.subarray(0, 2).toString("latin1")).toBe("PK");
   expect(zip.toString("latin1")).toContain("01-e2e-pet-policy-checklist-v1-1.pdf");
   expect(zip.toString("latin1")).toContain("README.txt");
+  // The hub shows at most 3 packs, the site's own first: the test pack gets a slot only while fewer than 3 of those are published.
   await page.goto("/free-resources");
-  await expect(page.locator(`[data-pack-card='/free-resources/packs/${PACK}']`)).toBeVisible();
+  const cards = page.locator("[data-packs] [data-pack-card]");
+  const own = ["new-host-pack", "compliance-pack", "growing-host-pack"].map((s) => `/free-resources/packs/${s}`);
+  const shown = await cards.evaluateAll((els) => els.filter((e) => !e.hasAttribute("data-coming-soon")).map((e) => e.getAttribute("data-pack-card")));
+  if (shown.filter((h) => own.includes(h!)).length < 3) await expect(page.locator(`[data-pack-card='/free-resources/packs/${PACK}']`)).toBeVisible();
+  else expect(await cards.evaluateAll((els) => els.map((e) => e.getAttribute("data-pack-card")))).toEqual(own);
 });
 
 test("request form: server validation, honeypot, and it reaches the admin inbox; updates sign-up stores consent", async ({ page }) => {
