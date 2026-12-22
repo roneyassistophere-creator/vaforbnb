@@ -1,7 +1,7 @@
 /**
  * Certificate and renewal log: the 1-page PDF quick start (tab map, 5 steps,
  * status key, and a QR code to the Certificate reminders tool). The workbook
- * is the supplied file, published unchanged.
+ * is the supplied file (v1.1 changes only its Start here address).
  */
 import type { Doc, Measure, RGB } from "@/lib/tools/print-layout";
 import { sheetQuickStart } from "../print/sheetQuickStart";
@@ -18,7 +18,7 @@ export function quickStartLayout(measure: Measure, updated: string): Doc {
     job: "Stay legal",
     accent: navy,
     tint: navyTint,
-    version: cl.version,
+    version: cl.quickStartVersion,
     updated,
     site: cl.site,
     tabs: cl.tabs,

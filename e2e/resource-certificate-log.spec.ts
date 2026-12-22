@@ -1,5 +1,4 @@
 import { execSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import postgres from "postgres";
@@ -92,14 +91,14 @@ test("the page: hero, Works in, compare, tab tour (6), intervals from stored fig
   expect(await page.title()).toBe("Holiday Let Certificate Tracker & Renewal Log | VA for BnB");
 });
 
-test("downloads with no sign-up: the workbook (the supplied file, byte for byte) and the quick start", async ({ page }) => {
+test("downloads with no sign-up: the workbook (v1.1, byte for byte the file in the repo) and the quick start", async ({ page }) => {
   await open(page);
   const box = page.locator("[data-download-box]");
   let dl = page.waitForEvent("download");
   await box.locator("[data-download='Excel workbook']").click();
   let file = await dl;
-  expect(file.suggestedFilename()).toBe("vaforbnb-certificate-and-renewal-log-v1-0.xlsx");
-  expect(createHash("sha256").update(readFileSync(await file.path())).digest("hex")).toBe("7fd1a3205950b01388c1ac3dc7307269fa42c06daf446480926911c02b1ff071");
+  expect(file.suggestedFilename()).toBe("vaforbnb-certificate-and-renewal-log-v1-1.xlsx");
+  expect(Buffer.compare(readFileSync(await file.path()), readFileSync("resources/certificate-and-renewal-log/vaforbnb-certificate-and-renewal-log-v1-1.xlsx"))).toBe(0);
   dl = page.waitForEvent("download");
   await box.locator("[data-download='PDF quick start']").click();
   file = await dl;

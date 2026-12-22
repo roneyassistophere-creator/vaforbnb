@@ -224,7 +224,7 @@ function certificateAndRenewalLog(): Built {
   pdf.setProperties({ title: `${certificateLog.title}: quick start`, subject: "Every check, certificate and renewal for up to 5 UK short lets", author: "VA for BnB", creator: "VA for BnB", keywords: "holiday let certificate tracker, certificate renewal log, holiday let safety certificates" });
   pdf.setLanguage("en-GB");
   const bytes = new Uint8Array(pdf.output("arraybuffer"));
-  return { slug: certificateLog.slug, version: certificateLog.version, title: certificateLog.title, doc, pages: pdfPages(bytes) ?? 0, files: { [certificateLog.quickStartFile]: bytes }, previewPages: [0] };
+  return { slug: certificateLog.slug, version: certificateLog.quickStartVersion, title: certificateLog.title, doc, pages: pdfPages(bytes) ?? 0, files: { [certificateLog.quickStartFile]: bytes }, previewPages: [0] };
 }
 
 /** The fire safety pack: six items (PDF + Word/Excel), Start here, README, and the "Download all" zip. */

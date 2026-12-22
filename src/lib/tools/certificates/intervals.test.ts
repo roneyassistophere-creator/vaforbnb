@@ -9,7 +9,7 @@ import { mapFigure } from "../figures";
 import { intervalHash, intervalKeys, intervalRows, logItems, NO_INTERVAL } from "./intervals";
 
 const figures: Figures = Object.fromEntries(figuresSeed.map((f) => [f.key, f]));
-const WORKBOOK = "resources/certificate-and-renewal-log/vaforbnb-certificate-and-renewal-log-v1-0.xlsx";
+const WORKBOOK = "resources/certificate-and-renewal-log/vaforbnb-certificate-and-renewal-log-v1-1.xlsx";
 
 /** The workbook's Lists tab, rows 5+: [item, months or "", basis, card]. */
 function listsTab(): string[][] {

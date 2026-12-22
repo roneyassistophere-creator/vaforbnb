@@ -1,8 +1,9 @@
 /**
  * Resource 13, the Certificate and renewal log: the page blocks (compare,
  * tab tour, usual intervals, how to use it, how the numbers work) and the PDF
- * quick start text. The workbook itself is the supplied file, published
- * unchanged (resources/certificate-and-renewal-log/vaforbnb-certificate-and-renewal-log-v1-0.xlsx).
+ * quick start text. The workbook itself is the supplied file (v1.0, kept as
+ * supplied). v1.1 changes one line only, at the user's request: the Start
+ * here address, from vaforbnb.co.uk to vaforbnb.com/services/laundry-and-maintenance.
  * The usual intervals table reads the stored figures (src/lib/tools/certificates/intervals.ts),
  * shared with the Certificate reminders tool.
  */
@@ -11,12 +12,15 @@ import type { RGB } from "@/lib/tools/print-layout";
 import type { SheetBlock, SheetTab } from "../types";
 
 export const slug = "certificate-and-renewal-log";
-export const version = "1.0";
+/** The workbook's version. */
+export const version = "1.1";
+/** The quick start's own version (unchanged when the workbook moved to v1.1). */
+export const quickStartVersion = "1.0";
 export const site = brand.domain;
 export const title = "Certificate and renewal log";
-const v = version.replace(".", "-");
-export const workbookFile = `vaforbnb-certificate-and-renewal-log-v${v}.xlsx`;
-export const quickStartFile = `vaforbnb-certificate-and-renewal-log-quick-start-v${v}.pdf`;
+const tag = (x: string) => x.replace(".", "-");
+export const workbookFile = `vaforbnb-certificate-and-renewal-log-v${tag(version)}.xlsx`;
+export const quickStartFile = `vaforbnb-certificate-and-renewal-log-quick-start-v${tag(quickStartVersion)}.pdf`;
 export const toolPath = "/free-tools/holiday-let-certificate-reminders";
 
 export const takeaways = [

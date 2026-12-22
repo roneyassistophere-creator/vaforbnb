@@ -6,6 +6,7 @@ import { pdfMeasure, renderPdf, type Item } from "@/lib/tools/print-layout";
 import { pdfPages } from "../fileInfo";
 import { cleanContent } from "../logic";
 import { findCard, hubAnchors } from "../rulesLink";
+import { readZipEntry, zipNames } from "../zip";
 import * as cl from "./certificateLog";
 import { record } from "./certificateLog.record";
 import { quickStartLayout } from "./certificateLogFiles";
@@ -15,10 +16,20 @@ const doc = quickStartLayout(pdfMeasure(new jsPDF({ unit: "pt", format: "a4" }))
 const pdfText = doc.pages.flatMap((p) => p.items.filter((i): i is Extract<Item, { k: "text" }> => i.k === "text").map((i) => i.text)).join(" ").replace(/\s+/g, " ");
 
 describe("certificate and renewal log", () => {
-  it("publishes the supplied workbook byte for byte (v1.0)", () => {
-    const bytes = readFileSync(`${dir}/${cl.workbookFile}`);
-    expect(bytes.length).toBe(50265);
-    expect(createHash("sha256").update(bytes).digest("hex")).toBe("7fd1a3205950b01388c1ac3dc7307269fa42c06daf446480926911c02b1ff071");
+  it("v1.1 is the supplied workbook with one change: the Start here address is vaforbnb.com (v1.0 kept as supplied)", () => {
+    const original = readFileSync(`${dir}/vaforbnb-certificate-and-renewal-log-v1-0.xlsx`);
+    expect(original.length).toBe(50265);
+    expect(createHash("sha256").update(original).digest("hex")).toBe("7fd1a3205950b01388c1ac3dc7307269fa42c06daf446480926911c02b1ff071");
+    expect(cl.workbookFile).toBe("vaforbnb-certificate-and-renewal-log-v1-1.xlsx");
+    const now = new Uint8Array(readFileSync(`${dir}/${cl.workbookFile}`));
+    const was = new Uint8Array(original);
+    expect(zipNames(now)).toEqual(zipNames(was));
+    const read = (z: Uint8Array, n: string) => new TextDecoder().decode(readZipEntry(z, n)!);
+    for (const n of zipNames(was)) {
+      const want = n === "xl/worksheets/sheet1.xml" ? read(was, n).replace("at vaforbnb.co.uk", "at vaforbnb.com/services/laundry-and-maintenance") : read(was, n);
+      expect(read(now, n), n).toBe(want);
+    }
+    expect(zipNames(now).some((n) => read(now, n).includes("vaforbnb.co.uk"))).toBe(false);
   });
 
   it("the quick start: 1 A4 page, 6 tabs, 5 steps, the 4 statuses and the reminders tool's QR code", () => {

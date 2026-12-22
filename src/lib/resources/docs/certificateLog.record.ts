@@ -39,7 +39,7 @@ export const record = {
   linkedIntervals: intervalKeys,
   files: [
     { file: cl.workbookFile, label: "Excel workbook", version: cl.version },
-    { file: cl.quickStartFile, label: "PDF quick start", version: cl.version },
+    { file: cl.quickStartFile, label: "PDF quick start", version: cl.quickStartVersion },
   ],
   previews: [
     { file: "tab-dashboard.png", alt: "Certificate and renewal log Dashboard preview" },
@@ -50,7 +50,7 @@ export const record = {
     { file: "tab-history.png", alt: "Certificate and renewal log History tab, with a past gas safety check" },
     { file: "tab-lists.png", alt: "Certificate and renewal log Lists tab, with the 20 items and their usual intervals" },
   ],
-  changelogNote: "first version",
+  changelogNote: "The workbook’s Start here tab now links to vaforbnb.com/services/laundry-and-maintenance (it said vaforbnb.co.uk). Nothing else in the workbook changed.",
   content: {
     h1: "Holiday let certificate tracker and renewal log",
     shortAnswer:
