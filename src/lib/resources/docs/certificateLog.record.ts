@@ -112,7 +112,8 @@ export const record = {
     seoTitle: "Holiday Let Certificate Tracker & Renewal Log",
     seoDescription: "Free certificate and renewal log for UK holiday lets: gas safety, EICR, fire risk assessment, licences and insurance, with due dates. No sign-up.",
     countOverride: null,
-    verify: ["FAQ 4 (how long to keep certificates and records): check the wording against the Rules Hub cards #gas-safety, #fire-risk-assessment and #guest-register."],
+    // FAQ 4's wording was confirmed by the owner on publishing (22 Dec 2026).
+    verify: [],
     rulesSnapshot: [],
     linkedSnapshot: [],
     showRulesDate: true,

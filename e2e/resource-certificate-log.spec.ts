@@ -107,7 +107,7 @@ test("downloads with no sign-up: the workbook (the supplied file, byte for byte)
   await expect(page.locator("[data-email-signup]")).toHaveCount(0);
 });
 
-test("admin record: Sheets and packs 3, two current files, seven previews, the VERIFY item blocks publishing", async ({ page }) => {
+test("admin record: Sheets and packs 3, two current files, seven previews, nothing blocking publish", async ({ page }) => {
   await open(page);
   await page.goto(`/admin/resources/${id}`);
   await expect(page.locator("#r-col")).toHaveValue("sheets");
@@ -116,8 +116,7 @@ test("admin record: Sheets and packs 3, two current files, seven previews, the V
   await expect(page.locator("[data-preview-row]")).toHaveCount(7);
   await expect(page.locator("[data-interval-change]")).toHaveCount(0);
   await expect(page.locator("[data-rule-change]")).toHaveCount(0);
-  test.skip(status === "published", "Already published");
-  await expect(page.locator("[data-publish-needs]")).toContainText(/VERIFY|verify|FAQ 4/);
+  await expect(page.locator("[data-publish-needs]")).toHaveCount(0);
 });
 
 test.describe("phone (360px)", () => {

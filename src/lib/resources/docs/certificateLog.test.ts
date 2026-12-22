@@ -71,6 +71,5 @@ describe("certificate and renewal log", () => {
     expect(all).not.toMatch(/Google|Apple|Microsoft Outlook|Numbers app/);
     // FAQ 4 states no period that isn't on a Rules Hub card (12 months: #guest-register).
     expect(c.faq[3].a).not.toMatch(/two years|2 years|\d+ years/);
-    expect(c.verify.length).toBeGreaterThan(0);
   });
 });

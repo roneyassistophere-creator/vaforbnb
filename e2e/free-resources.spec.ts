@@ -216,8 +216,8 @@ test("mega menu: mouse and keyboard; resource links open a new tab; hub and tool
   await expect(firstLink).toBeFocused();
   await page.keyboard.press("ArrowDown");
   await expect(page.locator("#resources-menu a").nth(1)).toBeFocused();
-  // "Coming soon" items are shown but aren't links or focus stops.
-  await expect(page.locator("#resources-menu [data-menu-soon]").first()).toBeVisible();
+  // "Coming soon" items (drafts with a menu place, when there are any) are shown but aren't links or focus stops.
+  if (await page.locator("#resources-menu [data-menu-soon]").count()) await expect(page.locator("#resources-menu [data-menu-soon]").first()).toBeVisible();
   expect(await page.locator("#resources-menu [data-menu-soon] a, #resources-menu a[data-menu-soon]").count()).toBe(0);
   await page.keyboard.press("Escape");
   await expect(panel).toBeHidden();
@@ -284,9 +284,9 @@ test("hub: search, filters in the URL, clear, the empty state; the HTML has the 
   await expect(page).toHaveURL(/\?job=stay-legal&format=pdf$/);
   await expect(page.locator(`[data-resource-card='${SLUG}']`)).toBeVisible();
   // Coming soon resources are listed too (not linked).
-  await page.locator("[data-format-filter='sheet']").click();
-  await expect(page.locator("[data-resource-card='certificate-and-renewal-log'][data-coming-soon]")).toBeVisible();
-  await expect(page.locator("[data-resource-card='certificate-and-renewal-log'] a")).toHaveCount(0);
+  await page.locator("[data-format-filter='template']").click();
+  await expect(page.locator("[data-resource-card='guest-register-template-printable'][data-coming-soon]")).toBeVisible();
+  await expect(page.locator("[data-resource-card='guest-register-template-printable'] a")).toHaveCount(0);
   await page.locator("[data-format-filter='guide']").click();
   await expect(page.locator("[data-empty]")).toBeVisible();
   await page.reload();
@@ -310,8 +310,8 @@ test("hub: search, filters in the URL, clear, the empty state; the HTML has the 
   expect(sitemap).toContain(`${PATH}</loc>`);
   expect(sitemap).toContain("/free-resources/stay-legal</loc>");
   // Drafts ("Coming soon") are never in the sitemap.
-  expect(sitemap).not.toContain("/free-resources/certificate-and-renewal-log</loc>");
-  expect(html).toMatch(/data-resource-card="certificate-and-renewal-log" data-job="legal" data-format="sheet" data-coming-soon/);
+  expect(sitemap).not.toContain("/free-resources/guest-register-template-printable</loc>");
+  expect(html).toMatch(/data-resource-card="guest-register-template-printable" data-job="legal" data-format="template" data-coming-soon/);
 });
 
 test("resource page: download with no sign-up (counted, no personal data), optional email with consent, preview enlarges, changelog, structured data", async ({ page, request }) => {
