@@ -41,11 +41,9 @@ export type NavItem = { key: NavKey; label: string; href: string; dropdown?: Nav
 export const servicesMenu: NavGroup[] = packages.map((p) => ({
   heading: p.title,
   line: p.line,
-  links: servicesByPack(p.key).map((s) => ({
-    label: s.name,
-    href: serviceHref(s.id),
-    note: s.comingSoon ? "Coming soon" : undefined,
-  })),
+  links: servicesByPack(p.key)
+    .filter((s) => !s.comingSoon)
+    .map((s) => ({ label: s.name, href: serviceHref(s.id) })),
 }));
 
 export const mainNav: NavItem[] = [

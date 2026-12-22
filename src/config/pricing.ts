@@ -41,9 +41,9 @@ export const singleServicePrices: Record<string, number> = {
   laundry: 0,
   reviews: 0,
   finance: 0,
-  website: 0,
-  seo: 0,
-  social: 0,
+  website: 350,
+  seo: 350,
+  social: 350,
   sops: 0,
   cohost: 0,
 };

@@ -95,7 +95,7 @@ export const steps = [
 
 export const packageIntro: Record<PackageKey, { title: string; who: string; unit: string }> = {
   run: { title: "Run", who: "For hosts who want the daily work off their phone: messages, cleaners, pricing and reviews.", unit: "per property / month" },
-  grow: { title: "Grow", who: "For hosts ready to rely less on Airbnb and win more direct, repeat and longer-stay bookings.", unit: "" },
+  grow: { title: "Grow", who: "For hosts ready to rely less on Airbnb and win more direct, repeat and longer-stay bookings. Three separate services: pick one, two or all three.", unit: "per service, each priced separately" },
   build: { title: "Build", who: "For hosts and operators who want a business that runs without them in every detail.", unit: "for SOPs, depending on scope" },
 };
 
@@ -190,8 +190,8 @@ export const promises = [
 
 export const priceCards = [
   { key: "run" as const, t: "Run", who: "The daily work, done properly.", unit: "per property / month", inc: ["Guest communication", "Listing and pricing", "Cleaning, laundry, maintenance", "Review management", "Monthly finance check"], popular: true, cta: "Start with a free audit", href: brand.links.freeAudit },
-  { key: "grow" as const, t: "Grow", who: "More direct bookings and a stronger brand.", unit: "", inc: ["Direct booking website", "SEO for short lets", "Social media"], popular: false, cta: "Talk about growth", href: brand.links.bookCall },
-  { key: "build" as const, t: "Build", who: "Systems that last.", unit: "for SOPs, depending on scope", inc: ["SOPs and systems", "Co-hosting support (soon)"], popular: false, cta: "Talk about systems", href: brand.links.bookCall },
+  { key: "grow" as const, t: "Grow", who: "Three separate services. Choose one, two or all three.", unit: "per service, each priced separately", inc: ["Direct booking website", "SEO for short lets", "Social media"], popular: false, cta: "Talk about growth", href: brand.links.bookCall },
+  { key: "build" as const, t: "Build", who: "Systems that last.", unit: "for SOPs, depending on scope", inc: ["SOP library we train our team with", "SOPs tailored to your properties"], popular: false, cta: "Talk about systems", href: brand.links.bookCall },
 ];
 
 export const faq: FaqEntry[] = [

@@ -187,9 +187,10 @@
   --sec-pad-m: 64px;
   --eyebrow-mb: 14px;
 }
+/* Services hub: white page, sections set their own grey (redesign). */
 .flavor-services {
   --display-font: var(--font-sora), var(--font-manrope), sans-serif;
-  --page-bg: #f4f5f7;
+  --page-bg: #ffffff;
   --line-color: #e3e6ea;
   --h2-size: 36px;
   --h2-size-m: 28px;

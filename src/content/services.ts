@@ -191,8 +191,8 @@ export type PackageInfo = {
 
 export const packages: PackageInfo[] = [
   { key: "run", n: "1", title: "Run", line: "The daily work, done properly", unit: "per property / month", bg: "#14212B", fg: "#FFFFFF" },
-  { key: "grow", n: "2", title: "Grow", line: "More direct bookings and a stronger brand", unit: "", bg: "#F0595A", fg: "#14212B" },
-  { key: "build", n: "3", title: "Build", line: "Systems that last", unit: "", bg: "#F7F3EC", fg: "#14212B" },
+  { key: "grow", n: "2", title: "Grow", line: "More direct bookings and a stronger brand", unit: "per service", bg: "#F0595A", fg: "#14212B" },
+  { key: "build", n: "3", title: "Build", line: "Systems that last", unit: "", bg: "#ECECEF", fg: "#14212B" },
 ];
 
 /** URL of a service's page, falling back to its card on the services hub. */

@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { brand } from "@/config/brand";
 import { anchors, routes } from "@/config/navigation";
 import { prices, showPrice } from "@/config/pricing";
@@ -6,6 +5,7 @@ import { cn } from "@/lib/cn";
 import { Faq } from "@/components/ui/Faq";
 import { Icon, SearchIcon } from "@/components/ui/Icon";
 import { Cross, Tick } from "@/components/ui/Marks";
+import { SectionHead } from "@/components/ui/SectionHead";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { PackageExplorer } from "./_components/PackageExplorer";
 import { PainPicker } from "./_components/PainPicker";
@@ -33,16 +33,6 @@ import {
  */
 
 /** A centred section heading: eyebrow, title, optional lead. */
-function SectionHead({ eyebrow, children, lead, className }: { eyebrow: string; children: ReactNode; lead?: ReactNode; className?: string }) {
-  return (
-    <div className={cn("mx-auto mb-14 max-w-[820px] text-center md:mb-16", className)}>
-      <p className="ui-eyebrow">{eyebrow}</p>
-      <h2 className="ui-h2">{children}</h2>
-      {lead && <p className="ui-lead mx-auto mt-5 max-w-[640px]">{lead}</p>}
-    </div>
-  );
-}
-
 export default function HomePage() {
   const [ctaFirst, ...ctaRest] = finalCta.title.split(". ");
   return (
@@ -427,7 +417,7 @@ export default function HomePage() {
       {/* 12 PRICING */}
       <section className="ui-section ui-grey" id="pricing">
         <div className="wrap">
-          <SectionHead eyebrow="Simple pricing" lead="A simple monthly fee, not a commission on your bookings. Start with a free audit.">
+          <SectionHead eyebrow="Simple pricing" lead="A simple monthly fee, not a commission on your bookings. The more properties you have with us, the less you pay per property.">
             Clear monthly packages, <span className="ui-accent">no surprises</span>
           </SectionHead>
           <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-3">

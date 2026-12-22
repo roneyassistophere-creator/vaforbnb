@@ -1,4 +1,5 @@
 import { brand } from "@/config/brand";
+import { prices, showPrice } from "@/config/pricing";
 import type { GoalKey } from "@/content/services";
 import type { IconName } from "@/lib/icons";
 import type { FaqEntry } from "@/lib/seo";
@@ -24,7 +25,18 @@ export const goals: { key: "all" | GoalKey; label: string }[] = [
   { key: "systems", label: "Build systems" },
 ];
 
-export const defaultPlan = ["guest", "clean"];
+/** Plan items: "run" is the whole Run package; Grow and Build services are added one by one. */
+export const RUN_PLAN_ID = "run";
+export const defaultPlan = [RUN_PLAN_ID];
+
+/** Short notes under a package heading in the catalogue. */
+export const packNotes: Partial<Record<"run" | "grow" | "build", string>> = {
+  run: "All seven services below come together in one package, so adding Run covers every one of them at the same price. The more properties you have with us, the lower the price per property.",
+  grow: "Three separate services, each priced on its own. Choose one, two or all three.",
+};
+
+/** Services not offered yet stay off the cards and table, with one quiet line instead. */
+export const laterNote = "Co-hosting support may come later. Ask us on a call if you’re interested.";
 
 export const always: { h: string; t: string; icon: IconName }[] = [
   { h: "A team, not one VA", t: "Trained people who cover for each other, so sickness and holidays never leave your guests waiting.", icon: "team" },
@@ -42,7 +54,7 @@ export const steps = [
 ];
 
 export const faq: FaqEntry[] = [
-  { q: "Can I choose single services instead of a package?", a: "Yes. You can start with one service, such as guest communication, and add more later. Packages are simply the easiest way to cover the daily work in one go." },
+  { q: "Can I choose single services instead of a package?", a: `The daily work comes as one package: Run covers all seven services, from ${showPrice(prices.run)} per property per month, and the price per property goes down as your portfolio grows. Grow and Build services can be chosen one at a time, each priced on its own.` },
   { q: "What hours do you work?", a: `Our standard plan covers ${brand.hours.sentence}. We set up clear guest instructions and an emergency plan for other times, and we never promise 24/7 cover we don’t offer.` },
   { q: "Do I have to share my Airbnb password?", a: "No. We use Airbnb’s co-host permissions, so we only get the access we need. Other tools are shared through a password manager." },
   { q: "Do I stay in control?", a: "Yes. Your listings stay in your name. Big price changes, spending and anything unusual come to you for approval first." },
