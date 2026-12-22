@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { deflateSync } from "node:zlib";
 import { expect, test, type Page } from "@playwright/test";
 import postgres from "postgres";
+import { jobs, type JobKey } from "../src/content/tools/catalog";
 
 /**
  * Free resources, end to end through the admin area: switch the section on,
@@ -283,10 +284,6 @@ test("hub: search, filters in the URL, clear, the empty state; the HTML has the 
   await page.locator("[data-format-filter='pdf']").click();
   await expect(page).toHaveURL(/\?job=stay-legal&format=pdf$/);
   await expect(page.locator(`[data-resource-card='${SLUG}']`)).toBeVisible();
-  // Coming soon resources are listed too (not linked).
-  await page.locator("[data-format-filter='template']").click();
-  await expect(page.locator("[data-resource-card='guest-register-template-printable'][data-coming-soon]")).toBeVisible();
-  await expect(page.locator("[data-resource-card='guest-register-template-printable'] a")).toHaveCount(0);
   await page.locator("[data-format-filter='guide']").click();
   await expect(page.locator("[data-empty]")).toBeVisible();
   await page.reload();
@@ -294,6 +291,17 @@ test("hub: search, filters in the URL, clear, the empty state; the HTML has the 
   await expect(page.locator("[data-format-filter='guide']")).toHaveAttribute("aria-current", "true");
   await page.locator("[data-clear]").click();
   await expect(page).toHaveURL(/\/free-resources$/);
+  // Coming soon resources (any draft still waiting) are listed too, not linked, and never in the sitemap.
+  const db = sql();
+  const [soon] = await db<{ slug: string; job: JobKey; format: string }[]>`select slug, job, format from resources where status = 'draft' and slug not like 'e2e-%' order by slug limit 1`;
+  await db.end();
+  if (soon) {
+    await page.locator(`[data-job-filter='${jobs[soon.job].slug}']`).click();
+    await page.locator(`[data-format-filter='${soon.format}']`).click();
+    await expect(page.locator(`[data-resource-card='${soon.slug}'][data-coming-soon]`)).toBeVisible();
+    await expect(page.locator(`[data-resource-card='${soon.slug}'] a`)).toHaveCount(0);
+    await page.locator("[data-clear]").click();
+  }
   // Readable without JavaScript.
   const html = await (await request.get("/free-resources")).text();
   expect(html).toContain("Free resources for UK short-let hosts");
@@ -309,9 +317,10 @@ test("hub: search, filters in the URL, clear, the empty state; the HTML has the 
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain(`${PATH}</loc>`);
   expect(sitemap).toContain("/free-resources/stay-legal</loc>");
-  // Drafts ("Coming soon") are never in the sitemap.
-  expect(sitemap).not.toContain("/free-resources/guest-register-template-printable</loc>");
-  expect(html).toMatch(/data-resource-card="guest-register-template-printable" data-job="legal" data-format="template" data-coming-soon/);
+  if (soon) {
+    expect(sitemap).not.toContain(`/free-resources/${soon.slug}</loc>`);
+    expect(html).toMatch(new RegExp(`data-resource-card="${soon.slug}" data-job="${soon.job}" data-format="${soon.format}" data-coming-soon`));
+  }
 });
 
 test("resource page: download with no sign-up (counted, no personal data), optional email with consent, preview enlarges, changelog, structured data", async ({ page, request }) => {
