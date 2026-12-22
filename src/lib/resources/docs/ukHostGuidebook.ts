@@ -103,6 +103,18 @@ export const listingAdvice = {
 };
 
 
+/** The pricing chapter's levers table (shared: the Seasonal pricing and events planner prints it too). */
+export const pricingLevers = {
+  columns: ["Pricing lever", "Use it when", "Watch out for"],
+  rows: [
+          ["Seasonal prices", "Demand changes through the year", "Update them every season"],
+          ["Weekend and holiday prices", "Weekends or bank holidays book first", "Don't price midweek nights too close to weekends if they sit empty"],
+          ["Event prices", "Concerts, sport, festivals and conferences nearby", "Add them early, before nearby listings fill up"],
+          ["Long-stay discounts", "You want fewer turnovers and quieter weeks", "Check the discount still covers your costs"],
+          ["Minimum stay", "Short gaps between bookings cost you a clean", "A long minimum can leave gaps unbooked"],
+          ["Last-minute price drops", "Nights are about to go empty", "Not below your cost per night"],
+        ],
+};
 /** The pricing chapter's steps and the reviews chapter's do's and don'ts (shared text: the New listing launch checklist uses them too). */
 export const pricingSteps = ["Look at similar listings nearby for the dates you want to price.", "Set a base price, then higher prices for weekends, holidays and events.", "Set your cleaning fee from your real cleaning costs.", "Add weekly and monthly discounts if longer stays suit you.", "Set a minimum stay that fits your cleaning costs and your calendar.", "Check your occupancy, average daily rate and RevPAR every month, and adjust."];
 export const reviewAdvice = {
@@ -176,17 +188,7 @@ export const chapters: GuideSection[] = [
     items: [
       text("One price all year leaves money on the table in busy weeks and leaves nights empty in quiet ones. Start from what similar properties nearby charge, then adjust for the season, weekends and local events. Show the full price, including cleaning and other compulsory fees, from the start."),
       steps(...pricingSteps),
-      gi("compare", {
-        columns: ["Pricing lever", "Use it when", "Watch out for"],
-        rows: [
-          ["Seasonal prices", "Demand changes through the year", "Update them every season"],
-          ["Weekend and holiday prices", "Weekends or bank holidays book first", "Don't price midweek nights too close to weekends if they sit empty"],
-          ["Event prices", "Concerts, sport, festivals and conferences nearby", "Add them early, before nearby listings fill up"],
-          ["Long-stay discounts", "You want fewer turnovers and quieter weeks", "Check the discount still covers your costs"],
-          ["Minimum stay", "Short gaps between bookings cost you a clean", "A long minimum can leave gaps unbooked"],
-          ["Last-minute price drops", "Nights are about to go empty", "Not below your cost per night"],
-        ],
-      }),
+      gi("compare", pricingLevers),
       gi("plan", { items: ["My base price", "Weekend price", "Local events to price for", "Cleaning fee", "Minimum stay", "Weekly or monthly discount"] }),
       tools(T.events, T.cleaningFee, T.longStay, T.performance, R.seasonal),
       rules("all-in-pricing", "visitor-levy"),
