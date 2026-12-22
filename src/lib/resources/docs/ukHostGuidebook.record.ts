@@ -19,15 +19,15 @@ export const record = {
   /** The PDF prints Rules Hub cards: build against the current Rules Hub date and fingerprint the linked cards. */
   trackRules: true,
   files: [
-    { file: "vaforbnb-uk-host-guidebook-v1-5.pdf", label: "PDF guidebook", version: "1.5" },
-    { file: "vaforbnb-uk-host-launch-plan-v1-5.docx", label: "My launch plan (editable)", version: "1.5" },
+    { file: "vaforbnb-uk-host-guidebook-v1-6.pdf", label: "PDF guidebook", version: "1.6" },
+    { file: "vaforbnb-uk-host-launch-plan-v1-6.docx", label: "My launch plan (editable)", version: "1.6" },
   ],
   previews: [
     { file: "preview-page-1.png", alt: "UK host guidebook cover preview" },
     { file: "preview-page-2.png", alt: "UK host guidebook contents preview" },
     { file: "preview-page-7.png", alt: "UK host guidebook chapter 4 preview" },
   ],
-  changelogNote: "Now links to the Listing audit checklist, the Cleaner onboarding pack and the SOP starter pack, now they’re published.",
+  changelogNote: "Now links to the Seasonal pricing and events planner and the Tax year records checklist, now they’re published.",
   content: {
     h1: "The UK Airbnb host guide: from first listing to a busy calendar",
     shortAnswer:

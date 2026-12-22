@@ -126,8 +126,8 @@ test("downloads with no sign-up: PDF guidebook and the editable launch plan", as
   await page.goto(`/free-resources/preview/${id}`);
   const box = page.locator("[data-download-box]");
   for (const [label, name, check] of [
-    ["PDF guidebook", "vaforbnb-uk-host-guidebook-v1-5.pdf", "%PDF"],
-    ["My launch plan (editable)", "vaforbnb-uk-host-launch-plan-v1-5.docx", "PK"],
+    ["PDF guidebook", "vaforbnb-uk-host-guidebook-v1-6.pdf", "%PDF"],
+    ["My launch plan (editable)", "vaforbnb-uk-host-launch-plan-v1-6.docx", "PK"],
   ]) {
     const dl = page.waitForEvent("download");
     await box.locator(`[data-download='${label}']`).click();
