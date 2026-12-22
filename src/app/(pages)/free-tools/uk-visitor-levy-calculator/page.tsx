@@ -85,7 +85,7 @@ export default async function VisitorLevyPage() {
             </thead>
             <tbody>
               {areas.map((a) => (
-                <tr key={a.id} className="border-t border-line align-top">
+                <tr key={a.id} className="border-t border-grey-200 align-top">
                   <th scope="row" className="px-4 py-3 font-bold text-ink">
                     {a.name}
                     <span className="block text-[12px] font-semibold text-muted">{nationNames[a.nation]}</span>
@@ -100,7 +100,7 @@ export default async function VisitorLevyPage() {
                   <td className="px-4 py-3 text-ink-copy">{a.exemptBookedPaidBefore ? `Booked and paid before ${formatDate(a.exemptBookedPaidBefore)}` : "See the council’s page"}</td>
                   <td className="px-4 py-3">
                     {a.url ? (
-                      <a href={a.url} target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline underline-offset-2">
+                      <a href={a.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-navy underline underline-offset-2">
                         {a.sourceTitle}
                         <span className="sr-only-label"> (opens in a new tab)</span>
                       </a>

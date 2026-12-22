@@ -38,7 +38,7 @@ async function HowItWorks() {
           </thead>
           <tbody>
             {c.supplies.map((s) => (
-              <tr key={s.id} className="border-t border-line">
+              <tr key={s.id} className="border-t border-grey-200">
                 <th scope="row" className="py-1.5 text-left font-normal">
                   {s.name}
                 </th>
@@ -63,7 +63,7 @@ async function HowItWorks() {
                 ["Days in a month", `${f.daysPerMonth}`, "days", ""],
               ] as const
             ).map(([a, b, u]) => (
-              <tr key={a} className="border-t border-line">
+              <tr key={a} className="border-t border-grey-200">
                 <th scope="row" className="py-1.5 text-left font-normal">
                   {a}
                 </th>

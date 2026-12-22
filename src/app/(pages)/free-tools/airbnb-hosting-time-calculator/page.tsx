@@ -35,7 +35,7 @@ async function HowItWorks() {
           </thead>
           <tbody>
             {c.tasks.map((t) => (
-              <tr key={t.id} className="border-t border-line">
+              <tr key={t.id} className="border-t border-grey-200">
                 <th scope="row" className="py-1.5 text-left font-normal">
                   {t.label}
                 </th>
