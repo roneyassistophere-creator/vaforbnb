@@ -67,7 +67,7 @@ export function defaultSettings(c: Content): Settings {
     off: c.sections.filter((s) => !s.defaultOn).map((s) => s.id),
     pageSize: "A5",
     style: c.themes[0]?.id ?? "clean",
-    accent: c.swatches[0] ?? "#5B3FA0",
+    accent: c.swatches[0] ?? "#14212B",
     newPage: true,
     coverPhoto: true,
     footer: true,

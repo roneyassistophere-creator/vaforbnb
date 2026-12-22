@@ -175,7 +175,7 @@ export const themes = [
   { id: "warm", label: "Warm", headingFont: "times", headingWeight: "bold", bodyFont: "helvetica", headingStyle: "plain", cssHeading: "'Times New Roman', Times, serif", cssBody: "Helvetica, Arial, sans-serif" },
   { id: "bold", label: "Bold", headingFont: "helvetica", headingWeight: "bold", bodyFont: "helvetica", headingStyle: "band", cssHeading: "Helvetica, Arial, sans-serif", cssBody: "Helvetica, Arial, sans-serif" },
 ];
-export const swatches = ["#5B3FA0", "#1F6B45", "#14212B", "#B8383A", "#0F5E7A", "#8A5A00"];
+export const swatches = ["#14212B", "#F0595A", "#424245", "#6E6E73"];
 
 /** Codes guard and content checks. Review, 24/7 and discrimination lists are shared with the Guest message generator and House rules generator. */
 export const checks = {

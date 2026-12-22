@@ -691,7 +691,7 @@ export function GuideTool({ figures }: { figures: Figures }) {
               ))}
               <label className="flex min-h-11 items-center gap-2 text-sm">
                 Custom
-                <input type="color" className="h-11 w-14 cursor-pointer rounded-[8px] border border-line" value={/^#[0-9a-f]{6}$/i.test(s.accent) ? s.accent : "#5B3FA0"} onChange={(e) => setS({ accent: e.target.value })} aria-label="Custom accent colour" data-custom-accent />
+                <input type="color" className="h-11 w-14 cursor-pointer rounded-[8px] border border-line" value={/^#[0-9a-f]{6}$/i.test(s.accent) ? s.accent : "#14212B"} onChange={(e) => setS({ accent: e.target.value })} aria-label="Custom accent colour" data-custom-accent />
               </label>
             </div>
           </fieldset>

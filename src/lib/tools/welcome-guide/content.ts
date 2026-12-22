@@ -30,6 +30,9 @@ export type SharedLists = { gating: string[]; incentives: string[]; twentyFourSe
 export type Content = Base & { emergency: Emergency; shared: SharedLists };
 export type Theme = Base["themes"][number];
 
+/** Brand-palette accent swatches for the guide. */
+export const brandSwatches = ["#14212B", "#F0595A", "#424245", "#6E6E73"];
+
 export const figureKeys = ["welcomeGuide.content", "welcomeGuide.emergency", "guestMessages.library", "houseRules.checker"];
 
 export function readContent(figures: Figures): Content {
@@ -41,6 +44,8 @@ export function readContent(figures: Figures): Content {
   const hr = jsonFigure<{ discrimination?: { words?: string[] } }>(figures, "houseRules.checker");
   return {
     ...c,
+    // Accent choices follow the site palette (navy, pink, greys); the custom picker covers anything else.
+    swatches: brandSwatches,
     emergency,
     shared: {
       gating: gm.rules?.gating?.phrases ?? [],
