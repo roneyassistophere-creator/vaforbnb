@@ -70,9 +70,13 @@ test("journey strip, contents, 10 chapters with their blocks, chips, rules and D
   await expect.poll(() => page.locator("#pricing").evaluate((e) => Math.round(e.getBoundingClientRect().top)), { timeout: 5000 }).toBeLessThan(200);
   // Chips: live tools link; unpublished resources are plain text with "(coming soon)".
   await expect(page.locator("#right-for-you [data-chip='tool:uk-short-let-compliance-checker']")).toHaveAttribute("href", "/free-tools/uk-short-let-compliance-checker");
-  const soon = page.locator("#listing [data-chip='resource:listing-audit-checklist']");
-  await expect(soon).toHaveText("Listing audit checklist (coming soon)");
-  expect(await soon.evaluate((e) => e.tagName)).toBe("SPAN");
+  // Resource chips: a published resource links to its page; one still to come is plain text, "(coming soon)".
+  for (const chip of await page.locator("[data-chip^='resource:']").all()) {
+    const slug = (await chip.getAttribute("data-chip"))!.slice("resource:".length);
+    if ((await chip.evaluate((e) => e.tagName)) === "A") await expect(chip).toHaveAttribute("href", `/free-resources/${slug}`);
+    else await expect(chip).toHaveText(/\(coming soon\)$/);
+  }
+  await expect(page.locator("#listing [data-chip='resource:listing-audit-checklist']")).toHaveAttribute("href", "/free-resources/listing-audit-checklist");
   await expect(page.locator("#guest-experience [data-chip='resource:guest-message-templates']")).toHaveAttribute("href", "/free-resources/guest-message-templates");
   // Rules: status cards in chapters 2 and 9, rule links elsewhere.
   await expect(page.locator("#legal-and-safe [data-rule-summary]")).toHaveCount(4);
@@ -122,8 +126,8 @@ test("downloads with no sign-up: PDF guidebook and the editable launch plan", as
   await page.goto(`/free-resources/preview/${id}`);
   const box = page.locator("[data-download-box]");
   for (const [label, name, check] of [
-    ["PDF guidebook", "vaforbnb-uk-host-guidebook-v1-4.pdf", "%PDF"],
-    ["My launch plan (editable)", "vaforbnb-uk-host-launch-plan-v1-4.docx", "PK"],
+    ["PDF guidebook", "vaforbnb-uk-host-guidebook-v1-5.pdf", "%PDF"],
+    ["My launch plan (editable)", "vaforbnb-uk-host-launch-plan-v1-5.docx", "PK"],
   ]) {
     const dl = page.waitForEvent("download");
     await box.locator(`[data-download='${label}']`).click();

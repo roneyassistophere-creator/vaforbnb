@@ -11,7 +11,7 @@ import { gi } from "../guide";
 import type { GuideBlock, GuideItem, GuideSection } from "../types";
 
 export const slug = "uk-host-guidebook";
-export const version = "1.4";
+export const version = "1.5";
 export const site = brand.domain;
 export const title = "The UK Airbnb host guide";
 export const subtitle = "From first listing to a busy calendar, in 10 chapters";
@@ -102,6 +102,14 @@ export const listingAdvice = {
   },
 };
 
+
+/** The pricing chapter's steps and the reviews chapter's do's and don'ts (shared text: the New listing launch checklist uses them too). */
+export const pricingSteps = ["Look at similar listings nearby for the dates you want to price.", "Set a base price, then higher prices for weekends, holidays and events.", "Set your cleaning fee from your real cleaning costs.", "Add weekly and monthly discounts if longer stays suit you.", "Set a minimum stay that fits your cleaning costs and your calendar.", "Check your occupancy, average daily rate and RevPAR every month, and adjust."];
+export const reviewAdvice = {
+  do: ["Make the listing match reality, so there are no surprises", "Check in on the first morning, to catch small problems early", "Fix problems fast, and tell the guest what you're doing", "Ask every guest for a review in the same words", "Reply to every review, calmly and briefly"],
+  dont: ["Offer discounts or gifts for reviews", "Ask only happy guests (review gating)", "Argue in public replies", "Ask guests to change a review"],
+};
+
 const list = (title: string, ...items: string[]) => gi("list", { title, items });
 
 export const chapters: GuideSection[] = [
@@ -167,7 +175,7 @@ export const chapters: GuideSection[] = [
     lead: "Set prices that change with the season, the day of the week and local events.",
     items: [
       text("One price all year leaves money on the table in busy weeks and leaves nights empty in quiet ones. Start from what similar properties nearby charge, then adjust for the season, weekends and local events. Show the full price, including cleaning and other compulsory fees, from the start."),
-      steps("Look at similar listings nearby for the dates you want to price.", "Set a base price, then higher prices for weekends, holidays and events.", "Set your cleaning fee from your real cleaning costs.", "Add weekly and monthly discounts if longer stays suit you.", "Set a minimum stay that fits your cleaning costs and your calendar.", "Check your occupancy, average daily rate and RevPAR every month, and adjust."),
+      steps(...pricingSteps),
       gi("compare", {
         columns: ["Pricing lever", "Use it when", "Watch out for"],
         rows: [
@@ -215,8 +223,8 @@ export const chapters: GuideSection[] = [
     items: [
       text("Reviews come from the basics done every time: an accurate listing, a spotless clean, clear messages and quick fixes. Ask every guest for a review in the same friendly way, never only the happy ones, and never offer anything in return."),
       gi("dodont", {
-        items: ["Make the listing match reality, so there are no surprises", "Check in on the first morning, to catch small problems early", "Fix problems fast, and tell the guest what you're doing", "Ask every guest for a review in the same words", "Reply to every review, calmly and briefly"],
-        extra: ["Offer discounts or gifts for reviews", "Ask only happy guests (review gating)", "Argue in public replies", "Ask guests to change a review"],
+        items: reviewAdvice.do,
+        extra: reviewAdvice.dont,
       }),
       gi("problems", {
         columns: ["Problem", "What to do now", "How to prevent it"],
