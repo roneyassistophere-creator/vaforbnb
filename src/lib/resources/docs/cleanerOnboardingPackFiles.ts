@@ -250,17 +250,18 @@ export const reportDocx = () =>
 
 /* ---- Excel log -------------------------------------------------------------------------- */
 
-export const hoursFormula = (r: number) => `IF(OR(E${r}="",F${r}=""),"",ROUND((F${r}-E${r})*24,2))`;
+/** MOD so a clean that runs past midnight (22:00 to 01:00) gives 3, not -21. */
+export const hoursFormula = (r: number) => `IF(OR(E${r}="",F${r}=""),"",ROUND(MOD(F${r}-E${r},1)*24,2))`;
 export function logWorkbook(): Uint8Array {
   const date = (v: number): Cell => ({ v, s: S.date });
-  const example: Cell[] = [date(46354), "EXAMPLE – delete", "HM123456", "Alex", { v: 0.4583333333, s: S.time }, { v: 0.5833333333, s: S.time }, { f: hoursFormula(2) }, "Y", "Y", "Wine stain on sofa cushion (photos sent)", "Toilet roll, dishwasher tablets", { v: 45, s: S.money }, date(46356)];
-  const rows: Cell[][] = [[...cp.logColumns], example, ...Array.from({ length: 300 }, (_, i) => [...Array(6).fill(null), { f: hoursFormula(i + 3) }] as Cell[])];
+  const example: Cell[] = [date(46354), "EXAMPLE – delete", "HM123456", "Alex", { v: 0.4583333333, s: S.time }, { v: 0.5833333333, s: S.time }, { f: hoursFormula(2), s: S.hours }, "Y", "Y", "Wine stain on sofa cushion (photos sent)", "Toilet roll, dishwasher tablets", { v: 45, s: S.money }, date(46356)];
+  const rows: Cell[][] = [[...cp.logColumns], example, ...Array.from({ length: 300 }, (_, i) => [...Array(6).fill(null), { f: hoursFormula(i + 3), s: S.hours }] as Cell[])];
   const how: Cell[][] = [
     [{ v: "Turnover and pay log", s: S.bold }],
     [{ v: "One row per turnover, so nothing is missed or paid twice.", s: S.wrap }],
     [""],
     [{ v: "1. Delete the example row first.", s: S.wrap }],
-    [{ v: "2. Type Start and Finish as times, for example 11:00 and 14:00. Hours works itself out.", s: S.wrap }],
+    [{ v: "2. Type Start and Finish as times, for example 11:00 and 14:00. Hours works itself out, even for a clean that runs past midnight.", s: S.wrap }],
     [{ v: "3. Before photos? and After photos?: choose Y or N.", s: S.wrap }],
     [{ v: "4. Type the date you paid in Paid (date). Filter Paid (date) for blanks to see what's still to pay.", s: S.wrap }],
     [""],
@@ -268,7 +269,7 @@ export function logWorkbook(): Uint8Array {
   ];
   return makeWorkbook([
     { name: "How to use", rows: how, widths: [110] },
-    { name: "Turnover log", rows, widths: [13, 18, 16, 14, 9, 9, 12, 11, 11, 34, 26, 11, 13], header: true, colStyles: { 0: S.date, 4: S.time, 5: S.time, 11: S.money, 12: S.date }, lists: [{ col: 7, values: ["Y", "N"], rows: 302 }, { col: 8, values: ["Y", "N"], rows: 302 }] },
+    { name: "Turnover log", rows, widths: [13, 18, 16, 14, 9, 9, 12, 11, 11, 34, 26, 11, 13], header: true, colStyles: { 0: S.date, 4: S.time, 5: S.time, 6: S.hours, 11: S.money, 12: S.date }, lists: [{ col: 7, values: ["Y", "N"], rows: 302 }, { col: 8, values: ["Y", "N"], rows: 302 }] },
   ]);
 }
 

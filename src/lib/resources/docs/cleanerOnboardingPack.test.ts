@@ -61,6 +61,13 @@ describe("cleaner onboarding pack", () => {
     expect(sheet).toContain(hoursFormula(2));
     const styles = new TextDecoder().decode(readZipEntry(logWorkbook(), "xl/styles.xml")!);
     expect(styles).toContain('formatCode="hh:mm"');
+    // Hours has its own number format: without one, Google Sheets copies hh:mm from Start and Finish and shows 3 hours as 00:00.
+    expect(sheet).toMatch(/<col min="7" max="7" width="12" customWidth="1" style="9"\/>/);
+    expect(sheet).toMatch(/<c r="G2" s="9"><f>/);
+    expect(sheet).toMatch(/<c r="G302" s="9"><f>/);
+    expect(styles).toContain('<xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs>');
+    // Past midnight: 22:00 to 01:00 is 3 hours, not -21.
+    expect(hoursFormula(7)).toBe('IF(OR(E7="",F7=""),"",ROUND(MOD(F7-E7,1)*24,2))');
   });
   it("copy: SEO, FAQ 40–80 words, no prices, statistics or banned phrases", () => {
     const c = record.content;

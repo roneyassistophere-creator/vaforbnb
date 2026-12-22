@@ -27,7 +27,7 @@ export const record = {
     { file: "preview-report-card.png", alt: "Cleaner onboarding pack: what to report card" },
     { file: "preview-start-here.png", alt: "Cleaner onboarding pack: start here routine" },
   ],
-  changelogNote: "first version",
+  changelogNote: "The turnover and pay log now shows Hours as a number in Google Sheets too, and works out a clean that runs past midnight.",
   content: {
     h1: "Airbnb cleaner onboarding pack: brief, agree, train and track a new cleaner",
     shortAnswer:
