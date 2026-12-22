@@ -915,3 +915,7 @@
   background: #ffffff;
   color: var(--color-navy);
 }
+.flavor-tools .ui-dark .ui-link,
+.flavor-tools .ui-dark .ui-link:hover {
+  color: #ffffff;
+}
