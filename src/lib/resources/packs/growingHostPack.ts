@@ -12,14 +12,14 @@ export const members = packSeed.find((p) => p.slug === slug)!.resources;
 
 export const content: PackContent = {
   menuLabel: "",
-  description: "The cleaner onboarding pack, SOP starter pack, inventory and maintenance checklists, the monthly finance sheet and a damage report form, in one download.",
+  description: "The cleaner onboarding pack, SOP starter pack, inventory and maintenance checklists, a damage report form, the monthly finance sheet, a seasonal pricing planner and a tax year records checklist, in one download.",
   forLine: "The routines, checklists and records that let your short let run without you",
   whoFor: ["Growing hosts", "SA operators", "Co-hosts", "Property managers"],
   whoForLine: "",
   resources: members,
   relatedTools: ["airbnb-hosting-time-calculator", "cleaning-checklist-generator", "occupancy-adr-revpar-calculator", "short-let-profit-calculator"],
   seoTitle: "Growing Airbnb Host Pack: SOPs and Checklists",
-  seoDescription: "Free pack for growing UK Airbnb hosts: cleaner onboarding, SOPs, inventory and maintenance checklists, a finance sheet and a damage form. No sign-up.",
+  seoDescription: "Free pack for growing UK Airbnb hosts: cleaner onboarding, SOPs, inventory and maintenance checklists, finance, pricing and tax-year records. No sign-up.",
   h1: "",
   shortAnswer: "",
   keywords: [
@@ -30,6 +30,8 @@ export const content: PackContent = {
     "Airbnb damage report form",
     "scale Airbnb business UK",
     "short let systems",
+    "Airbnb seasonal pricing",
+    "holiday let tax records",
   ],
   fileBase: "growing-host-pack",
   plan: null,

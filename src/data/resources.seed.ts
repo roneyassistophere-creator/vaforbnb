@@ -91,5 +91,5 @@ export const packSeed: SeedPack[] = [
     order: 40,
   },
   { title: "Compliance pack", slug: "compliance-pack", resources: ["uk-short-let-compliance-checklist", "uk-safety-checklist", "fire-safety-pack", "certificate-and-renewal-log", "guest-register-template-printable"], column: null, order: 0 },
-  { title: "Growing host pack", slug: "growing-host-pack", resources: ["cleaner-onboarding-pack", "sop-starter-pack", "inventory-checklist", "maintenance-checklist", "short-let-finance-sheet", "damage-incident-report"], column: null, order: 0 },
+  { title: "Growing host pack", slug: "growing-host-pack", resources: ["cleaner-onboarding-pack", "sop-starter-pack", "inventory-checklist", "maintenance-checklist", "short-let-finance-sheet", "damage-incident-report", "seasonal-pricing-planner", "tax-year-records-checklist"], column: null, order: 0 },
 ];
