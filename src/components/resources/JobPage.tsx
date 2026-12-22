@@ -19,23 +19,25 @@ export function JobPage({ job, d, seo }: { job: JobKey; d: PublicResourceData; s
         searchPlaceholder={d.settings.hero.searchPlaceholder}
         hero={
           <>
-            <Breadcrumbs seo={seo} separator="›" className="mb-5" />
-            <span className="inline-block h-[6px] w-16 rounded-full" style={{ background: jobs[job].c }} aria-hidden="true" />
-            <h1 className="m-0 mt-3 max-w-[820px] text-[clamp(30px,4.6vw,48px)] leading-[1.06] font-extrabold tracking-[-1.4px]">{p.title}</h1>
-            <p className="lead m-0 mt-4 max-w-[760px]">{p.intro}</p>
-            <nav aria-label="Other jobs" className="mt-5 flex flex-wrap gap-2 text-[14px] font-bold">
-              <Link href={hubPath} className="flex min-h-11 items-center rounded-full border border-sand-border bg-white px-4 text-ink">
-                All free resources
-              </Link>
-              {jobOrder
-                .filter((k) => k !== job)
-                .map((k) => (
-                  <Link key={k} href={jobPath(k)} className="flex min-h-11 items-center gap-1.5 rounded-full border border-sand-border bg-white px-4 text-ink">
-                    <span className="size-2 rounded-full" style={{ background: jobs[k].c }} />
-                    {jobs[k].t}
-                  </Link>
-                ))}
-            </nav>
+            <Breadcrumbs seo={seo} className="mb-12 md:mb-16" />
+            <div className="mx-auto max-w-[920px] text-center">
+              <p className="ui-eyebrow">Free resources</p>
+              <h1 className="ui-h1 text-[clamp(38px,5vw,64px)]">{p.title}</h1>
+              <p className="ui-lead mx-auto mt-6 max-w-[720px]">{p.intro}</p>
+              <nav aria-label="Other jobs" className="mt-8 flex flex-wrap justify-center gap-2 text-[14px] font-semibold">
+                <Link href={hubPath} className="flex min-h-11 items-center gap-1.5 rounded-full bg-navy px-4 text-white no-underline hover:text-white">
+                  <span aria-hidden="true">‹</span> All free resources
+                </Link>
+                {jobOrder
+                  .filter((k) => k !== job)
+                  .map((k) => (
+                    <Link key={k} href={jobPath(k)} className="flex min-h-11 items-center gap-2 rounded-full bg-grey-50 px-4 text-navy no-underline ring-1 ring-grey-200 hover:bg-grey-100 hover:text-navy">
+                      <span className="size-2 rounded-full" style={{ background: jobs[k].c }} />
+                      {jobs[k].t}
+                    </Link>
+                  ))}
+              </nav>
+            </div>
           </>
         }
       />

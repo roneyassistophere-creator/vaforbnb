@@ -6,7 +6,7 @@ import { ToolBackBar, ToolBackEnd, ToolBackFloat } from "@/components/tools/Tool
 import { getHeaderResources } from "@/lib/server/resources";
 import { breadcrumbSchema, faqSchema, webPageSchema, type FaqEntry, type PageSeo } from "@/lib/seo";
 
-export type Flavor = "home" | "services" | "pricing" | "tools" | "tools-hub" | "who" | "rules" | "service" | "resources";
+export type Flavor = "home" | "services" | "pricing" | "tools" | "tools-hub" | "resources-hub" | "who" | "rules" | "service" | "resources";
 
 type Props = {
   /** The page's SEO definition (from its co-located seo.ts). */

@@ -34,11 +34,12 @@ import { toolPath as linenPath, toolSlug as linenSlug } from "./linenSuppliesId"
 export const launchedPhase = 5;
 
 export type JobKey = "legal" | "bookings" | "numbers" | "time";
+/** Brand colours only: navy, pink and greys. `c` is a dot or accent colour; text on chips stays navy for contrast. */
 export const jobs: Record<JobKey, { t: string; slug: string; sub: string; c: string; tint: string; icon: IconName }> = {
-  legal: { t: "Stay legal", slug: "stay-legal", sub: "Rules, licences, safety and levies", c: "#14212B", tint: "#E8EEF3", icon: "shield" },
-  bookings: { t: "Get more bookings", slug: "get-more-bookings", sub: "Listings, photos, AI search, long stays", c: "#B8383A", tint: "#FDECEC", icon: "trend" },
-  numbers: { t: "Know my numbers", slug: "know-my-numbers", sub: "Profit, fees, performance", c: "#1F6B45", tint: "#E3F3EA", icon: "chart" },
-  time: { t: "Save time", slug: "save-time", sub: "Messages, guides, checklists, restocking", c: "#5B3FA0", tint: "#F0ECF8", icon: "stopwatch" },
+  legal: { t: "Stay legal", slug: "stay-legal", sub: "Rules, licences, safety and levies", c: "#14212B", tint: "#ECECEF", icon: "shield" },
+  bookings: { t: "Get more bookings", slug: "get-more-bookings", sub: "Listings, photos, AI search, long stays", c: "#F0595A", tint: "#FDECEC", icon: "trend" },
+  numbers: { t: "Know my numbers", slug: "know-my-numbers", sub: "Profit, fees, performance", c: "#424245", tint: "#F5F5F7", icon: "chart" },
+  time: { t: "Save time", slug: "save-time", sub: "Messages, guides, checklists, restocking", c: "#A1A1A6", tint: "#F5F5F7", icon: "stopwatch" },
 };
 export const jobOrder: JobKey[] = ["legal", "bookings", "numbers", "time"];
 

@@ -42,7 +42,7 @@ export default async function FreeResourcePage({ params }: PageProps<"/free-reso
   if (x.kind === "job") {
     const list = applyFilters(d.resources, { job: x.job, format: null });
     return (
-      <PageShell seo={x.seo} flavor="resources" schema={[itemListSchema(d.settings.jobPages[x.job].title, list)]}>
+      <PageShell seo={x.seo} flavor="resources-hub" schema={[itemListSchema(d.settings.jobPages[x.job].title, list)]}>
         <JobPage job={x.job} d={d} seo={x.seo} />
       </PageShell>
     );

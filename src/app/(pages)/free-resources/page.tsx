@@ -3,6 +3,8 @@ import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Faq } from "@/components/ui/Faq";
+import { Tick } from "@/components/ui/Marks";
+import { SectionHead } from "@/components/ui/SectionHead";
 import { Cover, FormatChip, FreeChip, JobChip, NewBadge, PackCard, ToolCard } from "@/components/resources/Cards";
 import { EmailSignup, RequestForm } from "@/components/resources/Forms";
 import { NextStepBand, updatesConsent } from "@/components/resources/Sections";
@@ -36,19 +38,20 @@ export default async function FreeResourcesPage() {
   const pair = s.pairTools.map((x) => toolBySlug(x)).filter((t) => t && isLive(t));
 
   return (
-    <PageShell seo={seo} flavor="resources" faq={s.faq} schema={[itemListSchema("Free resources for UK short-let hosts", d.resources)]}>
+    <PageShell seo={seo} flavor="resources-hub" faq={s.faq} schema={[itemListSchema("Free resources for UK short-let hosts", d.resources)]}>
       <HubBrowser
         cards={cards}
         searchPlaceholder={s.hero.searchPlaceholder}
         hero={<Hero d={d} count={live.length} soon={cards.length - live.length} seo={seo} />}
       >
         {packs.length + soonPacks.length > 0 && (
-          <section className="pt-12" aria-labelledby="packs" data-packs>
+          <section className="ui-section ui-grey" aria-labelledby="packs" data-packs>
             <div className="wrap">
-              <p className="eyebrow">Starter packs</p>
-              <h2 id="packs" className="h2 m-0 mb-5">
-                Not sure where to start? Get a pack.
-              </h2>
+              <SectionHead eyebrow="Starter packs" lead="A few resources that belong together, in one download.">
+                <span id="packs">
+                  Not sure where to start? <span className="ui-accent">Get a pack.</span>
+                </span>
+              </SectionHead>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                 {packs.map((p) => {
                   const list = packResources(p, d.resources);
@@ -62,15 +65,15 @@ export default async function FreeResourcesPage() {
           </section>
         )}
         {featured && featuredRes && (
-          <section className="pt-12" aria-labelledby="featured" data-featured>
+          <section className="ui-section" aria-labelledby="featured" data-featured>
             <div className="wrap">
-              <div className="grid items-center gap-8 rounded-[24px] border border-sand-line bg-white p-6 md:grid-cols-[minmax(0,280px)_minmax(0,1fr)] md:p-10">
-                <div className="mx-auto w-full max-w-[280px] rotate-[-2deg]">
+              <div className="ui-dark grid items-center gap-10 rounded-[36px] p-8 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:p-14">
+                <div className="mx-auto w-full max-w-[280px] rotate-[-3deg]">
                   <Cover card={featured} eager />
                 </div>
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="pill bg-coral-50 font-extrabold text-brand" data-featured-label>
+                    <span className="rounded-full bg-pink px-3 py-1 text-[12px] font-semibold text-navy" data-featured-label>
                       {featured.format === "guide" ? "Start here" : "Featured"}
                     </span>
                     <JobChip job={featured.job} />
@@ -78,13 +81,13 @@ export default async function FreeResourcesPage() {
                     <FreeChip />
                     {featured.isNew && <NewBadge />}
                   </div>
-                  <h2 id="featured" className="h2 m-0 mt-3">
+                  <h2 id="featured" className="ui-h2 mt-6 text-[clamp(28px,3.4vw,44px)] text-white">
                     {featuredRes.content.h1 || featured.title}
                   </h2>
-                  <p className="lead m-0 mt-2">{featured.shortAnswer}</p>
-                  <p className="m-0 mt-2 text-[13px] text-muted">{[featured.count, featured.updated].filter(Boolean).join(" · ")}</p>
-                  <Link href={featured.href} className="btn btn-coral mt-5">
-                    Get it free →
+                  <p className="ui-lead mt-4 !text-grey-400">{featured.shortAnswer}</p>
+                  <p className="m-0 mt-3 text-[13px] text-grey-400">{[featured.count, featured.updated].filter(Boolean).join(" · ")}</p>
+                  <Link href={featured.href} className="ui-btn ui-btn-pink mt-8">
+                    Get it free
                   </Link>
                 </div>
               </div>
@@ -94,12 +97,13 @@ export default async function FreeResourcesPage() {
       </HubBrowser>
 
       {pair.length > 0 && (
-        <section className="sec border-t border-sand-line bg-white" aria-labelledby="pair" data-pair-tools>
+        <section className="ui-section" aria-labelledby="pair" data-pair-tools>
           <div className="wrap">
-            <p className="eyebrow">Free tools</p>
-            <h2 id="pair" className="h2 m-0 mb-5">
-              Pair it with a free tool
-            </h2>
+            <SectionHead eyebrow="Free tools">
+              <span id="pair">
+                Pair it with a <span className="ui-accent">free tool</span>
+              </span>
+            </SectionHead>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {pair.map((t) => (
                 <ToolCard key={t!.id} name={t!.name} q={t!.q} href={toolLink(t!)} icon={toolJobs[t!.job].icon} job={t!.job} />
@@ -109,24 +113,28 @@ export default async function FreeResourcesPage() {
         </section>
       )}
 
-      <section className="sec" id="request" aria-label="Request a resource and updates">
-        <div className="wrap grid grid-cols-1 gap-5 md:grid-cols-2">
+      <section className="ui-section ui-grey" id="request" aria-label="Request a resource and updates">
+        <div className="wrap grid grid-cols-1 gap-4 md:grid-cols-2">
           <RequestForm />
           {s.updatesSignup && (
-            <div className="rounded-[20px] border border-coral-100 bg-coral-50 p-6 md:p-7" data-updates>
-              <h2 className="m-0 text-[22px] font-extrabold">Email me when resources are updated or rules change</h2>
-              <p className="m-0 mt-1.5 mb-4 text-[14px] leading-[1.6] text-body">Optional. One short email when a resource changes or a UK rule changes. The downloads never need it.</p>
-              <EmailSignup id="updates" slug="free-resources-updates" consent={updatesConsent} button="Email me updates" label="Email" event="updates_signup" />
+            <div className="ui-dark rounded-[28px] p-8 md:p-10" data-updates>
+              <h2 className="m-0 text-[26px] leading-tight font-semibold tracking-[-0.03em] text-white">Email me when resources are updated or rules change</h2>
+              <p className="m-0 mt-2 mb-6 text-[15px] leading-[1.6] text-grey-400">Optional. One short email when a resource changes or a UK rule changes. The downloads never need it.</p>
+              <EmailSignup id="updates" slug="free-resources-updates" consent={updatesConsent} button="Email me updates" label="Email" event="updates_signup" dark />
             </div>
           )}
         </div>
       </section>
 
-      <section className="pb-[72px]">
-        <div className="wrap max-w-[860px]">
-          <p className="eyebrow">FAQ</p>
-          <h2 className="h2 mb-5">Questions about the free resources</h2>
-          <Faq items={s.faq} variant="tools" />
+      <section className="ui-section">
+        <div className="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-20">
+          <div className="lg:sticky lg:top-8">
+            <p className="ui-eyebrow">FAQ</p>
+            <h2 className="ui-h2">
+              Questions about the <span className="ui-accent">free resources</span>
+            </h2>
+          </div>
+          <Faq items={s.faq} variant="home" />
         </div>
       </section>
 
@@ -138,17 +146,47 @@ export default async function FreeResourcesPage() {
 function Hero({ d, count, soon, seo }: { d: PublicResourceData; count: number; soon: number; seo: ReturnType<typeof hubSeo> }) {
   return (
     <>
-      <Breadcrumbs seo={seo} separator="›" className="mb-5" />
-      <h1 className="m-0 max-w-[820px] text-[clamp(32px,5vw,52px)] leading-[1.05] font-extrabold tracking-[-1.5px]">{d.settings.hero.h1}</h1>
-      <p className="lead m-0 mt-4 max-w-[760px]">{d.settings.hero.answer}</p>
-      <div className="mt-5 flex flex-wrap gap-2" data-hero-badges>
-        <span className="pill bg-white font-bold text-ink">
-          {count} free {count === 1 ? "resource" : "resources"}
-        </span>
-        {soon > 0 && <span className="pill bg-white font-bold text-muted">{soon} coming soon</span>}
-        <span className="pill bg-white font-bold text-ink">Updated monthly</span>
-        <span className="pill bg-green-100 font-bold text-green">Rules last checked {d.rulesLastChecked ? formatDate(d.rulesLastChecked) : "monthly"}</span>
+      <Breadcrumbs seo={seo} className="mb-12 md:mb-16" />
+      <div className="mx-auto max-w-[920px] text-center">
+        <p className="mb-6 inline-flex items-center gap-2 rounded-full bg-grey-50 px-4 py-2 text-[13px] font-semibold text-grey-700">
+          <span className="size-2 rounded-full bg-pink" aria-hidden="true" />
+          Rules last checked {d.rulesLastChecked ? formatDate(d.rulesLastChecked) : "monthly"}
+        </p>
+        <h1 className="ui-h1 text-[clamp(40px,5.4vw,72px)]">{accentLast(d.settings.hero.h1)}</h1>
+        <p className="ui-lead mx-auto mt-7 max-w-[720px]">{d.settings.hero.answer}</p>
+        <ul className="m-0 mt-8 flex list-none flex-wrap justify-center gap-x-7 gap-y-3 p-0 text-[14px] font-medium text-navy" data-hero-badges>
+          <li className="inline-flex items-center gap-2">
+            <Tick size={16} />
+            {count} free {count === 1 ? "resource" : "resources"}
+          </li>
+          {soon > 0 && (
+            <li className="inline-flex items-center gap-2 text-grey-500">
+              <span className="size-2 rounded-full bg-grey-300" aria-hidden="true" />
+              {soon} coming soon
+            </li>
+          )}
+          <li className="inline-flex items-center gap-2">
+            <Tick size={16} />
+            Updated monthly
+          </li>
+          <li className="inline-flex items-center gap-2">
+            <Tick size={16} />
+            No sign-up needed
+          </li>
+        </ul>
       </div>
+    </>
+  );
+}
+
+/** Pink accent on the words after "for", e.g. "Free resources for <UK short-let hosts>"; otherwise the title as is. */
+function accentLast(title: string) {
+  const i = title.lastIndexOf(" for ");
+  if (i < 0) return title;
+  return (
+    <>
+      {title.slice(0, i + 5)}
+      <span className="ui-accent">{title.slice(i + 5)}</span>
     </>
   );
 }

@@ -214,8 +214,7 @@
   --sec-pad: 88px;
   --sec-pad-m: 60px;
 }
-.flavor-tools,
-.flavor-tools-hub {
+.flavor-tools {
   --page-bg: #f6f7f9;
   --line-color: #e6e8eb;
   --h2-size: 34px;
@@ -242,6 +241,10 @@
   --h2-mb: 10px;
   --sec-pad: 72px;
   --sec-pad-m: 52px;
+}
+/* Free resources hub and category pages: white page, sections set their own grey (redesign). Resource pages keep .flavor-resources until redesigned. */
+.flavor-resources-hub {
+  --page-bg: #ffffff;
 }
 .flavor-who {
   --display-font: var(--font-outfit), var(--font-manrope), sans-serif;

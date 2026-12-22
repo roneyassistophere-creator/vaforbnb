@@ -40,6 +40,15 @@ export function HubBrowser({ cards, hero, searchPlaceholder, fixedJob, children 
     url.search = filterQuery(fixedJob ? { ...next, job: null } : next);
     window.history.replaceState(null, "", url);
   };
+  /** Job buttons: choose, then take the visitor to the results. */
+  const pickJob = (job: JobKey | null) => {
+    choose({ ...f, job });
+    if (!job) return;
+    requestAnimationFrame(() => {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("all")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+  };
   const clear = () => {
     setQ("");
     choose({ job: fixedJob ?? null, format: null });
@@ -50,21 +59,26 @@ export function HubBrowser({ cards, hero, searchPlaceholder, fixedJob, children 
   const counts = cardCounts(cards, f, q);
   const filtered = !!q.trim() || !!f.format || (!fixedJob && !!f.job);
   const grouped = !fixedJob && !f.job && !q.trim();
+  // A chosen job shows its resources first, then the other jobs' (same format filter) under "Explore other resources".
+  const others = !fixedJob && f.job && !q.trim() ? applyFilters(matching, { job: null, format: f.format }).filter((c) => c.job !== f.job) : [];
 
   const chip = (on: boolean) =>
-    cn("inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-[14px] font-bold no-underline", on ? "border-ink bg-ink text-white hover:text-white" : "border-sand-border bg-white text-ink hover:border-ink hover:text-ink");
+    cn(
+      "inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[14px] font-semibold no-underline transition-colors",
+      on ? "bg-navy text-white hover:text-white" : "bg-grey-50 text-navy ring-1 ring-grey-200 hover:bg-grey-100 hover:text-navy",
+    );
 
   return (
     <>
-      <section className="border-b border-sand-line bg-sand">
-        <div className="wrap pt-10 pb-8 md:pt-14">
+      <section className="bg-white pt-8 pb-10 md:pb-12">
+        <div className="wrap">
           {hero}
-          <form role="search" className="mt-6 max-w-[720px]" onSubmit={(e) => e.preventDefault()}>
+          <form role="search" className="mx-auto mt-10 max-w-[640px]" onSubmit={(e) => e.preventDefault()}>
             <label htmlFor="res-search" className="sr-only">
               Search free resources
             </label>
-            <div className="flex min-h-14 items-center gap-3 rounded-[16px] border-2 border-ink bg-white px-4 shadow-[0_6px_0_#14212b]">
-              <SearchIcon size={20} />
+            <div className="flex min-h-[64px] items-center gap-3 rounded-full bg-grey-50 px-6 ring-1 ring-grey-200 transition-shadow focus-within:bg-white focus-within:ring-2 focus-within:ring-navy">
+              <SearchIcon size={20} color="#14212B" />
               <input
                 id="res-search"
                 type="search"
@@ -77,11 +91,11 @@ export function HubBrowser({ cards, hero, searchPlaceholder, fixedJob, children 
                   }
                 }}
                 placeholder={searchPlaceholder}
-                className="min-h-12 min-w-0 flex-1 border-0 bg-transparent text-[16px] font-semibold outline-none"
+                className="min-h-12 min-w-0 flex-1 border-0 bg-transparent text-[17px] text-navy outline-none placeholder:text-grey-400"
                 data-search
               />
               {q && (
-                <button type="button" onClick={() => setQ("")} className="min-h-11 cursor-pointer border-0 bg-transparent px-2 text-sm font-bold text-brand">
+                <button type="button" onClick={() => setQ("")} className="min-h-11 cursor-pointer border-0 bg-transparent px-2 text-sm font-semibold text-navy">
                   Clear
                 </button>
               )}
@@ -90,42 +104,46 @@ export function HubBrowser({ cards, hero, searchPlaceholder, fixedJob, children 
         </div>
       </section>
 
-      <section className="border-b border-sand-line bg-sand/70" aria-label="Filters">
-        <div className="wrap grid gap-3 py-5">
+      <section className="bg-white pb-14 md:pb-16" aria-label="Filters">
+        <div className="wrap grid justify-items-center gap-3 text-center">
           {!fixedJob && (
-            <div className="flex flex-wrap gap-2" data-job-filters>
-              <a href={filterHref({ job: null, format: f.format })} onClick={(e) => (e.preventDefault(), choose({ ...f, job: null }))} className={chip(!f.job)} aria-current={!f.job ? "true" : undefined} data-job-filter="all">
-                All <span className="opacity-70">{counts.job.all}</span>
+            <div className="flex flex-wrap justify-center gap-2" data-job-filters>
+              <a href={filterHref({ job: null, format: f.format })} onClick={(e) => (e.preventDefault(), pickJob(null))} className={chip(!f.job)} aria-current={!f.job ? "true" : undefined} data-job-filter="all">
+                All resources <span className={!f.job ? "text-grey-400" : "text-grey-500"}>{counts.job.all}</span>
               </a>
               {jobOrder.map((k) => (
-                <a key={k} href={filterHref({ job: k, format: f.format })} onClick={(e) => (e.preventDefault(), choose({ ...f, job: k }))} className={chip(f.job === k)} aria-current={f.job === k ? "true" : undefined} data-job-filter={jobs[k].slug}>
+                <a key={k} href={filterHref({ job: k, format: f.format })} onClick={(e) => (e.preventDefault(), pickJob(k))} className={chip(f.job === k)} aria-current={f.job === k ? "true" : undefined} data-job-filter={jobs[k].slug}>
                   <span className="size-2 rounded-full" style={{ background: f.job === k ? "#fff" : jobs[k].c }} />
-                  {jobs[k].t} <span className="opacity-70">{counts.job[k]}</span>
+                  {jobs[k].t} <span className={f.job === k ? "text-grey-400" : "text-grey-500"}>{counts.job[k]}</span>
                 </a>
               ))}
             </div>
           )}
-          <div className="flex flex-wrap gap-2" data-format-filters>
+          <div className="flex flex-wrap justify-center gap-2" data-format-filters>
+            <span className="flex min-h-11 items-center pr-1 text-[13px] font-medium text-grey-500">Format:</span>
             {formatOrder.map((k) => (
               <a
                 key={k}
                 href={filterHref({ job: fixedJob ? null : f.job, format: f.format === k ? null : k }).replace("/free-resources", fixedJob ? jobPath(fixedJob) : "/free-resources")}
                 onClick={(e) => (e.preventDefault(), choose({ ...f, format: f.format === k ? null : k }))}
-                className={cn(chip(f.format === k), "min-h-11 px-3 text-[13px]")}
+                className={cn(
+                  "inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium no-underline transition-colors",
+                  f.format === k ? "bg-navy text-white hover:text-white" : "bg-white text-navy ring-1 ring-grey-200 hover:ring-navy hover:text-navy",
+                )}
                 aria-current={f.format === k ? "true" : undefined}
                 data-format-filter={k}
               >
                 <LineIcon name={formatIcon[k]} size={14} />
-                {formats[k].label} <span className="opacity-70">{counts.format[k]}</span>
+                {formats[k].label} <span className={f.format === k ? "text-grey-400" : "text-grey-500"}>{counts.format[k]}</span>
               </a>
             ))}
             {filtered && (
-              <button type="button" onClick={clear} className="min-h-11 cursor-pointer border-0 bg-transparent px-2 text-sm font-bold text-brand" data-clear>
+              <button type="button" onClick={clear} className="min-h-11 cursor-pointer border-0 bg-transparent px-3 text-[13px] font-semibold text-navy underline underline-offset-2" data-clear>
                 Clear filters
               </button>
             )}
           </div>
-          <p className="m-0 text-[13px] text-muted" aria-live="polite" data-result-count>
+          <p className="m-0 text-[13px] text-grey-500" aria-live="polite" data-result-count>
             {shown.length} {shown.length === 1 ? "resource" : "resources"}
             {filtered ? " match" : ""}
           </p>
@@ -134,22 +152,30 @@ export function HubBrowser({ cards, hero, searchPlaceholder, fixedJob, children 
 
       {!filtered && children}
 
-      <section className="sec pt-10" id="all" aria-label="Resources">
+      <section className="ui-section ui-grey scroll-mt-4" id="all" aria-label="Resources">
         <div className="wrap">
+          {!fixedJob && f.job && !q.trim() && (
+            <div className="mb-10">
+              <p className="ui-eyebrow">Showing</p>
+              <h2 className="ui-h2">
+                {jobs[f.job].t} <span className="ui-accent">resources</span>
+              </h2>
+            </div>
+          )}
           {shown.length === 0 ? (
-            <div className="rounded-[20px] border border-dashed border-sand-border bg-white p-8 text-center" data-empty>
-              <p className="m-0 text-lg font-extrabold">{q.trim() ? `No resources match '${q.trim()}'. Try another word, or request a resource below.` : "No resources match these filters yet. Try another filter, or request a resource below."}</p>
-              <div className="mt-4 flex flex-wrap justify-center gap-2">
-                <button type="button" className="btn btn-outline" onClick={clear}>
+            <div className="rounded-[28px] bg-white p-10 text-center md:p-12" data-empty>
+              <p className="m-0 text-[19px] font-semibold text-navy">{q.trim() ? `No resources match '${q.trim()}'. Try another word, or request a resource below.` : "No resources match these filters yet. Try another filter, or request a resource below."}</p>
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
+                <button type="button" className="ui-btn ui-btn-secondary bg-white" onClick={clear}>
                   Clear search and filters
                 </button>
-                <a href="#request" className="btn btn-ink">
+                <a href="#request" className="ui-btn ui-btn-primary">
                   Request a resource
                 </a>
               </div>
             </div>
           ) : grouped ? (
-            <div className="grid gap-12">
+            <div className="grid gap-16">
               {jobOrder
                 .filter((k) => shown.some((c) => c.job === k))
                 .map((k) => (
@@ -158,6 +184,26 @@ export function HubBrowser({ cards, hero, searchPlaceholder, fixedJob, children 
             </div>
           ) : (
             <Grid cards={shown} />
+          )}
+
+          {others.length > 0 && (
+            <>
+              <div className="mt-16 mb-10 flex items-center gap-5 md:mt-20" data-other-resources>
+                <span className="h-px flex-1 bg-grey-200" />
+                <p className="m-0 text-center">
+                  <span className="block text-[13px] font-medium text-grey-500">Looking for something else?</span>
+                  <span className="block text-[22px] font-semibold tracking-[-0.02em] text-navy">Explore other resources</span>
+                </p>
+                <span className="h-px flex-1 bg-grey-200" />
+              </div>
+              <div className="grid gap-16">
+                {jobOrder
+                  .filter((k) => others.some((c) => c.job === k))
+                  .map((k) => (
+                    <Shelf key={k} job={k} cards={others.filter((c) => c.job === k)} />
+                  ))}
+              </div>
+            </>
           )}
         </div>
       </section>
@@ -168,12 +214,13 @@ export function HubBrowser({ cards, hero, searchPlaceholder, fixedJob, children 
 function Shelf({ job, cards }: { job: JobKey; cards: CardData[] }) {
   return (
     <section aria-labelledby={`shelf-${job}`} data-shelf={job}>
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b-[3px] pb-3" style={{ borderColor: jobs[job].c }}>
-        <h2 id={`shelf-${job}`} className="m-0 text-[24px] font-extrabold tracking-[-0.5px]">
-          {jobs[job].t} <span className="text-[15px] font-bold text-muted">{cards.length}</span>
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <h2 id={`shelf-${job}`} className="m-0 flex items-center gap-3 text-[24px] font-semibold tracking-[-0.03em] text-navy">
+          <span className="size-2.5 rounded-full" style={{ background: jobs[job].c }} aria-hidden="true" />
+          {jobs[job].t} <span className="text-[15px] font-medium text-grey-500">{cards.length}</span>
         </h2>
-        <Link href={jobPath(job)} className="flex min-h-11 items-center text-sm font-extrabold" style={{ color: jobs[job].c === "#14212B" ? "#14212B" : jobs[job].c }}>
-          See all {jobs[job].t.toLowerCase()} resources →
+        <Link href={jobPath(job)} className="flex min-h-11 items-center text-[14px] font-semibold text-navy no-underline hover:underline">
+          See all {jobs[job].t.toLowerCase()} resources <span className="ml-1 text-pink">›</span>
         </Link>
       </div>
       <Grid cards={cards} />
@@ -188,4 +235,3 @@ const Grid = ({ cards }: { cards: CardData[] }) => (
     ))}
   </div>
 );
-
