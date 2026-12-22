@@ -37,7 +37,7 @@ export function CaptionField({ id, value, onChange, limit, vague, label = "Capti
           {hits.map((h, i) => (
             <span key={h.start}>
               {i > 0 && ", "}
-              <span className="font-bold underline decoration-[#E0A800] decoration-wavy underline-offset-4">{h.text}</span>
+              <span className="font-bold underline decoration-[#F0595A] decoration-wavy underline-offset-4">{h.text}</span>
             </span>
           ))}
           . Swap for a fact guests can check.
@@ -100,13 +100,13 @@ export function ShotCard({
           ⋮⋮
         </span>
         <div className="min-w-0 flex-1">
-          <h4 className="m-0 text-[17px] leading-[1.3] font-extrabold text-ink">
+          <h4 className="m-0 text-[17px] leading-[1.3] font-bold text-ink">
             <span className="tabular-nums">{shot.position}</span> · {shot.area}
           </h4>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
-            {shot.isFirstFive && <span className="rounded-md bg-coral-50 px-2 py-[3px] text-[11px] font-extrabold tracking-[0.3px] text-brand uppercase">{shot.isCover ? "Cover · First five" : "First five"}</span>}
-            {shot.honestyShot && <span className="rounded-md bg-steel-50 px-2 py-[3px] text-[11px] font-extrabold tracking-[0.3px] text-ink uppercase">Honesty shot</span>}
-            {shot.custom && <span className="rounded-md bg-fog px-2 py-[3px] text-[11px] font-extrabold tracking-[0.3px] text-ink-copy uppercase">Your shot</span>}
+            {shot.isFirstFive && <span className="rounded-md bg-coral-50 px-2 py-[3px] text-[11px] font-semibold text-brand">{shot.isCover ? "Cover · First five" : "First five"}</span>}
+            {shot.honestyShot && <span className="rounded-md bg-steel-50 px-2 py-[3px] text-[11px] font-semibold text-ink">Honesty shot</span>}
+            {shot.custom && <span className="rounded-md bg-fog px-2 py-[3px] text-[11px] font-semibold text-ink-copy">Your shot</span>}
             <span className="rounded-md bg-fog px-2 py-[3px] text-[11px] font-bold text-ink-copy">
               {shot.shotTypeLabel} · {shot.orientation}
             </span>
@@ -132,7 +132,7 @@ export function ShotCard({
         <div className="grid gap-3 sm:grid-cols-2">
           {shot.whatToShow.length > 0 && (
             <div>
-              <p className="m-0 mb-1 text-[12px] font-extrabold tracking-[0.6px] text-muted uppercase">What to show</p>
+              <p className="m-0 mb-1 text-[14px] font-semibold text-grey-500">What to show</p>
               <ul className="m-0 grid list-disc gap-1 pl-5 text-sm leading-[1.5] text-ink-copy">
                 {shot.whatToShow.map((t) => (
                   <li key={t}>{t}</li>
@@ -142,7 +142,7 @@ export function ShotCard({
           )}
           {shot.stagingTips.length > 0 && (
             <div>
-              <p className="m-0 mb-1 text-[12px] font-extrabold tracking-[0.6px] text-muted uppercase">Staging</p>
+              <p className="m-0 mb-1 text-[14px] font-semibold text-grey-500">Staging</p>
               <ul className="m-0 grid list-disc gap-1 pl-5 text-sm leading-[1.5] text-ink-copy">
                 {shot.stagingTips.map((t) => (
                   <li key={t}>{t}</li>

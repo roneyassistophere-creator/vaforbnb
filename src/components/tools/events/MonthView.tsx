@@ -88,7 +88,7 @@ export function MonthView({ items, range, today, renderEvent, renderHoliday }: {
           <button type="button" className="btn btn-outline min-h-11 px-3" disabled={!canPrev} onClick={() => move(`${addMonths(`${month}-01`, -1).slice(0, 7)}-01`)} aria-label="Previous month">
             ‹
           </button>
-          <h3 className="m-0 text-lg font-extrabold" aria-live="polite" data-month-label>
+          <h3 className="m-0 text-lg font-bold" aria-live="polite" data-month-label>
             {monthLabel(month)}
           </h3>
           <button type="button" className="btn btn-outline min-h-11 px-3" disabled={!canNext} onClick={() => move(`${addMonths(`${month}-01`, 1).slice(0, 7)}-01`)} aria-label="Next month">
@@ -176,7 +176,7 @@ export function MonthView({ items, range, today, renderEvent, renderHoliday }: {
         data-sheet={sheet ? "open" : undefined}
       >
         <div className="flex items-center justify-between gap-2">
-          <h3 ref={panelHeading} tabIndex={-1} className="m-0 text-lg font-extrabold outline-none">
+          <h3 ref={panelHeading} tabIndex={-1} className="m-0 text-lg font-bold outline-none">
             {formatLong(selected)}
           </h3>
           <button type="button" className="btn btn-outline min-h-11 px-3 md:hidden" onClick={closeSheet} data-sheet-close>

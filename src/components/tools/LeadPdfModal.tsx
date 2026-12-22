@@ -85,7 +85,7 @@ export function LeadPdfModal({
     >
       <form onSubmit={submit} className="grid gap-4 p-6 md:p-7" noValidate={!consent}>
         <div className="flex items-start justify-between gap-4">
-          <h2 id="pdf-modal-title" className="m-0 text-[22px] font-extrabold tracking-[-0.5px]">
+          <h2 id="pdf-modal-title" className="m-0 text-[22px] font-bold tracking-[-0.5px]">
             {copy.title}
           </h2>
           <button type="button" onClick={onClose} aria-label="Close" className="flex size-11 flex-none cursor-pointer items-center justify-center rounded-full border-none bg-fog text-xl">

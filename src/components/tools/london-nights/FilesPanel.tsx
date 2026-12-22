@@ -67,7 +67,7 @@ export function FilesPanel({
 
   return (
     <section aria-labelledby="files-title" className="grid gap-3 rounded-[16px] bg-cloud-2 p-4 md:p-5">
-      <h2 id="files-title" className="m-0 text-lg font-extrabold">
+      <h2 id="files-title" className="m-0 text-lg font-bold">
         {C.title}
       </h2>
       <p className="m-0 text-[13px] leading-[1.55] text-muted">{C.importHint}</p>

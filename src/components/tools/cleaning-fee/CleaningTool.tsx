@@ -49,9 +49,9 @@ const TAB_LABEL: Record<Tab, string> = { overview: "Overview", compare: "Compare
 const MIX_LABEL = ["1 night", "2 nights", "3 nights", "4 nights", "5 nights", "6 nights", "7+ nights"];
 
 const Card = ({ title, children, id, aside }: { title: string; children: ReactNode; id: string; aside?: ReactNode }) => (
-  <section aria-labelledby={`${id}-h`} className="grid min-w-0 gap-4 rounded-[20px] border border-line bg-white p-5 md:p-6" data-card={id}>
+  <section aria-labelledby={`${id}-h`} className="grid min-w-0 gap-4 rounded-[28px] border border-white bg-white p-5 md:p-6" data-card={id}>
     <div className="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 id={`${id}-h`} className="m-0 text-[20px] font-extrabold">
+      <h2 id={`${id}-h`} className="m-0 text-[20px] font-bold">
         {title}
       </h2>
       {aside}
@@ -221,7 +221,7 @@ export function CleaningTool({ figures }: { figures: Figures }) {
             title="Your turnover cost"
             id="cost"
             aside={
-              <span className="text-sm font-extrabold tabular-nums" data-live-cost>
+              <span className="text-sm font-bold tabular-nums" data-live-cost>
                 Cost per turnover: {Number.isFinite(liveCost) ? money(liveCost) : "—"}
               </span>
             }
@@ -372,8 +372,8 @@ export function CleaningTool({ figures }: { figures: Figures }) {
           ) : (
             <section aria-label="Your cleaning fee" className="grid gap-4 rounded-[22px] border border-ink bg-white p-5" data-result>
               <div aria-live="polite" aria-atomic="true" className="grid gap-1">
-                <p className="m-0 text-[13px] font-extrabold tracking-[0.8px] text-muted uppercase">Suggested cleaning fee</p>
-                <p className="m-0 text-[40px] leading-[1.05] font-extrabold tracking-[-1px] tabular-nums" data-fee>
+                <p className="m-0 text-[13px] font-semibold text-muted">Suggested cleaning fee</p>
+                <p className="m-0 text-[40px] leading-[1.05] font-bold tracking-[-1px] tabular-nums" data-fee>
                   Charge {money(r.a.suggested, Number.isInteger(r.a.suggested) ? 0 : 2)}
                 </p>
                 <p className="m-0 text-sm font-semibold text-ink-copy" data-covers>
@@ -399,7 +399,7 @@ export function CleaningTool({ figures }: { figures: Figures }) {
                   ] as [string, string, string][]
                 ).map(([id, a, b]) => (
                   <div key={id} className="grid content-start gap-0.5 rounded-[14px] bg-cloud-2 p-3" data-tile={id}>
-                    <span className="text-[15px] leading-[1.3] font-extrabold tabular-nums">{a}</span>
+                    <span className="text-[15px] leading-[1.3] font-bold tabular-nums">{a}</span>
                     <span className="text-[12px] text-muted">{b}</span>
                   </div>
                 ))}
@@ -439,8 +439,8 @@ export function CleaningTool({ figures }: { figures: Figures }) {
             {tab === "overview" && (
               <Box>
                 <table className="w-full border-collapse text-sm" data-cost-table>
-                  <caption className="mb-1 text-left text-lg font-extrabold">Cost per turnover</caption>
-                  <thead className="text-[12px] text-muted uppercase">
+                  <caption className="mb-1 text-left text-lg font-bold">Cost per turnover</caption>
+                  <thead className="text-[13px] font-semibold text-muted">
                     <tr>
                       <th className="py-1.5 text-left">Line</th>
                       <th className="py-1.5 pl-3 text-right">£</th>
@@ -457,7 +457,7 @@ export function CleaningTool({ figures }: { figures: Figures }) {
                           <td className="py-1.5 pl-3 text-right tabular-nums">{r.cost.total > 0 ? `${((l.value / r.cost.total) * 100).toFixed(1)}%` : "—"}</td>
                         </tr>
                       ))}
-                    <tr className="border-t-2 border-ink font-extrabold">
+                    <tr className="border-t-2 border-ink font-bold">
                       <th scope="row" className="py-1.5 text-left">Total</th>
                       <td className="py-1.5 pl-3 text-right tabular-nums">{money(r.cost.total)}</td>
                       <td className="py-1.5 pl-3 text-right">100%</td>
@@ -489,7 +489,7 @@ export function CleaningTool({ figures }: { figures: Figures }) {
                 <div className="-mx-5 overflow-x-auto px-5" data-compare-scroll>
                   <table className="w-full min-w-[640px] border-collapse text-sm" data-compare-table>
                     <caption className="sr-only-label">Guest total, guest per night and what you keep after cleaning, by stay length and option</caption>
-                    <thead className="text-[12px] text-muted uppercase">
+                    <thead className="text-[13px] font-semibold text-muted">
                       <tr>
                         <th scope="col" className="py-2 text-left">Stay</th>
                         {optionIds.map((id) => (
@@ -512,8 +512,8 @@ export function CleaningTool({ figures }: { figures: Figures }) {
                                 <span className="block">Guest {money(o.total)}</span>
                                 <span className="block text-ink-copy">{money(o.perNight)} a night</span>
                                 <span className="block">You keep {money(o.keep)}</span>
-                                {row.cheapest.includes(id) && <span className="mt-0.5 block self-start rounded bg-green-100 px-1.5 text-[11px] font-extrabold text-green">Cheapest a night for guests</span>}
-                                {row.bestKeep.includes(id) && <span className="mt-0.5 block rounded bg-sand px-1.5 text-[11px] font-extrabold text-ink">You keep most</span>}
+                                {row.cheapest.includes(id) && <span className="mt-0.5 block self-start rounded bg-green-100 px-1.5 text-[11px] font-bold text-green">Cheapest a night for guests</span>}
+                                {row.bestKeep.includes(id) && <span className="mt-0.5 block rounded bg-sand px-1.5 text-[11px] font-bold text-ink">You keep most</span>}
                               </td>
                             );
                           })}
@@ -543,8 +543,8 @@ export function CleaningTool({ figures }: { figures: Figures }) {
                       </p>
                     )}
                     <table className="w-full border-collapse text-sm" data-mix-table>
-                      <caption className="mb-1 text-left text-lg font-extrabold">Per 100 bookings (your mix averages {mix.mixAvg.toFixed(2)} nights)</caption>
-                      <thead className="text-[12px] text-muted uppercase">
+                      <caption className="mb-1 text-left text-lg font-bold">Per 100 bookings (your mix averages {mix.mixAvg.toFixed(2)} nights)</caption>
+                      <thead className="text-[13px] font-semibold text-muted">
                         <tr>
                           <th className="py-1.5 text-left">Option</th>
                           <th className="py-1.5 pl-3 text-right">Collected</th>
@@ -566,7 +566,7 @@ export function CleaningTool({ figures }: { figures: Figures }) {
                       </tbody>
                     </table>
                     <div className="grid gap-2">
-                      <p className="m-0 text-sm font-extrabold">Folding into the rate (Option B): over or under per booking</p>
+                      <p className="m-0 text-sm font-bold">Folding into the rate (Option B): over or under per booking</p>
                       <MixBars rows={mix.perLengthB} />
                     </div>
                   </>
@@ -634,7 +634,7 @@ export function CleaningTool({ figures }: { figures: Figures }) {
                       {scenarios
                         .filter((s) => selected.includes(s.id))
                         .map((s) => (
-                          <th key={s.id} className="py-2 pl-4 text-right font-extrabold">{s.name}</th>
+                          <th key={s.id} className="py-2 pl-4 text-right font-bold">{s.name}</th>
                         ))}
                     </tr>
                   </thead>
@@ -661,7 +661,7 @@ export function CleaningTool({ figures }: { figures: Figures }) {
       {r && (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink bg-white px-4 py-2.5 shadow-[0_-6px_20px_rgba(20,33,43,0.12)] lg:hidden" data-mobile-bar>
           <div className="mx-auto flex max-w-[720px] items-center justify-between gap-3">
-            <p className="m-0 text-[14px] font-extrabold tabular-nums">
+            <p className="m-0 text-[14px] font-bold tabular-nums">
               Charge {money(r.a.suggested, 0)} to cover {money(r.cost.total, 0)}
             </p>
             <button type="button" className="btn btn-coral min-h-11 px-3.5 text-sm" onClick={() => panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
@@ -708,7 +708,7 @@ export function CleaningTool({ figures }: { figures: Figures }) {
 function CostBars({ lines, total }: { lines: { id: string; label: string; value: number }[]; total: number }) {
   const shown = lines.filter((l) => l.value > 0);
   if (!shown.length || total <= 0) return null;
-  const COLOURS = ["#14212B", "#F0595A", "#1F6B45", "#5B3FA0", "#8A949C", "#B8383A", "#6B4A00", "#C9CED3"];
+  const COLOURS = ["#14212B", "#F0595A", "#14212B", "#14212B", "#8E8E93", "#14212B", "#14212B", "#D2D2D7"];
   return (
     <div className="grid gap-2">
       <figure className="m-0 grid gap-2" aria-hidden="true" data-cost-chart>

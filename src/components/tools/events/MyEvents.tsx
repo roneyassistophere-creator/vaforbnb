@@ -37,7 +37,7 @@ export function MyEvents({
   if (!events.length)
     return (
       <div className="grid justify-items-start gap-3 rounded-[18px] border border-line bg-white p-6" data-my-events-empty>
-        <h2 className="m-0 text-lg font-extrabold">Nothing to show</h2>
+        <h2 className="m-0 text-lg font-bold">Nothing to show</h2>
         <p className="m-0 text-[15px] text-ink-copy">The events you starred have ended or been removed.</p>
       </div>
     );

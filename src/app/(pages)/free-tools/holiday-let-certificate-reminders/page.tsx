@@ -24,7 +24,7 @@ export default async function CertificateRemindersPage() {
       <section className="border-b border-line bg-white">
         <div className="wrap pt-10 pb-10 md:pt-12">
           <Breadcrumbs seo={seo} separator="›" />
-          <h1 className="m-0 mt-5 mb-4 max-w-[860px] text-[34px] leading-[1.08] font-extrabold tracking-[-1.6px] md:text-[52px]">{hero.title}</h1>
+          <h1 className="m-0 mt-5 mb-4 max-w-[860px] text-[34px] leading-[1.08] font-bold tracking-[-1.6px] md:text-[52px]">{hero.title}</h1>
           <p className="m-0 max-w-[780px] text-[17px] leading-[1.65] text-ink-copy md:text-lg">{hero.shortAnswer}</p>
           <div className="mt-5 flex flex-wrap gap-2">
             <RulesLastCheckedBadge />
@@ -49,7 +49,7 @@ export default async function CertificateRemindersPage() {
       {/* 5. WHAT THIS MEANS + 6. NEXT STEP */}
       <section className="pb-14">
         <div className="wrap grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          <div className="rounded-[20px] border border-line bg-white p-6 md:p-8">
+          <div className="rounded-[28px] border border-white bg-white p-6 md:p-8">
             <h2 className="h2">What this means</h2>
             <WhatThisMeans className="m-0 text-base leading-[1.7] text-ink-copy" fallback="Add the dates from your certificates to see what’s due, what’s overdue and what’s coming up in the next 12 months." />
           </div>
@@ -115,7 +115,7 @@ export default async function CertificateRemindersPage() {
                 className="flex min-h-[150px] flex-col gap-2 rounded-[18px] border border-line bg-white p-5 text-ink no-underline hover:border-ink hover:text-ink"
               >
                 <span className={`pill self-start ${isLive(t) ? "bg-green-100 text-green" : "bg-fog text-muted"}`}>{isLive(t) ? "Free" : "Coming soon"}</span>
-                <span className="text-[17px] font-extrabold">{t.name}</span>
+                <span className="text-[17px] font-bold">{t.name}</span>
                 <span className="text-sm text-body">{t.q}</span>
               </Link>
             ))}
@@ -123,12 +123,12 @@ export default async function CertificateRemindersPage() {
               href={routes.freeTools}
               className="flex min-h-[150px] flex-col justify-center gap-2 rounded-[18px] border border-dashed border-line-strong p-5 text-ink no-underline hover:border-ink hover:text-ink"
             >
-              <span className="text-[17px] font-extrabold">All free tools →</span>
+              <span className="text-[17px] font-bold">All free tools →</span>
               <span className="text-sm text-body">Rules, bookings, numbers and time savers.</span>
             </Link>
           </div>
           <div className="mt-10 max-w-[860px]">
-            <h2 className="m-0 mb-3 text-lg font-extrabold">Changelog</h2>
+            <h2 className="m-0 mb-3 text-lg font-bold">Changelog</h2>
             <ul className="m-0 grid list-none gap-2 p-0">
               {changelog.map((c) => (
                 <li key={c.date + c.note} className="flex flex-wrap gap-x-3 text-sm leading-[1.6] text-ink-copy">

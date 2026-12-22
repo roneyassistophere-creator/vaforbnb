@@ -211,13 +211,13 @@ function Bills({ inp, set, errors }: { inp: Inputs; set: Set; errors: Errors }) 
         />
       </div>
       <fieldset className="m-0 grid gap-4 border-none p-0 sm:grid-cols-2">
-        <legend className="mb-3 p-0 text-[13px] font-extrabold tracking-[0.6px] text-muted uppercase">Monthly</legend>
+        <legend className="mb-3 p-0 text-[13px] font-semibold text-muted">Monthly</legend>
         {monthly.map(([k, label, hint]) => (
           <Num key={k} id={`b-${k}`} label={label} prefix="£" value={(m[k] as number) ?? 0} onChange={(v) => setM({ [k]: v })} hint={hint} error={errors[`monthly.${k}`]} />
         ))}
       </fieldset>
       <fieldset className="m-0 grid gap-4 border-none p-0 sm:grid-cols-2">
-        <legend className="mb-3 p-0 text-[13px] font-extrabold tracking-[0.6px] text-muted uppercase">Yearly (we divide by 12)</legend>
+        <legend className="mb-3 p-0 text-[13px] font-semibold text-muted">Yearly (we divide by 12)</legend>
         {annual.map(([k, label, hint]) => (
           <Num key={k} id={`b-a-${k}`} label={`${label} a year`} prefix="£" value={a[k]} onChange={(v) => setA({ [k]: v })} hint={hint} error={errors[`annual.${k}`]} />
         ))}
@@ -270,7 +270,7 @@ function MonthTable({ inp, set, errors, r, c, open, onToggle }: { inp: Inputs; s
       <div className="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
         <table className="w-full min-w-[520px] border-collapse text-sm" data-month-table>
           <caption className="sr-only-label">Rate, occupancy, owner nights and average stay for each month of {inp.year}</caption>
-          <thead className="text-[12px] tracking-[0.5px] text-muted uppercase">
+          <thead className="text-[13px] font-semibold text-muted">
             <tr>
               <th scope="col" className="px-1 py-2 text-left">
                 Month
@@ -294,7 +294,7 @@ function MonthTable({ inp, set, errors, r, c, open, onToggle }: { inp: Inputs; s
               <tr key={i} className="border-t border-line" data-month={i}>
                 <th scope="row" className="px-1 py-1.5 text-left font-bold">
                   {MONTHS[i].slice(0, 3)}
-                  {r.lossMonths.includes(i) && <span className="ml-1 text-[11px] font-extrabold text-brand">loss</span>}
+                  {r.lossMonths.includes(i) && <span className="ml-1 text-[11px] font-bold text-brand">loss</span>}
                 </th>
                 <td className="px-1 py-1.5">
                   <Num id={`m-${i}-rate`} label={`${MONTHS[i]} nightly rate`} hideLabel value={m.rate} onChange={(rate) => setMonth(i, { rate })} error={errors[`month.${i}.rate`]} />

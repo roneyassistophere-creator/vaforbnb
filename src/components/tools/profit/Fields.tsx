@@ -121,11 +121,11 @@ export function Section({ id, title, subtotal, complete, open, onToggle, optiona
   return (
     <details className="group rounded-[18px] border border-line bg-white open:border-ink" open={open} onToggle={(e) => onToggle(e.currentTarget.open)} data-section={id}>
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 md:px-5 [&::-webkit-details-marker]:hidden">
-        <span className={cn("grid size-6 flex-none place-items-center rounded-full text-[13px] font-extrabold", complete ? "bg-green-100 text-green" : "bg-amber-50 text-amber")} aria-hidden="true">
+        <span className={cn("grid size-6 flex-none place-items-center rounded-full text-[13px] font-bold", complete ? "bg-green-100 text-green" : "bg-amber-50 text-amber")} aria-hidden="true">
           {complete ? "✓" : "!"}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[16px] font-extrabold text-ink">
+          <span className="block text-[16px] font-bold text-ink">
             {title}
             {optional && <span className="ml-1.5 text-[13px] font-semibold text-muted">(optional)</span>}
           </span>

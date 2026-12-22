@@ -11,11 +11,11 @@ export function WarningNote({ w }: { w: Warning }) {
   const [open, setOpen] = useState(false);
   const red = w.level === "red";
   return (
-    <div className={cn("rounded-[12px] px-3.5 py-2.5 text-sm leading-[1.5]", red ? "bg-coral-50 text-brand" : "bg-amber-25 text-[#6B4A00]")} role={red ? "alert" : "note"} data-warning={w.type}>
+    <div className={cn("rounded-[12px] px-3.5 py-2.5 text-sm leading-[1.5]", red ? "bg-coral-50 text-brand" : "bg-amber-25 text-[#14212B]")} role={red ? "alert" : "note"} data-warning={w.type}>
       <p className="m-0 font-bold">
-        <span className="mr-1 font-extrabold">{red ? "Left out:" : "Check:"}</span>
+        <span className="mr-1 font-bold">{red ? "Left out:" : "Check:"}</span>
         {w.message}{" "}
-        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="min-h-8 cursor-pointer border-none bg-transparent p-0 font-extrabold text-ink underline underline-offset-2">
+        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="min-h-8 cursor-pointer border-none bg-transparent p-0 font-bold text-ink underline underline-offset-2">
           {copy.why}
         </button>
       </p>

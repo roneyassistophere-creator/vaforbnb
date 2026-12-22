@@ -37,7 +37,7 @@ export function CustomForm({ initial, today, onSave, onCancel }: { initial?: Cus
         onSave(mode === "interval" ? { ...base, months: m, ...(last ? { last } : {}) } : { ...base, ...(due ? { due } : {}) });
       }}
     >
-      <h3 className="m-0 text-[17px] font-extrabold">{initial ? `Edit “${initial.name}”` : C.add}</h3>
+      <h3 className="m-0 text-[17px] font-bold">{initial ? `Edit “${initial.name}”` : C.add}</h3>
       <label className="grid gap-1.5 text-sm font-bold">
         {C.nameLabel}
         <input

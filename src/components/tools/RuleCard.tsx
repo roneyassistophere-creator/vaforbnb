@@ -35,7 +35,7 @@ export function RuleCard({ rule, stepsLabel = "What to do" }: { rule: RuleCardDa
       <div className="mb-2.5 flex flex-wrap items-center gap-2">
         <StatusBadge status={rule.status} />
       </div>
-      <h4 className="m-0 mb-1.5 text-[17px] leading-[1.35] font-extrabold">
+      <h4 className="m-0 mb-1.5 text-[17px] leading-[1.35] font-bold">
         <span className="hidden print:inline">☐ </span>
         {rule.title}
       </h4>
@@ -49,7 +49,7 @@ export function RuleCard({ rule, stepsLabel = "What to do" }: { rule: RuleCardDa
             aria-controls={panelId}
             onClick={() => setOpen((o) => !o)}
             data-print-hide
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] border-none bg-transparent p-0 text-sm font-extrabold text-ink"
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] border-none bg-transparent p-0 text-sm font-bold text-ink"
           >
             <span aria-hidden="true" className="flex size-6 items-center justify-center rounded-full bg-fog text-base leading-none">
               {open ? "−" : "+"}
@@ -59,7 +59,7 @@ export function RuleCard({ rule, stepsLabel = "What to do" }: { rule: RuleCardDa
           <ul id={panelId} className={cn("m-0 mt-1 list-none rounded-[12px] bg-cream-2 px-4 py-3", open ? "grid gap-1.5" : "hidden print:grid")}>
             {rule.steps.map((s) => (
               <li key={s} className="flex gap-2.5 text-sm leading-[1.55]">
-                <span aria-hidden="true" className="font-extrabold text-brand">
+                <span aria-hidden="true" className="font-bold text-brand">
                   →
                 </span>
                 <span>{s}</span>

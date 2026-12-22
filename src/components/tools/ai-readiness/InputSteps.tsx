@@ -23,7 +23,7 @@ function Counted({ id, label, tag, value, limit, children, note }: { id: string;
           {tag && <span className="ml-1.5 text-[13px] font-semibold text-muted">({tag})</span>}
         </label>
         {limit !== undefined && (
-          <span id={`${id}-count`} className={cn("rounded-full px-2 py-0.5 text-[12px] font-bold tabular-nums", over ? "bg-[#FFF2CC] text-[#6B4A00]" : "text-muted")} data-counter={id}>
+          <span id={`${id}-count`} className={cn("rounded-full px-2 py-0.5 text-[12px] font-bold tabular-nums", over ? "bg-[#FDECEC] text-[#14212B]" : "text-muted")} data-counter={id}>
             {copy.counter.replace("{n}", String(n)).replace("{limit}", String(limit))}
             {over && <span className="sr-only-label"> (over the limit)</span>}
           </span>
@@ -31,7 +31,7 @@ function Counted({ id, label, tag, value, limit, children, note }: { id: string;
       </div>
       {children}
       {over && note && (
-        <p className="m-0 rounded-[10px] bg-[#FFF2CC] px-3 py-2 text-[13px] font-bold text-[#6B4A00]" role="status">
+        <p className="m-0 rounded-[10px] bg-[#FDECEC] px-3 py-2 text-[13px] font-bold text-[#14212B]" role="status">
           ⚠ {note}
         </p>
       )}
@@ -198,11 +198,11 @@ export function InputSteps({
               >
                 <span
                   aria-hidden="true"
-                  className={cn("flex size-8 flex-none items-center justify-center rounded-full text-sm font-extrabold", done ? "bg-green text-white" : isOpen ? "bg-ink text-white" : "bg-fog text-ink")}
+                  className={cn("flex size-8 flex-none items-center justify-center rounded-full text-sm font-bold", done ? "bg-green text-white" : isOpen ? "bg-ink text-white" : "bg-fog text-ink")}
                 >
                   {done ? "✓" : n + 1}
                 </span>
-                <span className="flex-1 text-[16px] font-extrabold">
+                <span className="flex-1 text-[16px] font-bold">
                   <span className="sr-only-label">Step {n + 1}: </span>
                   {title}
                 </span>

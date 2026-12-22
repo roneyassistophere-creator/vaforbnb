@@ -169,8 +169,8 @@ export function LondonNightsCounter({ figures }: { figures: Figures }) {
   /* ---- Quick check ---- */
   const C = copy.quickCheck;
   const quick = (
-    <section aria-labelledby="quick-check" className="mb-6 rounded-[20px] border border-line bg-white p-5 md:p-6">
-      <h2 id="quick-check" className="m-0 mb-4 text-lg font-extrabold">
+    <section aria-labelledby="quick-check" className="mb-6 rounded-[28px] border border-white bg-white p-5 md:p-6">
+      <h2 id="quick-check" className="m-0 mb-4 text-lg font-bold">
         {C.title}
       </h2>
       <div className="grid gap-4 md:grid-cols-2">
@@ -208,7 +208,7 @@ export function LondonNightsCounter({ figures }: { figures: Figures }) {
     return (
       <div data-tool={toolSlug}>
         {quick}
-        <div className="h-[420px] animate-pulse rounded-[20px] border border-line bg-white" aria-busy="true" aria-label="Loading the counter" />
+        <div className="h-[420px] animate-pulse rounded-[28px] border border-white bg-white" aria-busy="true" aria-label="Loading the counter" />
       </div>
     );
   }
@@ -230,7 +230,7 @@ export function LondonNightsCounter({ figures }: { figures: Figures }) {
       {quick}
 
       {/* Property and year */}
-      <div className="mb-5 grid gap-3 rounded-[20px] border border-line bg-white p-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:p-6">
+      <div className="mb-5 grid gap-3 rounded-[28px] border border-white bg-white p-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:p-6">
         <PropertyPicker
           properties={store.properties}
           activeId={property.id}
@@ -282,7 +282,7 @@ export function LondonNightsCounter({ figures }: { figures: Figures }) {
 
         {/* Left on desktop */}
         <div className="order-2 grid min-w-0 gap-6 md:order-1">
-          <div className="rounded-[20px] border border-line bg-white p-5 md:p-6">
+          <div className="rounded-[28px] border border-white bg-white p-5 md:p-6">
             <BookingForm editing={editing} bookings={bookings} onSave={save} onCancelEdit={() => setEditing(null)} />
             <div aria-live="polite" className="mt-3 min-h-6 text-sm font-bold text-green">
               {message}

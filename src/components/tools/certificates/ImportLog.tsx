@@ -26,8 +26,8 @@ export function ImportLog({ today, logHref, onImport }: { today: string; logHref
   };
 
   return (
-    <details className="group mb-5 rounded-[20px] border border-line bg-white" data-import-log>
-      <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-3 px-5 text-[16px] font-extrabold md:px-6">
+    <details className="group mb-5 rounded-[28px] border border-white bg-white" data-import-log>
+      <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-3 px-5 text-[16px] font-bold md:px-6">
         <span>{C.title}</span>
         <span aria-hidden="true" className="text-xl transition-transform group-open:rotate-45">
           +
@@ -49,11 +49,11 @@ export function ImportLog({ today, logHref, onImport }: { today: string; logHref
           {C.privacy}
         </p>
         <div>
-          <h3 className="m-0 mb-2 text-[15px] font-extrabold">{C.stepsTitle}</h3>
+          <h3 className="m-0 mb-2 text-[15px] font-bold">{C.stepsTitle}</h3>
           <ol className="m-0 grid gap-2 p-0 text-[14.5px] leading-[1.55] text-ink-copy" data-import-steps>
             {C.steps.map((s, i) => (
               <li key={s} className="flex list-none gap-2.5">
-                <span aria-hidden="true" className="flex size-6 flex-none items-center justify-center rounded-full bg-ink text-[12px] font-extrabold text-white">
+                <span aria-hidden="true" className="flex size-6 flex-none items-center justify-center rounded-full bg-ink text-[12px] font-bold text-white">
                   {i + 1}
                 </span>
                 <span className="pt-0.5">{s}</span>
@@ -97,7 +97,7 @@ export function ImportLog({ today, logHref, onImport }: { today: string; logHref
             )}
             {result.errors.length > 0 && (
               <div className="rounded-[12px] border border-coral px-4 py-3" role="alert" data-import-errors>
-                <p className="m-0 mb-1.5 text-sm font-extrabold">{C.errors}</p>
+                <p className="m-0 mb-1.5 text-sm font-bold">{C.errors}</p>
                 <ul className="m-0 grid list-disc gap-1 pl-5 text-sm">
                   {result.errors.map((e) => (
                     <li key={e.row} data-import-error={e.row}>
@@ -109,7 +109,7 @@ export function ImportLog({ today, logHref, onImport }: { today: string; logHref
             )}
             {result.rows.length > 0 && (
               <div>
-                <p className="m-0 mb-2 text-sm font-extrabold">{fill(C.found, result.rows.length)}</p>
+                <p className="m-0 mb-2 text-sm font-bold">{fill(C.found, result.rows.length)}</p>
                 <ul className="m-0 grid list-none gap-1.5 p-0">
                   {result.rows.map((r) => (
                     <li key={r.row} className="flex flex-wrap justify-between gap-x-4 gap-y-0.5 rounded-[10px] bg-sand px-3.5 py-2 text-sm" data-import-row>
@@ -125,7 +125,7 @@ export function ImportLog({ today, logHref, onImport }: { today: string; logHref
             )}
             {result.needsDate.length > 0 && (
               <div data-import-needs>
-                <p className="m-0 mb-1.5 text-sm font-extrabold">{C.needsDate}</p>
+                <p className="m-0 mb-1.5 text-sm font-bold">{C.needsDate}</p>
                 <ul className="m-0 grid list-disc gap-1 pl-5 text-sm text-ink-copy">
                   {result.needsDate.map((n) => (
                     <li key={n.row} data-import-need>

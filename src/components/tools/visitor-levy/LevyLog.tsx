@@ -11,7 +11,7 @@ const L = copy.log;
 function Totals({ title, totals }: { title: string; totals: Total[] }) {
   return (
     <div className="min-w-0">
-      <h4 className="m-0 mb-2 text-sm font-extrabold">
+      <h4 className="m-0 mb-2 text-sm font-bold">
         {title} <span className="font-semibold text-muted">({L.byCheckIn})</span>
       </h4>
       <table className="w-full border-collapse text-sm">
@@ -31,7 +31,7 @@ function Totals({ title, totals }: { title: string; totals: Total[] }) {
               <td className="py-2 text-muted">
                 {t.stays} {t.stays === 1 ? "stay" : "stays"}
               </td>
-              <td className="py-2 text-right font-extrabold tabular-nums">{formatPence(t.levyPence)}</td>
+              <td className="py-2 text-right font-bold tabular-nums">{formatPence(t.levyPence)}</td>
             </tr>
           ))}
         </tbody>
@@ -70,14 +70,14 @@ export function LevyLog({
   const sum = shown.reduce((a, e) => a + e.levyPence, 0);
 
   return (
-    <section aria-labelledby="levy-log" className="rounded-[20px] border border-line bg-white">
+    <section aria-labelledby="levy-log" className="rounded-[28px] border border-white bg-white">
       <h2 id="levy-log" className="m-0">
         <button
           type="button"
           onClick={onToggle}
           aria-expanded={open}
           aria-controls="levy-log-body"
-          className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-3 border-none bg-transparent px-5 text-left text-lg font-extrabold text-ink md:px-6"
+          className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-3 border-none bg-transparent px-5 text-left text-lg font-bold text-ink md:px-6"
         >
           <span>
             {L.title} <span className="text-sm font-semibold text-muted">({log.length} {log.length === 1 ? "stay" : "stays"})</span>
@@ -122,7 +122,7 @@ export function LevyLog({
               {shown.map((e) => (
                 <li key={e.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-[14px] border border-line px-4 py-3">
                   <div className="min-w-0 text-sm">
-                    <p className="m-0 font-extrabold text-ink">
+                    <p className="m-0 font-bold text-ink">
                       {formatMedium(e.checkIn)} · {e.nights} {e.nights === 1 ? "night" : "nights"} · {e.areaName}
                     </p>
                     <p className="m-0 text-muted">
@@ -132,7 +132,7 @@ export function LevyLog({
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-base font-extrabold tabular-nums">{formatPence(e.levyPence)}</span>
+                    <span className="text-base font-bold tabular-nums">{formatPence(e.levyPence)}</span>
                     <button type="button" onClick={() => onEdit(e)} aria-label={`Edit the stay from ${formatMedium(e.checkIn)}`} className="min-h-11 cursor-pointer border-none bg-transparent p-0 text-sm font-bold text-ink underline underline-offset-2">
                       Edit
                     </button>
@@ -144,7 +144,7 @@ export function LevyLog({
               ))}
             </ul>
             <p className="m-0 mt-3 text-right text-sm font-bold">
-              Total: <span className="text-base font-extrabold tabular-nums">{formatPence(sum)}</span>
+              Total: <span className="text-base font-bold tabular-nums">{formatPence(sum)}</span>
             </p>
             <div className="mt-4 grid gap-6 md:grid-cols-2">
               <Totals title={L.quarters} totals={totals.quarters} />

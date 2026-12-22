@@ -59,9 +59,9 @@ const r2 = (n: number) => Math.round(n * 100) / 100;
 
 function Card({ title, children, id, aside }: { title: string; children: ReactNode; id: string; aside?: ReactNode }) {
   return (
-    <section aria-labelledby={`${id}-h`} className="grid min-w-0 content-start gap-4 rounded-[20px] border border-line bg-white p-4 md:p-5" data-card={id}>
+    <section aria-labelledby={`${id}-h`} className="grid min-w-0 content-start gap-4 rounded-[28px] border border-white bg-white p-4 md:p-5" data-card={id}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id={`${id}-h`} className="m-0 text-[18px] font-extrabold">
+        <h2 id={`${id}-h`} className="m-0 text-[18px] font-bold">
           {title}
         </h2>
         {aside}
@@ -81,7 +81,7 @@ function Stepper({ label, value, min, max, onChange, id }: { label: string; valu
         <button type="button" className="grid min-h-11 min-w-11 place-items-center rounded-[10px] border border-line text-lg disabled:opacity-40" aria-label={`Fewer: ${label}`} disabled={value <= min} onClick={() => onChange(value - 1)} data-minus={id}>
           −
         </button>
-        <span className="w-8 text-center text-[18px] font-extrabold" data-value={id}>
+        <span className="w-8 text-center text-[18px] font-bold" data-value={id}>
           {value}
         </span>
         <button type="button" className="grid min-h-11 min-w-11 place-items-center rounded-[10px] border border-line text-lg disabled:opacity-40" aria-label={`More: ${label}`} disabled={value >= max} onClick={() => onChange(value + 1)} data-plus={id}>
@@ -277,7 +277,7 @@ export function LinenTool({ figures }: { figures: Figures }) {
     <div className="grid gap-6" data-tool={toolSlug} data-ready={ready ? "" : undefined}>
       {inKit && (
         <div className="flex flex-wrap gap-2">
-          <InfoBadge dot="#5B3FA0">
+          <InfoBadge dot="#14212B">
             <span data-kit-badge>Growing host kit · step 5</span>
           </InfoBadge>
         </div>
@@ -532,7 +532,7 @@ export function LinenTool({ figures }: { figures: Figures }) {
               </div>
               <div className="overflow-x-auto" data-scroll-box>
                 <table className="w-full min-w-[720px] border-collapse text-sm" data-supplies-table>
-                  <thead className="text-[12px] text-muted uppercase">
+                  <thead className="text-[13px] font-semibold text-muted">
                     <tr>
                       <th className="py-1.5 text-left">Item</th>
                       <th className="py-1.5 pl-2 text-left">Usage</th>
@@ -622,7 +622,7 @@ export function LinenTool({ figures }: { figures: Figures }) {
           )}
         </div>
 
-        <aside className="grid gap-3 rounded-[20px] border border-line bg-white p-4 md:p-5 lg:sticky lg:top-4" aria-label="Summary">
+        <aside className="grid gap-3 rounded-[28px] border border-white bg-white p-4 md:p-5 lg:sticky lg:top-4" aria-label="Summary">
           {summary}
           <div className="grid gap-2 border-t border-line pt-3">
             <button
@@ -713,7 +713,7 @@ export function LinenTool({ figures }: { figures: Figures }) {
       </div>
 
       {/* Results */}
-      <section className="grid gap-4 rounded-[20px] border border-line bg-white p-4 md:p-6" aria-label="Results" data-results>
+      <section className="grid gap-4 rounded-[28px] border border-white bg-white p-4 md:p-6" aria-label="Results" data-results>
         <div role="tablist" aria-label="Results" className="flex flex-wrap gap-2">
           {(Object.keys(RESULT_LABEL) as Result[]).map((r) => (
             <button
@@ -736,7 +736,7 @@ export function LinenTool({ figures }: { figures: Figures }) {
         {result === "shopping" && (
           <div className="overflow-x-auto" data-scroll-box>
             <table className="w-full min-w-[640px] border-collapse text-sm" data-shopping>
-              <thead className="text-[12px] text-muted uppercase">
+              <thead className="text-[13px] font-semibold text-muted">
                 <tr>
                   <th className="py-1.5 text-left">Item</th>
                   <th className="py-1.5 pl-2 text-right">Needed</th>
@@ -749,7 +749,7 @@ export function LinenTool({ figures }: { figures: Figures }) {
               {groups.map((g) => (
                 <tbody key={g}>
                   <tr>
-                    <th colSpan={6} className="pt-4 pb-1 text-left text-[13px] font-extrabold text-violet">
+                    <th colSpan={6} className="pt-4 pb-1 text-left text-[13px] font-bold text-violet">
                       {g}
                     </th>
                   </tr>
@@ -804,7 +804,7 @@ export function LinenTool({ figures }: { figures: Figures }) {
           <div className="grid gap-3">
             <div className="overflow-x-auto" data-scroll-box>
               <table className="w-full min-w-[760px] border-collapse text-sm" data-restock>
-                <thead className="text-[12px] text-muted uppercase">
+                <thead className="text-[13px] font-semibold text-muted">
                   <tr>
                     <th className="py-1.5 text-left">Item</th>
                     <th className="py-1.5 pl-2 text-right">Monthly need</th>
@@ -822,7 +822,7 @@ export function LinenTool({ figures }: { figures: Figures }) {
                       <td className="py-2 font-bold">
                         {r.name}
                         {r.low && (
-                          <span className="ml-2 rounded-md bg-brand px-1.5 py-[1px] text-[11px] font-extrabold text-white" data-low>
+                          <span className="ml-2 rounded-md bg-brand px-1.5 py-[1px] text-[11px] font-bold text-white" data-low>
                             Low
                           </span>
                         )}
@@ -864,7 +864,7 @@ export function LinenTool({ figures }: { figures: Figures }) {
             <p className="m-0 text-sm text-ink-copy">Keep at least this much in the cupboard, and check it at every turnover.</p>
             <div className="overflow-x-auto" data-scroll-box>
               <table className="w-full min-w-[420px] border-collapse text-sm">
-                <thead className="text-[12px] text-muted uppercase">
+                <thead className="text-[13px] font-semibold text-muted">
                   <tr>
                     <th className="py-1.5 text-left">Item</th>
                     <th className="py-1.5 pl-2 text-right">Keep at least</th>
@@ -911,13 +911,13 @@ export function LinenTool({ figures }: { figures: Figures }) {
               ).map(([label, v, hint]) => (
                 <div key={label} className="rounded-[14px] border border-line p-3" data-cost={label}>
                   <dt className="text-[13px] font-bold text-muted">{label}</dt>
-                  <dd className="m-0 text-[20px] font-extrabold">{v === null ? <span className="text-[13px] font-normal text-muted">{hint}</span> : money(v)}</dd>
+                  <dd className="m-0 text-[20px] font-bold">{v === null ? <span className="text-[13px] font-normal text-muted">{hint}</span> : money(v)}</dd>
                 </div>
               ))}
             </dl>
             {cost.replacement.length > 0 && (
               <table className="w-full border-collapse text-sm" data-replacement>
-                <caption className="mb-1 text-left font-extrabold">Replacement budget by item type (a year)</caption>
+                <caption className="mb-1 text-left font-bold">Replacement budget by item type (a year)</caption>
                 <tbody>
                   {cost.replacement.map((r) => (
                     <tr key={r.type} className="border-t border-line">
@@ -945,8 +945,8 @@ export function LinenTool({ figures }: { figures: Figures }) {
 
       {inKit ? (
         <div className="grid gap-2 rounded-[20px] bg-ink p-6 text-white" data-kit-complete>
-          <span className="text-[13px] font-bold tracking-[0.6px] text-coral-200 uppercase">Growing host kit · complete</span>
-          <span className="text-[22px] font-extrabold">Kit complete. You&apos;ve built the systems a growing host needs.</span>
+          <span className="text-[13px] font-semibold text-coral-200">Growing host kit · complete</span>
+          <span className="text-[22px] font-bold">Kit complete. You&apos;ve built the systems a growing host needs.</span>
           <span className="text-sm opacity-85">Profit, hosting time, booking performance, direct bookings and now linen and stock.</span>
           <div className="mt-2 flex flex-wrap gap-3">
             <Link href={routes.freeTools} className="btn btn-coral" data-kit-hub>
@@ -960,8 +960,8 @@ export function LinenTool({ figures }: { figures: Figures }) {
       ) : (
         <div className="grid gap-2 rounded-[20px] bg-ink p-6 text-white" data-next-step>
           <Link href={serviceHref} className="grid gap-1 text-white no-underline hover:text-white" onClick={() => track("next_step_clicked", toolSlug, { type: "laundry" })}>
-            <span className="text-[13px] font-bold tracking-[0.6px] text-coral-200 uppercase">Next step</span>
-            <span className="text-[20px] font-extrabold">Want us to run linen and restocking for you? Laundry and maintenance →</span>
+            <span className="text-[13px] font-semibold text-coral-200">Next step</span>
+            <span className="text-[20px] font-bold">Want us to run linen and restocking for you? Laundry and maintenance →</span>
           </Link>
           <div className="flex flex-wrap gap-x-4 text-sm">
             <button type="button" className="min-h-11 font-bold text-white underline" onClick={sendChecklist}>

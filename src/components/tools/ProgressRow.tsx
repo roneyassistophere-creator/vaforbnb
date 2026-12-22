@@ -20,8 +20,8 @@ export function ProgressRow({
       <div className="flex items-start justify-between gap-3">
         <span className="text-[15px] leading-[1.35] font-bold text-ink">{label}</span>
         <span
-          className="flex size-6 flex-none items-center justify-center rounded-full text-[13px] font-extrabold text-white"
-          style={{ background: passed ? "#1F6B45" : "#B8383A" }}
+          className="flex size-6 flex-none items-center justify-center rounded-full text-[13px] font-bold text-white"
+          style={{ background: passed ? "#14212B" : "#14212B" }}
           aria-label={passed ? "Passed" : "Not met"}
           role="img"
         >
@@ -29,10 +29,10 @@ export function ProgressRow({
         </span>
       </div>
       <div className="h-2.5 overflow-hidden rounded-full bg-fog" aria-hidden="true">
-        <div className="h-full rounded-full transition-[width] duration-300" style={{ width: `${pct}%`, background: passed ? "#2E8B57" : "#F0595A" }} />
+        <div className="h-full rounded-full transition-[width] duration-300" style={{ width: `${pct}%`, background: passed ? "#14212B" : "#F0595A" }} />
       </div>
       <p className="m-0 text-sm text-ink-copy">
-        <span className="font-extrabold text-ink tabular-nums">{value}</span> of {target} {unit}
+        <span className="font-bold text-ink tabular-nums">{value}</span> of {target} {unit}
         {!passed && (
           <>
             {" · "}

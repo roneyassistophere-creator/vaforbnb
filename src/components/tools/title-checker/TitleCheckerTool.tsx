@@ -203,12 +203,12 @@ export function TitleCheckerTool({ figures }: { figures: Figures }) {
               {copy.storageFailed}
             </p>
           )}
-          <div className="grid gap-2 rounded-[20px] border border-line bg-white p-5 md:p-6">
+          <div className="grid gap-2 rounded-[28px] border border-white bg-white p-5 md:p-6">
             <div className="flex items-baseline justify-between gap-3">
-              <label htmlFor="tc-title" className="text-[17px] font-extrabold text-ink">
+              <label htmlFor="tc-title" className="text-[17px] font-bold text-ink">
                 {copy.title.label}
               </label>
-              <span id="tc-count" className={cn("rounded-full px-2.5 py-1 text-sm font-extrabold tabular-nums", counterTone)} data-counter={result.counter}>
+              <span id="tc-count" className={cn("rounded-full px-2.5 py-1 text-sm font-bold tabular-nums", counterTone)} data-counter={result.counter}>
                 {copy.title.counter.replace("{n}", String(result.length)).replace("{limit}", String(result.limit))}
                 {result.counter === "over" && <span className="sr-only-label"> ({copy.title.over})</span>}
                 {result.counter === "warn" && <span className="sr-only-label"> ({copy.title.near})</span>}
@@ -314,17 +314,17 @@ export function TitleCheckerTool({ figures }: { figures: Figures }) {
         </div>
 
         {/* Verdict and checklist: to the right on desktop, below the title on mobile */}
-        <div className="min-w-0 rounded-[20px] border border-line bg-white p-5 md:sticky md:top-6 md:p-6 md:[grid-area:check]" id="tc-results" data-results>
+        <div className="min-w-0 rounded-[28px] border border-white bg-white p-5 md:sticky md:top-6 md:p-6 md:[grid-area:check]" id="tc-results" data-results>
           {result.length === 0 ? (
             <div className="mb-3">
-              <p className="m-0 text-lg font-extrabold text-ink">{copy.verdictEmpty}</p>
+              <p className="m-0 text-lg font-bold text-ink">{copy.verdictEmpty}</p>
               <p className="m-0 mt-1 text-sm text-muted">{copy.verdictEmptyHint}</p>
             </div>
           ) : (
             <div className="mb-4 grid gap-3">
               <Verdict r={result} rules={rules} />
               <div className="rounded-[14px] bg-cloud-2 px-4 py-3">
-                <p className="m-0 mb-1 text-[12px] font-extrabold tracking-[0.6px] text-muted uppercase">{copy.highlighted.heading}</p>
+                <p className="m-0 mb-1 text-[14px] font-semibold text-grey-500">{copy.highlighted.heading}</p>
                 <HighlightedTitle r={result} />
                 <p className="m-0 mt-1 text-[12px] text-muted">{copy.highlighted.key}</p>
               </div>
@@ -343,7 +343,7 @@ export function TitleCheckerTool({ figures }: { figures: Figures }) {
         </div>
         {/* Search card preview */}
         <div className="min-w-0 rounded-[20px] border border-line bg-cloud-2 p-5 md:[grid-area:card]">
-          <h3 className="m-0 mb-3 text-[15px] font-extrabold text-ink">{copy.card.heading}</h3>
+          <h3 className="m-0 mb-3 text-[15px] font-bold text-ink">{copy.card.heading}</h3>
           <SearchCard r={result} />
         </div>
 

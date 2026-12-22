@@ -289,7 +289,7 @@ export function PhotoShotListTool({ figures, vague }: { figures: Figures; vague:
       </div>
 
       {/* Shoot-day mode and exports */}
-      <div className="mt-6 grid gap-3 rounded-[20px] border border-line bg-white p-4 md:flex md:flex-wrap md:items-center md:justify-between md:p-5" data-toolbar>
+      <div className="mt-6 grid gap-3 rounded-[28px] border border-white bg-white p-4 md:flex md:flex-wrap md:items-center md:justify-between md:p-5" data-toolbar>
         <button type="button" onClick={() => setShooting(true)} className="btn btn-coral min-h-14 px-7 text-lg" data-start-shoot disabled={!shots.length}>
           Start shoot-day mode
         </button>

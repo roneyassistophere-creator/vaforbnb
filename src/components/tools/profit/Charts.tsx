@@ -29,7 +29,7 @@ export function Waterfall({ steps }: { steps: FlowStep[] }) {
         const tone = r.kind === "start" ? "bg-ink" : r.kind === "total" ? (r.amount >= 0 ? "bg-green" : "bg-brand") : "bg-coral-100";
         return (
           <div key={r.id} className="grid grid-cols-[minmax(0,9.5rem)_minmax(0,1fr)] items-center gap-2 md:grid-cols-[13rem_minmax(0,1fr)]" data-flow={r.id}>
-            <span className={cn("truncate text-[13px]", r.kind === "minus" ? "text-ink-copy" : "font-extrabold text-ink")}>
+            <span className={cn("truncate text-[13px]", r.kind === "minus" ? "text-ink-copy" : "font-bold text-ink")}>
               {r.kind === "minus" ? "− " : ""}
               {r.label}
             </span>
@@ -57,7 +57,7 @@ export function Bars({ items }: { items: { id: string; label: string; value: num
           <span className="text-sm font-bold text-ink">{i.label}</span>
           <span className="flex items-center gap-2">
             <span className={cn("h-6 rounded-[4px]", i.value >= 0 ? "bg-green" : "bg-brand")} style={{ width: `${Math.max(1, (Math.abs(i.value) / max) * 78)}%` }} />
-            <span className="text-[13px] font-extrabold whitespace-nowrap tabular-nums">{signed(i.value)} / yr</span>
+            <span className="text-[13px] font-bold whitespace-nowrap tabular-nums">{signed(i.value)} / yr</span>
           </span>
         </div>
       ))}
@@ -78,13 +78,13 @@ export function MonthChart({ profit, cash }: { profit: number[]; cash: number[] 
   return (
     <figure className="m-0" aria-hidden="true" data-month-chart>
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="presentation">
-        <line x1="0" x2={W} y1={y(0)} y2={y(0)} stroke="#C9CED3" strokeDasharray="4 4" />
+        <line x1="0" x2={W} y1={y(0)} y2={y(0)} stroke="#D2D2D7" strokeDasharray="4 4" />
         {profit.map((p, i) => (
-          <rect key={i} x={i * bw + bw * 0.18} width={bw * 0.64} y={Math.min(y(p), y(0))} height={Math.max(1, Math.abs(y(p) - y(0)))} rx="3" fill={p < 0 ? "#F0595A" : "#1F6B45"} />
+          <rect key={i} x={i * bw + bw * 0.18} width={bw * 0.64} y={Math.min(y(p), y(0))} height={Math.max(1, Math.abs(y(p) - y(0)))} rx="3" fill={p < 0 ? "#F0595A" : "#14212B"} />
         ))}
         <polyline fill="none" stroke="#14212B" strokeWidth="2.5" points={cumulative.map((v, i) => `${i * bw + bw / 2},${y(v)}`).join(" ")} />
         {MON.map((m, i) => (
-          <text key={m} x={i * bw + bw / 2} y={H - 4} textAnchor="middle" fontSize="13" fill="#5F6B75">
+          <text key={m} x={i * bw + bw / 2} y={H - 4} textAnchor="middle" fontSize="13" fill="#6E6E73">
             {m.slice(0, 1)}
           </text>
         ))}

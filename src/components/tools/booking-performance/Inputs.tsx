@@ -155,7 +155,7 @@ export function MonthlyInputs({ m, set, errors, targets, setTargets }: { m: Mont
       <div className="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0" data-month-scroll>
         <table className="w-full min-w-[540px] border-collapse text-sm" data-month-table={which}>
           <caption className="sr-only-label">Blocked nights, booked nights, revenue and cleaning income for each month of {year}</caption>
-          <thead className="text-[12px] tracking-[0.5px] text-muted uppercase">
+          <thead className="text-[13px] font-semibold text-muted">
             <tr>
               <th scope="col" className="px-1 py-2 text-left">Month</th>
               <th scope="col" className="px-1 py-2 text-left">Available</th>
@@ -268,7 +268,7 @@ export function ListInputs({ l, set, errors, flags, onImported }: { l: ListState
         }}
         data-booking-form
       >
-        <p className="m-0 font-extrabold">{editing ? "Edit booking" : "Add a booking"}</p>
+        <p className="m-0 font-bold">{editing ? "Edit booking" : "Add a booking"}</p>
         <div className="grid gap-3 sm:grid-cols-3">
           <DateField id="bf-in" label="Check-in" value={draft.checkIn} onChange={(checkIn) => setDraft({ ...draft, checkIn })} />
           <DateField id="bf-out" label="Check-out" value={draft.checkOut} onChange={(checkOut) => setDraft({ ...draft, checkOut })} />
@@ -306,7 +306,7 @@ export function ListInputs({ l, set, errors, flags, onImported }: { l: ListState
 
       <div className="grid gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="m-0 mr-auto font-extrabold">Bookings ({l.bookings.length})</p>
+          <p className="m-0 mr-auto font-bold">Bookings ({l.bookings.length})</p>
           <input
             ref={fileRef}
             type="file"
@@ -384,7 +384,7 @@ export function ListInputs({ l, set, errors, flags, onImported }: { l: ListState
       </div>
 
       <div className="grid gap-3 rounded-[14px] border border-line p-4" data-blocks>
-        <p className="m-0 font-extrabold">Nights you blocked</p>
+        <p className="m-0 font-bold">Nights you blocked</p>
         <div className="flex flex-wrap items-end gap-3">
           <DateField id="k-from" label="First blocked night" value={block.from} onChange={(from) => setBlock({ ...block, from })} className="w-[180px]" />
           <DateField id="k-to" label="Last blocked night" value={block.to} onChange={(to) => setBlock({ ...block, to })} className="w-[180px]" />

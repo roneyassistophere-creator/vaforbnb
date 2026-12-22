@@ -108,7 +108,7 @@ export function ShootMode({ shots, st, onTaken, onAt, onClose }: { shots: Shot[]
       <div className="border-b border-line bg-white px-4 pt-3 pb-3">
         <div className="mx-auto flex max-w-[640px] items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="m-0 text-sm font-extrabold text-ink" data-shoot-progress>
+            <p className="m-0 text-sm font-bold text-ink" data-shoot-progress>
               {taken} of {shots.length} taken
             </p>
             <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-fog" role="progressbar" aria-valuemin={0} aria-valuemax={shots.length} aria-valuenow={taken} aria-label="Shots taken">
@@ -125,7 +125,7 @@ export function ShootMode({ shots, st, onTaken, onAt, onClose }: { shots: Shot[]
         <div className="mx-auto max-w-[640px]">
           {finished || !shot ? (
             <div className="grid gap-4 py-8 text-center" data-shoot-finish>
-              <h2 id="ps-shoot-heading" ref={headingRef} tabIndex={-1} className="m-0 text-[28px] font-extrabold text-ink outline-none">
+              <h2 id="ps-shoot-heading" ref={headingRef} tabIndex={-1} className="m-0 text-[28px] font-bold text-ink outline-none">
                 {allTaken ? `All ${shots.length} shots taken` : `${taken} of ${shots.length} shots taken`}
               </h2>
               <p className="m-0 text-[17px] leading-[1.6] text-ink-copy">Next: upload in this order and paste your captions.</p>
@@ -145,11 +145,11 @@ export function ShootMode({ shots, st, onTaken, onAt, onClose }: { shots: Shot[]
                 {st.taken.includes(shot.id) ? ", taken" : ""}
               </p>
               <div>
-                <p className="m-0 text-[13px] font-extrabold tracking-[0.6px] text-muted uppercase" aria-hidden="true">
+                <p className="m-0 text-[13px] font-semibold text-muted" aria-hidden="true">
                   Shot {i + 1} of {shots.length}
                   {shot.isFirstFive && <span className="ml-2 rounded-md bg-coral-50 px-2 py-[2px] text-brand">First five</span>}
                 </p>
-                <h2 id="ps-shoot-heading" ref={headingRef} tabIndex={-1} className="m-0 mt-1 text-[30px] leading-[1.15] font-extrabold text-ink outline-none" data-shoot-area>
+                <h2 id="ps-shoot-heading" ref={headingRef} tabIndex={-1} className="m-0 mt-1 text-[30px] leading-[1.15] font-bold text-ink outline-none" data-shoot-area>
                   <span className="sr-only-label">
                     Shot {i + 1} of {shots.length}:{" "}
                   </span>
@@ -162,7 +162,7 @@ export function ShootMode({ shots, st, onTaken, onAt, onClose }: { shots: Shot[]
               </div>
               {shot.whatToShow.length > 0 && (
                 <div className="rounded-[16px] bg-white p-4">
-                  <p className="m-0 mb-1.5 text-[12px] font-extrabold tracking-[0.6px] text-muted uppercase">What to show</p>
+                  <p className="m-0 mb-1.5 text-[14px] font-semibold text-grey-500">What to show</p>
                   <ul className="m-0 grid list-disc gap-1.5 pl-5 text-[17px] leading-[1.5] text-ink">
                     {shot.whatToShow.map((t) => (
                       <li key={t}>{t}</li>
@@ -172,7 +172,7 @@ export function ShootMode({ shots, st, onTaken, onAt, onClose }: { shots: Shot[]
               )}
               {shot.stagingTips.length > 0 && (
                 <div className="rounded-[16px] bg-white p-4">
-                  <p className="m-0 mb-1.5 text-[12px] font-extrabold tracking-[0.6px] text-muted uppercase">Staging</p>
+                  <p className="m-0 mb-1.5 text-[14px] font-semibold text-grey-500">Staging</p>
                   <ul className="m-0 grid list-disc gap-1.5 pl-5 text-[16px] leading-[1.5] text-ink-copy">
                     {shot.stagingTips.map((t) => (
                       <li key={t}>{t}</li>
@@ -188,7 +188,7 @@ export function ShootMode({ shots, st, onTaken, onAt, onClose }: { shots: Shot[]
               )}
               {shot.caption && (
                 <p className="m-0 rounded-[16px] bg-white p-4 text-[16px] text-ink-copy">
-                  <strong className="block text-[12px] font-extrabold tracking-[0.6px] text-muted uppercase">Caption</strong>
+                  <strong className="block text-[14px] font-semibold text-grey-500">Caption</strong>
                   {shot.caption}
                 </p>
               )}

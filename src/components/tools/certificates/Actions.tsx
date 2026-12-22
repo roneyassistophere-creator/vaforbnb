@@ -32,8 +32,8 @@ export function ActionsPanel({
   const options = numberListFigure(figures, "cert.reminderDaysOptions");
   const chosen = reminderDays(figures, settings.remindDays);
   return (
-    <section aria-labelledby="cert-actions" className="rounded-[20px] border border-line bg-white p-5 md:p-6">
-      <h2 id="cert-actions" className="m-0 mb-4 text-base font-extrabold">
+    <section aria-labelledby="cert-actions" className="rounded-[28px] border border-white bg-white p-5 md:p-6">
+      <h2 id="cert-actions" className="m-0 mb-4 text-base font-bold">
         {A.title}
       </h2>
       <div className="grid gap-3">

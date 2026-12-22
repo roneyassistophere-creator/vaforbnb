@@ -58,7 +58,7 @@ export function HolidayRow({ h, tip, onCalendar }: { h: FoundHoliday; tip?: stri
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-dashed border-line-strong bg-cloud-2 px-4 py-3" data-holiday={h.date}>
       <div className="min-w-0">
-        <p className="m-0 font-extrabold text-ink">
+        <p className="m-0 font-bold text-ink">
           {h.name} <span className="font-semibold text-ink-copy">· {wd} {formatShort(h.date)}</span>
         </p>
         <p className="m-0 text-[13px] text-muted">
@@ -304,7 +304,7 @@ export function EventCalendarTool({ data, today: serverToday, initialCity }: { d
   return (
     <div className="grid min-w-0 gap-5" data-tool data-ready={ready ? "" : undefined}>
       {/* SEARCH */}
-      <section aria-label="Search events" className="grid gap-5 rounded-[22px] border border-line bg-white p-5 md:p-7">
+      <section aria-label="Search events" className="grid gap-5 rounded-[28px] border border-white bg-white p-5 md:p-7">
         <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <TownPicker cities={data.cities} place={place} onPick={pickCity} onMessage={setMessage} />
           <button type="button" className="btn btn-outline min-h-12" onClick={useMyLocation} disabled={locating} data-locate>
@@ -401,7 +401,7 @@ export function EventCalendarTool({ data, today: serverToday, initialCity }: { d
       {/* SUMMARY + VIEW TOGGLE */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <p className="m-0 text-lg font-extrabold text-ink" aria-live="polite" data-summary>
+          <p className="m-0 text-lg font-bold text-ink" aria-live="polite" data-summary>
             {result.total} {result.total === 1 ? "event" : "events"} {placeLabel ? `near ${placeLabel}` : "across the UK"} {rangeWords(rangeKind, range)}
             {result.high > 0 && <span className="text-brand"> · {result.high} high demand</span>}
           </p>
@@ -438,7 +438,7 @@ export function EventCalendarTool({ data, today: serverToday, initialCity }: { d
       {/* THIS WEEK */}
       {result.thisWeek.length > 0 && (
         <section aria-labelledby="this-week" className="rounded-[18px] bg-coral-25 p-4" data-this-week>
-          <h2 id="this-week" className="m-0 mb-2 text-[15px] font-extrabold text-ink">
+          <h2 id="this-week" className="m-0 mb-2 text-[15px] font-bold text-ink">
             This week
           </h2>
           <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
@@ -456,7 +456,7 @@ export function EventCalendarTool({ data, today: serverToday, initialCity }: { d
       {/* MY EVENTS (only once something is starred) */}
       {starred.length > 0 && (
         <details className="group rounded-[18px] border border-ink bg-white" open={mineOpen} onToggle={(e) => setMineOpen(e.currentTarget.open)} data-my-events-panel>
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 font-extrabold text-ink">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 font-bold text-ink">
             <span>
               <span aria-hidden="true">★</span> My events ({starred.length})
             </span>
@@ -486,7 +486,7 @@ export function EventCalendarTool({ data, today: serverToday, initialCity }: { d
         <div className="grid gap-6" data-list>
           {items.length === 0 ? (
             <div className="grid justify-items-start gap-3 rounded-[18px] border border-line bg-white p-6" data-empty>
-              <h2 className="m-0 text-lg font-extrabold">{data.events.length ? "No events found for these dates" : "We’re still adding events"}</h2>
+              <h2 className="m-0 text-lg font-bold">{data.events.length ? "No events found for these dates" : "We’re still adding events"}</h2>
               <p className="m-0 text-[15px] text-ink-copy">
                 {!data.events.length ? "Check back soon, or sign up below to hear about big events near you." : filtered ? "Try clearing the filters." : "Try a wider distance or longer date range."}
               </p>
@@ -511,7 +511,7 @@ export function EventCalendarTool({ data, today: serverToday, initialCity }: { d
           ) : (
             groupByMonth(visible).map((g) => (
               <section key={g.month} aria-labelledby={`m-${g.month}`} className="grid gap-3">
-                <h3 id={`m-${g.month}`} className="m-0 text-[13px] font-extrabold tracking-[0.8px] text-muted uppercase">
+                <h3 id={`m-${g.month}`} className="m-0 text-[13px] font-semibold text-muted">
                   {monthLabel(g.month)}
                 </h3>
                 {g.items.map((it) => (it.kind === "event" ? card(it.e) : holidayRow(it.h)))}
@@ -530,13 +530,13 @@ export function EventCalendarTool({ data, today: serverToday, initialCity }: { d
 
       {/* WHAT THIS MEANS + NEXT STEP */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-        <div className="rounded-[20px] border border-line bg-white p-6" data-what-this-means>
+        <div className="rounded-[28px] border border-white bg-white p-6" data-what-this-means>
           <h2 className="h2 mb-2 text-[22px]">What this means</h2>
           <p className="m-0 text-base leading-[1.7] text-ink-copy">{whatThisMeans(result, today, s)}</p>
         </div>
         <div className="grid content-start gap-3 rounded-[20px] bg-ink p-6 text-white" data-next-step>
-          <p className="m-0 text-[12px] font-extrabold tracking-[1px] text-white/70 uppercase">Next step</p>
-          <p className="m-0 text-xl leading-[1.3] font-extrabold">Plan your prices around these events</p>
+          <p className="m-0 text-[12px] font-semibold text-white/70">Next step</p>
+          <p className="m-0 text-xl leading-[1.3] font-bold">Plan your prices around these events</p>
           <p className="m-0 text-sm leading-[1.6] text-white/80">Our pricing team sets event-night prices and minimum stays, and keeps checking them as dates get closer.</p>
           <a href={pricingHref} onClick={() => track("plan_prices_clicked", toolSlug, { type: "next-step" })} className="btn btn-coral min-h-12 justify-self-start">
             Pricing optimisation
@@ -546,15 +546,15 @@ export function EventCalendarTool({ data, today: serverToday, initialCity }: { d
 
       {/* SUGGEST + ALERTS */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <section id="suggest" aria-labelledby="suggest-h" className="scroll-mt-4 rounded-[20px] border border-line bg-white p-6">
-          <h2 id="suggest-h" className="m-0 mb-1 text-xl font-extrabold">
+        <section id="suggest" aria-labelledby="suggest-h" className="scroll-mt-4 rounded-[28px] border border-white bg-white p-6">
+          <h2 id="suggest-h" className="m-0 mb-1 text-xl font-bold">
             Know an event we’ve missed? Tell us.
           </h2>
           <p className="m-0 mb-4 text-sm text-ink-copy">We check every suggestion against the official source before adding it.</p>
           <SuggestEventForm key={suggestTown} town={suggestTown} />
         </section>
         <section aria-labelledby="alerts-h" className="rounded-[20px] border border-line bg-cloud-2 p-6">
-          <h2 id="alerts-h" className="m-0 mb-1 text-xl font-extrabold">
+          <h2 id="alerts-h" className="m-0 mb-1 text-xl font-bold">
             Get a monthly email of big events in {alertCity?.name ?? "your city"}
           </h2>
           <p className="m-0 mb-4 text-sm text-ink-copy">Optional. One email a month, and you can unsubscribe at any time.</p>

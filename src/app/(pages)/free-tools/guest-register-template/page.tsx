@@ -28,7 +28,7 @@ export default async function GuestRegisterPage() {
       <section className="border-b border-line bg-white">
         <div className="wrap pt-10 pb-10 md:pt-12">
           <Breadcrumbs seo={seo} separator="›" />
-          <h1 className="m-0 mt-5 mb-4 max-w-[860px] text-[34px] leading-[1.08] font-extrabold tracking-[-1.6px] md:text-[52px]">{hero.title}</h1>
+          <h1 className="m-0 mt-5 mb-4 max-w-[860px] text-[34px] leading-[1.08] font-bold tracking-[-1.6px] md:text-[52px]">{hero.title}</h1>
           <p className="m-0 max-w-[780px] text-[17px] leading-[1.65] text-ink-copy md:text-lg">{shortAnswer(figures)}</p>
           <div className="mt-5 flex flex-wrap gap-2">
             <RulesLastCheckedBadge />
@@ -41,11 +41,11 @@ export default async function GuestRegisterPage() {
       {/* 2. WHAT TO RECORD */}
       <section className="pt-8 md:pt-10">
         <div className="wrap">
-          <div className="rounded-[20px] border border-line bg-white p-5 md:p-7">
-            <h2 className="m-0 mb-4 text-xl font-extrabold md:text-2xl">What to record</h2>
+          <div className="rounded-[28px] border border-white bg-white p-5 md:p-7">
+            <h2 className="m-0 mb-4 text-xl font-bold md:text-2xl">What to record</h2>
             <div className="grid gap-4 md:grid-cols-2">
               <div className="rounded-[16px] bg-green-100 p-5">
-                <h3 className="m-0 mb-3 text-[15px] font-extrabold text-green">All guests aged {age}+</h3>
+                <h3 className="m-0 mb-3 text-[15px] font-bold text-green">All guests aged {age}+</h3>
                 <ul className="m-0 grid list-none gap-2 p-0 text-[15px] font-semibold text-ink">
                   {["Full name", "Nationality", "Date of arrival"].map((x) => (
                     <li key={x} className="flex gap-2">
@@ -58,11 +58,11 @@ export default async function GuestRegisterPage() {
                 </ul>
               </div>
               <div className="rounded-[16px] bg-amber-25 p-5">
-                <h3 className="m-0 mb-3 text-[15px] font-extrabold text-[#6B4A00]">Also, if not British, Irish or Commonwealth</h3>
+                <h3 className="m-0 mb-3 text-[15px] font-bold text-[#14212B]">Also, if not British, Irish or Commonwealth</h3>
                 <ul className="m-0 grid list-none gap-2 p-0 text-[15px] font-semibold text-ink">
                   {["Passport or ID number", "Place of issue", "Next destination, and its address if known"].map((x) => (
                     <li key={x} className="flex gap-2">
-                      <span aria-hidden="true" className="text-[#6B4A00]">
+                      <span aria-hidden="true" className="text-[#14212B]">
                         +
                       </span>
                       {x}
@@ -86,13 +86,13 @@ export default async function GuestRegisterPage() {
       {/* 5. WHAT THIS MEANS + 6. NEXT STEP */}
       <section className="pb-14">
         <div className="wrap grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          <div className="rounded-[20px] border border-line bg-white p-6 md:p-8">
+          <div className="rounded-[28px] border border-white bg-white p-6 md:p-8">
             <h2 className="h2">What this means</h2>
             <WhatThisMeans className="m-0 text-base leading-[1.7] text-ink-copy" fallback="Record each booking’s adult guests at check-in. It takes about a minute per guest." />
           </div>
           <div className="flex flex-col rounded-[20px] bg-coral-50 p-6 md:p-8">
             <p className="eyebrow">{nextStep.eyebrow}</p>
-            <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-extrabold tracking-[-0.5px]">{nextStep.title}</h2>
+            <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-bold tracking-[-0.5px]">{nextStep.title}</h2>
             <p className="m-0 mb-5 flex-1 text-[15px] leading-[1.6] text-ink-copy">{nextStep.text}</p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <TrackedLink href={nextStep.href} event="next_step_clicked" toolSlug={toolSlug} className="btn btn-ink">
@@ -164,7 +164,7 @@ export default async function GuestRegisterPage() {
                 className="flex min-h-[150px] flex-col gap-2 rounded-[18px] border border-line bg-white p-5 text-ink no-underline hover:border-ink hover:text-ink"
               >
                 <span className={`pill self-start ${isLive(t) ? "bg-green-100 text-green" : "bg-fog text-muted"}`}>{isLive(t) ? "Free" : "Coming soon"}</span>
-                <span className="text-[17px] font-extrabold">{t.name}</span>
+                <span className="text-[17px] font-bold">{t.name}</span>
                 <span className="text-sm text-body">{t.q}</span>
               </Link>
             ))}
@@ -172,12 +172,12 @@ export default async function GuestRegisterPage() {
               href={routes.freeTools}
               className="flex min-h-[150px] flex-col justify-center gap-2 rounded-[18px] border border-dashed border-line-strong p-5 text-ink no-underline hover:border-ink hover:text-ink"
             >
-              <span className="text-[17px] font-extrabold">All free tools →</span>
+              <span className="text-[17px] font-bold">All free tools →</span>
               <span className="text-sm text-body">Rules, bookings, numbers and time savers.</span>
             </Link>
           </div>
           <div className="mt-10 max-w-[860px]">
-            <h2 className="m-0 mb-3 text-lg font-extrabold">Changelog</h2>
+            <h2 className="m-0 mb-3 text-lg font-bold">Changelog</h2>
             <ul className="m-0 grid list-none gap-2 p-0">
               {changelog.map((c) => (
                 <li key={c.date + c.note} className="flex flex-wrap gap-x-3 text-sm leading-[1.6] text-ink-copy">

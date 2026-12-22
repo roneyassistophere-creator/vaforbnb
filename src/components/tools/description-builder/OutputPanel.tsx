@@ -37,7 +37,7 @@ type Props = {
   onDownload: () => void;
 };
 
-const tone = (p: number, max: number) => (p >= max * 0.77 ? { bg: "#E3F2EA", fg: "#1F6B45" } : p >= max * 0.5 ? { bg: "#FFF2CC", fg: "#6B4A00" } : { bg: "#FDECEC", fg: "#B8383A" });
+const tone = (p: number, max: number) => (p >= max * 0.77 ? { bg: "#ECECEF", fg: "#14212B" } : p >= max * 0.5 ? { bg: "#FDECEC", fg: "#14212B" } : { bg: "#FDECEC", fg: "#14212B" });
 
 export function OutputPanel(p: Props) {
   const { content, readiness: r } = p;
@@ -56,7 +56,7 @@ export function OutputPanel(p: Props) {
       {/* Mini readiness score */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex min-h-12 items-center rounded-full px-4 text-lg font-extrabold tabular-nums" style={{ background: t.bg, color: t.fg }} data-mini-score>
+          <span className="flex min-h-12 items-center rounded-full px-4 text-lg font-bold tabular-nums" style={{ background: t.bg, color: t.fg }} data-mini-score>
             {fill(copy.output.scoreOf, { points: r.points, max: r.max })}
           </span>
           <span className="text-sm font-bold text-ink-copy">{copy.output.score}</span>
@@ -78,7 +78,7 @@ export function OutputPanel(p: Props) {
 
       {/* Guest needs */}
       <div className="rounded-[14px] bg-violet-50 p-3.5" data-needs>
-        <p className="m-0 mb-2 text-[13px] font-extrabold tracking-[0.6px] text-violet uppercase">{copy.output.needs}</p>
+        <p className="m-0 mb-2 text-[13px] font-semibold text-violet">{copy.output.needs}</p>
         {p.panel.length === 0 ? (
           <p className="m-0 text-sm text-ink-copy">{copy.output.needsEmpty}</p>
         ) : (
@@ -91,12 +91,12 @@ export function OutputPanel(p: Props) {
                     {i > 0 && <span aria-hidden="true"> · </span>}
                     {nd.label}{" "}
                     {nd.covered ? (
-                      <span className="font-extrabold text-green" data-need={nd.id} data-covered="yes">
+                      <span className="font-bold text-green" data-need={nd.id} data-covered="yes">
                         ✓<span className="sr-only-label"> covered</span>
                       </span>
                     ) : (
                       <>
-                        <span className="font-extrabold text-brand" data-need={nd.id} data-covered="no">
+                        <span className="font-bold text-brand" data-need={nd.id} data-covered="no">
                           ✗<span className="sr-only-label"> missing</span>
                         </span>{" "}
                         <button type="button" onClick={() => p.onAddIt(nd.id)} className="min-h-11 cursor-pointer border-none bg-transparent p-0 text-sm font-bold text-violet underline underline-offset-2" aria-label={`Add it: ${nd.label} for ${g.label}`}>
@@ -142,7 +142,7 @@ export function OutputPanel(p: Props) {
                 }}
                 className={cn("flex min-h-11 flex-none cursor-pointer flex-col items-start justify-center rounded-[10px] border-none px-3 text-left", id === s ? "bg-ink text-white" : "bg-transparent text-ink-copy hover:bg-fog")}
               >
-                <span className="text-[13px] font-extrabold whitespace-nowrap">{content.names[s]}</span>
+                <span className="text-[13px] font-bold whitespace-nowrap">{content.names[s]}</span>
                 <span className={cn("text-[11px] font-bold tabular-nums", id === s ? "text-white/80" : isOver ? "text-brand" : "text-muted")}>
                   {c} / {content.limits[s]}
                   {p.overrides[s] && ` · ${copy.output.edited}`}
@@ -154,11 +154,11 @@ export function OutputPanel(p: Props) {
 
         <div id={`db-tabpanel-${id}`} role="tabpanel" aria-labelledby={`db-tab-${id}`} className="mt-3 grid gap-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label htmlFor={`db-text-${id}`} className="text-[15px] font-extrabold text-ink">
+            <label htmlFor={`db-text-${id}`} className="text-[15px] font-bold text-ink">
               {content.names[id]}
-              {ov && <span className="ml-2 rounded-md bg-violet-50 px-2 py-[2px] text-[11px] font-extrabold text-violet uppercase">{ov.locked ? copy.output.locked : copy.output.edited}</span>}
+              {ov && <span className="ml-2 rounded-md bg-violet-50 px-2 py-[2px] text-[11px] font-semibold text-violet">{ov.locked ? copy.output.locked : copy.output.edited}</span>}
             </label>
-            <span id={`db-count-${id}`} className={cn("rounded-full px-2.5 py-0.5 text-[13px] font-extrabold tabular-nums", over > 0 ? "bg-coral-50 text-brand" : "bg-fog text-ink-copy")} aria-live="polite" data-section-count={id}>
+            <span id={`db-count-${id}`} className={cn("rounded-full px-2.5 py-0.5 text-[13px] font-bold tabular-nums", over > 0 ? "bg-coral-50 text-brand" : "bg-fog text-ink-copy")} aria-live="polite" data-section-count={id}>
               {fill(copy.output.counter, { n, limit })}
               {over > 0 && <span className="sr-only-label"> ({fill(copy.output.over, { n: over })})</span>}
             </span>
@@ -185,7 +185,7 @@ export function OutputPanel(p: Props) {
           )}
           {over > 0 && (
             <div className="grid gap-2 rounded-[12px] bg-coral-50 p-3" role="status" data-over>
-              <p className="m-0 text-sm font-extrabold text-brand">{fill(copy.output.over, { n: over })}</p>
+              <p className="m-0 text-sm font-bold text-brand">{fill(copy.output.over, { n: over })}</p>
               {longest && (
                 <p className="m-0 text-sm text-ink-copy">
                   {copy.output.longest}: <span className="underline decoration-brand decoration-2 underline-offset-4">“{longest}”</span>

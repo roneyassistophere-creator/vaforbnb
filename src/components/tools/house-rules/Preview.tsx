@@ -69,7 +69,7 @@ export function Preview({
   const A = copy.actions;
   const over = listing.length - limit;
   return (
-    <section aria-label="Preview of your house rules" className="rounded-[20px] border border-line bg-white" data-result-panel>
+    <section aria-label="Preview of your house rules" className="rounded-[28px] border border-white bg-white" data-result-panel>
       <div role="tablist" aria-label="Preview" className="grid grid-cols-2 gap-1 border-b border-line p-1.5 sm:grid-cols-4">
         {TABS.map((t, i) => (
           <button
@@ -87,7 +87,7 @@ export function Preview({
               onTab(n);
               document.getElementById(`hr-tab-${n}`)?.focus();
             }}
-            className={cn("min-h-11 cursor-pointer rounded-[12px] border-none px-2 text-[13px] font-extrabold", tab === t ? "bg-ink text-white" : "bg-transparent text-ink-copy hover:bg-fog")}
+            className={cn("min-h-11 cursor-pointer rounded-[12px] border-none px-2 text-[13px] font-bold", tab === t ? "bg-ink text-white" : "bg-transparent text-ink-copy hover:bg-fog")}
           >
             {copy.tabs[t]}
           </button>
@@ -98,10 +98,10 @@ export function Preview({
         {tab === "full" && (
           <>
             <div aria-live="polite" className="grid gap-4" data-full-rules>
-              <h2 className="m-0 text-xl font-extrabold">{rules.title}</h2>
+              <h2 className="m-0 text-xl font-bold">{rules.title}</h2>
               {rules.sections.map((s) => (
                 <div key={s.key}>
-                  <h3 className="m-0 mb-1.5 text-[13px] font-extrabold tracking-[0.8px] text-brand uppercase">{s.heading}</h3>
+                  <h3 className="m-0 mb-1.5 text-[13px] font-semibold text-brand">{s.heading}</h3>
                   <ul className="m-0 grid list-none gap-1 p-0 text-[15px] leading-[1.55] text-ink">
                     {s.lines.map((l) => (
                       <li key={l.key} className="flex gap-2">
@@ -151,7 +151,7 @@ export function Preview({
             <pre className="m-0 rounded-[14px] bg-sand p-4 font-sans text-[14px] leading-[1.6] whitespace-pre-wrap text-ink" data-listing>
               {listing}
             </pre>
-            <p aria-live="polite" className={cn("m-0 mt-2 text-sm font-extrabold tabular-nums", over > 0 ? "text-[#6B4A00]" : "text-ink-copy")} data-counter>
+            <p aria-live="polite" className={cn("m-0 mt-2 text-sm font-bold tabular-nums", over > 0 ? "text-[#14212B]" : "text-ink-copy")} data-counter>
               {listing.length} / {limit} characters
               {over > 0 && <span className="mt-1 block rounded-[10px] bg-amber-25 px-3 py-2 font-bold">{copy.listing.over.replace("{n}", String(over))}</span>}
             </p>
@@ -166,7 +166,7 @@ export function Preview({
             <p className="m-0 mb-4 text-sm text-ink-copy">{copy.platform.intro}</p>
             {(["airbnb", "booking"] as const).map((p) => (
               <fieldset key={p} className="m-0 mb-4 min-w-0 border-none p-0">
-                <legend className="mb-2 p-0 text-base font-extrabold">{p === "airbnb" ? "Airbnb" : "Booking.com"}</legend>
+                <legend className="mb-2 p-0 text-base font-bold">{p === "airbnb" ? "Airbnb" : "Booking.com"}</legend>
                 <ul className="m-0 grid list-none gap-1 p-0">
                   {checklist
                     .filter((c) => c.platform === p)
@@ -190,7 +190,7 @@ export function Preview({
             <div className="mx-auto aspect-[210/297] w-full max-w-[380px] overflow-hidden rounded-[6px] border border-line bg-white shadow-[0_8px_24px_rgba(20,33,43,0.1)]" data-sign>
               <div className="h-[1.5%] bg-coral" />
               <div className="flex h-[98.5%] flex-col px-[7%] pt-[6%] pb-[5%]">
-                <p className="m-0 mb-[4%] text-[clamp(16px,5.4vw,24px)] leading-tight font-extrabold text-ink md:text-[22px]">{rules.title.replace(/^House rules – /, "") || "House rules"}</p>
+                <p className="m-0 mb-[4%] text-[clamp(16px,5.4vw,24px)] leading-tight font-bold text-ink md:text-[22px]">{rules.title.replace(/^House rules – /, "") || "House rules"}</p>
                 <ul className="m-0 grid flex-1 list-none content-start gap-[3.2%] p-0">
                   {sign.map((l) => (
                     <li key={l.key} className="flex items-start gap-3 text-[clamp(10px,2.9vw,13px)] leading-snug text-ink md:text-[12.5px]">
@@ -201,7 +201,7 @@ export function Preview({
                     </li>
                   ))}
                 </ul>
-                <p className="m-0 border-t border-ink pt-[3%] text-[clamp(12px,3.6vw,16px)] font-extrabold text-ink">Need help? Message us.</p>
+                <p className="m-0 border-t border-ink pt-[3%] text-[clamp(12px,3.6vw,16px)] font-bold text-ink">Need help? Message us.</p>
               </div>
             </div>
             <div className="mt-4 flex justify-center">

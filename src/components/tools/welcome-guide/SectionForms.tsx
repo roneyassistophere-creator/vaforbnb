@@ -16,7 +16,7 @@ function Warnings({ text, path, set, c, section }: { text: string; path: string;
     <div className="grid gap-1" data-field-warning={path}>
       {codes.length > 0 && (
         <p className="m-0 flex flex-wrap items-center gap-2 rounded-[10px] bg-coral-50 px-3 py-2 text-[13px]" data-code-warning>
-          <span aria-hidden="true" className="font-extrabold text-brand">
+          <span aria-hidden="true" className="font-bold text-brand">
             ✕
           </span>
           <span>{c.checks.codeMessage}</span>

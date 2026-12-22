@@ -6,5 +6,5 @@ import { InfoBadge } from "./Badges";
 export async function RulesLastCheckedBadge() {
   const figures = await getFigures();
   const v = figures.rulesLastChecked?.value;
-  return <InfoBadge dot="#2E8B57">Rules last checked {typeof v === "string" ? formatDate(v) : "monthly"}</InfoBadge>;
+  return <InfoBadge dot="#F0595A">Rules last checked {typeof v === "string" ? formatDate(v) : "monthly"}</InfoBadge>;
 }

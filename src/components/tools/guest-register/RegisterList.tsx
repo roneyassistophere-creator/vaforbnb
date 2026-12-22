@@ -49,9 +49,9 @@ export function RegisterList({
   const filtering = f.query || f.propertyId || f.from || f.to;
 
   return (
-    <section aria-labelledby="register-title" className="rounded-[20px] border border-line bg-white p-5 md:p-6" id="your-register">
+    <section aria-labelledby="register-title" className="rounded-[28px] border border-white bg-white p-5 md:p-6" id="your-register">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="register-title" className="m-0 text-xl font-extrabold">
+        <h2 id="register-title" className="m-0 text-xl font-bold">
           {R.title} <span className="text-sm font-semibold text-muted">({stays.length} {stays.length === 1 ? "stay" : "stays"})</span>
         </h2>
       </div>
@@ -68,7 +68,7 @@ export function RegisterList({
       </div>
 
       {reminder && past.length > 0 && (
-        <div className="mb-4 rounded-[14px] border border-[#C68A00] bg-amber-25 p-4" role="region" aria-label="Retention">
+        <div className="mb-4 rounded-[14px] border border-[#F0595A] bg-amber-25 p-4" role="region" aria-label="Retention">
           <p className="m-0 text-[15px] font-bold text-ink">
             {past.length} {past.length === 1 ? "stay is" : "stays are"} past the {lists.retentionMonths}-month retention period. Delete {past.length === 1 ? "it" : "them"}?
           </p>
@@ -152,7 +152,7 @@ export function RegisterList({
                   aria-label={`Open stay arriving ${formatMedium(s.arrival)}, ${s.guests.length} guests${s.reference ? `, ${s.reference}` : ""}`}
                 >
                   <span className="min-w-0">
-                    <span className="block text-[15px] font-extrabold text-ink">
+                    <span className="block text-[15px] font-bold text-ink">
                       {formatMedium(s.arrival)} · {name(s.propertyId)}
                     </span>
                     <span className="block text-sm text-muted">
@@ -162,9 +162,9 @@ export function RegisterList({
                     </span>
                   </span>
                   <span className="flex flex-wrap items-center gap-2">
-                    {s.example && <span className="rounded-full bg-fog px-2.5 py-1 text-[12px] font-extrabold text-ink-copy">Example</span>}
-                    {extra > 0 && <span className="rounded-full bg-amber-25 px-2.5 py-1 text-[12px] font-extrabold text-[#6B4A00]">{extra} with extra details</span>}
-                    <span className={cn("rounded-full px-2.5 py-1 text-[12px] font-extrabold", isPast ? "bg-coral-50 text-brand" : "bg-cloud text-ink-copy")}>
+                    {s.example && <span className="rounded-full bg-fog px-2.5 py-1 text-[12px] font-bold text-ink-copy">Example</span>}
+                    {extra > 0 && <span className="rounded-full bg-amber-25 px-2.5 py-1 text-[12px] font-bold text-[#14212B]">{extra} with extra details</span>}
+                    <span className={cn("rounded-full px-2.5 py-1 text-[12px] font-bold", isPast ? "bg-coral-50 text-brand" : "bg-cloud text-ink-copy")}>
                       {isPast ? R.past : `${R.keepUntil} ${formatMedium(keepUntil(s, figures))}`}
                     </span>
                     <span aria-hidden="true" className="text-lg text-muted">

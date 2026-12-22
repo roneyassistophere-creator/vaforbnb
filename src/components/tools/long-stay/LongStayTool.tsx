@@ -248,7 +248,7 @@ export function LongStayTool({ figures }: { figures: Figures }) {
 
       {/* Chart and sensitivity table */}
       {result && (
-        <div className="mt-6 grid gap-6 rounded-[20px] border border-line bg-white p-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:p-6" data-below>
+        <div className="mt-6 grid gap-6 rounded-[28px] border border-white bg-white p-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:p-6" data-below>
           <Chart r={result} />
           <SensitivityTable rows={rows} />
         </div>
@@ -281,7 +281,7 @@ export function LongStayTool({ figures }: { figures: Figures }) {
       {sheet && (
         <div role="dialog" aria-modal="true" aria-label={copy.result.heading} className="fixed inset-0 z-[60] flex flex-col bg-cream md:hidden" data-sheet>
           <div className="flex items-center justify-between gap-3 border-b border-line bg-white px-4 py-3">
-            <p className="m-0 text-lg font-extrabold text-ink">{copy.result.heading}</p>
+            <p className="m-0 text-lg font-bold text-ink">{copy.result.heading}</p>
             <button type="button" onClick={() => setSheet(false)} className="btn btn-outline min-h-11" autoFocus data-sheet-close>
               Back to the numbers
             </button>

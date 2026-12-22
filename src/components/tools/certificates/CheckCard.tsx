@@ -11,8 +11,8 @@ import { RowStatus } from "./RowStatus";
 
 const tagTone = {
   required: { bg: "#14212B", fg: "#FFFFFF" },
-  recommended: { bg: "#E8EEF3", fg: "#14212B" },
-  own: { bg: "#F2F4F6", fg: "#46525C" },
+  recommended: { bg: "#ECECEF", fg: "#14212B" },
+  own: { bg: "#F5F5F7", fg: "#424245" },
 };
 
 /** One check: name, tag, hint, its date fields, and its result. */
@@ -55,7 +55,7 @@ export function CheckCard({
     >
       <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 id={`${id}-title`} className="m-0 text-[17px] leading-tight font-extrabold">
+          <h3 id={`${id}-title`} className="m-0 text-[17px] leading-tight font-bold">
             {title}
           </h3>
           <Badge tone={tagTone[tag]}>{tag === "own" ? C.own : tag === "required" ? C.required : C.recommended}</Badge>

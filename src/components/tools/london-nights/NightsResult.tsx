@@ -13,7 +13,7 @@ import { YearCalendar, type DayKindStyle, type DayMark } from "../YearCalendar";
 const C = copy.result;
 
 const tones: Record<NightsResult["status"], PillTone> = { ok: "pass", approaching: "notYet", reached: "notYet", over: "over" };
-const ringColour: Record<NightsResult["status"], string> = { ok: "#14212B", approaching: "#C68A00", reached: "#C68A00", over: "#F0595A" };
+const ringColour: Record<NightsResult["status"], string> = { ok: "#14212B", approaching: "#F0595A", reached: "#F0595A", over: "#F0595A" };
 
 export function NightsResultPanel({
   result,
@@ -33,8 +33,8 @@ export function NightsResultPanel({
   const r = result;
   const plural = (n: number, w = "night") => `${n} ${n === 1 ? w : `${w}s`}`;
   return (
-    <section aria-labelledby="nights-result" className="rounded-[20px] border border-line bg-white p-5 md:p-6" data-result-panel>
-      <h2 id="nights-result" className="m-0 mb-4 text-xs font-extrabold tracking-[1.2px] text-muted uppercase">
+    <section aria-labelledby="nights-result" className="rounded-[28px] border border-white bg-white p-5 md:p-6" data-result-panel>
+      <h2 id="nights-result" className="m-0 mb-4 text-xs font-semibold text-muted">
         {C.title} · {r.year}
       </h2>
       <div className="flex flex-wrap items-center gap-5">
@@ -107,7 +107,7 @@ const kinds: Record<string, DayKindStyle> = {
   overlap: { label: "Overlap (counted once)", cell: "bg-coral text-ink font-bold", dot: true },
   longStay: {
     label: "Long stay (not counted)",
-    cell: "bg-[repeating-linear-gradient(135deg,#C8D1D8_0_2px,#F2F4F6_2px_5px)] text-ink-copy",
+    cell: "bg-[repeating-linear-gradient(135deg,#D2D2D7_0_2px,#F5F5F7_2px_5px)] text-ink-copy",
   },
 };
 
@@ -124,8 +124,8 @@ export function NightsCalendar({ result, bookings, today }: { result: NightsResu
     marks[date] = { kind: info.kind, detail: prefix + names.join("; ") };
   }
   return (
-    <section aria-labelledby="nights-calendar" className="rounded-[20px] border border-line bg-white p-5 md:p-6">
-      <h2 id="nights-calendar" className="m-0 mb-3 text-base font-extrabold">
+    <section aria-labelledby="nights-calendar" className="rounded-[28px] border border-white bg-white p-5 md:p-6">
+      <h2 id="nights-calendar" className="m-0 mb-3 text-base font-bold">
         {result.year} calendar
       </h2>
       <YearCalendar year={result.year} marks={marks} kinds={kinds} today={today} label={`${result.year} calendar of booked nights`} />

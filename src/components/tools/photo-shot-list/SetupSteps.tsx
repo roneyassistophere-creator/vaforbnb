@@ -49,7 +49,7 @@ function OptionalNumber({ label, hint, name, value, onChange, max }: { label: st
 
 const Group = ({ title, children }: { title: string; children: ReactNode }) => (
   <fieldset className="m-0 grid min-w-0 gap-3 border-none p-0">
-    <legend className="mb-1 p-0 text-[13px] font-extrabold tracking-[0.6px] text-muted uppercase">{title}</legend>
+    <legend className="mb-1 p-0 text-[13px] font-semibold text-muted">{title}</legend>
     {children}
   </fieldset>
 );
@@ -256,10 +256,10 @@ export function SetupSteps({
                 onClick={() => setOpen(isOpen ? -1 : n)}
                 className="flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-[18px] border-none bg-transparent px-4 py-3 text-left text-ink md:px-5"
               >
-                <span aria-hidden="true" className={cn("flex size-8 flex-none items-center justify-center rounded-full text-sm font-extrabold", done ? "bg-green text-white" : isOpen ? "bg-ink text-white" : "bg-fog text-ink")}>
+                <span aria-hidden="true" className={cn("flex size-8 flex-none items-center justify-center rounded-full text-sm font-bold", done ? "bg-green text-white" : isOpen ? "bg-ink text-white" : "bg-fog text-ink")}>
                   {done ? "✓" : n + 1}
                 </span>
-                <span className="flex-1 text-[16px] font-extrabold">
+                <span className="flex-1 text-[16px] font-bold">
                   <span className="sr-only-label">Step {n + 1}: </span>
                   {title}
                   {done && <span className="sr-only-label"> (done)</span>}

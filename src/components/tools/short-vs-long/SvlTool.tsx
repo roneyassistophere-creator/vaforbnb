@@ -46,8 +46,8 @@ const TAB_LABEL: Record<Tab, string> = { overview: "Overview", five: "5-year vie
 const WIN_CLS = { short: "bg-green-100 text-green", long: "bg-ink text-white", same: "bg-fog text-ink-copy" } as const;
 
 const Card = ({ title, children, id }: { title: string; children: ReactNode; id: string }) => (
-  <section aria-labelledby={`${id}-h`} className="grid min-w-0 gap-4 rounded-[20px] border border-line bg-white p-5 md:p-6" data-card={id}>
-    <h2 id={`${id}-h`} className="m-0 text-[20px] font-extrabold">
+  <section aria-labelledby={`${id}-h`} className="grid min-w-0 gap-4 rounded-[28px] border border-white bg-white p-5 md:p-6" data-card={id}>
+    <h2 id={`${id}-h`} className="m-0 text-[20px] font-bold">
       {title}
     </h2>
     {children}
@@ -352,7 +352,7 @@ export function SvlTool({ figures }: { figures: Figures }) {
                 ).map(([id, label, net, rows]) => (
                   <div key={id} className="grid content-start gap-1 rounded-[14px] bg-cloud-2 p-3" data-side={id}>
                     <span className="text-[13px] font-bold text-ink-copy">{label}</span>
-                    <span className="text-[22px] leading-[1.15] font-extrabold tabular-nums" data-net>
+                    <span className="text-[22px] leading-[1.15] font-bold tabular-nums" data-net>
                       {money(net, 0)}
                       <span className="text-[13px] font-bold text-ink-copy">/month</span>
                     </span>
@@ -370,7 +370,7 @@ export function SvlTool({ figures }: { figures: Figures }) {
                   </div>
                 ))}
               </div>
-              <p className={cn("m-0 self-start rounded-full px-4 py-1.5 text-[15px] font-extrabold", WIN_CLS[cmp.winner])} data-winner={cmp.winner}>
+              <p className={cn("m-0 self-start rounded-full px-4 py-1.5 text-[15px] font-bold", WIN_CLS[cmp.winner])} data-winner={cmp.winner}>
                 {winnerText(cmp, c)}
               </p>
               <ul className="m-0 grid list-none gap-1.5 p-0 text-sm leading-[1.5]">
@@ -407,10 +407,10 @@ export function SvlTool({ figures }: { figures: Figures }) {
             {tab === "overview" && (
               <div className="grid gap-4">
                 <Box>
-                  <h3 className="m-0 text-lg font-extrabold">Side by side, a month</h3>
+                  <h3 className="m-0 text-lg font-bold">Side by side, a month</h3>
                   <div className="grid gap-4 md:grid-cols-2">
                     <table className="w-full border-collapse text-sm" data-long-table>
-                      <caption className="mb-1 text-left text-[13px] font-extrabold text-muted uppercase">Long let</caption>
+                      <caption className="mb-1 text-left text-[13px] font-semibold text-muted">Long let</caption>
                       <tbody>
                         {(
                           [
@@ -427,14 +427,14 @@ export function SvlTool({ figures }: { figures: Figures }) {
                             <td className="py-1.5 text-right tabular-nums">{money(v)}</td>
                           </tr>
                         ))}
-                        <tr className="border-t-2 border-ink font-extrabold">
+                        <tr className="border-t-2 border-ink font-bold">
                           <th scope="row" className="py-1.5 text-left">Net</th>
                           <td className="py-1.5 text-right tabular-nums">{money(cmp.long.net)}</td>
                         </tr>
                       </tbody>
                     </table>
                     <table className="w-full border-collapse self-start text-sm" data-short-table>
-                      <caption className="mb-1 text-left text-[13px] font-extrabold text-muted uppercase">Short let</caption>
+                      <caption className="mb-1 text-left text-[13px] font-semibold text-muted">Short let</caption>
                       <tbody>
                         <tr className="border-t border-line">
                           <th scope="row" className="py-1.5 text-left font-normal">Profit {imported ? "(imported)" : "(as entered)"}</th>
@@ -444,7 +444,7 @@ export function SvlTool({ figures }: { figures: Figures }) {
                           <th scope="row" className="py-1.5 text-left font-normal">Costs either way</th>
                           <td className="py-1.5 text-right tabular-nums">{inp.includesShared ? "Already included" : money(-cmp.short.adjustment)}</td>
                         </tr>
-                        <tr className="border-t-2 border-ink font-extrabold">
+                        <tr className="border-t-2 border-ink font-bold">
                           <th scope="row" className="py-1.5 text-left">Net</th>
                           <td className="py-1.5 text-right tabular-nums">{money(cmp.short.net)}</td>
                         </tr>
@@ -454,10 +454,10 @@ export function SvlTool({ figures }: { figures: Figures }) {
                   <NetBars short={cmp.short.net} long={cmp.long.net} />
                 </Box>
                 <Box>
-                  <h3 className="m-0 text-lg font-extrabold">Who pays what</h3>
+                  <h3 className="m-0 text-lg font-bold">Who pays what</h3>
                   <div className="-mx-5 overflow-x-auto px-5">
                     <table className="w-full min-w-[460px] border-collapse text-sm" data-who-pays>
-                      <thead className="text-[12px] text-muted uppercase">
+                      <thead className="text-[13px] font-semibold text-muted">
                         <tr>
                           <th className="py-1.5 text-left" />
                           <th className="py-1.5 pl-3 text-left">Short let</th>
@@ -482,7 +482,7 @@ export function SvlTool({ figures }: { figures: Figures }) {
             {tab === "five" && (
               <div className="grid gap-4">
                 <Box>
-                  <h3 className="m-0 text-lg font-extrabold">Switching and growth</h3>
+                  <h3 className="m-0 text-lg font-bold">Switching and growth</h3>
                   <div className="grid gap-4 sm:grid-cols-2">
                     {(inp.start === "short" || inp.start === "deciding") && <Num id="f-to-long" label="Cost to switch to a long let" prefix="£" value={inp.switchToLong} onChange={(switchToLong) => set({ switchToLong })} hint="Decorating, removing furniture, safety upgrades." error={errors.switchToLong} />}
                     {(inp.start === "short" || inp.start === "deciding") && <Num id="f-resale" label="Furniture resale value" prefix="£" value={inp.resale} onChange={(resale) => set({ resale })} hint="Reduces the cost of switching to a long let." error={errors.resale} />}
@@ -492,11 +492,11 @@ export function SvlTool({ figures }: { figures: Figures }) {
                   </div>
                 </Box>
                 <Box>
-                  <h3 className="m-0 text-lg font-extrabold">Over 5 years: {money(five.cumulative, 0)} in favour of {five.cumulative >= 0 ? "short-letting" : "long-letting"}</h3>
+                  <h3 className="m-0 text-lg font-bold">Over 5 years: {money(five.cumulative, 0)} in favour of {five.cumulative >= 0 ? "short-letting" : "long-letting"}</h3>
                   <CumulativeChart months={five.months} />
                   <div className="-mx-5 overflow-x-auto px-5">
                     <table className="w-full min-w-[480px] border-collapse text-sm" data-five-table>
-                      <thead className="text-[12px] text-muted uppercase">
+                      <thead className="text-[13px] font-semibold text-muted">
                         <tr>
                           <th className="py-1.5 text-left">Year</th>
                           <th className="py-1.5 pl-3 text-right">Short a month</th>
@@ -552,15 +552,15 @@ export function SvlTool({ figures }: { figures: Figures }) {
                 <div className="grid grid-cols-2 gap-3">
                   <div className="rounded-[14px] bg-cloud-2 p-4" data-per-hour="short">
                     <p className="m-0 text-[13px] font-bold text-ink-copy">Short let</p>
-                    <p className="m-0 text-[22px] font-extrabold tabular-nums">{time.shortPerHour === null ? "–" : `${money(time.shortPerHour)}/hour`}</p>
+                    <p className="m-0 text-[22px] font-bold tabular-nums">{time.shortPerHour === null ? "–" : `${money(time.shortPerHour)}/hour`}</p>
                   </div>
                   <div className="rounded-[14px] bg-cloud-2 p-4" data-per-hour="long">
                     <p className="m-0 text-[13px] font-bold text-ink-copy">Long let</p>
-                    <p className="m-0 text-[22px] font-extrabold tabular-nums">{time.longPerHour === null ? "–" : `${money(time.longPerHour)}/hour`}</p>
+                    <p className="m-0 text-[22px] font-bold tabular-nums">{time.longPerHour === null ? "–" : `${money(time.longPerHour)}/hour`}</p>
                   </div>
                 </div>
                 {time.extraPerHour !== null && (
-                  <p className="m-0 text-[16px] font-extrabold" data-extra-hour>
+                  <p className="m-0 text-[16px] font-bold" data-extra-hour>
                     {time.extraPerHour >= 0 ? `Short-letting pays you ${money(time.extraPerHour)} for each extra hour of work.` : `Each extra hour of short-letting costs you ${money(-time.extraPerHour)} compared with a long let.`}
                   </p>
                 )}
@@ -575,8 +575,8 @@ export function SvlTool({ figures }: { figures: Figures }) {
             {tab === "tax" && (
               <Box>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="m-0 text-lg font-extrabold">After tax</h3>
-                  <span className="rounded-md bg-amber-50 px-2 py-1 text-[12px] font-extrabold tracking-[0.6px] text-amber uppercase">Estimate</span>
+                  <h3 className="m-0 text-lg font-bold">After tax</h3>
+                  <span className="rounded-md bg-amber-50 px-2 py-1 text-[14px] font-semibold text-navy">Estimate</span>
                 </div>
                 <Chips
                   legend="Where is the property?"
@@ -604,7 +604,7 @@ export function SvlTool({ figures }: { figures: Figures }) {
                   <p className="m-0 text-sm font-bold text-amber">From April 2027: check Scottish rates.</p>
                 )}
                 <table className="w-full border-collapse text-sm" data-tax-table>
-                  <thead className="text-[12px] text-muted uppercase">
+                  <thead className="text-[13px] font-semibold text-muted">
                     <tr>
                       <th className="py-1.5 text-left" />
                       <th className="py-1.5 pl-3 text-right">A month</th>
@@ -617,7 +617,7 @@ export function SvlTool({ figures }: { figures: Figures }) {
                       <td className="py-1.5 pl-3 text-right tabular-nums">{money(cmp.diff)}</td>
                       <td className="py-1.5 pl-3 text-right tabular-nums">{money(cmp.yearly)}</td>
                     </tr>
-                    <tr className="border-t border-line font-extrabold">
+                    <tr className="border-t border-line font-bold">
                       <th scope="row" className="py-1.5 text-left">After tax ({Math.round(tax.rate * 100)}%)</th>
                       <td className="py-1.5 pl-3 text-right tabular-nums" data-after-tax>
                         {money(tax.monthly)}
@@ -688,7 +688,7 @@ export function SvlTool({ figures }: { figures: Figures }) {
                       {scenarios
                         .filter((s) => selected.includes(s.id))
                         .map((s) => (
-                          <th key={s.id} className="py-2 pl-4 text-right font-extrabold">{s.name}</th>
+                          <th key={s.id} className="py-2 pl-4 text-right font-bold">{s.name}</th>
                         ))}
                     </tr>
                   </thead>
@@ -715,7 +715,7 @@ export function SvlTool({ figures }: { figures: Figures }) {
       {cmp && (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink bg-white px-4 py-2.5 shadow-[0_-6px_20px_rgba(20,33,43,0.12)] lg:hidden" data-mobile-bar>
           <div className="mx-auto flex max-w-[720px] items-center justify-between gap-3">
-            <p className="m-0 text-[14px] font-extrabold tabular-nums">
+            <p className="m-0 text-[14px] font-bold tabular-nums">
               {cmp.winner === "same" ? "About the same" : `${cmp.winner === "short" ? "Short" : "Long"} let +${money(Math.abs(cmp.diff), 0)}/month`}
             </p>
             <button type="button" className="btn btn-coral min-h-11 px-3.5 text-sm" onClick={() => panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
@@ -785,7 +785,7 @@ function NetBars({ short, long }: { short: number; long: number }) {
             <span className="text-[13px] font-bold">{label}</span>
             <span className="flex items-center gap-2">
               <span className={cn("h-6 rounded-[4px]", v >= 0 ? cls : "bg-brand")} style={{ width: `${Math.max(1, (Math.abs(v) / max) * 72)}%` }} />
-              <span className="text-[13px] font-extrabold tabular-nums">{money(v, 0)}</span>
+              <span className="text-[13px] font-bold tabular-nums">{money(v, 0)}</span>
             </span>
           </div>
         ))}
@@ -810,10 +810,10 @@ function CumulativeChart({ months }: { months: number[] }) {
   return (
     <figure className="m-0" data-five-chart>
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" aria-hidden="true">
-        <line x1={pad} x2={W - pad} y1={y(0)} y2={y(0)} stroke="#C9CED3" strokeDasharray="4 4" />
-        <polyline fill="none" stroke="#1F6B45" strokeWidth="2.5" points={points} />
+        <line x1={pad} x2={W - pad} y1={y(0)} y2={y(0)} stroke="#D2D2D7" strokeDasharray="4 4" />
+        <polyline fill="none" stroke="#14212B" strokeWidth="2.5" points={points} />
         {[0, 12, 24, 36, 48, 60].map((m) => (
-          <text key={m} x={x(m)} y={H - 4} fontSize="12" textAnchor="middle" fill="#5F6B75">
+          <text key={m} x={x(m)} y={H - 4} fontSize="12" textAnchor="middle" fill="#6E6E73">
             {m === 0 ? "Now" : `Y${m / 12}`}
           </text>
         ))}

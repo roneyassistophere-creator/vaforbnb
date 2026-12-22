@@ -50,13 +50,13 @@ import { downloadHostingPdf } from "./exports";
 type Saved = { v: 1; inputs: Inputs; example: boolean; importedAt: Record<string, string> };
 type Tab = "overview" | "where" | "worth" | "handover";
 const TAB_LABEL: Record<Tab, string> = { overview: "Overview", where: "Where the time goes", worth: "What it’s worth", handover: "Hand it over" };
-const VIOLET = "#5B3FA0";
+const VIOLET = "#14212B";
 const h1 = (m: number) => (Math.round((m / 60) * 10) / 10).toString();
 const Box = ({ children }: { children: ReactNode }) => <div className="grid min-w-0 gap-4 rounded-[18px] border border-line bg-white p-5">{children}</div>;
 const Card = ({ title, id, children, aside }: { title: string; id: string; children: ReactNode; aside?: ReactNode }) => (
-  <section aria-labelledby={`${id}-h`} className="grid min-w-0 gap-4 rounded-[20px] border border-line bg-white p-5 md:p-6" data-card={id}>
+  <section aria-labelledby={`${id}-h`} className="grid min-w-0 gap-4 rounded-[28px] border border-white bg-white p-5 md:p-6" data-card={id}>
     <div className="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 id={`${id}-h`} className="m-0 text-[20px] font-extrabold">
+      <h2 id={`${id}-h`} className="m-0 text-[20px] font-bold">
         {title}
       </h2>
       {aside}
@@ -178,7 +178,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
   const perf = toolById("booking-performance");
   const resetDot = (isDefault: boolean, onReset: () => void, label: string) =>
     !isDefault && (
-      <button type="button" className="min-h-11 px-1 text-[13px] font-bold text-[#5B3FA0] underline underline-offset-2" onClick={onReset} aria-label={`Use the default for ${label}`}>
+      <button type="button" className="min-h-11 px-1 text-[13px] font-bold text-[#14212B] underline underline-offset-2" onClick={onReset} aria-label={`Use the default for ${label}`}>
         <span aria-hidden="true">● </span>Use default
       </button>
     );
@@ -193,7 +193,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
               ["detailed", "Detailed (every task)"],
             ] as [Inputs["mode"], string][]
           ).map(([m, label]) => (
-            <button key={m} type="button" role="radio" aria-checked={inp.mode === m} onClick={() => switchMode(m)} className={cn("min-h-12 rounded-[14px] px-2 text-[15px] font-extrabold", inp.mode === m ? "text-white" : "text-ink hover:bg-cloud-2")} style={inp.mode === m ? { background: VIOLET } : undefined} data-mode={m}>
+            <button key={m} type="button" role="radio" aria-checked={inp.mode === m} onClick={() => switchMode(m)} className={cn("min-h-12 rounded-[14px] px-2 text-[15px] font-bold", inp.mode === m ? "text-white" : "text-ink hover:bg-cloud-2")} style={inp.mode === m ? { background: VIOLET } : undefined} data-mode={m}>
               {label}
             </button>
           ))}
@@ -270,7 +270,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
 
           {/* TASKS */}
           {inp.mode === "quick" ? (
-            <Card title="Your time" id="quick" aside={<span className="rounded-md bg-[#F0ECF8] px-2 py-1 text-[11px] font-extrabold tracking-[0.6px] text-[#5B3FA0]">ASSUMPTION until you change it</span>}>
+            <Card title="Your time" id="quick" aside={<span className="rounded-md bg-[#F5F5F7] px-2 py-1 text-[11px] font-bold tracking-[0.6px] text-[#14212B]">ASSUMPTION until you change it</span>}>
               {(
                 [
                   ["messaging", c.quick.messaging.label, c.quick.messaging.max, "min"],
@@ -295,7 +295,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
             <Card title="Every task" id="detailed">
               {groups.map((g) => (
                 <fieldset key={g} className="m-0 grid min-w-0 gap-3 rounded-[14px] border border-line p-3" data-group={g}>
-                  <legend className="px-1 text-[13px] font-extrabold tracking-[0.6px] text-muted uppercase">{g}</legend>
+                  <legend className="px-1 text-[13px] font-semibold text-muted">{g}</legend>
                   {c.tasks
                     .filter((t) => t.category === g)
                     .map((t) => {
@@ -303,7 +303,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
                       return (
                         <div key={t.id} role="group" aria-label={t.label} className={cn("grid gap-2 rounded-[12px] p-2", v.used ? "bg-cloud-2" : "")} data-task={t.id}>
                           <label className="flex min-h-11 items-center gap-2.5 text-sm font-bold">
-                            <input type="checkbox" className="size-5 accent-[#5B3FA0]" checked={v.used} onChange={(e) => setTask(t.id, { used: e.target.checked })} />
+                            <input type="checkbox" className="size-5 accent-[#14212B]" checked={v.used} onChange={(e) => setTask(t.id, { used: e.target.checked })} />
                             {t.label}
                             <span className="text-[12px] font-semibold text-muted">· {UNIT_LABEL[t.unit]}</span>
                           </label>
@@ -333,7 +333,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
                 </fieldset>
               ))}
               <fieldset className="m-0 grid min-w-0 gap-3 rounded-[14px] border border-line p-3" data-group="Custom">
-                <legend className="px-1 text-[13px] font-extrabold tracking-[0.6px] text-muted uppercase">Custom tasks</legend>
+                <legend className="px-1 text-[13px] font-semibold text-muted">Custom tasks</legend>
                 {inp.custom.map((t) => (
                   <div key={t.id} className="flex flex-wrap items-center gap-2 rounded-[12px] bg-cloud-2 px-3 py-1.5 text-sm" data-custom={t.name}>
                     <span className="flex-1 font-bold">
@@ -422,8 +422,8 @@ export function HostingTool({ figures }: { figures: Figures }) {
           ) : (
             <section aria-label="Your hosting time" className="grid gap-4 rounded-[22px] border-2 bg-white p-5" style={{ borderColor: VIOLET }} data-headline>
               <div aria-live="polite" aria-atomic="true" className="grid gap-1">
-                <p className="m-0 text-[13px] font-extrabold tracking-[0.8px] text-muted uppercase">Your hosting time</p>
-                <p className="m-0 text-[36px] leading-[1.05] font-extrabold tracking-[-1px] tabular-nums" data-hours>
+                <p className="m-0 text-[13px] font-semibold text-muted">Your hosting time</p>
+                <p className="m-0 text-[36px] leading-[1.05] font-bold tracking-[-1px] tabular-nums" data-hours>
                   {formatHm(r.totalMinutes)} <span className="text-[17px] font-bold text-ink-copy">a month</span>
                 </p>
                 <p className="m-0 text-[15px] font-semibold text-ink-copy" data-year>
@@ -431,25 +431,25 @@ export function HostingTool({ figures }: { figures: Figures }) {
                 </p>
               </div>
               <div className="grid gap-2">
-                <div className="rounded-[14px] p-3" style={{ background: "#F0ECF8" }} data-tile="per-booking">
-                  <span className="text-[15px] font-extrabold tabular-nums">{r.perBooking === null ? "–" : formatHm(r.perBooking)}</span> <span className="text-sm text-ink-copy">per booking</span>
+                <div className="rounded-[14px] p-3" style={{ background: "#F5F5F7" }} data-tile="per-booking">
+                  <span className="text-[15px] font-bold tabular-nums">{r.perBooking === null ? "–" : formatHm(r.perBooking)}</span> <span className="text-sm text-ink-copy">per booking</span>
                 </div>
                 {r.categories[0] && (
-                  <div className="rounded-[14px] p-3" style={{ background: "#F0ECF8" }} data-tile="drain">
+                  <div className="rounded-[14px] p-3" style={{ background: "#F5F5F7" }} data-tile="drain">
                     <span className="text-sm text-ink-copy">Biggest drain:</span>{" "}
-                    <span className="text-[15px] font-extrabold">
+                    <span className="text-[15px] font-bold">
                       {r.categories[0].category} ({h1(r.categories[0].minutes)} h a month)
                     </span>
                   </div>
                 )}
                 {r.outOfHours && (
-                  <div className="rounded-[14px] p-3" style={{ background: "#F0ECF8" }} data-tile="ooh">
-                    <span className="text-sm text-ink-copy">Out-of-hours:</span> <span className="text-[15px] font-extrabold">{r.outOfHours.messages} interruptions a month</span>
+                  <div className="rounded-[14px] p-3" style={{ background: "#F5F5F7" }} data-tile="ooh">
+                    <span className="text-sm text-ink-copy">Out-of-hours:</span> <span className="text-[15px] font-bold">{r.outOfHours.messages} interruptions a month</span>
                   </div>
                 )}
               </div>
               {r.effectiveHourly !== null && (
-                <p className="m-0 text-[17px] font-extrabold" data-effective>
+                <p className="m-0 text-[17px] font-bold" data-effective>
                   Your hosting pays you {money(r.effectiveHourly)} an hour
                 </p>
               )}
@@ -472,14 +472,14 @@ export function HostingTool({ figures }: { figures: Figures }) {
             {tab === "overview" && (
               <Box>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="m-0 text-lg font-extrabold">Task by task</h3>
+                  <h3 className="m-0 text-lg font-bold">Task by task</h3>
                   <button type="button" className="min-h-11 px-2 text-sm font-bold underline" onClick={() => setSort(sort === "time" ? "list" : "time")} data-sort>
                     Sort: {sort === "time" ? "most time first" : "task list order"}
                   </button>
                 </div>
                 <div className="-mx-5 overflow-x-auto px-5">
                   <table className="w-full min-w-[560px] border-collapse text-sm" data-task-table>
-                    <thead className="text-[12px] text-muted uppercase">
+                    <thead className="text-[13px] font-semibold text-muted">
                       <tr>
                         <th className="py-1.5 text-left">Task</th>
                         <th className="py-1.5 pl-3 text-left">Each</th>
@@ -502,7 +502,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
                             <td className="py-1.5 pl-3 text-right tabular-nums">{r.totalMinutes > 0 ? `${((l.monthly / r.totalMinutes) * 100).toFixed(1)}%` : "—"}</td>
                           </tr>
                         ))}
-                      <tr className="border-t-2 border-ink font-extrabold">
+                      <tr className="border-t-2 border-ink font-bold">
                         <th scope="row" className="py-1.5 text-left" colSpan={3}>Total</th>
                         <td className="py-1.5 pl-3 text-right tabular-nums">{formatHm(r.totalMinutes)}</td>
                         <td className="py-1.5 pl-3 text-right">100%</td>
@@ -512,7 +512,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
                 </div>
                 {r.portfolio && (
                   <table className="w-full border-collapse text-sm" data-portfolio-table>
-                    <caption className="mb-1 text-left text-[13px] font-extrabold text-muted uppercase">By property</caption>
+                    <caption className="mb-1 text-left text-[13px] font-semibold text-muted">By property</caption>
                     <tbody>
                       {r.portfolio.map((p) => (
                         <tr key={p.id} className="border-t border-line">
@@ -526,7 +526,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
                           <td className="py-1.5 text-right tabular-nums">{formatHm(r.totalMinutes - r.portfolio.reduce((s, p) => s + p.minutes, 0))}</td>
                         </tr>
                       )}
-                      <tr className="border-t-2 border-ink font-extrabold">
+                      <tr className="border-t-2 border-ink font-bold">
                         <th scope="row" className="py-1.5 text-left">Total</th>
                         <td className="py-1.5 text-right tabular-nums" data-portfolio-total>
                           {formatHm(r.totalMinutes)}
@@ -540,14 +540,14 @@ export function HostingTool({ figures }: { figures: Figures }) {
             )}
             {tab === "where" && (
               <Box>
-                <h3 className="m-0 text-lg font-extrabold">Where the time goes</h3>
+                <h3 className="m-0 text-lg font-bold">Where the time goes</h3>
                 <figure className="m-0 grid gap-2" aria-hidden="true" data-category-chart>
                   {r.categories.map((x) => (
                     <div key={x.category} className="grid grid-cols-[8.5rem_minmax(0,1fr)] items-center gap-2">
                       <span className="text-[13px] font-bold">{x.category}</span>
                       <span className="flex items-center gap-2">
                         <span className="h-6 rounded-[4px]" style={{ width: `${Math.max(1, (x.minutes / r.categories[0].minutes) * 70)}%`, background: VIOLET }} />
-                        <span className="text-[12px] font-extrabold whitespace-nowrap tabular-nums">
+                        <span className="text-[12px] font-bold whitespace-nowrap tabular-nums">
                           {h1(x.minutes)} h · {(x.share * 100).toFixed(1)}%
                         </span>
                       </span>
@@ -570,7 +570,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
             )}
             {tab === "worth" && (
               <Box>
-                <h3 className="m-0 text-lg font-extrabold">What your time is worth</h3>
+                <h3 className="m-0 text-lg font-bold">What your time is worth</h3>
                 {r.value ? (
                   <p className="m-0 text-[15px]" data-value>
                     At {money(inp.hourValue)} an hour, your hosting time is worth <strong>{money(r.value.month)} a month</strong> ({money(r.value.year, 0)} a year).
@@ -594,14 +594,14 @@ export function HostingTool({ figures }: { figures: Figures }) {
             )}
             {tab === "handover" && (
               <Box>
-                <h3 className="m-0 text-lg font-extrabold">What a team could take off your plate</h3>
+                <h3 className="m-0 text-lg font-bold">What a team could take off your plate</h3>
                 <p className="m-0 text-[15px] font-semibold" data-handover>
                   About {h1(r.delegable)} hours a month could be handed over · {h1(r.keep)} hours stay with you (decisions and approvals)
                 </p>
                 <figure className="m-0" aria-hidden="true" data-handover-chart>
                   <span className="flex h-8 overflow-hidden rounded-[6px]">
                     <span style={{ width: `${r.totalMinutes > 0 ? (r.delegable / r.totalMinutes) * 100 : 0}%`, background: VIOLET }} />
-                    <span className="bg-[#C9CED3]" style={{ width: `${r.totalMinutes > 0 ? (r.keep / r.totalMinutes) * 100 : 0}%` }} />
+                    <span className="bg-[#D2D2D7]" style={{ width: `${r.totalMinutes > 0 ? (r.keep / r.totalMinutes) * 100 : 0}%` }} />
                   </span>
                   <figcaption className="mt-1 flex flex-wrap gap-x-4 text-[12px] text-muted">
                     <span>
@@ -609,7 +609,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
                       Could be handed over
                     </span>
                     <span>
-                      <span className="mr-1 inline-block size-2.5 rounded-[2px] bg-[#C9CED3]" />
+                      <span className="mr-1 inline-block size-2.5 rounded-[2px] bg-[#D2D2D7]" />
                       Stays with you
                     </span>
                   </figcaption>
@@ -629,7 +629,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
                       </li>
                     ))}
                 </ul>
-                <p className="m-0 rounded-[12px] bg-[#F0ECF8] px-4 py-3 text-sm font-semibold" data-service-hours>
+                <p className="m-0 rounded-[12px] bg-[#F5F5F7] px-4 py-3 text-sm font-semibold" data-service-hours>
                   {c.model.serviceHours}
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -701,7 +701,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
                       {scenarios
                         .filter((s) => selected.includes(s.id))
                         .map((s) => (
-                          <th key={s.id} className="py-2 pl-4 text-right font-extrabold">{s.name}</th>
+                          <th key={s.id} className="py-2 pl-4 text-right font-bold">{s.name}</th>
                         ))}
                     </tr>
                   </thead>
@@ -739,7 +739,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
                 <article key={t.id} className="grid content-start gap-2 rounded-[18px] border border-line bg-white p-5" data-tip={t.id}>
                   <p className="m-0 text-[15px] leading-[1.6]">{t.text}</p>
                   {href && t.linkLabel && (
-                    <Link href={href} className="text-sm font-bold text-[#5B3FA0]">
+                    <Link href={href} className="text-sm font-bold text-[#14212B]">
                       {t.linkLabel}
                       {tool && !isLive(tool) ? " (coming soon)" : ""} →
                     </Link>
@@ -753,7 +753,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
 
       {/* WHAT THIS MEANS + NEXT STEP */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-        <div className="rounded-[20px] border border-line bg-white p-6 md:p-8">
+        <div className="rounded-[28px] border border-white bg-white p-6 md:p-8">
           <h2 className="h2 mb-2 text-[24px]">What this means</h2>
           <p className="m-0 text-base leading-[1.7] text-ink-copy" aria-live="polite" data-what-this-means>
             {r ? whatThisMeans(inp, r, c) : "Enter your bookings and task times to see where your hours go."}
@@ -762,7 +762,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
         {inKit ? (
           <div className="flex flex-col rounded-[20px] p-6 text-white md:p-8" style={{ background: VIOLET }} data-next-step="kit">
             <p className="eyebrow text-white/80">{copy.kit.eyebrow}</p>
-            <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-extrabold text-white">{copy.kit.title}</h2>
+            <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-bold text-white">{copy.kit.title}</h2>
             <p className="m-0 mb-5 flex-1 text-[15px] leading-[1.6] text-white/85">{copy.kit.text}</p>
             <div>
               <Link href={perf ? `${toolLink(perf)}${isLive(perf) ? "?kit=growing" : ""}` : "/free-tools"} className="btn btn-coral" onClick={() => track("next_step_clicked", toolSlug, { type: "kit" })} data-kit-next>
@@ -771,15 +771,15 @@ export function HostingTool({ figures }: { figures: Figures }) {
             </div>
           </div>
         ) : (
-          <div className="flex flex-col rounded-[20px] bg-[#F0ECF8] p-6 md:p-8" data-next-step="service">
-            <p className="eyebrow text-[#5B3FA0]">{copy.nextStep.eyebrow}</p>
-            <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-extrabold">{copy.nextStep.title.replace("{hours}", r && r.delegable > 0 ? `about ${h1(r.delegable)}` : "some")}</h2>
+          <div className="flex flex-col rounded-[20px] bg-[#F5F5F7] p-6 md:p-8" data-next-step="service">
+            <p className="eyebrow text-[#14212B]">{copy.nextStep.eyebrow}</p>
+            <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-bold">{copy.nextStep.title.replace("{hours}", r && r.delegable > 0 ? `about ${h1(r.delegable)}` : "some")}</h2>
             <p className="m-0 mb-5 flex-1 text-[15px] leading-[1.6] text-ink-copy">{copy.nextStep.text}</p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <Link href={runPackageHref} className="btn btn-coral" onClick={() => track("next_step_clicked", toolSlug, { type: "run" })}>
                 {copy.nextStep.cta} →
               </Link>
-              <a href={brand.links.bookCall} className="text-sm font-bold text-[#5B3FA0] underline underline-offset-2">
+              <a href={brand.links.bookCall} className="text-sm font-bold text-[#14212B] underline underline-offset-2">
                 {copy.nextStep.call}
               </a>
             </div>
@@ -790,7 +790,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
       {r && (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-white px-4 py-2.5 shadow-[0_-6px_20px_rgba(20,33,43,0.12)] lg:hidden" style={{ borderColor: VIOLET }} data-mobile-bar>
           <div className="mx-auto flex max-w-[720px] items-center justify-between gap-3">
-            <p className="m-0 text-[14px] font-extrabold tabular-nums">
+            <p className="m-0 text-[14px] font-bold tabular-nums">
               {formatHm(r.totalMinutes)} a month · {Math.round(r.hoursYear)} h a year
             </p>
             <button type="button" className="btn btn-coral min-h-11 px-3.5 text-sm" onClick={() => panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>

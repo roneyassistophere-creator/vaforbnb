@@ -23,7 +23,7 @@ export function TallyCard({
   const started = rows.some((r) => r.count !== null);
   return (
     <aside className={cn("rounded-[20px] bg-ink p-6 text-white md:p-7", className)} aria-label={title}>
-      <p className="m-0 mb-4 text-xs font-extrabold tracking-[1.2px] text-coral-200 uppercase">{title}</p>
+      <p className="m-0 mb-4 text-xs font-semibold text-coral-200">{title}</p>
       <ul className="m-0 grid list-none gap-2.5 p-0" aria-live="polite">
         {rows.map((r) => (
           <li key={r.label} className="flex items-center justify-between gap-3 rounded-[12px] bg-ink-hover px-4 py-3">
@@ -31,7 +31,7 @@ export function TallyCard({
               <span className="size-2.5 rounded-full" style={{ background: r.dot }} />
               {r.label}
             </span>
-            <span className="text-2xl font-extrabold tabular-nums">{r.count ?? "–"}</span>
+            <span className="text-2xl font-bold tabular-nums">{r.count ?? "–"}</span>
           </li>
         ))}
       </ul>
@@ -39,7 +39,7 @@ export function TallyCard({
 
       {answers.length > 0 && (
         <div className="mt-6">
-          <p className="m-0 mb-2.5 text-[13px] font-extrabold text-mist">Your answers</p>
+          <p className="m-0 mb-2.5 text-[13px] font-bold text-mist">Your answers</p>
           <dl className="m-0 grid gap-2">
             {answers.map((a) => (
               <div key={a.label} className="grid grid-cols-[90px_minmax(0,1fr)] gap-3 text-[13px]">

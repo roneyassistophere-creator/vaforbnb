@@ -17,7 +17,7 @@ export function RelatedForResult() {
       className="flex min-h-[150px] flex-col gap-2 rounded-[18px] border-[1.5px] border-ink bg-white p-5 text-ink no-underline hover:text-ink"
     >
       <span className="pill self-start bg-green-100 text-green">For your result</span>
-      <span className="text-[17px] font-extrabold">{t!.name}</span>
+      <span className="text-[17px] font-bold">{t!.name}</span>
       <span className="text-sm text-body">{t!.q}</span>
     </Link>
   ));

@@ -21,8 +21,8 @@ export function SummaryPanel({ rows, propertyName }: { rows: ScheduleRow[]; prop
     ["missing", c.missing, "to add"],
   ];
   return (
-    <section aria-labelledby="cert-summary" className="rounded-[20px] border border-line bg-white p-5 md:p-6" data-result-panel>
-      <h2 id="cert-summary" className="m-0 mb-3 text-xs font-extrabold tracking-[1.2px] text-muted uppercase">
+    <section aria-labelledby="cert-summary" className="rounded-[28px] border border-white bg-white p-5 md:p-6" data-result-panel>
+      <h2 id="cert-summary" className="m-0 mb-3 text-xs font-semibold text-muted">
         {copy.summary.title} · {propertyName}
       </h2>
       <div aria-live="polite" aria-atomic="true">
@@ -31,10 +31,10 @@ export function SummaryPanel({ rows, propertyName }: { rows: ScheduleRow[]; prop
             <Chip key={s} tone={pillTones[statusTone[s]]} count={n} label={label} className={cn(n === 0 && "opacity-70")} />
           ))}
         </p>
-        <p className="m-0 mt-4 text-[22px] leading-[1.25] font-extrabold tracking-[-0.4px] text-ink md:text-[24px]">
+        <p className="m-0 mt-4 text-[22px] leading-[1.25] font-bold tracking-[-0.4px] text-ink md:text-[24px]">
           {next ? (
             <>
-              <span className="block text-xs font-extrabold tracking-[1.2px] text-muted uppercase">{next.status === "overdue" ? "Overdue first" : "Next"}</span>
+              <span className="block text-xs font-semibold text-muted">{next.status === "overdue" ? "Overdue first" : "Next"}</span>
               {next.name}, {formatMedium(next.due!)}, {whenText(next)}
             </>
           ) : (
@@ -84,15 +84,15 @@ export function Timeline({ rows, today }: { rows: ScheduleRow[]; today: string }
   const height = 44 + lanes * 40;
 
   return (
-    <section aria-labelledby="cert-timeline" className="rounded-[20px] border border-line bg-white p-5 md:p-6">
-      <h2 id="cert-timeline" className="m-0 mb-1 text-base font-extrabold">
+    <section aria-labelledby="cert-timeline" className="rounded-[28px] border border-white bg-white p-5 md:p-6">
+      <h2 id="cert-timeline" className="m-0 mb-1 text-base font-bold">
         {copy.timeline.title}
       </h2>
       <p className="m-0 mb-4 text-[13px] text-muted">{copy.timeline.tapHint} Every date is also in the table below.</p>
       <div className="relative" style={{ height: height + 22 }}>
         {/* Overdue zone */}
         <div className="absolute top-0 left-0 rounded-l-[10px] bg-coral-50" style={{ width: `${ZONE}%`, height }} aria-hidden="true">
-          <span className="absolute top-1 left-1.5 text-[11px] font-extrabold text-brand">{copy.timeline.overdue}</span>
+          <span className="absolute top-1 left-1.5 text-[11px] font-bold text-brand">{copy.timeline.overdue}</span>
         </div>
         {/* Line */}
         <div className="absolute h-[3px] rounded-full bg-line-strong" style={{ left: `${ZONE}%`, right: 0, top: height - 12 }} aria-hidden="true" />
@@ -153,7 +153,7 @@ export function DueTable({ rows, caption = copy.table.title, compact }: { rows: 
         <thead>
           <tr className="bg-cloud">
             {T.cols.map((c) => (
-              <th key={c} scope="col" className="px-4 py-3 text-xs font-extrabold tracking-[0.6px] text-muted uppercase">
+              <th key={c} scope="col" className="px-4 py-3 text-xs font-semibold text-muted">
                 {c}
               </th>
             ))}

@@ -56,7 +56,7 @@ export function NextStepCard({ regular }: { regular: { eyebrow: string; title: s
     return (
       <div className="flex flex-col rounded-[20px] bg-ink p-6 text-white md:p-8">
         <p className="eyebrow text-coral-200">New host kit · step 4</p>
-        <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-extrabold tracking-[-0.5px] text-white">Next in your kit: Welcome guide builder</h2>
+        <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-bold tracking-[-0.5px] text-white">Next in your kit: Welcome guide builder</h2>
         <p className="m-0 mb-5 flex-1 text-[15px] leading-[1.6] text-white/85">
           {live ? "It imports these house rules, so you only add the rest." : "Coming soon. Your rules are saved on this device, ready for it to import."}
         </p>
@@ -81,7 +81,7 @@ export function NextStepCard({ regular }: { regular: { eyebrow: string; title: s
   return (
     <div className="flex flex-col rounded-[20px] bg-coral-50 p-6 md:p-8">
       <p className="eyebrow">{regular.eyebrow}</p>
-      <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-extrabold tracking-[-0.5px]">{regular.title}</h2>
+      <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-bold tracking-[-0.5px]">{regular.title}</h2>
       <p className="m-0 mb-5 flex-1 text-[15px] leading-[1.6] text-ink-copy">{regular.text}</p>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
         <TrackedLink href={regular.href} event="next_step_clicked" toolSlug={toolSlug} className="btn btn-ink">

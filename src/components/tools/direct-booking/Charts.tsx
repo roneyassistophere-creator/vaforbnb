@@ -14,7 +14,7 @@ export function KeepBars({ items }: { items: { id: string; label: string; value:
             <span className="truncate text-[13px] font-bold text-ink">{i.label}</span>
             <span className="flex min-w-0 items-center gap-2">
               <span className={cn("h-6 rounded-[4px]", i.highlight ? "bg-green" : "bg-ink/70")} style={{ width: `${Math.max(1, (Math.abs(i.value) / max) * 72)}%` }} />
-              <span className="text-[13px] font-extrabold whitespace-nowrap tabular-nums">{money(i.value)}</span>
+              <span className="text-[13px] font-bold whitespace-nowrap tabular-nums">{money(i.value)}</span>
             </span>
           </div>
         ))}
@@ -34,7 +34,7 @@ export function KeepBars({ items }: { items: { id: string; label: string; value:
   );
 }
 
-const COLOURS: Record<string, string> = { airbnb: "#F0595A", booking: "#14212B", vrbo: "#5B3FA0", other: "#8A949C", direct: "#1F6B45" };
+const COLOURS: Record<string, string> = { airbnb: "#F0595A", booking: "#14212B", vrbo: "#14212B", other: "#8E8E93", direct: "#14212B" };
 
 /** Yearly fees by channel: Now vs Target, stacked. */
 export function StackedFees({ rows }: { rows: { id: string; label: string; feeNow: number; feeTarget: number }[] }) {
@@ -43,12 +43,12 @@ export function StackedFees({ rows }: { rows: { id: string; label: string; feeNo
   const max = Math.max(1, totalNow, totalTarget);
   const bar = (key: "feeNow" | "feeTarget", label: string, total: number) => (
     <div className="grid grid-cols-[4rem_minmax(0,1fr)] items-center gap-2" data-stack={key === "feeNow" ? "now" : "target"}>
-      <span className="text-[13px] font-extrabold">{label}</span>
+      <span className="text-[13px] font-bold">{label}</span>
       <span className="flex min-w-0 items-center gap-2">
         <span className="flex h-8 overflow-hidden rounded-[6px]" style={{ width: `${Math.max(1, (total / max) * 74)}%` }}>
           {rows.map((r) => (r[key] > 0 ? <span key={r.id} style={{ width: `${(r[key] / total) * 100}%`, background: COLOURS[r.id] }} /> : null))}
         </span>
-        <span className="text-[13px] font-extrabold whitespace-nowrap tabular-nums">{money(total, 0)}</span>
+        <span className="text-[13px] font-bold whitespace-nowrap tabular-nums">{money(total, 0)}</span>
       </span>
     </div>
   );
@@ -71,7 +71,7 @@ export function StackedFees({ rows }: { rows: { id: string; label: string; feeNo
         <summary className="min-h-11 cursor-pointer py-2 font-bold">Show as a table</summary>
         <table className="w-full border-collapse" data-fee-table>
           <caption className="sr-only-label">Yearly fees and costs by channel, now and at your target</caption>
-          <thead className="text-[12px] text-muted uppercase">
+          <thead className="text-[13px] font-semibold text-muted">
             <tr>
               <th className="py-1.5 text-left">Channel</th>
               <th className="py-1.5 pl-4 text-right">Now</th>

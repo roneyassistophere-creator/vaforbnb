@@ -28,7 +28,7 @@ import { StepProgress } from "../StepProgress";
 import { Toggle } from "../Toggle";
 import { fieldId, GuestCard } from "./GuestCard";
 
-const card = "rounded-[20px] border border-line bg-white p-4 md:p-6";
+const card = "rounded-[28px] border border-white bg-white p-4 md:p-6";
 const linkBtn = "min-h-11 cursor-pointer border-none bg-transparent p-0 text-sm font-bold underline underline-offset-2";
 
 type Problem = { id: string; text: string; step: 1 | 2 };
@@ -168,7 +168,7 @@ export function RecordStay({
 
   const problemList = list.length > 0 && (
     <div className="rounded-[14px] border-2 border-coral bg-coral-25 p-4" role="alert">
-      <p className="m-0 mb-2 text-[15px] font-extrabold text-brand">
+      <p className="m-0 mb-2 text-[15px] font-bold text-brand">
         {list.length === 1 ? "1 thing to fix" : `${list.length} things to fix`}
       </p>
       <ul className="m-0 grid list-none gap-1 p-0">
@@ -197,7 +197,7 @@ export function RecordStay({
       <div className={card}>
         <StepProgress steps={copy.steps} current={step - 1} onStep={(i) => go((i + 1) as 1 | 2 | 3)} />
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 ref={headingRef} tabIndex={-1} className="m-0 text-xl font-extrabold outline-none">
+          <h2 ref={headingRef} tabIndex={-1} className="m-0 text-xl font-bold outline-none">
             {draft.editingId ? "Edit stay: " : ""}
             {copy.steps[step - 1]}
           </h2>
@@ -379,7 +379,7 @@ export function RecordStay({
                 <thead>
                   <tr className="bg-cloud">
                     {["Guest", "Nationality", "Extra details", ""].map((h) => (
-                      <th key={h} scope="col" className="px-3 py-2.5 text-xs font-extrabold tracking-[0.5px] text-muted uppercase">
+                      <th key={h} scope="col" className="px-3 py-2.5 text-xs font-semibold text-muted">
                         {h || <span className="sr-only-label">Edit</span>}
                       </th>
                     ))}

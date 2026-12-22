@@ -225,7 +225,7 @@ export function ComplianceChecker({ rules, figures, today }: Props) {
           }
         >
           <div className="mt-5 rounded-[14px] bg-sand px-4 py-3.5 text-sm leading-[1.6]" data-print-hide>
-            <span className="font-extrabold">{C.yourAnswers}: </span>
+            <span className="font-bold">{C.yourAnswers}: </span>
             {seq
               .map((k) => {
                 const v = answerValue(k);
@@ -329,7 +329,7 @@ export function ComplianceChecker({ rules, figures, today }: Props) {
 
   return (
     <div data-tool={toolSlug} data-ready={ready || undefined} className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] md:items-start">
-      <form onSubmit={onNext} className="rounded-[20px] border border-line bg-white p-5 md:p-8" aria-label="UK short-let compliance checker">
+      <form onSubmit={onNext} className="rounded-[28px] border border-white bg-white p-5 md:p-8" aria-label="UK short-let compliance checker">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-[200px] flex-1">
             <ProgressBar current={index + 1} total={seq.length} />

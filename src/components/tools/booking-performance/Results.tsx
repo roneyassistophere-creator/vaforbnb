@@ -61,7 +61,7 @@ export function Tiles({ k, cmp, vs = "vs last year" }: { k: Kpis | null; cmp: Co
         ).map(([id, label, value, delta]) => (
           <div key={id} className="grid content-start gap-0.5 rounded-[14px] bg-cloud-2 p-3" data-tile={id}>
             <span className="text-[12px] font-bold text-ink-copy">{label}</span>
-            <span className="text-[20px] leading-[1.15] font-extrabold tabular-nums md:text-[24px]" data-value>
+            <span className="text-[20px] leading-[1.15] font-bold tabular-nums md:text-[24px]" data-value>
               {value}
             </span>
             {delta}
@@ -79,7 +79,7 @@ export function Tiles({ k, cmp, vs = "vs last year" }: { k: Kpis | null; cmp: Co
 
 export function MobileBar({ k }: { k: Kpis }) {
   return (
-    <div className="sticky top-0 z-20 -mx-4 border-b border-ink bg-white px-4 py-2 text-center text-[14px] font-extrabold tabular-nums shadow-[0_6px_16px_rgba(20,33,43,0.08)] lg:hidden" data-mobile-bar>
+    <div className="sticky top-0 z-20 -mx-4 border-b border-ink bg-white px-4 py-2 text-center text-[14px] font-bold tabular-nums shadow-[0_6px_16px_rgba(20,33,43,0.08)] lg:hidden" data-mobile-bar>
       Occ {pct1(k.occupancy)} · ADR {adrText(k)} · RevPAR {money(k.revpar)}
     </div>
   );
@@ -115,7 +115,7 @@ export function Tabs({ tabs, active, onChange, children }: { tabs: TabId[]; acti
 }
 
 const Card = ({ children, className }: { children: ReactNode; className?: string }) => <div className={cn("grid min-w-0 gap-4 rounded-[18px] border border-line bg-white p-5", className)}>{children}</div>;
-const H3 = ({ children }: { children: ReactNode }) => <h3 className="m-0 text-lg font-extrabold">{children}</h3>;
+const H3 = ({ children }: { children: ReactNode }) => <h3 className="m-0 text-lg font-bold">{children}</h3>;
 
 /* Overview ------------------------------------------------------------------------------ */
 
@@ -151,8 +151,8 @@ export function Overview({ k, bookings }: { k: Kpis; bookings: BookingResult | n
         {bookings && bookings.channelMix.length > 0 && (
           <div className="-mx-5 overflow-x-auto px-5">
             <table className="w-full min-w-[380px] border-collapse text-sm" data-channel-mix>
-              <caption className="mb-1 text-left text-[13px] font-extrabold tracking-[0.6px] text-muted uppercase">Channel mix</caption>
-              <thead className="text-[12px] text-muted uppercase">
+              <caption className="mb-1 text-left text-[13px] font-semibold text-muted">Channel mix</caption>
+              <thead className="text-[13px] font-semibold text-muted">
                 <tr>
                   <th className="py-1.5 text-left">Channel</th>
                   <th className="py-1.5 pl-4 text-right">Nights</th>
@@ -201,7 +201,7 @@ export function Compare({ k, before, cmp, target, ba, setBa, c, onVerdict }: { k
     };
     return (
       <fieldset className="m-0 grid min-w-0 gap-3 rounded-[14px] bg-cloud-2 p-3">
-        <legend className="mb-2 p-0 text-sm font-extrabold">{label}</legend>
+        <legend className="mb-2 p-0 text-sm font-bold">{label}</legend>
         <div className="grid grid-cols-2 gap-3">
           <Num id={`${p}nights`} label="Nights" value={v.nights} onChange={(nights) => upd({ nights })} error={e[`${p}nights`]} />
           <Num id={`${p}booked`} label="Booked" value={v.booked} onChange={(booked) => upd({ booked })} error={e[`${p}booked`]} />
@@ -218,7 +218,7 @@ export function Compare({ k, before, cmp, target, ba, setBa, c, onVerdict }: { k
           <H3>This period vs last year</H3>
           <div className="-mx-5 overflow-x-auto px-5">
             <table className="w-full min-w-[420px] border-collapse text-sm" data-yoy>
-              <thead className="text-[12px] text-muted uppercase">
+              <thead className="text-[13px] font-semibold text-muted">
                 <tr>
                   <th className="py-1.5 text-left" />
                   <th className="py-1.5 pl-4 text-right">Now</th>
@@ -249,7 +249,7 @@ export function Compare({ k, before, cmp, target, ba, setBa, c, onVerdict }: { k
             </table>
           </div>
           <div className="grid gap-2" data-breakdown>
-            <p className="m-0 text-sm font-extrabold">What changed RevPAR</p>
+            <p className="m-0 text-sm font-bold">What changed RevPAR</p>
             <Breakdown occ={br.occEffect} price={br.priceEffect} />
             <p className="m-0 text-sm tabular-nums" data-breakdown-text>
               Occupancy effect {signedMoney(br.occEffect)} · Price effect {signedMoney(br.priceEffect)} · Total {signedMoney(br.total)}
@@ -284,7 +284,7 @@ export function Compare({ k, before, cmp, target, ba, setBa, c, onVerdict }: { k
           {period("after", "After the change")}
         </div>
         {res && (
-          <p className={cn("m-0 self-start justify-self-start rounded-full px-4 py-1.5 text-[15px] font-extrabold", res.verdict === "worked" ? "bg-green-100 text-green" : res.verdict === "didnt" ? "bg-coral-50 text-brand" : "bg-fog text-ink-copy")} data-ba-verdict={res.verdict}>
+          <p className={cn("m-0 self-start justify-self-start rounded-full px-4 py-1.5 text-[15px] font-bold", res.verdict === "worked" ? "bg-green-100 text-green" : res.verdict === "didnt" ? "bg-coral-50 text-brand" : "bg-fog text-ink-copy")} data-ba-verdict={res.verdict}>
             {pill}
           </p>
         )}
@@ -332,22 +332,22 @@ export function MonthlyCharts({ now, last, label }: { now: (Kpis | null)[]; last
       <H3>{label}</H3>
       <figure className="m-0" aria-hidden="true" data-monthly-chart>
         <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full">
-          <text x="4" y="14" fontSize="11" fill="#5F6B75">Occupancy</text>
-          <text x={W - 4} y="14" fontSize="11" fill="#5F6B75" textAnchor="end">ADR / RevPAR £</text>
-          <line x1={pad} x2={W - pad} y1={H - pad} y2={H - pad} stroke="#C9CED3" />
+          <text x="4" y="14" fontSize="11" fill="#6E6E73">Occupancy</text>
+          <text x={W - 4} y="14" fontSize="11" fill="#6E6E73" textAnchor="end">ADR / RevPAR £</text>
+          <line x1={pad} x2={W - pad} y1={H - pad} y2={H - pad} stroke="#D2D2D7" />
           {now.map((k, i) => (
             <g key={i}>
-              {last[i] && <rect x={pad + i * bw + bw * 0.12} width={bw * 0.36} y={yOcc(last[i]!.occupancy)} height={H - pad - yOcc(last[i]!.occupancy)} fill="#C9CED3" rx="2" />}
+              {last[i] && <rect x={pad + i * bw + bw * 0.12} width={bw * 0.36} y={yOcc(last[i]!.occupancy)} height={H - pad - yOcc(last[i]!.occupancy)} fill="#D2D2D7" rx="2" />}
               {k && <rect x={pad + i * bw + bw * 0.5} width={bw * 0.36} y={yOcc(k.occupancy)} height={H - pad - yOcc(k.occupancy)} fill="#14212B" rx="2" />}
-              <text x={pad + i * bw + bw / 2} y={H - 8} fontSize="11" textAnchor="middle" fill="#5F6B75">{MON[i].slice(0, 1)}</text>
+              <text x={pad + i * bw + bw / 2} y={H - 8} fontSize="11" textAnchor="middle" fill="#6E6E73">{MON[i].slice(0, 1)}</text>
             </g>
           ))}
           <polyline fill="none" stroke="#F0595A" strokeWidth="2.5" points={line((k) => k.adr)} />
-          <polyline fill="none" stroke="#1F6B45" strokeWidth="2.5" strokeDasharray="6 4" points={line((k) => k.revpar)} />
+          <polyline fill="none" stroke="#14212B" strokeWidth="2.5" strokeDasharray="6 4" points={line((k) => k.revpar)} />
         </svg>
         <figcaption className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-muted">
           <span><span className="mr-1 inline-block size-2.5 rounded-[2px] bg-ink" />Occupancy this year</span>
-          <span><span className="mr-1 inline-block size-2.5 rounded-[2px] bg-[#C9CED3]" />Occupancy last year</span>
+          <span><span className="mr-1 inline-block size-2.5 rounded-[2px] bg-[#D2D2D7]" />Occupancy last year</span>
           <span><span className="mr-1 inline-block h-0.5 w-4 bg-coral align-middle" />ADR (right axis)</span>
           <span><span className="mr-1 inline-block h-0.5 w-4 border-t-2 border-dashed border-green align-middle" />RevPAR (right axis)</span>
         </figcaption>
@@ -355,7 +355,7 @@ export function MonthlyCharts({ now, last, label }: { now: (Kpis | null)[]; last
       <div className="-mx-5 overflow-x-auto px-5">
         <table className="w-full min-w-[520px] border-collapse text-sm" data-monthly-table>
           <caption className="sr-only-label">Monthly occupancy, ADR and RevPAR, this year and last year</caption>
-          <thead className="text-[12px] text-muted uppercase">
+          <thead className="text-[13px] font-semibold text-muted">
             <tr>
               <th className="py-1.5 text-left">Month</th>
               <th className="py-1.5 pl-3 text-right">Occupancy</th>
@@ -407,7 +407,7 @@ export function WeekCharts({ b }: { b: BookingResult }) {
       </figure>
       <table className="w-full border-collapse text-sm" data-week-table>
         <caption className="sr-only-label">Weekend and weekday occupancy and ADR</caption>
-        <thead className="text-[12px] text-muted uppercase">
+        <thead className="text-[13px] font-semibold text-muted">
           <tr>
             <th className="py-1.5 text-left" />
             <th className="py-1.5 pl-3 text-right">Booked / available</th>
@@ -434,7 +434,7 @@ export function WeekCharts({ b }: { b: BookingResult }) {
 
 const KINDS: Record<string, DayKindStyle> = {
   booked: { label: "Booked", cell: "bg-ink text-white" },
-  blocked: { label: "Blocked by you", cell: "bg-[repeating-linear-gradient(45deg,#E6E8EB_0,#E6E8EB_3px,#fff_3px,#fff_6px)] text-ink", swatch: "bg-[repeating-linear-gradient(45deg,#C9CED3_0,#C9CED3_3px,#fff_3px,#fff_6px)]" },
+  blocked: { label: "Blocked by you", cell: "bg-[repeating-linear-gradient(45deg,#E2E2E6_0,#E2E2E6_3px,#fff_3px,#fff_6px)] text-ink", swatch: "bg-[repeating-linear-gradient(45deg,#D2D2D7_0,#D2D2D7_3px,#fff_3px,#fff_6px)]" },
   gap: { label: "Gap night", cell: "bg-coral text-ink", dot: true },
   overlap: { label: "Possible double booking", cell: "bg-amber-50 text-ink ring-2 ring-brand ring-inset", dot: true },
 };
@@ -462,7 +462,7 @@ export function CalendarTab({ b, period }: { b: BookingResult; period: { start: 
       </p>
       {years.map((y) => (
         <div key={y} data-calendar-year={y}>
-          {years.length > 1 && <p className="m-0 mb-2 font-extrabold">{y}</p>}
+          {years.length > 1 && <p className="m-0 mb-2 font-bold">{y}</p>}
           <YearCalendar year={y} months={monthsFor(y)} marks={marks} kinds={KINDS} label={`Nights in ${y}`} />
         </div>
       ))}
@@ -480,7 +480,7 @@ export function PortfolioTab({ rows, total }: { rows: { id: string; name: string
   const sorted = [...rows].sort((a, b) => (sort.key === "name" ? a.name.localeCompare(b.name) * sort.dir : (val(a.kpis, sort.key) - val(b.kpis, sort.key)) * sort.dir));
   const th = (key: SortKey, label: string, right = true) => (
     <th scope="col" aria-sort={sort.key === key ? (sort.dir === 1 ? "ascending" : "descending") : "none"} className={cn("py-1", right && "text-right")}>
-      <button type="button" className={cn("min-h-11 px-1 text-[12px] font-bold text-muted uppercase", right && "pl-3")} onClick={() => setSort((s) => ({ key, dir: s.key === key ? (-s.dir as 1 | -1) : -1 }))}>
+      <button type="button" className={cn("min-h-11 px-1 text-[12px] font-semibold text-muted", right && "pl-3")} onClick={() => setSort((s) => ({ key, dir: s.key === key ? (-s.dir as 1 | -1) : -1 }))}>
         {label}
         {sort.key === key ? (sort.dir === 1 ? " ↑" : " ↓") : ""}
       </button>
@@ -512,7 +512,7 @@ export function PortfolioTab({ rows, total }: { rows: { id: string; name: string
                 ))}
               </tr>
             ))}
-            <tr className="border-t-2 border-ink bg-sand font-extrabold" data-portfolio-total>
+            <tr className="border-t-2 border-ink bg-sand font-bold" data-portfolio-total>
               <th scope="row" className="py-2 text-left">Total</th>
               {cells(total).map((v, i) => (
                 <td key={i} className="py-2 pl-3 text-right tabular-nums whitespace-nowrap">{v}</td>

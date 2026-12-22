@@ -60,7 +60,7 @@ export function YearCalendar({
           const blanks = firstWeekday(year, m);
           return (
             <div key={name} className="min-w-0">
-              <p className="m-0 mb-1 text-xs font-extrabold text-ink">{name}</p>
+              <p className="m-0 mb-1 text-xs font-bold text-ink">{name}</p>
               <div className="grid grid-cols-7 gap-[2px] text-center" aria-hidden={false}>
                 {WEEKDAYS.map((w, k) => (
                   <span key={k} aria-hidden="true" className="text-[9px] font-bold text-faint">

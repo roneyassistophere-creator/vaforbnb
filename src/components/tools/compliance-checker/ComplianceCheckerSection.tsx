@@ -18,7 +18,7 @@ async function CheckerWithData() {
 function CheckerSkeleton() {
   return (
     <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]" aria-busy="true" aria-label="Loading the checker">
-      <div className="h-[460px] animate-pulse rounded-[20px] border border-line bg-white" />
+      <div className="h-[460px] animate-pulse rounded-[28px] border border-white bg-white" />
       <div className="h-[320px] animate-pulse rounded-[20px] bg-ink" />
     </div>
   );

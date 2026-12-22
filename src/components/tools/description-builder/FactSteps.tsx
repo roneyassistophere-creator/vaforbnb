@@ -21,7 +21,7 @@ function Vague({ text, content, id }: { text: string; content: Content; id: stri
       {hits.map((h) => (
         <li key={h.start} className="text-[13px] leading-[1.5] text-amber">
           <span aria-hidden="true">⚠ </span>
-          {copy.vagueLabel} <span className="font-bold underline decoration-[#E0A800] decoration-wavy underline-offset-4">{h.text}</span>. {fill(copy.vagueInstead, { suggestion: h.suggestion })}
+          {copy.vagueLabel} <span className="font-bold underline decoration-[#F0595A] decoration-wavy underline-offset-4">{h.text}</span>. {fill(copy.vagueInstead, { suggestion: h.suggestion })}
         </li>
       ))}
     </ul>
@@ -265,9 +265,9 @@ export function FactSteps({
               <span draggable onDragStart={() => (dragFrom.current = i)} className="flex size-11 flex-none cursor-grab items-center justify-center rounded-[12px] bg-white text-muted" aria-hidden="true" title="Drag to reorder">
                 ⋮⋮
               </span>
-              <p className="m-0 flex-1 text-sm font-extrabold text-ink">
+              <p className="m-0 flex-1 text-sm font-bold text-ink">
                 {fill(copy.places.name.label, { n: i + 1 })}
-                {i === 0 && <span className="ml-2 rounded-md bg-violet-50 px-2 py-[2px] text-[11px] font-extrabold text-violet uppercase">{copy.places.hook}</span>}
+                {i === 0 && <span className="ml-2 rounded-md bg-violet-50 px-2 py-[2px] text-[11px] font-semibold text-violet">{copy.places.hook}</span>}
               </p>
               <button type="button" onClick={() => movePlace(i, i - 1)} disabled={i === 0} className="flex size-11 cursor-pointer items-center justify-center rounded-[12px] border border-line bg-white disabled:opacity-40" aria-label={fill(copy.places.up, { n: i + 1 })}>
                 ↑
@@ -384,10 +384,10 @@ export function FactSteps({
                 onClick={() => setOpen(isOpen ? -1 : n)}
                 className="flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-[18px] border-none bg-transparent px-4 py-3 text-left text-ink md:px-5"
               >
-                <span aria-hidden="true" className={cn("flex size-8 flex-none items-center justify-center rounded-full text-sm font-extrabold", done[n] && !isOpen ? "bg-green text-white" : isOpen ? "bg-ink text-white" : "bg-fog text-ink")}>
+                <span aria-hidden="true" className={cn("flex size-8 flex-none items-center justify-center rounded-full text-sm font-bold", done[n] && !isOpen ? "bg-green text-white" : isOpen ? "bg-ink text-white" : "bg-fog text-ink")}>
                   {done[n] && !isOpen ? "✓" : n + 1}
                 </span>
-                <span className="flex-1 text-[16px] font-extrabold">
+                <span className="flex-1 text-[16px] font-bold">
                   <span className="sr-only-label">Step {n + 1}: </span>
                   {title}
                   {done[n] && <span className="sr-only-label"> (complete)</span>}

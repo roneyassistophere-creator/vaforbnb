@@ -36,7 +36,7 @@ export function BookingsList({
 
   return (
     <section aria-labelledby="bookings-title" className="grid gap-3">
-      <h2 id="bookings-title" className="m-0 text-xl font-extrabold tracking-[-0.4px]">
+      <h2 id="bookings-title" className="m-0 text-xl font-bold tracking-[-0.4px]">
         {C.title} <span className="text-base font-semibold text-muted">({bookings.length})</span>
       </h2>
 
@@ -97,7 +97,7 @@ export function BookingsList({
                 >
                   <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
                     <div className="min-w-0">
-                      <p className="m-0 text-[15px] font-extrabold text-ink">{formatRange(b.checkIn, b.checkOut, year)}</p>
+                      <p className="m-0 text-[15px] font-bold text-ink">{formatRange(b.checkIn, b.checkOut, year)}</p>
                       <p className="m-0 text-sm text-ink-copy">
                         {outside ? (
                           <>

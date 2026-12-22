@@ -42,7 +42,7 @@ export function CheckerList({ check, onFix }: { check: CheckResult; onFix: (i: I
       {check.issues.map((i) => (
         <li key={i.type} data-check={i.type} data-severity={i.severity} className={cn("grid gap-1 rounded-[12px] px-3 py-2 text-sm", i.severity === "blocking" ? "bg-coral-50" : "bg-amber-25")}>
           <span className="flex flex-wrap items-center gap-2">
-            <span aria-hidden="true" className={cn("font-extrabold", i.severity === "blocking" ? "text-brand" : "text-amber")}>
+            <span aria-hidden="true" className={cn("font-bold", i.severity === "blocking" ? "text-brand" : "text-amber")}>
               {i.severity === "blocking" ? "✕" : "⚠"}
             </span>
             <b>{i.label}</b>
@@ -58,7 +58,7 @@ export function CheckerList({ check, onFix }: { check: CheckResult; onFix: (i: I
       ))}
       {check.passes.map((p) => (
         <li key={p} className="flex items-center gap-2 px-3 text-sm text-green" data-pass>
-          <span aria-hidden="true" className="font-extrabold">
+          <span aria-hidden="true" className="font-bold">
             ✓
           </span>
           {p}

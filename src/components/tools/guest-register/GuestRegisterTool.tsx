@@ -275,7 +275,7 @@ export function GuestRegisterTool({ figures }: { figures: Figures }) {
     return (
       <div data-tool={toolSlug}>
         {privacyBanner}
-        <div className="h-[420px] animate-pulse rounded-[20px] border border-line bg-white" aria-busy="true" aria-label="Loading the guest register" />
+        <div className="h-[420px] animate-pulse rounded-[28px] border border-white bg-white" aria-busy="true" aria-label="Loading the guest register" />
       </div>
     );
   }
@@ -286,13 +286,13 @@ export function GuestRegisterTool({ figures }: { figures: Figures }) {
       <div data-tool={toolSlug} data-ready="">
         {privacyBanner}
         <form
-          className="mx-auto grid max-w-[440px] gap-4 rounded-[20px] border border-line bg-white p-6"
+          className="mx-auto grid max-w-[440px] gap-4 rounded-[28px] border border-white bg-white p-6"
           onSubmit={(e) => {
             e.preventDefault();
             void unlock();
           }}
         >
-          <h2 className="m-0 text-xl font-extrabold">🔒 {U.title}</h2>
+          <h2 className="m-0 text-xl font-bold">🔒 {U.title}</h2>
           <p className="m-0 text-[15px] text-ink-copy">{U.text}</p>
           <label className="grid gap-1.5 text-[15px] font-bold">
             {U.label}
@@ -329,7 +329,7 @@ export function GuestRegisterTool({ figures }: { figures: Figures }) {
 
   const saved = savedMsg && (
     <div id="save-confirmation" className="grid gap-2 rounded-[16px] border border-green/30 bg-green-100 p-4" role="status">
-      <p className="m-0 text-[15px] font-extrabold text-green">✓ {savedMsg}</p>
+      <p className="m-0 text-[15px] font-bold text-green">✓ {savedMsg}</p>
       {sharedNotice && (
         <p className="m-0 text-sm text-ink">
           {copy.review.sharedNotice}{" "}
@@ -356,7 +356,7 @@ export function GuestRegisterTool({ figures }: { figures: Figures }) {
 
       {/* Example: a sample register and a filled-in stay, clearly labelled */}
       {hasExample ? (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[#E0A800] bg-amber-25 px-4 py-3" role="status">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[#F0595A] bg-amber-25 px-4 py-3" role="status">
           <p className="m-0 text-[15px] font-bold text-ink">{copy.example.banner}</p>
           <button type="button" onClick={clearExample} className="btn btn-outline min-h-11 bg-white">
             {copy.example.clear}
@@ -411,7 +411,7 @@ export function GuestRegisterTool({ figures }: { figures: Figures }) {
               document.getElementById(`tab-${n}`)?.focus();
             }}
             className={cn(
-              "min-h-14 cursor-pointer rounded-[14px] border-none px-2 text-[14px] leading-tight font-extrabold md:text-[15px]",
+              "min-h-14 cursor-pointer rounded-[14px] border-none px-2 text-[14px] leading-tight font-bold md:text-[15px]",
               tab === t ? "bg-white text-ink shadow-[0_2px_8px_rgba(20,33,43,0.1)]" : "bg-transparent text-ink-copy hover:text-ink",
             )}
           >

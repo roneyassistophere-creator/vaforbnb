@@ -70,9 +70,9 @@ export function PropertyPanel({
   const filled = entries.filter(([, f]) => (profile[f.profile!] ?? "").trim()).length;
   const support = profile.supportHours ? checkMessage(profile.supportHours, { channel: "direct-email" }, content).issues.find((i) => i.type === "twentyFourSeven") : undefined;
   return (
-    <details className="group rounded-[20px] border border-line bg-white open:border-ink" data-my-property>
+    <details className="group rounded-[28px] border border-white bg-white open:border-ink" data-my-property>
       <summary className="flex min-h-14 cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 px-5 py-3 [&::-webkit-details-marker]:hidden">
-        <span className="text-[18px] font-extrabold">My property{active ? `: ${active.name}` : ""}</span>
+        <span className="text-[18px] font-bold">My property{active ? `: ${active.name}` : ""}</span>
         <span className="text-sm text-ink-copy">Save your property details once and they&apos;ll fill every message.</span>
         <span className="ml-auto text-[13px] font-bold text-muted">
           {filled} of {entries.length} filled <span aria-hidden="true">▾</span>

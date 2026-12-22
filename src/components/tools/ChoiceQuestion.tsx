@@ -47,7 +47,7 @@ export function ChoiceQuestion({ name, legend, hint, options, multi, value, onCh
       <legend
         ref={legendRef}
         tabIndex={-1}
-        className="mb-1.5 p-0 text-[24px] leading-[1.2] font-extrabold tracking-[-0.6px] outline-none focus-visible:underline md:text-[28px]"
+        className="mb-1.5 p-0 text-[24px] leading-[1.2] font-bold tracking-[-0.6px] outline-none focus-visible:underline md:text-[28px]"
       >
         {legend}
       </legend>

@@ -7,9 +7,9 @@ import { passedText, type CheckResult, type Rules, type Status, type TitleResult
 
 /* Colours meet WCAG AA as text on their background. */
 export const statusTone: Record<Status, { bg: string; fg: string; icon: string }> = {
-  pass: { bg: "#E3F2EA", fg: "#1F6B45", icon: "✓" },
-  fix: { bg: "#FDECEC", fg: "#B8383A", icon: "!" },
-  tip: { bg: "#FFF2CC", fg: "#6B4A00", icon: "+" },
+  pass: { bg: "#ECECEF", fg: "#14212B", icon: "✓" },
+  fix: { bg: "#FDECEC", fg: "#14212B", icon: "!" },
+  tip: { bg: "#FDECEC", fg: "#14212B", icon: "+" },
 };
 export const verdictTone: Record<VerdictId, { bg: string; fg: string; icon: string }> = {
   fixes: statusTone.fix,
@@ -21,7 +21,7 @@ export const verdictTone: Record<VerdictId, { bg: string; fg: string; icon: stri
 export function StatusBadge({ status, className }: { status: Status; className?: string }) {
   const t = statusTone[status];
   return (
-    <span className={cn("inline-flex min-w-[58px] flex-none items-center justify-center gap-1 rounded-md px-2 py-[3px] text-[12px] font-extrabold tracking-[0.3px] uppercase", className)} style={{ background: t.bg, color: t.fg }}>
+    <span className={cn("inline-flex min-w-[58px] flex-none items-center justify-center gap-1 rounded-md px-2 py-[3px] text-[12px] font-bold tracking-[0.3px] uppercase", className)} style={{ background: t.bg, color: t.fg }}>
       <span aria-hidden="true">{t.icon}</span>
       {copy.status[status]}
     </span>
@@ -34,7 +34,7 @@ export function Verdict({ r, rules, compact }: { r: TitleResult; rules: Rules; c
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5" data-verdict={r.verdict.id}>
       <p
-        className={cn("m-0 inline-flex items-center gap-2 rounded-full font-extrabold", compact ? "min-h-8 px-3 text-sm" : "min-h-11 px-4 text-lg")}
+        className={cn("m-0 inline-flex items-center gap-2 rounded-full font-bold", compact ? "min-h-8 px-3 text-sm" : "min-h-11 px-4 text-lg")}
         style={{ background: t.bg, color: t.fg }}
       >
         <span aria-hidden="true" className={cn("flex items-center justify-center rounded-full text-white", compact ? "size-[18px] text-[11px]" : "size-6 text-sm")} style={{ background: t.fg }}>
@@ -79,7 +79,7 @@ export function HighlightedTitle({ r, className }: { r: TitleResult; className?:
             textDecorationStyle: top.status === "fix" ? "wavy" : top.status === "tip" ? "dashed" : "solid",
             textDecorationColor: statusTone[top.status].fg,
             textDecorationThickness: top.status === "pass" ? 2 : 1.5,
-            background: top.status === "fix" ? "#FDECEC" : top.status === "tip" ? "#FFF7E0" : undefined,
+            background: top.status === "fix" ? "#FDECEC" : top.status === "tip" ? "#F5F5F7" : undefined,
           }}
         >
           {text}
@@ -89,7 +89,7 @@ export function HighlightedTitle({ r, className }: { r: TitleResult; className?:
     if (ending.length) {
       const nums = [...new Set(ending.map((m) => m.n))];
       parts.push(
-        <sup key={`l${k}`} className="ml-0.5 text-[11px] font-extrabold" style={{ color: statusTone[ending.reduce((x, y) => (severity[y.status] > severity[x.status] ? y : x)).status].fg }}>
+        <sup key={`l${k}`} className="ml-0.5 text-[11px] font-bold" style={{ color: statusTone[ending.reduce((x, y) => (severity[y.status] > severity[x.status] ? y : x)).status].fg }}>
           {nums.join(",")}
           <span className="sr-only-label"> ({ending.map((m) => `${copy.status[m.status]}, check ${m.n}: ${m.name}`).join("; ")})</span>
         </sup>,
@@ -151,7 +151,7 @@ export function SearchCard({ r, compact, className }: { r: TitleResult; compact?
   return (
     <figure className={cn("m-0", className)} data-search-card>
       <div className={cn("overflow-hidden rounded-[16px] border border-line bg-white", compact ? "max-w-[240px]" : "max-w-[300px]")}>
-        <div className={cn("flex items-center justify-center bg-gradient-to-br from-sand to-[#EDE6DA] text-muted", compact ? "h-[96px]" : "h-[150px]")} aria-hidden="true">
+        <div className={cn("flex items-center justify-center bg-gradient-to-br from-sand to-[#ECECEF] text-muted", compact ? "h-[96px]" : "h-[150px]")} aria-hidden="true">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <rect x="3" y="5" width="18" height="14" rx="2" />
             <circle cx="9" cy="10" r="1.8" />

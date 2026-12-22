@@ -24,7 +24,7 @@ export const useInKit = () => useContext(Context);
 
 export function KitBadge() {
   return useInKit() ? (
-    <InfoBadge dot="#5B3FA0">
+    <InfoBadge dot="#14212B">
       <span data-kit-badge>{copy.kit.badge}</span>
     </InfoBadge>
   ) : null;

@@ -6,7 +6,7 @@ import { groupMeta, statusMeta, type BadgeTone, type GroupKey, type StatusKey } 
 export function Badge({ tone, children, className }: { tone: BadgeTone; children: ReactNode; className?: string }) {
   return (
     <span
-      className={cn("inline-flex items-center rounded-md px-2 py-[3px] text-[11px] font-extrabold tracking-[0.3px] whitespace-nowrap uppercase", className)}
+      className={cn("inline-flex items-center rounded-full px-2.5 py-[3px] text-[12px] font-semibold whitespace-nowrap", className)}
       style={{ background: tone.bg, color: tone.fg }}
     >
       {children}
@@ -37,7 +37,7 @@ export function Chip({ tone, count, label, className }: { tone: BadgeTone; count
       className={cn("inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 text-sm font-bold", className)}
       style={{ background: tone.bg, color: tone.fg }}
     >
-      {count !== undefined && <span className="text-base font-extrabold">{count}</span>}
+      {count !== undefined && <span className="text-base font-bold">{count}</span>}
       {label}
     </span>
   );
@@ -46,7 +46,7 @@ export function Chip({ tone, count, label, className }: { tone: BadgeTone; count
 /** Pill-style info badge for page heroes ("New host kit · step 1"). */
 export function InfoBadge({ children, dot, className }: { children: ReactNode; dot?: string; className?: string }) {
   return (
-    <span className={cn("inline-flex min-h-8 items-center gap-2 rounded-full bg-white px-3.5 text-[13px] font-bold text-ink shadow-[inset_0_0_0_1px_#E6E8EB]", className)}>
+    <span className={cn("inline-flex min-h-8 items-center gap-2 rounded-full bg-grey-50 px-3.5 text-[13px] font-semibold text-navy", className)}>
       {dot && <span className="size-[7px] rounded-full" style={{ background: dot }} />}
       {children}
     </span>

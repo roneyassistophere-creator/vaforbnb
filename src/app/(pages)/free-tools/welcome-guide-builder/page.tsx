@@ -14,7 +14,7 @@ import { seo } from "./seo";
 async function Checked({ kind }: { kind: "badge" | "disclaimer" | "changelog" }) {
   const c = readContent(await getFigures());
   const date = formatDate(c.emergency.checked);
-  if (kind === "badge") return <InfoBadge dot="#1F6B45">Rules last checked {date}</InfoBadge>;
+  if (kind === "badge") return <InfoBadge dot="#14212B">Rules last checked {date}</InfoBadge>;
   if (kind === "disclaimer")
     return (
       <p className="m-0 self-start rounded-[14px] bg-amber-25 px-[18px] py-4 text-sm leading-[1.6] font-semibold text-ink-copy" data-disclaimer>
@@ -38,12 +38,12 @@ export default function WelcomeGuidePage() {
       <section className="border-b border-line bg-white">
         <div className="wrap pt-10 pb-10 md:pt-12">
           <Breadcrumbs seo={seo} separator="›" />
-          <h1 className="m-0 mt-5 mb-4 max-w-[900px] text-[34px] leading-[1.08] font-extrabold tracking-[-1.6px] md:text-[52px]">
+          <h1 className="m-0 mt-5 mb-4 max-w-[900px] text-[34px] leading-[1.08] font-bold tracking-[-1.6px] md:text-[52px]">
             What goes in my <span className="text-violet">welcome guide?</span>
           </h1>
           <p className="m-0 max-w-[820px] text-[17px] leading-[1.65] text-ink-copy md:text-lg">{hero.shortAnswer}</p>
           <div className="mt-5 flex flex-wrap gap-2">
-            <InfoBadge dot="#5B3FA0">Save time</InfoBadge>
+            <InfoBadge dot="#14212B">Save time</InfoBadge>
             <InfoBadge dot="#14212B">All UK</InfoBadge>
             <Checked kind="badge" />
           </div>
@@ -66,7 +66,7 @@ export default function WelcomeGuidePage() {
           <div className="grid gap-4 md:grid-cols-2">
             {how.map((s) => (
               <div key={s.id} className="grid content-start gap-2 rounded-[18px] border border-line p-5" data-how={s.id}>
-                <h3 className="m-0 text-lg font-extrabold">{s.title}</h3>
+                <h3 className="m-0 text-lg font-bold">{s.title}</h3>
                 <p className="m-0 text-[15px] leading-[1.65] text-ink-copy">{s.text}</p>
               </div>
             ))}
@@ -103,17 +103,17 @@ export default function WelcomeGuidePage() {
             {relatedTools.map((t) => (
               <Link key={t.id} href={toolLink(t)} className="flex min-h-[150px] flex-col gap-2 rounded-[18px] border border-line bg-white p-5 text-ink no-underline hover:border-ink hover:text-ink" data-related={t.id}>
                 <span className={`pill self-start ${isLive(t) ? "bg-green-100 text-green" : "bg-fog text-muted"}`}>{isLive(t) ? "Free" : "Coming soon"}</span>
-                <span className="text-[17px] font-extrabold">{t.name}</span>
+                <span className="text-[17px] font-bold">{t.name}</span>
                 <span className="text-sm text-body">{t.q}</span>
               </Link>
             ))}
             <Link href={routes.freeTools} className="flex min-h-[150px] flex-col justify-center gap-2 rounded-[18px] border border-dashed border-line-strong p-5 text-ink no-underline hover:border-ink hover:text-ink">
-              <span className="text-[17px] font-extrabold">All free tools →</span>
+              <span className="text-[17px] font-bold">All free tools →</span>
               <span className="text-sm text-body">Rules, bookings, numbers and time savers.</span>
             </Link>
           </div>
           <div className="mt-10 max-w-[860px]">
-            <h2 className="m-0 mb-3 text-lg font-extrabold">Changelog</h2>
+            <h2 className="m-0 mb-3 text-lg font-bold">Changelog</h2>
             <Checked kind="changelog" />
           </div>
         </div>

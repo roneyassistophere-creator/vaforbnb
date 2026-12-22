@@ -126,7 +126,7 @@ export function PhoneMode({ list, setup, lib, run, setRun, history, onFinished, 
     <Shell onClose={onClose} title={setup.propertyName.trim() || "Cleaning checklist"}>
       <div className="grid gap-3">
         <div className="flex items-center gap-2">
-          <span className="min-w-[88px] font-mono text-[22px] font-extrabold" data-timer aria-label={`Time ${mmss(elapsed)}`}>
+          <span className="min-w-[88px] font-mono text-[22px] font-bold" data-timer aria-label={`Time ${mmss(elapsed)}`}>
             {mmss(elapsed)}
           </span>
           {running ? (
@@ -159,12 +159,12 @@ export function PhoneMode({ list, setup, lib, run, setRun, history, onFinished, 
               return (
                 <li key={it.key}>
                   <button type="button" role="checkbox" aria-checked={on} aria-label={`${sec.title}, task ${n + 1} of ${sec.items.length}: ${it.text}${it.safety ? ". Safety check" : ""}${on ? ". Done" : ""}`} onClick={() => tick(it.key)} className={cn("flex min-h-14 w-full items-start gap-3 rounded-[14px] border-2 px-3 py-3 text-left", on ? "border-green bg-green-25" : "border-line bg-white")} data-phone-task={it.key}>
-                    <span aria-hidden="true" className={cn("mt-0.5 grid size-7 flex-none place-items-center rounded-[8px] border-2 text-[16px] font-extrabold", on ? "border-green bg-green text-white" : "border-ink")}>
+                    <span aria-hidden="true" className={cn("mt-0.5 grid size-7 flex-none place-items-center rounded-[8px] border-2 text-[16px] font-bold", on ? "border-green bg-green text-white" : "border-ink")}>
                       {on ? "✓" : ""}
                     </span>
                     <span className="grid gap-1">
                       <span className="text-[16px] leading-snug font-semibold">
-                        {it.safety && <span className="mr-1.5 rounded-md bg-coral-50 px-1.5 text-[11px] font-extrabold text-brand">SAFETY</span>}
+                        {it.safety && <span className="mr-1.5 rounded-md bg-coral-50 px-1.5 text-[11px] font-bold text-brand">SAFETY</span>}
                         {it.text}
                         {it.en ? " (EN)" : ""}
                       </span>
@@ -206,7 +206,7 @@ function Shell({ title, onClose, children }: { title: string; onClose: () => voi
     <div role="dialog" aria-modal="true" aria-label={`Phone checklist: ${title}`} className="fixed inset-0 z-[60] overflow-y-auto bg-white" data-phone-mode>
       <div className="mx-auto grid max-w-[640px] gap-3 px-4 pt-3 pb-6">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="m-0 truncate text-[20px] font-extrabold">{title}</h2>
+          <h2 className="m-0 truncate text-[20px] font-bold">{title}</h2>
           <button type="button" className="min-h-14 min-w-14 rounded-[14px] border-2 border-line text-[15px] font-bold" onClick={onClose} data-close-phone>
             Close
           </button>
@@ -249,10 +249,10 @@ function History({ history, list }: { history: HistoryEntry[]; list: Checklist }
   if (!history.length) return null;
   return (
     <div className="grid gap-2" data-history>
-      <h3 className="m-0 text-[16px] font-extrabold">Recent runs (this device)</h3>
+      <h3 className="m-0 text-[16px] font-bold">Recent runs (this device)</h3>
       <p className="m-0 text-[13px] text-muted">Our estimate: {list.estimate}.</p>
       <table className="w-full border-collapse text-[14px]">
-        <thead className="text-[12px] text-muted uppercase">
+        <thead className="text-[13px] font-semibold text-muted">
           <tr>
             <th className="py-1 text-left">Date</th>
             <th className="py-1 text-left">Time</th>

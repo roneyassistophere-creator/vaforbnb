@@ -40,7 +40,7 @@ import { useLevyResult } from "./ResultContext";
 
 const chip =
   "flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-[1.5px] border-line px-4 text-sm font-semibold has-checked:border-ink has-checked:bg-sand has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink";
-const card = "rounded-[20px] border border-line bg-white p-5 md:p-6";
+const card = "rounded-[28px] border border-white bg-white p-5 md:p-6";
 
 export function VisitorLevyCalculator({ figures, today: serverToday }: { figures: Figures; today: string }) {
   const areas = useMemo(() => listAreas(figures), [figures]);
@@ -240,10 +240,10 @@ export function VisitorLevyCalculator({ figures, today: serverToday }: { figures
                 selected ? "border-ink shadow-[0_0_0_2px_#14212B]" : "border-line",
               )}
             >
-              <span className="text-[15px] font-extrabold text-ink">{a.name}</span>
+              <span className="text-[15px] font-bold text-ink">{a.name}</span>
               <span className="text-[13px] text-ink-copy">{rateShort(a)}</span>
               <span
-                className={cn("rounded-full px-2 py-0.5 text-[11px] font-extrabold", live ? "bg-green-100 text-green" : "bg-amber-25 text-[#6B4A00]")}
+                className={cn("rounded-full px-2 py-0.5 text-[11px] font-bold", live ? "bg-green-100 text-green" : "bg-amber-25 text-[#14212B]")}
               >
                 {live ? copy.strip.inForce : `${copy.strip.from} ${formatMonthYear(a.start)}`}
               </span>
@@ -296,7 +296,7 @@ export function VisitorLevyCalculator({ figures, today: serverToday }: { figures
         ) : (
           <div className="grid gap-5">
             <fieldset className="m-0 grid min-w-0 gap-4 border-none p-0 sm:grid-cols-2 sm:items-start">
-              <legend className="mb-3 p-0 text-base font-extrabold">{copy.stay.title}</legend>
+              <legend className="mb-3 p-0 text-base font-bold">{copy.stay.title}</legend>
               <DateField label={copy.stay.checkIn} value={inputs.checkIn} onChange={(v) => set({ checkIn: v })} error={errors.checkIn} />
               <NumberField
                 name="nights"
@@ -312,7 +312,7 @@ export function VisitorLevyCalculator({ figures, today: serverToday }: { figures
 
             {fields?.price && (
               <fieldset className="m-0 grid min-w-0 gap-4 border-none p-0">
-                <legend className="mb-3 p-0 text-base font-extrabold">{P.title}</legend>
+                <legend className="mb-3 p-0 text-base font-bold">{P.title}</legend>
                 <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Price mode">
                   {(["same", "byNight"] as const).map((m) => (
                     <label key={m} className={chip}>
@@ -367,7 +367,7 @@ export function VisitorLevyCalculator({ figures, today: serverToday }: { figures
 
             {fields?.guests && (
               <fieldset className="m-0 grid min-w-0 gap-4 border-none p-0">
-                <legend className="mb-3 p-0 text-base font-extrabold">Guests</legend>
+                <legend className="mb-3 p-0 text-base font-bold">Guests</legend>
                 <div className="max-w-[260px]">
                   <NumberField name="guests" label={copy.guests.label} hint={copy.guests.hint} value={inputs.guests} onChange={(v) => set({ guests: v })} min={1} max={30} error={errors.guests} />
                 </div>
@@ -478,7 +478,7 @@ export function VisitorLevyCalculator({ figures, today: serverToday }: { figures
           data-levy-bar
         >
           <span className="text-[15px] font-bold">
-            Levy: <span className="text-lg font-extrabold tabular-nums">{result ? formatPence(result.totalPence) : "—"}</span>
+            Levy: <span className="text-lg font-bold tabular-nums">{result ? formatPence(result.totalPence) : "—"}</span>
           </span>
           <span className="text-sm font-bold text-coral-200">See details ↓</span>
         </a>

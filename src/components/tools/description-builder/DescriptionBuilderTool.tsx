@@ -362,7 +362,7 @@ export function DescriptionBuilderTool({ figures }: { figures: Figures }) {
       {sheet && (
         <div role="dialog" aria-modal="true" aria-label={copy.output.heading} className="fixed inset-0 z-[60] flex flex-col bg-cream md:hidden" data-sheet>
           <div className="flex items-center justify-between gap-3 border-b border-line bg-white px-4 py-3">
-            <p className="m-0 text-lg font-extrabold text-ink">{copy.output.heading}</p>
+            <p className="m-0 text-lg font-bold text-ink">{copy.output.heading}</p>
             <button type="button" onClick={() => setSheet(false)} className="btn btn-outline min-h-11" data-sheet-close autoFocus>
               {copy.backToForm}
             </button>

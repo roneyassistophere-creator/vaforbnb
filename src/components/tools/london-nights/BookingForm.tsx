@@ -106,7 +106,7 @@ export function BookingForm({
 
   return (
     <form onSubmit={submit} className="grid gap-4" aria-label={editing ? C.editTitle : C.addTitle} noValidate>
-      <h2 className="m-0 text-xl font-extrabold tracking-[-0.4px]">{editing ? C.editTitle : C.addTitle}</h2>
+      <h2 className="m-0 text-xl font-bold tracking-[-0.4px]">{editing ? C.editTitle : C.addTitle}</h2>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_1fr_96px]">
         <label className={labelCls}>

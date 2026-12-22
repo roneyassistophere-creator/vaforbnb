@@ -20,9 +20,9 @@ export function dateBlock(e: Pick<PublicEvent, "startDate" | "endDate" | "dateSt
 
 /* Words always carry the meaning; colours meet WCAG AA. */
 export const demandTone = {
-  high: { label: "High demand (our estimate)", bg: "#FDECEC", fg: "#B8383A" },
-  medium: { label: "Medium demand (our estimate)", bg: "#FFF2CC", fg: "#6B4A00" },
-  low: { label: "Low demand (our estimate)", bg: "#F2F4F6", fg: "#46525C" },
+  high: { label: "High demand (our estimate)", bg: "#FDECEC", fg: "#14212B" },
+  medium: { label: "Medium demand (our estimate)", bg: "#FDECEC", fg: "#14212B" },
+  low: { label: "Low demand (our estimate)", bg: "#F5F5F7", fg: "#424245" },
 } as const;
 
 export function EventCard({
@@ -60,12 +60,12 @@ export function EventCard({
   return (
     <article className="flex gap-3 rounded-[18px] border border-line bg-white p-4 md:gap-4 md:p-5" data-event={e.slug} aria-labelledby={`ev-${e.slug}`}>
       <div className="flex w-[64px] flex-none flex-col items-center justify-center rounded-[14px] bg-sand px-1 py-2 text-center md:w-[74px]" aria-hidden="true">
-        <span className="text-[11px] font-extrabold tracking-[0.6px] text-muted">{b.top}</span>
-        <span className="text-[15px] leading-[1.15] font-extrabold text-ink md:text-base">{b.main}</span>
+        <span className="text-[11px] font-bold tracking-[0.6px] text-muted">{b.top}</span>
+        <span className="text-[15px] leading-[1.15] font-bold text-ink md:text-base">{b.main}</span>
       </div>
       <div className="grid min-w-0 flex-1 gap-2">
         <div>
-          <h4 id={`ev-${e.slug}`} className="m-0 text-[17px] leading-[1.3] font-extrabold text-ink">
+          <h4 id={`ev-${e.slug}`} className="m-0 text-[17px] leading-[1.3] font-bold text-ink">
             {e.name}
           </h4>
           <p className="m-0 mt-0.5 text-sm text-ink-copy">
@@ -78,19 +78,19 @@ export function EventCard({
         </div>
         <div className="flex flex-wrap gap-1.5">
           {category && <span className="rounded-md bg-fog px-2 py-[3px] text-[12px] font-bold text-ink-copy">{category.name}</span>}
-          <span className="rounded-md px-2 py-[3px] text-[12px] font-extrabold" style={{ background: d.bg, color: d.fg }} data-demand={e.demand}>
+          <span className="rounded-md px-2 py-[3px] text-[12px] font-bold" style={{ background: d.bg, color: d.fg }} data-demand={e.demand}>
             {d.label}
           </span>
           {e.dateStatus === "confirmed" ? (
-            <span className="rounded-md bg-green-100 px-2 py-[3px] text-[12px] font-extrabold text-green" data-date-status="confirmed">
+            <span className="rounded-md bg-green-100 px-2 py-[3px] text-[12px] font-bold text-green" data-date-status="confirmed">
               Confirmed
             </span>
           ) : e.dateStatus === "expected" ? (
-            <span className="rounded-md bg-amber-50 px-2 py-[3px] text-[12px] font-extrabold text-amber" title="Not yet confirmed by the organiser" data-date-status="expected">
+            <span className="rounded-md bg-amber-50 px-2 py-[3px] text-[12px] font-bold text-amber" title="Not yet confirmed by the organiser" data-date-status="expected">
               Expected date<span className="sr-only-label"> (not yet confirmed by the organiser)</span>
             </span>
           ) : (
-            <span className="rounded-md bg-amber-50 px-2 py-[3px] text-[12px] font-extrabold text-amber" data-date-status="tba">
+            <span className="rounded-md bg-amber-50 px-2 py-[3px] text-[12px] font-bold text-amber" data-date-status="tba">
               Date to be announced
             </span>
           )}

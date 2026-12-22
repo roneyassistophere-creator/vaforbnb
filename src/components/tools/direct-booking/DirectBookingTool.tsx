@@ -200,8 +200,8 @@ export function DirectBookingTool({ figures }: { figures: Figures }) {
       )}
 
       {/* SECTION A: ONE BOOKING */}
-      <section aria-labelledby="one-booking" className="grid gap-5 rounded-[22px] border border-line bg-white p-5 md:p-7" data-section-a>
-        <h2 id="one-booking" className="m-0 text-[24px] font-extrabold">
+      <section aria-labelledby="one-booking" className="grid gap-5 rounded-[28px] border border-white bg-white p-5 md:p-7" data-section-a>
+        <h2 id="one-booking" className="m-0 text-[24px] font-bold">
           One booking
         </h2>
         <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -221,7 +221,7 @@ export function DirectBookingTool({ figures }: { figures: Figures }) {
               </div>
               <Num id="a-clean" label="Cleaning fee charged" prefix="£" value={inp.cleaningFee} onChange={(cleaningFee) => set({ cleaningFee })} error={errA.cleaningFee} />
             </div>
-            <p className="m-0 text-[15px] font-extrabold" data-booking-value>
+            <p className="m-0 text-[15px] font-bold" data-booking-value>
               Booking value {Number.isFinite(value) ? money(value) : "—"}
             </p>
 
@@ -303,8 +303,8 @@ export function DirectBookingTool({ figures }: { figures: Figures }) {
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {pb.platforms.map((p) => (
                     <article key={p.id} className="grid content-start gap-1 rounded-[16px] border border-line bg-white p-4" data-card={p.id}>
-                      <h3 className="m-0 text-[15px] font-extrabold">{p.label}</h3>
-                      <p className="m-0 text-[22px] font-extrabold tabular-nums" data-keep-value>
+                      <h3 className="m-0 text-[15px] font-bold">{p.label}</h3>
+                      <p className="m-0 text-[22px] font-bold tabular-nums" data-keep-value>
                         You keep {money(p.payout)}
                       </p>
                       <p className="m-0 text-sm text-ink-copy tabular-nums" data-fee>
@@ -318,14 +318,14 @@ export function DirectBookingTool({ figures }: { figures: Figures }) {
                     </article>
                   ))}
                   <article className="grid content-start gap-1 rounded-[16px] border-2 border-green bg-green-25 p-4" data-card="direct">
-                    <h3 className="m-0 text-[15px] font-extrabold">Direct</h3>
-                    <p className="m-0 text-[22px] font-extrabold tabular-nums" data-keep-value>
+                    <h3 className="m-0 text-[15px] font-bold">Direct</h3>
+                    <p className="m-0 text-[22px] font-bold tabular-nums" data-keep-value>
                       You keep {money(pb.direct.payout)}
                     </p>
                     <p className="m-0 text-sm text-ink-copy tabular-nums">Costs {money(pb.direct.costs)}</p>
                     <p className="m-0 text-sm text-ink-copy tabular-nums">Guest pays {money(pb.direct.guestPays)}</p>
                     {vs && (
-                      <p className={cn("m-0 mt-1 text-sm font-extrabold tabular-nums", vs.saving >= 0 ? "text-green" : "text-brand")} data-saving>
+                      <p className={cn("m-0 mt-1 text-sm font-bold tabular-nums", vs.saving >= 0 ? "text-green" : "text-brand")} data-saving>
                         {vs.saving >= 0 ? "+" : "−"}
                         {money(Math.abs(vs.saving))} per booking vs {vs.label}
                         <span className="block font-bold">
@@ -361,8 +361,8 @@ export function DirectBookingTool({ figures }: { figures: Figures }) {
           See your yearly fees
         </button>
       ) : (
-        <section aria-labelledby="your-year" className="grid gap-5 rounded-[22px] border border-line bg-white p-5 md:p-7" data-section-b>
-          <h2 id="your-year" className="m-0 text-[24px] font-extrabold">
+        <section aria-labelledby="your-year" className="grid gap-5 rounded-[28px] border border-white bg-white p-5 md:p-7" data-section-b>
+          <h2 id="your-year" className="m-0 text-[24px] font-bold">
             Your year
           </h2>
           <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -432,7 +432,7 @@ export function DirectBookingTool({ figures }: { figures: Figures }) {
                 </p>
               ) : (
                 <>
-                  <p className="m-0 text-[24px] leading-[1.25] font-extrabold tabular-nums" data-year-headline>
+                  <p className="m-0 text-[24px] leading-[1.25] font-bold tabular-nums" data-year-headline>
                     You pay about {money(y.platformFeesNow, 0)} a year in platform fees
                   </p>
                   <StackedFees rows={y.rows} />
@@ -447,12 +447,12 @@ export function DirectBookingTool({ figures }: { figures: Figures }) {
                     <li data-break-even>{y.breakEven.ok ? (y.newCosts > 0 ? `Break-even: ${y.breakEven.bookings} direct bookings a year cover your direct running costs.` : "No new running costs to cover.") : y.breakEven.message + "."}</li>
                     {y.payback && <li data-payback>Website payback: {y.payback.text}.</li>}
                   </ul>
-                  <p className={cn("m-0 self-start rounded-full px-4 py-1.5 text-[15px] font-extrabold", VERDICT_CLS[y.verdict])} data-verdict={y.verdict}>
+                  <p className={cn("m-0 self-start rounded-full px-4 py-1.5 text-[15px] font-bold", VERDICT_CLS[y.verdict])} data-verdict={y.verdict}>
                     {c.wording.verdict[y.verdict]}
                   </p>
                   {fix && (
                     <div className="rounded-[14px] bg-sand p-4 text-sm leading-[1.6]" data-make-it-work>
-                      <p className="m-0 font-extrabold">What would make it work?</p>
+                      <p className="m-0 font-bold">What would make it work?</p>
                       <p className="m-0">Break even on running costs: {reachShare(fix.breakEvenShare)}.</p>
                       {fix.paybackShare && (
                         <p className="m-0">
@@ -529,7 +529,7 @@ export function DirectBookingTool({ figures }: { figures: Figures }) {
                     {scenarios
                       .filter((s) => selected.includes(s.id))
                       .map((s) => (
-                        <th key={s.id} className="py-2 pl-4 text-right font-extrabold">
+                        <th key={s.id} className="py-2 pl-4 text-right font-bold">
                           {s.name}
                         </th>
                       ))}
@@ -573,7 +573,7 @@ export function DirectBookingTool({ figures }: { figures: Figures }) {
         <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2">
           {c.checklist.map((i) => (
             <li key={i.id} className="grid content-start gap-1 rounded-[16px] border border-line p-4" data-check={i.id}>
-              <p className="m-0 flex items-start gap-2 font-extrabold">
+              <p className="m-0 flex items-start gap-2 font-bold">
                 <span aria-hidden="true" className="text-green">
                   ✓
                 </span>
@@ -596,7 +596,7 @@ export function DirectBookingTool({ figures }: { figures: Figures }) {
 
       {/* WHAT THIS MEANS + NEXT STEP */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-        <div className="rounded-[20px] border border-line bg-white p-6 md:p-8">
+        <div className="rounded-[28px] border border-white bg-white p-6 md:p-8">
           <h2 className="h2 mb-2 text-[24px]">What this means</h2>
           <p className="m-0 text-base leading-[1.7] text-ink-copy" aria-live="polite" data-what-this-means>
             {y ? whatThisMeans(inp, y, c) : pb && vs ? `At your figures, a direct booking keeps ${money(pb.direct.payout)} against ${money(vs.payout)} on ${vs.label}. Open “Your year” to see whether that covers the costs of running direct bookings. ${c.wording.whatThisMeans.always}` : c.wording.whatThisMeans.always}
@@ -605,7 +605,7 @@ export function DirectBookingTool({ figures }: { figures: Figures }) {
         {inKit ? (
           <div className="flex flex-col rounded-[20px] bg-ink p-6 text-white md:p-8" data-next-step="kit">
             <p className="eyebrow text-coral-200">{copy.kit.eyebrow}</p>
-            <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-extrabold text-white">{copy.kit.title}</h2>
+            <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-bold text-white">{copy.kit.title}</h2>
             <p className="m-0 mb-5 flex-1 text-[15px] leading-[1.6] text-white/85">{copy.kit.text}</p>
             <div>
               <Link href={linen ? `${toolLink(linen)}${isLive(linen) ? "?kit=growing" : ""}` : "/free-tools"} className="btn btn-coral" onClick={() => track("next_step_clicked", toolSlug, { type: "kit" })} data-kit-next>
@@ -616,7 +616,7 @@ export function DirectBookingTool({ figures }: { figures: Figures }) {
         ) : (
           <div className="flex flex-col rounded-[20px] bg-coral-50 p-6 md:p-8" data-next-step="service">
             <p className="eyebrow text-brand">{copy.nextStep.eyebrow}</p>
-            <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-extrabold">{copy.nextStep.title}</h2>
+            <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-bold">{copy.nextStep.title}</h2>
             <p className="m-0 mb-5 flex-1 text-[15px] leading-[1.6] text-ink-copy">{copy.nextStep.text}</p>
             <div>
               <Link href={directWebsitesHref} className="btn btn-coral" onClick={() => track("next_step_clicked", toolSlug, { type: "service" })}>

@@ -112,8 +112,8 @@ export function Questions({
   const show = (ws: Warning[]) => ws.map((w, i) => <WarningNote key={`${w.type}-${i}`} w={w} />);
   const feeNote = (source: "lateCheckout" | "petFee") =>
     notes(source).map((t) => (
-      <p key={t} className="m-0 rounded-[12px] bg-amber-25 px-3.5 py-2.5 text-sm font-bold text-[#6B4A00]" role="note">
-        <span className="font-extrabold">Note:</span> {t}
+      <p key={t} className="m-0 rounded-[12px] bg-amber-25 px-3.5 py-2.5 text-sm font-bold text-[#14212B]" role="note">
+        <span className="font-bold">Note:</span> {t}
       </p>
     ));
 
@@ -365,7 +365,7 @@ export function Questions({
                 aria-expanded={isOpen}
                 aria-controls={`hr-panel-${i}`}
                 onClick={() => setOpen(isOpen ? -1 : i)}
-                className="flex min-h-14 w-full cursor-pointer items-center gap-3 border-none bg-transparent px-4 text-left text-[16px] font-extrabold text-ink md:px-5"
+                className="flex min-h-14 w-full cursor-pointer items-center gap-3 border-none bg-transparent px-4 text-left text-[16px] font-bold text-ink md:px-5"
               >
                 <span
                   aria-hidden="true"

@@ -24,10 +24,10 @@ async function ShortAnswer() {
 
 async function LastUpdatedBadge() {
   const c = await content();
-  return <InfoBadge dot="#2E8B57">Last updated {formatDate(c.rules.versionDate)}</InfoBadge>;
+  return <InfoBadge dot="#14212B">Last updated {formatDate(c.rules.versionDate)}</InfoBadge>;
 }
 
-const KIND = { fix: { label: "Fix", bg: "#FDECEC", fg: "#B8383A" }, tip: { label: "Tip", bg: "#FFF2CC", fg: "#6B4A00" } };
+const KIND = { fix: { label: "Fix", bg: "#FDECEC", fg: "#14212B" }, tip: { label: "Tip", bg: "#FDECEC", fg: "#14212B" } };
 
 async function HowItWorksTable() {
   const c = await content();
@@ -37,22 +37,22 @@ async function HowItWorksTable() {
       <div className="overflow-x-auto rounded-[16px] border border-line">
         <table className="w-full min-w-[640px] border-collapse text-left text-sm">
           <caption className="sr-only-label">The 12 title checks, what each looks for, and its source</caption>
-          <thead className="bg-cloud-2 text-[12px] tracking-[0.6px] text-muted uppercase">
+          <thead className="bg-cloud-2 text-[13px] font-semibold text-muted">
             <tr>
-              <th className="px-4 py-3 font-extrabold">Check</th>
-              <th className="px-4 py-3 font-extrabold">Type</th>
-              <th className="px-4 py-3 font-extrabold">What it looks for</th>
-              <th className="px-4 py-3 font-extrabold">Source</th>
+              <th className="px-4 py-3 font-bold">Check</th>
+              <th className="px-4 py-3 font-bold">Type</th>
+              <th className="px-4 py-3 font-bold">What it looks for</th>
+              <th className="px-4 py-3 font-bold">Source</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r, n) => (
               <tr key={r.id} className="border-t border-line align-top" data-how-row={r.id}>
-                <th scope="row" className="px-4 py-3 font-extrabold text-ink">
+                <th scope="row" className="px-4 py-3 font-bold text-ink">
                   {n + 1}. {r.name}
                 </th>
                 <td className="px-4 py-3">
-                  <span className="rounded-md px-2 py-[3px] text-[12px] font-extrabold uppercase" style={{ background: KIND[r.kind].bg, color: KIND[r.kind].fg }}>
+                  <span className="rounded-full px-2.5 py-[3px] text-[12px] font-semibold" style={{ background: KIND[r.kind].bg, color: KIND[r.kind].fg }}>
                     {KIND[r.kind].label}
                   </span>
                 </td>
@@ -121,7 +121,7 @@ export default function TitleCheckerPage() {
       <section className="border-b border-line bg-white">
         <div className="wrap pt-10 pb-10 md:pt-12">
           <Breadcrumbs seo={seo} separator="›" />
-          <h1 className="m-0 mt-5 mb-4 max-w-[900px] text-[34px] leading-[1.08] font-extrabold tracking-[-1.6px] md:text-[52px]">
+          <h1 className="m-0 mt-5 mb-4 max-w-[900px] text-[34px] leading-[1.08] font-bold tracking-[-1.6px] md:text-[52px]">
             Is my Airbnb title <span className="text-brand">good enough?</span>
           </h1>
           <ShortAnswer />
@@ -148,7 +148,7 @@ export default function TitleCheckerPage() {
       {/* 5. WHAT THIS MEANS + 6. NEXT STEP */}
       <section className="pb-14">
         <div className="wrap grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          <div className="rounded-[20px] border border-line bg-white p-6 md:p-8">
+          <div className="rounded-[28px] border border-white bg-white p-6 md:p-8">
             <h2 className="h2">What this means</h2>
             <WhatThisMeans className="m-0 text-base leading-[1.7] text-ink-copy" fallback={whatThisMeansFallback} />
           </div>
@@ -200,7 +200,7 @@ export default function TitleCheckerPage() {
                 data-related={t.id}
               >
                 <span className={`pill self-start ${isLive(t) ? "bg-green-100 text-green" : "bg-fog text-muted"}`}>{isLive(t) ? "Free" : "Coming soon"}</span>
-                <span className="text-[17px] font-extrabold">{t.name}</span>
+                <span className="text-[17px] font-bold">{t.name}</span>
                 <span className="text-sm text-body">{t.q}</span>
               </Link>
             ))}
@@ -208,12 +208,12 @@ export default function TitleCheckerPage() {
               href={routes.freeTools}
               className="flex min-h-[150px] flex-col justify-center gap-2 rounded-[18px] border border-dashed border-line-strong p-5 text-ink no-underline hover:border-ink hover:text-ink"
             >
-              <span className="text-[17px] font-extrabold">All free tools →</span>
+              <span className="text-[17px] font-bold">All free tools →</span>
               <span className="text-sm text-body">Rules, bookings, numbers and time savers.</span>
             </Link>
           </div>
           <div className="mt-10 max-w-[860px]">
-            <h2 className="m-0 mb-3 text-lg font-extrabold">Changelog</h2>
+            <h2 className="m-0 mb-3 text-lg font-bold">Changelog</h2>
             <Changelog />
           </div>
         </div>

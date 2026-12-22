@@ -55,7 +55,7 @@ export function Inputs({
   const feeNum = (x: number) => String(+(x * 100).toFixed(2));
 
   return (
-    <div className="grid gap-5 rounded-[20px] border border-line bg-white p-5 md:p-6" data-inputs>
+    <div className="grid gap-5 rounded-[28px] border border-white bg-white p-5 md:p-6" data-inputs>
       <MoneyField label={copy.rate.label} hint={copy.rate.hint} value={f.nightlyRate} onChange={(v) => set({ nightlyRate: v })} error={errors.nightlyRate} placeholder="100" />
 
       <div className="grid gap-2">
@@ -96,7 +96,7 @@ export function Inputs({
               {fill(copy.discount.guest, { nightly: money(result.guestNightly), total: money(result.guestTotal) })}
             </p>
             {result.highlighted && (
-              <span className="rounded-md bg-green-100 px-2 py-[3px] text-[12px] font-extrabold text-green" data-highlight-badge>
+              <span className="rounded-md bg-green-100 px-2 py-[3px] text-[12px] font-bold text-green" data-highlight-badge>
                 ✓ {copy.discount.badge}
               </span>
             )}

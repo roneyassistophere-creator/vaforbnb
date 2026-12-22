@@ -13,8 +13,8 @@ const C = copy.result;
 export function LevyStatusPill({ result }: { result: LevyResult }) {
   const t = pillTones[tone[result.status]];
   return (
-    <span className="inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 text-sm font-extrabold" style={{ background: t.bg, color: t.fg }}>
-      <span aria-hidden="true" className="flex size-5 items-center justify-center rounded-full text-[11px] text-white" style={{ background: t.fg }}>
+    <span className="inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 text-sm font-bold" style={{ background: t.bg, color: t.fg }}>
+      <span aria-hidden="true" className="flex size-5 items-center justify-center rounded-full text-[11px]" style={{ background: t.iconBg, color: t.iconFg }}>
         {result.status === "inForce" ? "✓" : result.status === "exempt" ? "–" : "!"}
       </span>
       {statusText(result)}
@@ -25,20 +25,20 @@ export function LevyStatusPill({ result }: { result: LevyResult }) {
 const nightLook: Record<Night["status"], { box: string; text: (n: Night, i: number, cap: number | null) => string }> = {
   charged: { box: "border-ink bg-white", text: (n) => `Charged ${formatPence(n.levyPence ?? 0)}` },
   capped: { box: "border-line bg-cloud text-muted", text: (_n, _i, cap) => (cap ? `Not charged (after night ${cap})` : "Not charged") },
-  notInForce: { box: "border-dashed border-[#C68A00] bg-amber-25 text-[#6B4A00]", text: () => "Not in force yet" },
+  notInForce: { box: "border-dashed border-[#F0595A] bg-amber-25 text-[#14212B]", text: () => "Not in force yet" },
   exempt: { box: "border-line bg-cloud text-muted", text: () => "Exempt" },
 };
 
 function NightStrip({ nights, cap }: { nights: Night[]; cap: number | null }) {
   return (
     <div className="mt-4">
-      <h3 className="m-0 mb-2 text-xs font-extrabold tracking-[1.2px] text-muted uppercase">{C.nightsTitle}</h3>
+      <h3 className="m-0 mb-2 text-xs font-semibold text-muted">{C.nightsTitle}</h3>
       <ol className="m-0 flex max-h-[260px] list-none gap-2 overflow-x-auto overscroll-contain p-0 pb-2" aria-label="Night by night" tabIndex={0} data-night-strip>
         {nights.map((n, i) => {
           const look = nightLook[n.status];
           return (
             <li key={n.date} className={cn("flex w-[104px] flex-none flex-col gap-1 rounded-[12px] border-[1.5px] px-2.5 py-2 text-[12px] leading-tight", look.box)}>
-              <span className="font-extrabold text-ink">Night {i + 1}</span>
+              <span className="font-bold text-ink">Night {i + 1}</span>
               <span className="font-semibold">{formatWeekday(n.date, false)}</span>
               <span className="font-bold">{look.text(n, i, cap)}</span>
             </li>
@@ -76,12 +76,12 @@ export function LevyResultPanel({
   const r = result;
   const n = r?.nights.length ?? 0;
   return (
-    <section aria-labelledby="levy-result" className="rounded-[20px] border border-line bg-white p-5 md:p-6" data-result-panel>
-      <h2 id="levy-result" className="m-0 text-xs font-extrabold tracking-[1.2px] text-muted uppercase">
+    <section aria-labelledby="levy-result" className="rounded-[28px] border border-white bg-white p-5 md:p-6" data-result-panel>
+      <h2 id="levy-result" className="m-0 text-xs font-semibold text-muted">
         {C.title} · {area.name}
       </h2>
       <div aria-live="polite" aria-atomic="true">
-        <p className="m-0 mt-2 text-[44px] leading-none font-extrabold tracking-[-1.5px] text-ink tabular-nums md:text-[52px]" data-levy-total>
+        <p className="m-0 mt-2 text-[44px] leading-none font-bold tracking-[-1.5px] text-ink tabular-nums md:text-[52px]" data-levy-total>
           <span className="sr-only-label">{C.title}: </span>
           {r ? formatPence(r.totalPence) : "—"}
         </p>
@@ -118,7 +118,7 @@ export function LevyResultPanel({
           {r.stayPricePence !== null && r.totalPence > 0 && (
             <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-3 rounded-[12px] bg-sand px-4 py-3">
               <span className="text-sm font-bold text-ink">{C.guestPays}</span>
-              <span className="text-xl font-extrabold text-ink tabular-nums">{formatPence(r.stayPricePence + r.totalPence)}</span>
+              <span className="text-xl font-bold text-ink tabular-nums">{formatPence(r.stayPricePence + r.totalPence)}</span>
               <span className="basis-full text-[13px] text-muted">{C.guestPaysHint}</span>
             </div>
           )}

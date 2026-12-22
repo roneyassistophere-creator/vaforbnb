@@ -42,7 +42,7 @@ function TextInput({ id, label, hint, value, onChange, error, autoComplete = "of
 export function ExtraTag({ extra }: { extra: boolean }) {
   return (
     <span
-      className={cn("inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-extrabold", extra ? "bg-amber-25 text-[#6B4A00]" : "bg-green-100 text-green")}
+      className={cn("inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-bold", extra ? "bg-amber-25 text-[#14212B]" : "bg-green-100 text-green")}
     >
       <span aria-hidden="true">{extra ? "!" : "✓"}</span>
       {extra ? copy.guest.extra : copy.guest.noExtra}
@@ -85,7 +85,7 @@ export function GuestCard({
   return (
     <section aria-labelledby={id("title")} className="rounded-[18px] border border-line bg-white p-4 md:p-5" data-guest-card>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h3 id={id("title")} className="m-0 text-[17px] font-extrabold">
+        <h3 id={id("title")} className="m-0 text-[17px] font-bold">
           {G.heading.replace("{n}", String(index + 1)).replace("{total}", String(total))}
         </h3>
         {extra !== null && <ExtraTag extra={extra} />}
@@ -118,7 +118,7 @@ export function GuestCard({
         <div className={cn("grid transition-[grid-template-rows] duration-300 ease-out", extra ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
           <div className="overflow-hidden">
             {extra && (
-              <div className="grid gap-4 rounded-[14px] border border-dashed border-[#C68A00] bg-amber-25/50 p-4">
+              <div className="grid gap-4 rounded-[14px] border border-dashed border-[#F0595A] bg-amber-25/50 p-4">
                 <p className="m-0 text-sm text-ink-copy">This guest isn’t a British, Irish or Commonwealth citizen, so the law asks for a few more details.</p>
                 {lists.extraFields.map(({ key }) =>
                   key === "placeOfIssue" ? (

@@ -12,8 +12,8 @@ import { CopyButton } from "../CopyButton";
 export type ResultTab = "fixes" | "simulator" | "text" | "breakdown" | "history";
 export const TABS: ResultTab[] = ["fixes", "simulator", "text", "breakdown", "history"];
 
-const AMBER = { fg: "#6B4A00", bg: "#FFF2CC" };
-const GREEN = { fg: "#1F6B45", bg: "#E3F2EA" };
+const AMBER = { fg: "#14212B", bg: "#FDECEC" };
+const GREEN = { fg: "#14212B", bg: "#ECECEF" };
 
 export function ResultTabs({
   tab,
@@ -54,7 +54,7 @@ export function ResultTabs({
   onWriteDescription?: () => void;
 }) {
   return (
-    <section aria-label="Your results" className="rounded-[20px] border border-line bg-white" id="air-results">
+    <section aria-label="Your results" className="rounded-[28px] border border-white bg-white" id="air-results">
       <div role="tablist" aria-label="Results" className="flex gap-1 overflow-x-auto border-b border-line p-1.5 [scrollbar-width:thin]">
         {TABS.map((t, n) => (
           <button
@@ -72,7 +72,7 @@ export function ResultTabs({
               onTab(next);
               document.getElementById(`air-tab-${next}`)?.focus();
             }}
-            className={cn("min-h-11 flex-none cursor-pointer rounded-[12px] border-none px-3.5 text-[13px] font-extrabold whitespace-nowrap", tab === t ? "bg-ink text-white" : "bg-transparent text-ink-copy hover:bg-fog")}
+            className={cn("min-h-11 flex-none cursor-pointer rounded-[12px] border-none px-3.5 text-[13px] font-bold whitespace-nowrap", tab === t ? "bg-ink text-white" : "bg-transparent text-ink-copy hover:bg-fog")}
           >
             {copy.tabs[t]}
           </button>
@@ -172,12 +172,12 @@ function FixesTab({
           {score.fixes.map((f, n) => (
             <li key={f.check} className="flex flex-col gap-3 rounded-[16px] border border-violet-100 bg-violet-25 p-5" data-fix={f.check}>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[13px] font-extrabold text-violet">
+                <span className="text-[13px] font-bold text-violet">
                   {n + 1}. {f.name}
                 </span>
-                <span className="pill bg-white font-extrabold text-violet">{copy.fixes.available.replace("{n}", String(f.points))}</span>
+                <span className="pill bg-white font-bold text-violet">{copy.fixes.available.replace("{n}", String(f.points))}</span>
               </div>
-              <p className="m-0 text-[17px] leading-[1.4] font-extrabold text-ink">{f.action}</p>
+              <p className="m-0 text-[17px] leading-[1.4] font-bold text-ink">{f.action}</p>
               {f.needs && f.needs.length > 0 && (
                 <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Needs without evidence">
                   {f.needs.map((x) => (
@@ -190,7 +190,7 @@ function FixesTab({
               {f.example && (
                 <div className="mt-auto grid gap-2">
                   <p className="m-0 rounded-[12px] bg-white px-3.5 py-3 text-sm leading-[1.55] text-ink-copy">
-                    <span className="mb-0.5 block text-[12px] font-extrabold tracking-[0.6px] text-muted uppercase">{copy.fixes.example}</span>
+                    <span className="mb-0.5 block text-[14px] font-semibold text-grey-500">{copy.fixes.example}</span>
                     {f.example}
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -211,7 +211,7 @@ function FixesTab({
       )}
 
       <div>
-        <h3 className="m-0 mb-1 text-lg font-extrabold">{copy.fixes.quickWins}</h3>
+        <h3 className="m-0 mb-1 text-lg font-bold">{copy.fixes.quickWins}</h3>
         <p className="m-0 mb-3 text-sm text-muted">{copy.fixes.quickWinsHint}</p>
         {score.quickWins.length ? (
           <ul className="m-0 grid list-none gap-1.5 p-0" data-quick-wins>
@@ -271,7 +271,7 @@ function SimulatorTab({ content, query, simulation, onSimulate }: { content: Con
         ))}
     </div>
   );
-  const verdictTone = simulation?.verdict === "all" ? GREEN : simulation?.verdict === "some" ? AMBER : { fg: "#B8383A", bg: "#FDECEC" };
+  const verdictTone = simulation?.verdict === "all" ? GREEN : simulation?.verdict === "some" ? AMBER : { fg: "#14212B", bg: "#FDECEC" };
 
   return (
     <div className="grid gap-5">
@@ -308,8 +308,8 @@ function SimulatorTab({ content, query, simulation, onSimulate }: { content: Con
               {simulation.rows.map((r) => (
                 <li key={r.id} className="grid grid-cols-[32px_minmax(0,1fr)] gap-3 rounded-[14px] border border-line p-3.5" data-sim-row={r.id} data-covered={r.covered ? "yes" : "no"}>
                   <span
-                    className="flex size-8 items-center justify-center rounded-full text-base font-extrabold"
-                    style={r.covered ? { background: GREEN.bg, color: GREEN.fg } : { background: "#FDECEC", color: "#B8383A" }}
+                    className="flex size-8 items-center justify-center rounded-full text-base font-bold"
+                    style={r.covered ? { background: GREEN.bg, color: GREEN.fg } : { background: "#FDECEC", color: "#14212B" }}
                     aria-label={r.covered ? "Has evidence" : "No evidence"}
                     role="img"
                   >
@@ -334,7 +334,7 @@ function SimulatorTab({ content, query, simulation, onSimulate }: { content: Con
           {simulation.notCheckedText && <p className="m-0 text-sm text-muted">{simulation.notCheckedText}</p>}
           {simulation.total > 0 && (
             <div className="rounded-[14px] px-4 py-3" style={{ background: verdictTone.bg, color: verdictTone.fg }}>
-              <p className="m-0 text-[15px] font-extrabold" data-sim-verdict>
+              <p className="m-0 text-[15px] font-bold" data-sim-verdict>
                 {simulation.verdictText}
               </p>
               <p className="m-0 text-sm font-semibold">{simulation.summary}</p>
@@ -380,7 +380,7 @@ export function HighlightedText({ analysis, content }: { analysis: Analysis; con
   const pickedHit = picked !== null ? analysis.vague[picked] : null;
   return (
     <div className="grid gap-4">
-      <p className="m-0 text-[15px] font-extrabold" data-highlight-counts>
+      <p className="m-0 text-[15px] font-bold" data-highlight-counts>
         {fill(H.counts, { vague: analysis.vague.length, units: analysis.units.length, phrases: analysis.phrases.length })}
       </p>
       <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0 text-[13px] font-semibold text-ink-copy" aria-label={copy.text.key}>
@@ -465,17 +465,17 @@ function Breakdown({ score, focus, onImproveTitle }: { score: Score; focus: Chec
       {score.checks.map((c) => (
         <li key={c.id} id={`air-check-${c.id}`} tabIndex={-1} className={cn("rounded-[16px] border p-4 outline-none", focus === c.id ? "border-violet ring-2 ring-violet-100" : "border-line")} data-breakdown={c.id}>
           <div className="mb-2 flex items-baseline justify-between gap-3">
-            <h3 className="m-0 text-[16px] font-extrabold">
+            <h3 className="m-0 text-[16px] font-bold">
               {c.id}. {c.name}
             </h3>
-            <span className="text-[15px] font-extrabold tabular-nums">
+            <span className="text-[15px] font-bold tabular-nums">
               {c.points} / {c.max}
             </span>
           </div>
           <ul className="m-0 grid list-none gap-1 p-0 text-sm leading-[1.5] text-ink-copy">
             {c.reasons.map((r, n) => (
               <li key={n} className="flex gap-2">
-                <span aria-hidden="true" className={cn("flex-none font-extrabold", r.points > 0 ? "text-green" : r.points < 0 ? "text-brand-deep" : "text-muted")}>
+                <span aria-hidden="true" className={cn("flex-none font-bold", r.points > 0 ? "text-green" : r.points < 0 ? "text-brand-deep" : "text-muted")}>
                   {r.points > 0 ? "✓" : r.points < 0 ? "−" : "·"}
                 </span>
                 <span>
@@ -510,32 +510,32 @@ function History({ history, onClear }: { history: HistoryEntry[]; onClear: () =>
         <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full max-w-[420px]" role="img" aria-label={`Scores over time: ${history.map((h) => h.score).join(", ")}`}>
           {[0, 50, 80, 100].map((g) => (
             <g key={g}>
-              <line x1={0} x2={W} y1={y(g)} y2={y(g)} stroke="#E6E8EB" strokeDasharray="3 3" />
-              <text x={W - 2} y={y(g) - 3} fontSize="9" textAnchor="end" fill="#6B7680">
+              <line x1={0} x2={W} y1={y(g)} y2={y(g)} stroke="#E2E2E6" strokeDasharray="3 3" />
+              <text x={W - 2} y={y(g) - 3} fontSize="9" textAnchor="end" fill="#6E6E73">
                 {g}
               </text>
             </g>
           ))}
-          <polyline fill="none" stroke="#5B3FA0" strokeWidth="2.5" points={history.map((h, n) => `${x(n)},${y(h.score)}`).join(" ")} />
+          <polyline fill="none" stroke="#14212B" strokeWidth="2.5" points={history.map((h, n) => `${x(n)},${y(h.score)}`).join(" ")} />
           {history.map((h, n) => (
-            <circle key={n} cx={x(n)} cy={y(h.score)} r="4.5" fill="#5B3FA0" />
+            <circle key={n} cx={x(n)} cy={y(h.score)} r="4.5" fill="#14212B" />
           ))}
         </svg>
       </figure>
       <div className="grid gap-3">
         <table className="w-full border-collapse text-sm" data-history>
           <thead>
-            <tr className="text-left text-[12px] tracking-[0.6px] text-muted uppercase">
-              <th className="py-1.5 font-extrabold">{copy.history.date}</th>
-              <th className="py-1.5 font-extrabold">{copy.history.score}</th>
-              <th className="py-1.5 font-extrabold">{copy.history.band}</th>
+            <tr className="text-left text-[13px] font-semibold text-muted">
+              <th className="py-1.5 font-bold">{copy.history.date}</th>
+              <th className="py-1.5 font-bold">{copy.history.score}</th>
+              <th className="py-1.5 font-bold">{copy.history.band}</th>
             </tr>
           </thead>
           <tbody>
             {[...history].reverse().map((h, n) => (
               <tr key={h.at + n} className="border-t border-line">
                 <td className="py-2">{shortDate(h.at)}</td>
-                <td className="py-2 font-extrabold tabular-nums">{h.score}</td>
+                <td className="py-2 font-bold tabular-nums">{h.score}</td>
                 <td className="py-2">{h.band}</td>
               </tr>
             ))}

@@ -96,7 +96,7 @@ export function BusinessRatesChecker({ figures }: { figures: Figures }) {
   return (
     <div data-tool={toolSlug} data-ready={ready || undefined} className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:items-start">
       {/* ---- Inputs ---- */}
-      <form className="rounded-[20px] border border-line bg-white p-5 md:p-8" onSubmit={(e) => e.preventDefault()} aria-label="Business rates qualifier">
+      <form className="rounded-[28px] border border-white bg-white p-5 md:p-8" onSubmit={(e) => e.preventDefault()} aria-label="Business rates qualifier">
         <div className="mb-5 flex flex-wrap items-center justify-end gap-x-5 gap-y-1">
           <button type="button" onClick={tryExample} className="min-h-11 cursor-pointer border-none bg-transparent p-0 text-sm font-bold text-brand underline underline-offset-2">
             {C.tryExample}
@@ -126,7 +126,7 @@ export function BusinessRatesChecker({ figures }: { figures: Figures }) {
 
         {nation && nation !== "ni" && (
           <fieldset className="m-0 mt-8 grid min-w-0 gap-6 border-none p-0">
-            <legend className="mb-4 p-0 text-xl font-extrabold tracking-[-0.4px]">{C.daysTitle}</legend>
+            <legend className="mb-4 p-0 text-xl font-bold tracking-[-0.4px]">{C.daysTitle}</legend>
             {fields
               .filter((f) => f !== "letYear2" && f !== "letYear3" && f !== "charityDays")
               .map((f) => (
@@ -165,8 +165,8 @@ export function BusinessRatesChecker({ figures }: { figures: Figures }) {
       </form>
 
       {/* ---- Live result ---- */}
-      <section aria-labelledby="br-result" className="rounded-[20px] border border-line bg-white p-5 md:sticky md:top-6 md:p-7" data-result-panel>
-        <h2 id="br-result" className="m-0 mb-4 text-xs font-extrabold tracking-[1.2px] text-muted uppercase">
+      <section aria-labelledby="br-result" className="rounded-[28px] border border-white bg-white p-5 md:sticky md:top-6 md:p-7" data-result-panel>
+        <h2 id="br-result" className="m-0 mb-4 text-xs font-semibold text-muted">
           {C.resultTitle}
         </h2>
         <div aria-live="polite">

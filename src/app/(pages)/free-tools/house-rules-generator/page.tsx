@@ -21,7 +21,7 @@ export default function HouseRulesPage() {
       <section className="border-b border-line bg-white">
         <div className="wrap pt-10 pb-10 md:pt-12">
           <Breadcrumbs seo={seo} separator="›" />
-          <h1 className="m-0 mt-5 mb-4 max-w-[860px] text-[34px] leading-[1.08] font-extrabold tracking-[-1.6px] md:text-[52px]">{hero.title}</h1>
+          <h1 className="m-0 mt-5 mb-4 max-w-[860px] text-[34px] leading-[1.08] font-bold tracking-[-1.6px] md:text-[52px]">{hero.title}</h1>
           <p className="m-0 max-w-[780px] text-[17px] leading-[1.65] text-ink-copy md:text-lg">{hero.shortAnswer}</p>
           <div className="mt-5 flex flex-wrap gap-2">
             <RulesLastCheckedBadge />
@@ -46,7 +46,7 @@ export default function HouseRulesPage() {
       {/* 3. WHAT THIS MEANS + 4. NEXT STEP */}
       <section className="pb-14">
         <div className="wrap grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          <div className="rounded-[20px] border border-line bg-white p-6 md:p-8">
+          <div className="rounded-[28px] border border-white bg-white p-6 md:p-8">
             <h2 className="h2">What this means</h2>
             <WhatThisMeans
               className="m-0 text-base leading-[1.7] text-ink-copy"
@@ -67,7 +67,7 @@ export default function HouseRulesPage() {
           <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-3">
             {howItWorks.map((h) => (
               <li key={h.title} className="rounded-[16px] border border-line p-5">
-                <h3 className="m-0 mb-1.5 text-[16px] font-extrabold">{h.title}</h3>
+                <h3 className="m-0 mb-1.5 text-[16px] font-bold">{h.title}</h3>
                 <p className="m-0 mb-2 text-sm leading-[1.6] text-ink-copy">{h.text}</p>
                 <p className="m-0 text-[13px] text-muted">
                   Source: {h.source} ·{" "}
@@ -110,7 +110,7 @@ export default function HouseRulesPage() {
                 className="flex min-h-[150px] flex-col gap-2 rounded-[18px] border border-line bg-white p-5 text-ink no-underline hover:border-ink hover:text-ink"
               >
                 <span className={`pill self-start ${isLive(t) ? "bg-green-100 text-green" : "bg-fog text-muted"}`}>{isLive(t) ? "Free" : "Coming soon"}</span>
-                <span className="text-[17px] font-extrabold">{t.name}</span>
+                <span className="text-[17px] font-bold">{t.name}</span>
                 <span className="text-sm text-body">{t.q}</span>
               </Link>
             ))}
@@ -118,12 +118,12 @@ export default function HouseRulesPage() {
               href={routes.freeTools}
               className="flex min-h-[150px] flex-col justify-center gap-2 rounded-[18px] border border-dashed border-line-strong p-5 text-ink no-underline hover:border-ink hover:text-ink"
             >
-              <span className="text-[17px] font-extrabold">All free tools →</span>
+              <span className="text-[17px] font-bold">All free tools →</span>
               <span className="text-sm text-body">Rules, bookings, numbers and time savers.</span>
             </Link>
           </div>
           <div className="mt-10 max-w-[860px]">
-            <h2 className="m-0 mb-3 text-lg font-extrabold">Changelog</h2>
+            <h2 className="m-0 mb-3 text-lg font-bold">Changelog</h2>
             <ul className="m-0 grid list-none gap-2 p-0">
               {changelog.map((c) => (
                 <li key={c.date + c.note} className="flex flex-wrap gap-x-3 text-sm leading-[1.6] text-ink-copy">

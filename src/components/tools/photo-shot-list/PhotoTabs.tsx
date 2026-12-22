@@ -36,7 +36,7 @@ type Props = {
 
 export function PhotoTabs(p: Props) {
   return (
-    <section aria-label="Your shot list" className="scroll-mt-4 rounded-[20px] border border-line bg-white" id="ps-tabs">
+    <section aria-label="Your shot list" className="scroll-mt-4 rounded-[28px] border border-white bg-white" id="ps-tabs">
       <div role="tablist" aria-label="Shot list" className="flex gap-1 overflow-x-auto border-b border-line p-1.5 [scrollbar-width:thin]">
         {TABS.map((t, n) => (
           <button
@@ -54,7 +54,7 @@ export function PhotoTabs(p: Props) {
               p.onTab(next);
               document.getElementById(`ps-tab-${next}`)?.focus();
             }}
-            className={cn("min-h-11 flex-none cursor-pointer rounded-[12px] border-none px-4 text-sm font-extrabold whitespace-nowrap", p.tab === t ? "bg-ink text-white" : "bg-transparent text-ink-copy hover:bg-fog")}
+            className={cn("min-h-11 flex-none cursor-pointer rounded-[12px] border-none px-4 text-sm font-bold whitespace-nowrap", p.tab === t ? "bg-ink text-white" : "bg-transparent text-ink-copy hover:bg-fog")}
           >
             {LABELS[t]}
           </button>
@@ -101,7 +101,7 @@ function OrderTab({ shots, st, content, vague, a, progressText, isCustomOrder, d
   return (
     <div className="grid gap-6" data-order-tab>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="m-0 text-[15px] font-extrabold text-ink" data-progress aria-live="polite">
+        <p className="m-0 text-[15px] font-bold text-ink" data-progress aria-live="polite">
           {progressText}
         </p>
         <button type="button" onClick={a.onReset} disabled={!isCustomOrder} className="btn btn-outline min-h-11 disabled:cursor-not-allowed disabled:opacity-50">
@@ -113,7 +113,7 @@ function OrderTab({ shots, st, content, vague, a, progressText, isCustomOrder, d
         if (!list.length) return null;
         return (
           <div key={g.key}>
-            <h3 className="m-0 mb-3 text-[13px] font-extrabold tracking-[0.6px] text-muted uppercase">
+            <h3 className="m-0 mb-3 text-[13px] font-semibold text-muted">
               {g.title} <span className="tabular-nums">({list.length})</span>
             </h3>
             <ol className="m-0 grid list-none gap-3 p-0" data-group={g.key}>
@@ -126,7 +126,7 @@ function OrderTab({ shots, st, content, vague, a, progressText, isCustomOrder, d
         );
       })}
       <form onSubmit={add} className="grid gap-3 rounded-[18px] border border-dashed border-line-strong p-4 md:p-5" data-add-custom>
-        <h3 className="m-0 text-base font-extrabold text-ink">Add a custom shot</h3>
+        <h3 className="m-0 text-base font-bold text-ink">Add a custom shot</h3>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="grid gap-1.5">
             <label htmlFor="ps-custom-name" className="text-sm font-bold text-ink">
@@ -158,7 +158,7 @@ function PrepTab({ items, content, st, setSt }: Props) {
   const total = sections.reduce((n, s) => n + s.items.length, 0);
   return (
     <div className="grid gap-5" data-prep-tab>
-      <p className="m-0 text-[15px] font-extrabold text-ink" aria-live="polite">
+      <p className="m-0 text-[15px] font-bold text-ink" aria-live="polite">
         {done} of {total} ready
       </p>
       {isToolLive(checklistSlug) && (
@@ -172,7 +172,7 @@ function PrepTab({ items, content, st, setSt }: Props) {
       <div className="grid gap-4 md:grid-cols-2">
         {sections.map((sec) => (
           <fieldset key={sec.key} className={cn("m-0 min-w-0 rounded-[16px] border border-line p-4", sec.key === "whole" && "md:col-span-2")} data-prep={sec.key}>
-            <legend className="px-1 text-[15px] font-extrabold text-ink">{sec.title}</legend>
+            <legend className="px-1 text-[15px] font-bold text-ink">{sec.title}</legend>
             <ul className={cn("m-0 grid list-none gap-1 p-0", sec.key === "whole" && "sm:grid-cols-2")}>
               {sec.items.map((i) => (
                 <li key={i.id}>
@@ -194,7 +194,7 @@ function PrepTab({ items, content, st, setSt }: Props) {
 
 const Box = ({ title, children }: { title: string; children: ReactNode }) => (
   <div className="rounded-[16px] bg-cloud-2 p-4 md:p-5">
-    <h3 className="m-0 mb-2 text-[15px] font-extrabold text-ink">{title}</h3>
+    <h3 className="m-0 mb-2 text-[15px] font-bold text-ink">{title}</h3>
     {children}
   </div>
 );
@@ -273,7 +273,7 @@ function CaptionsTab({ shots, content, vague, a }: Props) {
       <ol className="m-0 grid list-none gap-3 p-0">
         {shots.map((x) => (
           <li key={x.id} className="grid gap-2 rounded-[16px] border border-line p-4" data-caption-row={x.id}>
-            <p className="m-0 text-[15px] font-extrabold text-ink">
+            <p className="m-0 text-[15px] font-bold text-ink">
               <span className="tabular-nums">{x.position}</span>. {x.area}
             </p>
             <CaptionField id={`capt-${x.id}`} value={x.caption} onChange={(v) => a.onCaption(x.id, v)} limit={content.captionLimit} vague={vague} label={`Caption for photo ${x.position}`} />

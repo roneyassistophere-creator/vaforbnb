@@ -294,7 +294,7 @@ export function MessagesTool({ figures }: { figures: Figures }) {
 
       <div id="gm-generator" className="grid scroll-mt-4 items-start gap-4 md:grid-cols-2 lg:grid-cols-[minmax(250px,300px)_minmax(0,1fr)_minmax(0,1.1fr)]">
         {/* 1. Situation picker (desktop list, mobile step 1). */}
-        <section aria-label="Situation" className={cn("grid min-w-0 content-start gap-3 rounded-[20px] border border-line bg-white p-4 md:max-lg:hidden lg:max-h-[820px] lg:overflow-y-auto", step !== 0 && "max-md:hidden")} data-picker>
+        <section aria-label="Situation" className={cn("grid min-w-0 content-start gap-3 rounded-[28px] border border-white bg-white p-4 md:max-lg:hidden lg:max-h-[820px] lg:overflow-y-auto", step !== 0 && "max-md:hidden")} data-picker>
           <label className="grid gap-1.5 text-sm font-bold">
             Search situations
             <input type="search" className="field min-h-12" placeholder="Search: late check-out, noise, refund…" value={q} onChange={(e) => setQ(e.target.value)} data-situation-search />
@@ -304,7 +304,7 @@ export function MessagesTool({ figures }: { figures: Figures }) {
             if (!items.length) return null;
             return (
               <div key={g.id} className="grid gap-1">
-                <h3 className="m-0 mt-1 text-[12px] font-extrabold tracking-[0.6px] text-muted uppercase">{g.label}</h3>
+                <h3 className="m-0 mt-1 text-[14px] font-semibold text-grey-500">{g.label}</h3>
                 <ul className="m-0 grid list-none gap-1 p-0">
                   {items.map((x) => (
                     <li key={x.id}>
@@ -325,7 +325,7 @@ export function MessagesTool({ figures }: { figures: Figures }) {
         </section>
 
         {/* 2. Options and details. */}
-        <section aria-label="Details" className={cn("grid min-w-0 content-start gap-4 rounded-[20px] border border-line bg-white p-4 md:p-5", step !== 1 && "max-md:hidden")} data-fields>
+        <section aria-label="Details" className={cn("grid min-w-0 content-start gap-4 rounded-[28px] border border-white bg-white p-4 md:p-5", step !== 1 && "max-md:hidden")} data-fields>
           <label className="hidden gap-1.5 text-sm font-bold md:max-lg:grid">
             Situation
             <select className="field min-h-12" value={s.id} onChange={(e) => choose(e.target.value)} data-situation-select>
@@ -343,7 +343,7 @@ export function MessagesTool({ figures }: { figures: Figures }) {
             </select>
           </label>
           <div>
-            <h2 className="m-0 text-[18px] font-extrabold" data-current-situation>
+            <h2 className="m-0 text-[18px] font-bold" data-current-situation>
               <span aria-hidden="true">{s.icon}</span> {s.label}
             </h2>
             <p className="m-0 mt-1 text-sm text-ink-copy">{s.useWhen}</p>
@@ -429,9 +429,9 @@ export function MessagesTool({ figures }: { figures: Figures }) {
         </section>
 
         {/* 3. Preview, checker and copy. */}
-        <section aria-label="Message" className={cn("grid min-w-0 content-start gap-3 rounded-[20px] border border-line bg-white p-4 md:p-5 lg:sticky lg:top-4", step !== 2 && "max-md:hidden")} data-message>
+        <section aria-label="Message" className={cn("grid min-w-0 content-start gap-3 rounded-[28px] border border-white bg-white p-4 md:p-5 lg:sticky lg:top-4", step !== 2 && "max-md:hidden")} data-message>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="m-0 text-[18px] font-extrabold">Your message</h2>
+            <h2 className="m-0 text-[18px] font-bold">Your message</h2>
             <button type="button" className="min-h-11 rounded-[10px] border border-line px-3 text-sm font-bold" onClick={() => setEditing(!editing)} data-edit aria-pressed={editing}>
               {editing ? "Done editing" : "Edit"}
             </button>
@@ -560,7 +560,7 @@ export function MessagesTool({ figures }: { figures: Figures }) {
         </div>
       )}
 
-      <section className="grid gap-4 rounded-[20px] border border-line bg-white p-4 md:p-6" aria-label="Plan and saved messages">
+      <section className="grid gap-4 rounded-[28px] border border-white bg-white p-4 md:p-6" aria-label="Plan and saved messages">
         <div role="tablist" aria-label="More" className="flex flex-wrap gap-2">
           {(
             [
@@ -595,8 +595,8 @@ export function MessagesTool({ figures }: { figures: Figures }) {
         data-next-step
         onClick={() => track("next_step_clicked", toolSlug, { type: "guest-communication" })}
       >
-        <span className="text-[13px] font-bold tracking-[0.6px] text-coral uppercase">Next step</span>
-        <span className="text-[20px] font-extrabold">Want us to handle every guest message? Guest communication →</span>
+        <span className="text-[13px] font-semibold text-coral">Next step</span>
+        <span className="text-[20px] font-bold">Want us to handle every guest message? Guest communication →</span>
         <span className="text-sm opacity-85">Our team replies to your guests Mon–Sat, 8am–8pm UK, using the same standards as these templates.</span>
       </Link>
     </div>

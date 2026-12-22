@@ -51,7 +51,7 @@ export function NumberField({ label, hint, tip, value, onChange, min = 0, max = 
             onKeyDown={(e) => e.key === "Escape" && setTipOpen(false)}
             className="-my-2.5 -mr-2.5 flex size-11 flex-none cursor-pointer items-center justify-center rounded-full border-none bg-transparent p-0"
           >
-            <span aria-hidden="true" className="flex size-6 items-center justify-center rounded-full bg-fog text-[13px] font-extrabold text-ink">
+            <span aria-hidden="true" className="flex size-6 items-center justify-center rounded-full bg-fog text-[13px] font-bold text-ink">
               ?
             </span>
           </button>

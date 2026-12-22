@@ -162,7 +162,7 @@ test("live: the guidebook, Start here on the hub, in the menu (Templates and gui
   expect(await res.text()).toContain("data-journey");
   await page.goto("/free-resources");
   await expect(page.locator("[data-featured] [data-featured-label]")).toHaveText("Start here");
-  await expect(page.locator("[data-featured] a.btn")).toHaveAttribute("href", `/free-resources/${SLUG}`);
+  await expect(page.locator("[data-featured] a.ui-btn")).toHaveAttribute("href", `/free-resources/${SLUG}`);
   await page.locator("[data-resources-button]").click();
   await expect(page.locator("#resources-menu [data-menu-column='templates'] [data-menu-item]").nth(4)).toHaveAttribute("data-menu-item", SLUG);
   expect(await (await request.get("/sitemap.xml")).text()).toContain(`/free-resources/${SLUG}</loc>`);

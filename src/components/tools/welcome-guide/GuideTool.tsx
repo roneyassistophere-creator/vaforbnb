@@ -69,9 +69,9 @@ const firstGuide = (c: ReturnType<typeof readContent>): GuideRec => ({ id: "main
 
 function Box({ title, children, id, aside }: { title: string; children: ReactNode; id: string; aside?: ReactNode }) {
   return (
-    <section aria-labelledby={`${id}-h`} className="grid min-w-0 content-start gap-4 rounded-[20px] border border-line bg-white p-4 md:p-5" data-box={id}>
+    <section aria-labelledby={`${id}-h`} className="grid min-w-0 content-start gap-4 rounded-[28px] border border-white bg-white p-4 md:p-5" data-box={id}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id={`${id}-h`} className="m-0 text-[18px] font-extrabold">
+        <h2 id={`${id}-h`} className="m-0 text-[18px] font-bold">
           {title}
         </h2>
         {aside}
@@ -305,7 +305,7 @@ export function GuideTool({ figures }: { figures: Figures }) {
             data-section={id}
             data-on={isOn ? "" : undefined}
           >
-            <span aria-hidden="true" className={cn("grid size-6 flex-none place-items-center rounded-full text-[12px] font-extrabold", complete ? "bg-green-100 text-green" : "bg-fog text-muted")}>
+            <span aria-hidden="true" className={cn("grid size-6 flex-none place-items-center rounded-full text-[12px] font-bold", complete ? "bg-green-100 text-green" : "bg-fog text-muted")}>
               {complete ? "✓" : i + 1}
             </span>
             <button
@@ -321,7 +321,7 @@ export function GuideTool({ figures }: { figures: Figures }) {
             >
               {title(id)}
               <span className="sr-only-label">{complete ? " (complete)" : ""}</span>
-              {def.locked && <span className="ml-1.5 inline-block rounded-md bg-coral-50 px-1.5 py-[1px] text-[10px] font-extrabold text-brand">ALWAYS ON</span>}
+              {def.locked && <span className="ml-1.5 inline-block rounded-md bg-coral-50 px-1.5 py-[1px] text-[10px] font-bold text-brand">ALWAYS ON</span>}
             </button>
             {!def.fixed && (
               <>
@@ -394,11 +394,11 @@ export function GuideTool({ figures }: { figures: Figures }) {
   );
 
   const progress = (
-    <div className="grid gap-3 rounded-[20px] border border-line bg-white p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:p-5" data-progress>
+    <div className="grid gap-3 rounded-[28px] border border-white bg-white p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:p-5" data-progress>
       <div className="grid gap-2">
         <p className="m-0 flex items-baseline justify-between text-sm font-bold">
           <span>Guide strength</span>
-          <span className="text-[22px] font-extrabold text-violet" data-strength>
+          <span className="text-[22px] font-bold text-violet" data-strength>
             {strength.percent}%
           </span>
         </p>
@@ -424,7 +424,7 @@ export function GuideTool({ figures }: { figures: Figures }) {
         <summary className="flex min-h-11 cursor-pointer list-none items-baseline justify-between text-sm font-bold [&::-webkit-details-marker]:hidden">
           <span>Questions answered</span>
           <span>
-            <span className="text-[22px] font-extrabold text-violet" data-questions-count>
+            <span className="text-[22px] font-bold text-violet" data-questions-count>
               {qs.count} of {qs.total}
             </span>{" "}
             <span aria-hidden="true">▾</span>
@@ -472,7 +472,7 @@ export function GuideTool({ figures }: { figures: Figures }) {
       {codes.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 rounded-[14px] bg-coral-50 p-3 text-sm" data-codes-blocking>
           <span>
-            <span aria-hidden="true" className="font-extrabold text-brand">
+            <span aria-hidden="true" className="font-bold text-brand">
               ✕{" "}
             </span>
             {c.checks.codeMessage} Found in: {[...new Set(codes.map((x) => title(x.section)))].join(", ")}.
@@ -802,8 +802,8 @@ export function GuideTool({ figures }: { figures: Figures }) {
 
       {inKit && kitNext ? (
         <a href={`${toolLink(kitNext)}${isLive(kitNext) ? "?kit=new-host" : ""}`} className="grid gap-1 rounded-[20px] bg-ink p-6 text-white no-underline hover:text-white" data-next-step="kit" onClick={() => track("next_step_clicked", toolSlug, { type: "kit" })}>
-          <span className="text-[13px] font-bold tracking-[0.6px] text-coral-200 uppercase">New host kit · step 5 of 5</span>
-          <span className="text-[20px] font-extrabold" data-kit-next-title>
+          <span className="text-[13px] font-semibold text-coral-200">New host kit · step 5 of 5</span>
+          <span className="text-[20px] font-bold" data-kit-next-title>
             Next in your kit: Certificate reminders →
           </span>
           <span className="text-sm opacity-85">Keep your gas, electrical and fire certificates in date, with reminders on your device.</span>
@@ -811,8 +811,8 @@ export function GuideTool({ figures }: { figures: Figures }) {
       ) : (
         <div className="grid gap-3 rounded-[20px] bg-ink p-6 text-white" data-next-step="service">
           <Link href="/services/guest-communication" className="grid gap-1 text-white no-underline hover:text-white" onClick={() => track("next_step_clicked", toolSlug, { type: "guest-communication" })}>
-            <span className="text-[13px] font-bold tracking-[0.6px] text-coral-200 uppercase">Next step</span>
-            <span className="text-[20px] font-extrabold">Want guests looked after for you? Guest communication →</span>
+            <span className="text-[13px] font-semibold text-coral-200">Next step</span>
+            <span className="text-[20px] font-bold">Want guests looked after for you? Guest communication →</span>
             <span className="text-sm opacity-85">Our team replies to your guests Mon–Sat, 8am–8pm UK.</span>
           </Link>
         </div>

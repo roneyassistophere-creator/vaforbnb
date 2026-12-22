@@ -45,7 +45,7 @@ export function TemplatesTab({ lists, defaultProperty }: { lists: Lists; default
   };
 
   return (
-    <div className="grid gap-5 rounded-[20px] border border-line bg-white p-5 md:p-6">
+    <div className="grid gap-5 rounded-[28px] border border-white bg-white p-5 md:p-6">
       <div className="grid gap-4 md:grid-cols-2">
         <fieldset className="m-0 min-w-0 border-none p-0">
           <legend className="mb-2 p-0 text-[15px] font-bold">{T.format}</legend>
@@ -69,18 +69,18 @@ export function TemplatesTab({ lists, defaultProperty }: { lists: Lists; default
 
       <div className="grid gap-5 md:grid-cols-2">
         <div className="grid content-start gap-3">
-          <h3 className="m-0 text-lg font-extrabold">{T.blank}</h3>
+          <h3 className="m-0 text-lg font-bold">{T.blank}</h3>
           <p className="m-0 text-sm text-ink-copy">
             {format === "csv" ? "Opens in Excel, Numbers or Google Sheets. One row per adult guest." : "A4 landscape, 15 rows, with what to record in the footer."}
           </p>
-          <p className="m-0 text-xs font-extrabold tracking-[1px] text-muted uppercase">{T.preview}</p>
+          <p className="m-0 text-xs font-semibold text-muted">{T.preview}</p>
           {format === "csv" ? (
             <div className="overflow-x-auto rounded-[10px] border border-line" role="region" aria-label="Spreadsheet preview" tabIndex={0}>
               <table className="border-collapse text-[11px] whitespace-nowrap">
                 <thead>
                   <tr className="bg-cloud">
                     {registerColumns.map((c) => (
-                      <th key={c} className="border-r border-line px-2 py-1.5 text-left font-extrabold">
+                      <th key={c} className="border-r border-line px-2 py-1.5 text-left font-bold">
                         {c}
                       </th>
                     ))}
@@ -112,9 +112,9 @@ export function TemplatesTab({ lists, defaultProperty }: { lists: Lists; default
           </div>
         </div>
         <div className="grid content-start gap-3">
-          <h3 className="m-0 text-lg font-extrabold">{T.card}</h3>
+          <h3 className="m-0 text-lg font-bold">{T.card}</h3>
           <p className="m-0 text-sm text-ink-copy">A4 page a guest fills in by hand. The extra box is only for guests who aren’t British, Irish or Commonwealth citizens.</p>
-          <p className="m-0 text-xs font-extrabold tracking-[1px] text-muted uppercase">{T.preview}</p>
+          <p className="m-0 text-xs font-semibold text-muted">{T.preview}</p>
           <Preview html={card} title="Check-in card preview" />
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={downloadCard} className="btn btn-ink min-h-11">

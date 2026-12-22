@@ -28,7 +28,7 @@ export function MessageTab({ lists, defaultProperty }: { lists: Lists; defaultPr
   );
 
   return (
-    <div className="grid gap-5 rounded-[20px] border border-line bg-white p-5 md:grid-cols-2 md:p-6">
+    <div className="grid gap-5 rounded-[28px] border border-white bg-white p-5 md:grid-cols-2 md:p-6">
       <div className="grid content-start gap-4">
         {field("msg-guest", M.guestName, guestName, setGuestName)}
         {field("msg-host", M.host, host, setHost)}

@@ -105,7 +105,7 @@ export function PlanTab({ content, profile, tone }: { content: Content; profile:
         {items.map((p) => (
           <li key={p.situation.id} className="grid gap-2 rounded-[16px] border border-line bg-white p-4" data-plan-step={p.situation.id}>
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="grid size-7 place-items-center rounded-full bg-violet-50 text-[13px] font-extrabold text-violet">{p.step}</span>
+              <span className="grid size-7 place-items-center rounded-full bg-violet-50 text-[13px] font-bold text-violet">{p.step}</span>
               <b className="text-[16px]">{p.situation.label}</b>
               <span className="text-sm font-bold text-violet" data-plan-at>
                 {p.at}

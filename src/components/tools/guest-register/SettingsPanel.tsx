@@ -44,19 +44,19 @@ export function SettingsPanel({
   const errB = a !== b ? "The two passcodes don’t match." : undefined;
 
   return (
-    <section aria-labelledby="settings-title" className="rounded-[20px] border border-line bg-white" id="register-settings">
+    <section aria-labelledby="settings-title" className="rounded-[28px] border border-white bg-white" id="register-settings">
       <h2 id="settings-title" className="m-0">
         <button
           type="button"
           onClick={onToggle}
           aria-expanded={open}
           aria-controls="settings-body"
-          className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-3 border-none bg-transparent px-5 text-left text-lg font-extrabold text-ink md:px-6"
+          className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-3 border-none bg-transparent px-5 text-left text-lg font-bold text-ink md:px-6"
         >
           <span>
             <span aria-hidden="true">🔒 </span>
             {C.title}
-            {locked && <span className="ml-2 rounded-full bg-green-100 px-2.5 py-1 text-[12px] font-extrabold text-green">Passcode on</span>}
+            {locked && <span className="ml-2 rounded-full bg-green-100 px-2.5 py-1 text-[12px] font-bold text-green">Passcode on</span>}
           </span>
           <span aria-hidden="true" className={cn("text-xl transition-transform", open && "rotate-180")}>
             ⌄
@@ -65,7 +65,7 @@ export function SettingsPanel({
       </h2>
       <div id="settings-body" hidden={!open} className="grid gap-5 border-t border-line px-5 pt-4 pb-5 md:px-6">
         <div className="grid gap-3">
-          <h3 className="m-0 text-base font-extrabold">{C.lockTitle}</h3>
+          <h3 className="m-0 text-base font-bold">{C.lockTitle}</h3>
           <p className="m-0 rounded-[12px] bg-amber-25 px-4 py-3 text-sm font-semibold text-ink">{C.lockWarning}</p>
           {!canSave && <p className="m-0 text-sm text-muted">This browser isn’t saving to the device, so there’s nothing to lock.</p>}
           {canSave && mode !== "set" && mode !== "remove" && (

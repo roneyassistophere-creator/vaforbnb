@@ -173,7 +173,7 @@ export function CertificateReminders({ figures, site, logHref = null }: { figure
   };
 
   if (!ready || !today) {
-    return <div data-tool={toolSlug} className="h-[520px] animate-pulse rounded-[20px] border border-line bg-white" aria-busy="true" aria-label="Loading the reminder builder" />;
+    return <div data-tool={toolSlug} className="h-[520px] animate-pulse rounded-[28px] border border-white bg-white" aria-busy="true" aria-label="Loading the reminder builder" />;
   }
 
   /* ---- Pieces ---- */
@@ -192,7 +192,7 @@ export function CertificateReminders({ figures, site, logHref = null }: { figure
   };
 
   const setup = (
-    <div className="mb-5 grid gap-4 rounded-[20px] border border-line bg-white p-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)_auto] md:items-start md:p-6">
+    <div className="mb-5 grid gap-4 rounded-[28px] border border-white bg-white p-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)_auto] md:items-start md:p-6">
       <PropertyPicker
         properties={store.properties}
         activeId={property.id}
@@ -231,7 +231,7 @@ export function CertificateReminders({ figures, site, logHref = null }: { figure
     <section aria-labelledby="cert-checks" className="grid min-w-0 gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 id="cert-checks" className="m-0 text-xl font-extrabold">
+          <h2 id="cert-checks" className="m-0 text-xl font-bold">
             {C.title}
           </h2>
           <p className="m-0 mt-1 text-sm text-ink-copy">{C.intro}</p>
@@ -427,7 +427,7 @@ export function CertificateReminders({ figures, site, logHref = null }: { figure
           <Logo />
           <span className="text-sm">Printed {formatLong(today)}</span>
         </div>
-        <h2 className="m-0 mb-3 text-xl font-extrabold">{tableTitle}</h2>
+        <h2 className="m-0 mb-3 text-xl font-bold">{tableTitle}</h2>
         <DueTable rows={fileRows} caption={tableTitle} compact />
         <p className="mt-4 text-xs">
           Rules last checked {rulesChecked}. {copy.disclaimer}

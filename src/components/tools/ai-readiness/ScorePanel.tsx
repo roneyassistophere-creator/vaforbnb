@@ -8,7 +8,7 @@ import { ProgressRing } from "../ProgressRing";
 
 export function BandPill({ band, className }: { band: Score["band"]; className?: string }) {
   return (
-    <span className={cn("pill font-extrabold", className)} style={{ background: band.bg, color: band.fg }} data-band={band.id}>
+    <span className={cn("pill font-bold", className)} style={{ background: band.bg, color: band.fg }} data-band={band.id}>
       {band.label}
     </span>
   );
@@ -35,16 +35,16 @@ export function ScorePanel({
   if (!score)
     return (
       <section aria-label="Your score" className="rounded-[20px] border border-dashed border-violet-100 bg-violet-25 p-6 text-center md:p-8" data-score-panel>
-        <div className="mx-auto mb-4 flex size-[150px] items-center justify-center rounded-full border-[14px] border-[#EEF0F2] bg-white text-[28px] font-extrabold text-muted" aria-hidden="true">
+        <div className="mx-auto mb-4 flex size-[150px] items-center justify-center rounded-full border-[14px] border-[#ECECEF] bg-white text-[28px] font-bold text-muted" aria-hidden="true">
           –
         </div>
-        <p className="m-0 mb-1 text-lg font-extrabold">{copy.panel.empty}</p>
+        <p className="m-0 mb-1 text-lg font-bold">{copy.panel.empty}</p>
         <p className="m-0 text-sm text-body">{copy.panel.emptyHint}</p>
       </section>
     );
 
   return (
-    <section aria-label="Your score" className="rounded-[20px] border border-line bg-white p-5 md:p-6" data-score-panel>
+    <section aria-label="Your score" className="rounded-[28px] border border-white bg-white p-5 md:p-6" data-score-panel>
       <p className="sr-only-label" aria-live="polite" aria-atomic="true">
         {copy.panel.live.replace("{score}", String(score.total)).replace("{band}", score.band.label)}
       </p>
@@ -53,7 +53,7 @@ export function ScorePanel({
         <div className="grid min-w-[150px] flex-1 gap-2">
           <BandPill band={score.band} className="justify-self-start text-[14px]" />
           {change && (
-            <p className={cn("m-0 text-sm font-extrabold", change.startsWith("+") ? "text-green" : change.startsWith("−") ? "text-brand-deep" : "text-muted")} data-change>
+            <p className={cn("m-0 text-sm font-bold", change.startsWith("+") ? "text-green" : change.startsWith("−") ? "text-brand-deep" : "text-muted")} data-change>
               {change}
             </p>
           )}
@@ -61,7 +61,7 @@ export function ScorePanel({
         </div>
       </div>
 
-      <h3 className="m-0 mt-5 mb-2 text-[13px] font-extrabold tracking-[0.8px] text-muted uppercase">{copy.panel.bars}</h3>
+      <h3 className="m-0 mt-5 mb-2 text-[13px] font-semibold text-muted">{copy.panel.bars}</h3>
       <ul className="m-0 grid list-none gap-1 p-0">
         {score.checks.map((c) => (
           <li key={c.id}>
@@ -72,14 +72,14 @@ export function ScorePanel({
               aria-label={`${c.id}. ${c.name}: ${c.points} of ${c.max} points. Show the breakdown.`}
               data-check-bar={c.id}
             >
-              <span className="text-[12px] font-extrabold text-muted">{c.id}</span>
+              <span className="text-[12px] font-bold text-muted">{c.id}</span>
               <span className="grid gap-1">
                 <span className="truncate text-[13px] font-bold">{c.name}</span>
                 <span className="h-1.5 overflow-hidden rounded-full bg-fog" aria-hidden="true">
                   <span className="block h-full rounded-full bg-violet transition-[width]" style={{ width: `${(c.points / c.max) * 100}%` }} />
                 </span>
               </span>
-              <span className="text-right text-[13px] font-extrabold tabular-nums">
+              <span className="text-right text-[13px] font-bold tabular-nums">
                 {c.points}/{c.max}
               </span>
             </button>

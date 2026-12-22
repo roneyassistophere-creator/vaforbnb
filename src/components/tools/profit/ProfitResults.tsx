@@ -39,18 +39,18 @@ export function Headline({ r, onSeeResults }: { r: Result; onSeeResults?: () => 
   return (
     <section aria-label="Your result" className="grid gap-4 rounded-[22px] border border-ink bg-white p-5 md:p-6" data-headline>
       <div aria-live="polite" aria-atomic="true" className="grid gap-1">
-        <p className="m-0 text-[13px] font-extrabold tracking-[0.8px] text-muted uppercase">Profit at your figures</p>
-        <p className={cn("m-0 text-[32px] leading-[1.1] font-extrabold tracking-[-1px] tabular-nums md:text-[38px]", tone(r))} data-profit>
+        <p className="m-0 text-[13px] font-semibold text-muted">Profit at your figures</p>
+        <p className={cn("m-0 text-[32px] leading-[1.1] font-bold tracking-[-1px] tabular-nums md:text-[38px]", tone(r))} data-profit>
           {signed(r.monthly.profit)} <span className="text-[17px] font-bold text-ink-copy">/ month</span>
           <span className="text-[17px] font-bold text-ink-copy"> · {signed(r.annual.profit)} / year</span>
         </p>
-        <p className="m-0 flex flex-wrap items-center gap-1.5 text-[17px] font-extrabold text-ink tabular-nums" data-cash>
+        <p className="m-0 flex flex-wrap items-center gap-1.5 text-[17px] font-bold text-ink tabular-nums" data-cash>
           Cash flow {signed(r.monthly.cash)} / month
           <span className="cursor-help rounded-full border border-line px-1.5 text-[12px] font-bold text-muted" title="After mortgage capital repayments">
             i<span className="sr-only-label"> After mortgage capital repayments</span>
           </span>
         </p>
-        <p className={cn("m-0 mt-1 self-start rounded-full px-3 py-1 text-sm font-extrabold", toneBg(r), tone(r))} data-status={r.status}>
+        <p className={cn("m-0 mt-1 self-start rounded-full px-3 py-1 text-sm font-bold", toneBg(r), tone(r))} data-status={r.status}>
           {STATUS_LABEL[r.status]}
         </p>
       </div>
@@ -73,7 +73,7 @@ function Tile({ label, value, sub, id }: { label: string; value: string; sub: st
   return (
     <div className="grid content-start gap-0.5 rounded-[14px] bg-cloud-2 p-3" data-tile={id}>
       <span className="text-[12px] font-bold text-ink-copy">{label}</span>
-      <span className={cn("font-extrabold text-ink tabular-nums", long ? "text-sm leading-[1.35]" : "text-[22px] leading-[1.2]")}>{value}</span>
+      <span className={cn("font-bold text-ink tabular-nums", long ? "text-sm leading-[1.35]" : "text-[22px] leading-[1.2]")}>{value}</span>
       <span className="text-[12px] leading-[1.4] text-muted">{sub}</span>
     </div>
   );
@@ -84,7 +84,7 @@ export function MobileBar({ r, onSeeResults }: { r: Result; onSeeResults: () => 
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink bg-white px-4 py-2.5 shadow-[0_-6px_20px_rgba(20,33,43,0.12)] lg:hidden" data-mobile-bar>
       <div className="mx-auto flex max-w-[720px] items-center justify-between gap-3">
-        <p className="m-0 min-w-0 text-[14px] leading-[1.35] font-extrabold tabular-nums">
+        <p className="m-0 min-w-0 text-[14px] leading-[1.35] font-bold tabular-nums">
           <span className={tone(r)}>Profit {signed(r.monthly.profit)}/month</span>
           <span className="text-ink-copy"> · Cash {signed(r.monthly.cash)}/month</span>
         </p>
@@ -138,7 +138,7 @@ export function Tabs({ tabs, active, onChange, children }: { tabs: TabId[]; acti
 }
 
 const Card = ({ children, className }: { children: ReactNode; className?: string }) => <div className={cn("grid gap-4 rounded-[18px] border border-line bg-white p-5", className)}>{children}</div>;
-const H3 = ({ children }: { children: ReactNode }) => <h3 className="m-0 text-lg font-extrabold text-ink">{children}</h3>;
+const H3 = ({ children }: { children: ReactNode }) => <h3 className="m-0 text-lg font-bold text-ink">{children}</h3>;
 
 /* Overview ----------------------------------------------------------------------------- */
 
@@ -164,7 +164,7 @@ export function Overview({ r, inp, set }: { r: Result; inp: Inputs; set: (p: Par
         {kpis.map(([label, value, sub]) => (
           <div key={label} className="grid content-start gap-0.5 rounded-[14px] border border-line bg-white p-3" data-kpi={label}>
             <span className="text-[12px] font-bold text-ink-copy">{label}</span>
-            <span className="text-[17px] leading-[1.25] font-extrabold tabular-nums">{value}</span>
+            <span className="text-[17px] leading-[1.25] font-bold tabular-nums">{value}</span>
             <span className="text-[12px] leading-[1.35] text-muted">{sub}</span>
           </div>
         ))}
@@ -179,7 +179,7 @@ export function Overview({ r, inp, set }: { r: Result; inp: Inputs; set: (p: Par
         <H3>Where the money goes</H3>
         <div className="-mx-5 overflow-x-auto px-5">
           <table className="w-full min-w-[460px] border-collapse text-sm" data-cost-table>
-            <thead className="text-[12px] tracking-[0.5px] text-muted uppercase">
+            <thead className="text-[13px] font-semibold text-muted">
               <tr>
                 <th className="py-2 text-left">Cost</th>
                 <th className="py-2 pl-4 text-right whitespace-nowrap">£ / month</th>
@@ -188,7 +188,7 @@ export function Overview({ r, inp, set }: { r: Result; inp: Inputs; set: (p: Par
               </tr>
             </thead>
             <tbody>
-              <tr className="border-t border-line font-extrabold">
+              <tr className="border-t border-line font-bold">
                 <td className="py-2">Guest booking value</td>
                 <td className="py-2 pl-4 text-right whitespace-nowrap tabular-nums">{money(G)}</td>
                 <td className="py-2 pl-4 text-right whitespace-nowrap tabular-nums">{money(G * 12)}</td>
@@ -215,7 +215,7 @@ export function Overview({ r, inp, set }: { r: Result; inp: Inputs; set: (p: Par
                   </tr>,
                 ];
               })}
-              <tr className="border-t-2 border-ink font-extrabold">
+              <tr className="border-t-2 border-ink font-bold">
                 <td className="py-2">Profit</td>
                 <td className="py-2 pl-4 text-right whitespace-nowrap tabular-nums">{money(r.monthly.profit)}</td>
                 <td className="py-2 pl-4 text-right whitespace-nowrap tabular-nums">{money(r.annual.profit)}</td>
@@ -282,7 +282,7 @@ export function MoneyFlowTab({ r }: { r: Result }) {
           <caption className="sr-only-label">Money flow {year ? "a year" : "a month"}</caption>
           <tbody>
             {steps.map((s) => (
-              <tr key={s.id} className={cn("border-t border-line", s.kind !== "minus" && "font-extrabold")}>
+              <tr key={s.id} className={cn("border-t border-line", s.kind !== "minus" && "font-bold")}>
                 <th scope="row" className="py-1.5 text-left font-[inherit]">
                   {s.kind === "minus" ? "Less " : ""}
                   {s.label}
@@ -341,7 +341,7 @@ export function MonthsTab({ r }: { r: Result }) {
       <div className="-mx-5 overflow-x-auto px-5">
         <table className="w-full min-w-[520px] border-collapse text-sm" data-months-table>
           <caption className="sr-only-label">Monthly booked nights, revenue, costs, profit and cash flow</caption>
-          <thead className="text-[12px] tracking-[0.5px] text-muted uppercase">
+          <thead className="text-[13px] font-semibold text-muted">
             <tr>
               <th className="py-2 text-left">Month</th>
               <th className="py-2 pl-4 text-right whitespace-nowrap">Nights</th>
@@ -365,7 +365,7 @@ export function MonthsTab({ r }: { r: Result }) {
                 <td className="py-1.5 pl-4 text-right whitespace-nowrap tabular-nums">{money(m.cash, 0)}</td>
               </tr>
             ))}
-            <tr className="border-t-2 border-ink font-extrabold">
+            <tr className="border-t-2 border-ink font-bold">
               <th scope="row" className="py-2 text-left">
                 Year
               </th>
@@ -393,7 +393,7 @@ export function TaxTab({ inp, set, tax, n, c, disclaimer }: { inp: Inputs; set: 
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <H3>Tax estimate</H3>
-          <span className="rounded-md bg-amber-50 px-2 py-1 text-[12px] font-extrabold tracking-[0.6px] text-amber uppercase">Estimate</span>
+          <span className="rounded-md bg-amber-50 px-2 py-1 text-[14px] font-semibold text-navy">Estimate</span>
         </div>
         <Toggle label="Show a tax estimate" checked={t.on} onChange={(on) => setT({ on })} hint="For individual owners. Your band is set by your total income; we don’t include your personal allowance or other income." />
         {t.on && (
@@ -437,7 +437,7 @@ export function TaxTab({ inp, set, tax, n, c, disclaimer }: { inp: Inputs; set: 
           </p>
           <div className="-mx-5 overflow-x-auto px-5">
             <table className="w-full min-w-[420px] border-collapse text-sm" data-tax-table>
-              <thead className="text-[12px] tracking-[0.5px] text-muted uppercase">
+              <thead className="text-[13px] font-semibold text-muted">
                 <tr>
                   <th className="py-2 text-left">A year (ESTIMATE)</th>
                   {tax.columns.map((col) => (
@@ -458,7 +458,7 @@ export function TaxTab({ inp, set, tax, n, c, disclaimer }: { inp: Inputs; set: 
                     ["After-tax cash", (col) => col.afterTaxCash],
                   ] as [string, (col: TaxColumn) => number][]
                 ).map(([label, f]) => (
-                  <tr key={label} className={cn("border-t border-line", label === "Estimated tax" && "font-extrabold")}>
+                  <tr key={label} className={cn("border-t border-line", label === "Estimated tax" && "font-bold")}>
                     <th scope="row" className="py-1.5 text-left font-[inherit]">
                       {label}
                     </th>
@@ -485,7 +485,7 @@ export function TaxTab({ inp, set, tax, n, c, disclaimer }: { inp: Inputs; set: 
           {tax.note2027 && <p className="m-0 text-sm font-bold text-amber">{tax.note2027}</p>}
           {tax.rentARoom && (
             <div className="rounded-[14px] bg-cloud-2 p-4 text-sm leading-[1.6]" data-rent-a-room>
-              <p className="m-0 font-extrabold">Rent a Room relief</p>
+              <p className="m-0 font-bold">Rent a Room relief</p>
               {tax.rentARoom.kind === "taxFree" ? (
                 <p className="m-0">
                   Your receipts of {money(tax.rentARoom.receipts)} a year are within the {money(tax.rentARoom.threshold, 0)} threshold: <strong>likely tax-free under Rent a Room</strong>.
@@ -589,9 +589,9 @@ export function ScenariosTab({ list, rows, max, compareMax, onSave, onRename, on
             <table className="w-full min-w-[480px] border-collapse text-sm" data-compare>
               <thead>
                 <tr>
-                  <th className="py-2 text-left text-[12px] text-muted uppercase" />
+                  <th className="py-2 text-left text-[13px] font-semibold text-muted" />
                   {shown.map((s) => (
-                    <th key={s.id} className="py-2 pl-4 text-right whitespace-nowrap font-extrabold">
+                    <th key={s.id} className="py-2 pl-4 text-right whitespace-nowrap font-bold">
                       {s.name}
                     </th>
                   ))}

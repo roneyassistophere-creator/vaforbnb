@@ -57,10 +57,10 @@ function Step({ n, title, done, open, onToggle, children, id }: { n: number; tit
   return (
     <details className="group rounded-[18px] border border-line bg-white open:border-ink" open={open} onToggle={(e) => onToggle(e.currentTarget.open)} data-step={id}>
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 md:px-5 [&::-webkit-details-marker]:hidden">
-        <span className={cn("grid size-7 flex-none place-items-center rounded-full text-[13px] font-extrabold", done ? "bg-green-100 text-green" : "bg-violet-50 text-violet")} aria-hidden="true">
+        <span className={cn("grid size-7 flex-none place-items-center rounded-full text-[13px] font-bold", done ? "bg-green-100 text-green" : "bg-violet-50 text-violet")} aria-hidden="true">
           {done ? "✓" : n}
         </span>
-        <span className="flex-1 text-[16px] font-extrabold">
+        <span className="flex-1 text-[16px] font-bold">
           Step {n}: {title}
           {done && <span className="sr-only-label"> (done)</span>}
         </span>
@@ -83,7 +83,7 @@ function Stepper({ label, value, min, max, onChange, id }: { label: string; valu
         <button type="button" className="grid min-h-11 min-w-11 place-items-center rounded-[10px] border border-line text-lg disabled:opacity-40" aria-label={`Fewer: ${label}`} disabled={value <= min} onClick={() => onChange(value - 1)} data-minus={id}>
           −
         </button>
-        <span className="w-8 text-center text-[18px] font-extrabold" aria-live="polite" data-value={id}>
+        <span className="w-8 text-center text-[18px] font-bold" aria-live="polite" data-value={id}>
           {value}
         </span>
         <button type="button" className="grid min-h-11 min-w-11 place-items-center rounded-[10px] border border-line text-lg disabled:opacity-40" aria-label={`More: ${label}`} disabled={value >= max} onClick={() => onChange(value + 1)} data-plus={id}>
@@ -329,7 +329,7 @@ export function ChecklistTool({ figures }: { figures: Figures }) {
 
   const summary = (
     <div className="grid gap-3" data-summary-panel>
-      <p className="m-0 text-[15px] font-extrabold" data-counts>
+      <p className="m-0 text-[15px] font-bold" data-counts>
         {list.counts.tasks} tasks · {list.counts.photos} photo points · {list.counts.safety} safety checks · {list.estimate}
       </p>
       <p className="m-0 text-[12px] text-muted">Times are our starting assumptions. Agree real timings with your cleaner.</p>
@@ -593,7 +593,7 @@ export function ChecklistTool({ figures }: { figures: Figures }) {
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="grid min-w-0 gap-3" data-editor>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="m-0 text-[20px] font-extrabold">Your checklist</h2>
+            <h2 className="m-0 text-[20px] font-bold">Your checklist</h2>
             <button type="button" className="min-h-11 text-sm font-bold underline" onClick={() => setEdits(resetOrder(edits))} data-reset-order>
               Reset to recommended order
             </button>
@@ -606,7 +606,7 @@ export function ChecklistTool({ figures }: { figures: Figures }) {
           {list.sections.map((sec) => (
             <details key={sec.key} open className="rounded-[16px] border border-line bg-white" data-section={sec.key}>
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 py-2 [&::-webkit-details-marker]:hidden">
-                <span className="text-[16px] font-extrabold">{sec.title}</span>
+                <span className="text-[16px] font-bold">{sec.title}</span>
                 <span className="text-[12px] text-muted">{sec.items.length} items</span>
               </summary>
               <div className="border-t border-line px-3 pb-3 md:px-4">
@@ -686,8 +686,8 @@ export function ChecklistTool({ figures }: { figures: Figures }) {
         </div>
 
         <aside className="grid gap-4 lg:sticky lg:top-4" aria-label="Summary">
-          <div className="grid gap-3 rounded-[20px] border border-line bg-white p-4 md:p-5">{summary}</div>
-          <button type="button" className="min-h-14 rounded-[16px] bg-violet px-5 text-[17px] font-extrabold text-white" onClick={() => setPhone(true)} data-start-phone>
+          <div className="grid gap-3 rounded-[28px] border border-white bg-white p-4 md:p-5">{summary}</div>
+          <button type="button" className="min-h-14 rounded-[16px] bg-violet px-5 text-[17px] font-bold text-white" onClick={() => setPhone(true)} data-start-phone>
             Start phone checklist
           </button>
           {previewOn && (
@@ -722,8 +722,8 @@ export function ChecklistTool({ figures }: { figures: Figures }) {
 
       <div className="grid gap-2 rounded-[20px] bg-ink p-6 text-white" data-next-step>
         <Link href="/services/cleaning-coordination" className="grid gap-1 text-white no-underline hover:text-white" onClick={() => track("next_step_clicked", toolSlug, { type: "cleaning-coordination" })}>
-          <span className="text-[13px] font-bold tracking-[0.6px] text-coral-200 uppercase">Next step</span>
-          <span className="text-[20px] font-extrabold">Want us to manage your cleaners and check every photo? Cleaning coordination →</span>
+          <span className="text-[13px] font-semibold text-coral-200">Next step</span>
+          <span className="text-[20px] font-bold">Want us to manage your cleaners and check every photo? Cleaning coordination →</span>
         </Link>
         {fee && (
           <Link href={toolLink(fee)} className="text-sm font-bold text-white underline" data-fee-link>

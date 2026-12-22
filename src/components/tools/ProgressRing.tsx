@@ -21,7 +21,7 @@ export function ProgressRing({
   return (
     <div className="relative flex-none" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true" className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#EEF0F2" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#ECECEF" strokeWidth={stroke} />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -36,7 +36,7 @@ export function ProgressRing({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="text-[15px] leading-tight font-extrabold text-ink">{label}</span>
+        <span className="text-[15px] leading-tight font-bold text-ink">{label}</span>
         {sublabel && <span className="mt-0.5 text-[13px] text-muted">{sublabel}</span>}
       </div>
     </div>

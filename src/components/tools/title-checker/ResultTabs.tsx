@@ -48,7 +48,7 @@ type Props = {
 export function ResultTabs(p: Props) {
   const { tab, onTab } = p;
   return (
-    <section aria-label="Results" className="scroll-mt-4 rounded-[20px] border border-line bg-white" id="tc-tabs">
+    <section aria-label="Results" className="scroll-mt-4 rounded-[28px] border border-white bg-white" id="tc-tabs">
       <div role="tablist" aria-label="Results" className="flex gap-1 overflow-x-auto border-b border-line p-1.5 [scrollbar-width:thin]">
         {TABS.map((t, n) => (
           <button
@@ -66,7 +66,7 @@ export function ResultTabs(p: Props) {
               onTab(next);
               document.getElementById(`tc-tab-${next}`)?.focus();
             }}
-            className={cn("min-h-11 flex-none cursor-pointer rounded-[12px] border-none px-4 text-sm font-extrabold whitespace-nowrap", tab === t ? "bg-ink text-white" : "bg-transparent text-ink-copy hover:bg-fog")}
+            className={cn("min-h-11 flex-none cursor-pointer rounded-[12px] border-none px-4 text-sm font-bold whitespace-nowrap", tab === t ? "bg-ink text-white" : "bg-transparent text-ink-copy hover:bg-fog")}
           >
             {copy.tabs[t]}
             {t === "compare" && p.compare.length > 0 && <span className="tabular-nums"> ({p.compare.length})</span>}
@@ -88,7 +88,7 @@ function Group({ title, items, n }: { title: string; items: CheckResult[]; n: (c
   if (!items.length) return null;
   return (
     <div>
-      <h3 className="m-0 mb-2 text-[13px] font-extrabold tracking-[0.6px] text-muted uppercase">{title}</h3>
+      <h3 className="m-0 mb-2 text-[13px] font-semibold text-muted">{title}</h3>
       <ul className="m-0 grid list-none gap-2 p-0">
         {items.map((c) => (
           <li key={c.id} className="flex items-start gap-3 rounded-[12px] bg-cloud-2 px-3.5 py-3" data-check-detail={c.id}>
@@ -318,7 +318,7 @@ function BuilderTab({ content, details, setDetails, choices, setChoices, compare
 
       {/* Ideas */}
       <div className="grid content-start gap-3 lg:sticky lg:top-6">
-        <h3 className="m-0 text-lg font-extrabold text-ink">{copy.builder.results}</h3>
+        <h3 className="m-0 text-lg font-bold text-ink">{copy.builder.results}</h3>
         {!choices.features.length ? (
           <p className="m-0 rounded-[14px] bg-cloud-2 px-4 py-3 text-[15px] text-muted">{copy.builder.empty}</p>
         ) : (
@@ -382,10 +382,10 @@ function CompareTab({ content, title, details, compare, onAddCompare, onRemoveCo
             return (
               <li key={r.title} className={cn("flex min-w-0 flex-col gap-3 rounded-[18px] border p-4", inUse ? "border-ink bg-sand" : "border-line bg-white")} data-compare-card>
                 <div className="flex items-center justify-between gap-2">
-                  <span className={cn("rounded-full px-2.5 py-0.5 text-[13px] font-extrabold tabular-nums", r.counter === "over" ? "bg-coral-50 text-brand" : r.counter === "warn" ? "bg-amber-50 text-amber" : "bg-fog text-ink-copy")}>
+                  <span className={cn("rounded-full px-2.5 py-0.5 text-[13px] font-bold tabular-nums", r.counter === "over" ? "bg-coral-50 text-brand" : r.counter === "warn" ? "bg-amber-50 text-amber" : "bg-fog text-ink-copy")}>
                     {r.length} / {r.limit}
                   </span>
-                  {inUse && <span className="text-[12px] font-extrabold text-ink uppercase">{copy.compare.picked}</span>}
+                  {inUse && <span className="text-[12px] font-semibold text-ink">{copy.compare.picked}</span>}
                 </div>
                 <HighlightedTitle r={r} className="text-[15px] leading-[1.8]" />
                 <Verdict r={r} rules={content.rules} compact />

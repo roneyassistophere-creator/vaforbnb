@@ -19,10 +19,10 @@ export function FirstFiveGrid({ shots, compact }: { shots: Shot[]; compact?: boo
         <li
           key={x.id}
           className={cn("relative flex min-w-0 flex-col justify-end overflow-hidden p-2", i === 0 ? "col-span-2 row-span-2" : "col-span-1 row-span-1")}
-          style={{ background: i === 0 ? "linear-gradient(135deg,#F7F3EC,#EADFCF)" : i % 2 ? "#F2EEE6" : "#EDE6DA" }}
+          style={{ background: i === 0 ? "linear-gradient(135deg,#F5F5F7,#E2E2E6)" : i % 2 ? "#F5F5F7" : "#ECECEF" }}
           data-grid-tile={x.id}
         >
-          <span className={cn("absolute top-1.5 left-1.5 flex items-center justify-center rounded-full bg-ink font-extrabold text-white", i === 0 ? "h-6 px-2 text-[11px]" : "size-5 text-[10px]")}>
+          <span className={cn("absolute top-1.5 left-1.5 flex items-center justify-center rounded-full bg-ink font-bold text-white", i === 0 ? "h-6 px-2 text-[11px]" : "size-5 text-[10px]")}>
             {i === 0 ? `1 · ${copy.panel.cover}` : i + 1}
           </span>
           <span className={cn("leading-[1.2] font-bold break-words text-ink", i === 0 ? "text-[14px]" : "text-[11px]")}>{x.area}</span>
@@ -34,9 +34,9 @@ export function FirstFiveGrid({ shots, compact }: { shots: Shot[]; compact?: boo
 
 export function SidePanel({ shots, totals, onSee }: { shots: Shot[]; totals: Totals; onSee: () => void }) {
   return (
-    <div className="grid gap-3 rounded-[20px] border border-line bg-white p-5 md:p-6" data-side-panel>
+    <div className="grid gap-3 rounded-[28px] border border-white bg-white p-5 md:p-6" data-side-panel>
       <div>
-        <h3 className="m-0 text-lg font-extrabold text-ink">{copy.panel.title}</h3>
+        <h3 className="m-0 text-lg font-bold text-ink">{copy.panel.title}</h3>
         <p className="m-0 mt-1 text-[13px] leading-[1.5] text-muted">{copy.panel.hint}</p>
       </div>
       <FirstFiveGrid shots={shots} />

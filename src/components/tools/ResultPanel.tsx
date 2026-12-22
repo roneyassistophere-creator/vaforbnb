@@ -18,12 +18,12 @@ export const ResultPanel = forwardRef<
   }
 >(function ResultPanel({ heading, summary, printHeader, children, className }, headingRef) {
   return (
-    <section data-print-area className={cn("rounded-[20px] border border-line bg-white p-5 md:p-9", className)} aria-labelledby="result-heading">
+    <section data-print-area className={cn("rounded-[28px] bg-white p-6 ring-1 ring-grey-200 md:p-10", className)} aria-labelledby="result-heading">
       {printHeader && <div className="mb-6 hidden print:block">{printHeader}</div>}
-      <h2 id="result-heading" ref={headingRef} tabIndex={-1} className="m-0 mb-2 text-[28px] leading-[1.15] font-extrabold tracking-[-1px] outline-none md:text-[34px]">
+      <h2 id="result-heading" ref={headingRef} tabIndex={-1} className="m-0 mb-2 text-[28px] leading-[1.12] font-bold tracking-[-0.03em] text-navy outline-none md:text-[36px]">
         {heading}
       </h2>
-      <p className="m-0 text-[17px] font-semibold text-ink-copy">{summary}</p>
+      <p className="m-0 text-[17px] text-grey-500">{summary}</p>
       {children}
     </section>
   );
@@ -34,7 +34,7 @@ export function ResultGroup({ group, count, children }: { group: GroupKey; count
   if (count === 0) return null;
   return (
     <section className="mt-9" aria-labelledby={`group-${group}`}>
-      <h3 id={`group-${group}`} className="m-0 mb-3.5 flex items-center gap-3 text-xl font-extrabold">
+      <h3 id={`group-${group}`} className="m-0 mb-3.5 flex items-center gap-3 text-xl font-bold">
         <GroupBadge group={group} className="text-xs" />
         <span>
           {count} {count === 1 ? "rule" : "rules"}

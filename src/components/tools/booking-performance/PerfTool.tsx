@@ -212,7 +212,7 @@ export function PerfTool({ figures }: { figures: Figures }) {
               ["list", "Booking list"],
             ] as [Mode, string][]
           ).map(([m, label]) => (
-            <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => switchMode(m)} className={cn("min-h-12 rounded-[14px] px-2 text-[14px] font-extrabold md:text-base", mode === m ? "bg-ink text-white" : "text-ink hover:bg-cloud-2")} data-mode={m}>
+            <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => switchMode(m)} className={cn("min-h-12 rounded-[14px] px-2 text-[14px] font-bold md:text-base", mode === m ? "bg-ink text-white" : "text-ink hover:bg-cloud-2")} data-mode={m}>
               {label}
             </button>
           ))}
@@ -238,7 +238,7 @@ export function PerfTool({ figures }: { figures: Figures }) {
       </div>
 
       <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start">
-        <div className="min-w-0 rounded-[22px] border border-line bg-white p-5 md:p-7">
+        <div className="min-w-0 rounded-[28px] border border-white bg-white p-5 md:p-7">
           {mode === "quick" && <QuickInputs q={p.quick} set={(patch) => setP({ quick: { ...p.quick, ...patch } })} errors={r.errors} targets={p.targets} setTargets={(targets) => setP({ targets })} />}
           {mode === "monthly" && <MonthlyInputs m={p.monthly} set={(patch) => setP({ monthly: { ...p.monthly, ...patch } })} errors={r.errors} targets={p.targets} setTargets={(targets) => setP({ targets })} />}
           {mode === "list" && <ListInputs l={p.list} set={(patch) => setP({ list: { ...p.list, ...patch } })} errors={r.errors} flags={Object.fromEntries((r.bookings?.flags ?? []).map((f) => [f.id, f.message]))} onImported={() => track("import_used", toolSlug, { type: "csv" })} />}
@@ -338,7 +338,7 @@ export function PerfTool({ figures }: { figures: Figures }) {
             { id: "revpar", t: "RevPAR = revenue per night you could have sold", ex: k && k.available ? `${money(k.revenue)} ÷ ${k.available} available nights = ${money(k.revpar)}.` : "Revenue ÷ available nights, the same as occupancy × ADR." },
           ].map((x) => (
             <div key={x.id} className="grid content-start gap-1.5 rounded-[18px] border border-line bg-white p-5" data-explain={x.id}>
-              <p className="m-0 text-[16px] font-extrabold">{x.t}</p>
+              <p className="m-0 text-[16px] font-bold">{x.t}</p>
               <p className="m-0 text-sm leading-[1.55] text-ink-copy">{x.ex}</p>
             </div>
           ))}
@@ -347,7 +347,7 @@ export function PerfTool({ figures }: { figures: Figures }) {
 
       {/* WHAT THIS MEANS + NEXT STEP */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-        <div className="rounded-[20px] border border-line bg-white p-6 md:p-8">
+        <div className="rounded-[28px] border border-white bg-white p-6 md:p-8">
           <h2 className="h2 mb-2 text-[24px]">What this means</h2>
           <p className="m-0 text-base leading-[1.7] text-ink-copy" aria-live="polite" data-what-this-means>
             {whatThisMeans(k && k.booked + k.revenue > 0 ? k : null, c)}
@@ -356,7 +356,7 @@ export function PerfTool({ figures }: { figures: Figures }) {
         {inKit ? (
           <div className="flex flex-col rounded-[20px] bg-ink p-6 text-white md:p-8" data-next-step="kit">
             <p className="eyebrow text-coral-200">{copy.kit.eyebrow}</p>
-            <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-extrabold text-white">{copy.kit.title}</h2>
+            <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-bold text-white">{copy.kit.title}</h2>
             <p className="m-0 mb-5 flex-1 text-[15px] leading-[1.6] text-white/85">{copy.kit.text}</p>
             <div>
               <Link href={dsb ? `${toolLink(dsb)}${isLive(dsb) ? "?kit=growing" : ""}` : "/free-tools"} className="btn btn-coral" onClick={() => track("next_step_clicked", toolSlug, { type: "kit" })} data-kit-next>
@@ -367,7 +367,7 @@ export function PerfTool({ figures }: { figures: Figures }) {
         ) : (
           <div className="flex flex-col rounded-[20px] bg-coral-50 p-6 md:p-8" data-next-step="service">
             <p className="eyebrow text-brand">{copy.nextStep.eyebrow}</p>
-            <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-extrabold">{copy.nextStep.title}</h2>
+            <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-bold">{copy.nextStep.title}</h2>
             <p className="m-0 mb-5 flex-1 text-[15px] leading-[1.6] text-ink-copy">{copy.nextStep.text}</p>
             <div>
               <Link href={pricingHref} className="btn btn-coral" onClick={() => track("next_step_clicked", toolSlug, { type: "service" })}>
