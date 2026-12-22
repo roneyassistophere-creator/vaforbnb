@@ -5,13 +5,13 @@
  */
 export const prices = {
   /** Run package, per property per month */
-  run: 0,
+  run: 60,
   /** Guest communication only, per property per month */
   guestOnly: 0,
   /** Grow package, from (per service per month) */
-  grow: 0,
+  grow: 350,
   /** Build package, from (one-off) */
-  build: 0,
+  build: 100,
   /** SEO for short lets, per month */
   seoMonthly: 0,
   /** Social media, per month */

@@ -16,7 +16,7 @@ export function Faq({ items, variant, className }: Props) {
   const [open, setOpen] = useState(0);
 
   const wrapper: Record<FaqVariant, string> = {
-    home: "border-t border-sand-line",
+    home: "border-t border-grey-200",
     services: "card px-6",
     pricing: "border-t border-linen",
     tools: "rounded-[20px] border border-line bg-white px-6 py-1",
@@ -24,7 +24,7 @@ export function Faq({ items, variant, className }: Props) {
     rules: "mt-6 border-t border-line-3",
   };
   const row: Record<FaqVariant, string> = {
-    home: "border-b border-sand-line",
+    home: "border-b border-grey-200",
     services: "border-b border-line-4 last:border-b-transparent",
     pricing: "border-b border-linen",
     tools: "border-b border-line last:border-b-transparent",
@@ -32,7 +32,7 @@ export function Faq({ items, variant, className }: Props) {
     rules: "border-b border-line-3",
   };
   const button: Record<FaqVariant, string> = {
-    home: "py-[22px] text-[17px]",
+    home: "py-6 text-[17px] font-semibold tracking-[-0.015em]",
     services: "py-5 text-base",
     pricing: "py-5 text-base",
     tools: "min-h-[60px] text-base",
@@ -40,7 +40,7 @@ export function Faq({ items, variant, className }: Props) {
     rules: "min-h-[60px] px-1 text-base",
   };
   const answer: Record<FaqVariant, string> = {
-    home: "pr-12 pb-[22px] leading-[1.7]",
+    home: "pr-12 pb-6 text-[16px] leading-[1.65] !text-grey-500",
     services: "pr-8 pb-5 leading-[1.65]",
     pricing: "pr-10 pb-5 leading-[1.65]",
     tools: "pb-5 leading-[1.65]",
@@ -88,7 +88,7 @@ function FaqIcon({ variant, open }: { variant: FaqVariant; open: boolean }) {
         <span
           className={cn(
             "flex size-8 flex-none items-center justify-center rounded-full text-lg",
-            open ? "bg-ink text-white" : "bg-sand-200 text-ink",
+            open ? "bg-navy text-white" : "bg-grey-100 text-navy",
           )}
         >
           {sign}

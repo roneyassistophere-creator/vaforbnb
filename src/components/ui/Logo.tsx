@@ -24,7 +24,7 @@ export function Wordmark({ onDark = false, size = 20 }: { onDark?: boolean; size
       style={{ fontSize: size, letterSpacing: "-0.8px", color: onDark ? "#FFFFFF" : brand.colors.ink }}
     >
       {brand.wordmark.start}
-      <span className="font-normal" style={{ color: onDark ? "#9AA6AF" : "#6B7680" }}>
+      <span className="font-normal" style={{ color: onDark ? "#A1A1A6" : "#6E6E73" }}>
         {brand.wordmark.middle}
       </span>
       {brand.wordmark.end}

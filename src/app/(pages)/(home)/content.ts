@@ -96,7 +96,7 @@ export const steps = [
 export const packageIntro: Record<PackageKey, { title: string; who: string; unit: string }> = {
   run: { title: "Run", who: "For hosts who want the daily work off their phone: messages, cleaners, pricing and reviews.", unit: "per property / month" },
   grow: { title: "Grow", who: "For hosts ready to rely less on Airbnb and win more direct, repeat and longer-stay bookings.", unit: "" },
-  build: { title: "Build", who: "For hosts and operators who want a business that runs without them in every detail.", unit: "" },
+  build: { title: "Build", who: "For hosts and operators who want a business that runs without them in every detail.", unit: "for SOPs, depending on scope" },
 };
 
 export const compare = {
@@ -120,11 +120,39 @@ export const whoTabs = [
   { id: "scale", tab: "Building systems", tag: "Scaling your business", h: "A business that doesn’t need you in every detail", t: "SOPs, finance reporting and direct booking websites that make your short-let business easier to run, sell or hand over.", cta: "See the Build package", href: anchors.servicesPackages, pts: ["The SOPs we train our own team with", "Finance reporting across your portfolio", "A direct booking website you own", "Train any new VA without starting again"] },
 ];
 
-export const cases = [
-  { tag: "[2-bed flat, Manchester]", big: "[4.6 → 4.9]", what: "[Guest communication + reviews]", q: "[Short quote from the client about the result]", who: "[First name · area · property type]" },
-  { tag: "[SA operator, 8 units]", big: "[X hrs/week]", what: "[Run package]", q: "[Short quote from the client about time saved]", who: "[First name · area · property type]" },
-  { tag: "[Cottage, Cornwall]", big: "[X% → Y%]", what: "[Listing + long-stay pricing]", q: "[Short quote about winter occupancy, same months]", who: "[First name · area · property type]" },
-];
+/**
+ * Results: only real, checkable facts. No invented figures or quotes.
+ * Client stories go in `stories` only when the host has agreed to share them,
+ * word for word (the DMCC Act 2024 bans fake or misleading reviews).
+ */
+export const results = {
+  stats: [
+    { big: brand.stats.propertiesSupported, t: "properties supported", s: "for hosts across England, Scotland, Wales and Northern Ireland" },
+    { big: "Mon–Sat", t: "8am–8pm UK time", s: "one trained team, following the same written processes every day" },
+    { big: "1", t: "industry", s: "short-term rentals only. It’s all we do." },
+  ],
+  standards: {
+    eyebrow: "The standards we work to",
+    title: "Airbnb’s Superhost bar",
+    lead: "Airbnb checks every host against these every 3 months. We run your inbox, calendar and reviews with them in mind.",
+    rows: [
+      { k: "4.8+", t: "overall rating", s: "Clear check-in details, quick answers, problems fixed fast and calm review replies." },
+      { k: "90%", t: "of new messages answered within 24 hours", s: "General guest replies in under 5 minutes during our hours." },
+      { k: "<1%", t: "cancellation rate", s: "Calendars, blocks and bookings checked, so a mix-up doesn’t force a cancellation." },
+    ],
+    source: { label: "Source: Airbnb Help Centre, How to become a Superhost", href: "https://www.airbnb.co.uk/help/article/829" },
+    note: "Your rating and Superhost status depend on your property and your guests. We can’t guarantee them.",
+  },
+  story: {
+    eyebrow: "How we started",
+    title: "One host, then word of mouth",
+    text: "It began when I helped a friend launch his short-let business in the UK. He started recommending me to other hosts he knew, and many of them still work with us today.",
+    cta: "Read our story",
+  },
+};
+
+/** Real client stories, shared with permission. Empty until a host agrees. */
+export const stories: { quote: string; who: string; what: string }[] = [];
 
 export const aiSearch = {
   badge: "New · Airbnb AI search",
@@ -163,7 +191,7 @@ export const promises = [
 export const priceCards = [
   { key: "run" as const, t: "Run", who: "The daily work, done properly.", unit: "per property / month", inc: ["Guest communication", "Listing and pricing", "Cleaning, laundry, maintenance", "Review management", "Monthly finance check"], popular: true, cta: "Start with a free audit", href: brand.links.freeAudit },
   { key: "grow" as const, t: "Grow", who: "More direct bookings and a stronger brand.", unit: "", inc: ["Direct booking website", "SEO for short lets", "Social media"], popular: false, cta: "Talk about growth", href: brand.links.bookCall },
-  { key: "build" as const, t: "Build", who: "Systems that last.", unit: "", inc: ["SOPs and systems", "Co-hosting support (soon)"], popular: false, cta: "Talk about systems", href: brand.links.bookCall },
+  { key: "build" as const, t: "Build", who: "Systems that last.", unit: "for SOPs, depending on scope", inc: ["SOPs and systems", "Co-hosting support (soon)"], popular: false, cta: "Talk about systems", href: brand.links.bookCall },
 ];
 
 export const faq: FaqEntry[] = [

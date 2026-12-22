@@ -243,7 +243,7 @@ test("mega menu: mouse and keyboard; resource links open a new tab; hub and tool
   await expect(item.locator("[data-menu-for]")).toHaveText("Rules, deposits and cleaning steps for pet-friendly stays");
   for (const sel of ["[data-menu-hub]", "[data-menu-rules]", "[data-menu-all-tools]", "[data-menu-tool]"]) await expect(page.locator(`#resources-menu ${sel}`).first()).not.toHaveAttribute("target", /.+/);
   await expect(page.locator("#resources-menu [data-menu-hub]")).toHaveAttribute("href", "/free-resources");
-  await expect(page.locator("#resources-menu [data-menu-all-tools]")).toHaveText(/See all \d+ free tools →/);
+  await expect(page.locator("#resources-menu [data-menu-all-tools]")).toHaveText(/See all \d+ free tools/);
   await expect(page.locator("#resources-menu [data-menu-band]")).toContainText("Rules last checked");
   const [tab] = await Promise.all([context.waitForEvent("page"), item.click()]);
   await tab.waitForLoadState();

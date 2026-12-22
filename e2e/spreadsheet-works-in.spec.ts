@@ -26,7 +26,7 @@ for (const slug of slugs) {
     await page.goto(`/free-resources/${slug}`);
     await expect(page.locator("[data-section='faq']").getByRole("button", { name: pages[slug] })).toBeVisible();
     const html = await (await request.get(`/free-resources/${slug}`)).text();
-    const faq = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].map((m) => m[1]).find((j) => j.includes('"FAQPage"'));
+    const faq = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((j) => j.includes('"FAQPage"'));
     expect(faq).toBeTruthy();
     expect(faq).toContain(pages[slug]);
   });

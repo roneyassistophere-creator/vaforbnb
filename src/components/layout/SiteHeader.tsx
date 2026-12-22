@@ -28,10 +28,10 @@ type Props = {
 
 const linkCls = (isActive: boolean) =>
   cn(
-    "text-ink hover:text-ink",
+    "no-underline transition-colors",
     isActive
-      ? "underline decoration-coral decoration-2 underline-offset-[6px]"
-      : "no-underline hover:underline hover:decoration-coral hover:decoration-2 hover:underline-offset-[6px]",
+      ? "text-navy underline decoration-pink decoration-2 underline-offset-[8px]"
+      : "text-grey-700 hover:text-navy",
   );
 
 export function SiteHeader({ active, cta, resources }: Props) {
@@ -39,13 +39,13 @@ export function SiteHeader({ active, cta, resources }: Props) {
   const primary = cta ?? headerCtas.primary;
 
   return (
-    <header className="relative z-30 border-b border-[var(--line-color)] bg-white">
-      <div className="wrap flex min-h-[72px] items-center justify-between gap-5 md:min-h-[76px]">
+    <header className="relative z-30 border-b border-grey-200 bg-white">
+      <div className="wrap flex min-h-16 items-center justify-between gap-5 md:min-h-[68px]">
         <Logo />
 
         <nav
           aria-label="Main"
-          className="hidden items-center gap-4 text-[14.5px] font-semibold whitespace-nowrap lg:flex xl:gap-[30px] xl:text-[15px]"
+          className="hidden items-center gap-5 text-[14.5px] font-medium tracking-[-0.01em] whitespace-nowrap lg:flex xl:gap-7"
         >
           {mainNav.map((item) =>
             item.key === "freeResources" ? (
@@ -78,13 +78,13 @@ export function SiteHeader({ active, cta, resources }: Props) {
         <div className="flex items-center gap-2.5">
           <SmartLink
             href={headerCtas.secondary.href}
-            className="mr-2 hidden text-[15px] font-bold whitespace-nowrap text-ink no-underline hover:text-ink xl:inline"
+            className="mr-2 hidden text-[14.5px] font-semibold tracking-[-0.01em] whitespace-nowrap text-navy no-underline hover:text-navy hover:underline hover:underline-offset-4 xl:inline"
           >
             {headerCtas.secondary.label}
           </SmartLink>
           <SmartLink
             href={primary.href}
-            className="btn btn-ink min-h-[42px] md:min-h-[44px] lg:whitespace-nowrap"
+            className="ui-btn ui-btn-primary ui-btn-sm"
           >
             {primary.label}
           </SmartLink>
@@ -94,7 +94,7 @@ export function SiteHeader({ active, cta, resources }: Props) {
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
-            className="flex size-[42px] cursor-pointer items-center justify-center rounded-[10px] border border-line-strong bg-white lg:hidden"
+            className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-grey-300 bg-white lg:hidden"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
               {open ? (
@@ -190,7 +190,7 @@ function DesktopDropdown({
           aria-controls="services-menu"
           aria-label={`${item.label} menu`}
           onClick={() => setOpen((v) => !v)}
-          className="flex size-6 cursor-pointer items-center justify-center rounded-md border-none bg-transparent text-ink hover:bg-cloud"
+          className="flex size-6 cursor-pointer items-center justify-center rounded-full border-none bg-transparent text-grey-700 hover:bg-grey-100 hover:text-navy"
         >
           <svg
             width="12"
@@ -216,7 +216,7 @@ function DesktopDropdown({
           id="services-menu"
           className="absolute top-full left-1/2 -translate-x-1/2 pt-4"
         >
-          <div className="w-[min(860px,calc(100vw-48px))] overflow-hidden rounded-[20px] border border-line bg-white shadow-[0_24px_60px_rgba(20,33,43,0.16)]">
+          <div className="w-[min(860px,calc(100vw-48px))] overflow-hidden rounded-[22px] border border-grey-200 bg-white shadow-[0_24px_60px_rgba(20,33,43,0.12)]">
             <div className="grid grid-cols-3 gap-2 p-5">
               {item.dropdown.map((g) => (
                 <MenuGroup
@@ -226,16 +226,16 @@ function DesktopDropdown({
                 />
               ))}
             </div>
-            <div className="flex items-center justify-between gap-4 border-t border-line-4 bg-cloud-2 px-6 py-4">
-              <p className="m-0 text-[13px] font-medium text-muted">
+            <div className="flex items-center justify-between gap-4 border-t border-grey-200 bg-grey-50 px-6 py-4">
+              <p className="m-0 text-[13px] font-medium text-grey-500">
                 Not sure what you need? Most hosts start with Run.
               </p>
               <Link
                 href={routes.services}
                 onClick={() => setOpen(false)}
-                className="text-sm font-extrabold text-brand no-underline"
+                className="ui-link text-sm"
               >
-                See all services →
+                See all services
               </Link>
             </div>
           </div>
@@ -254,10 +254,10 @@ function MenuGroup({
 }) {
   return (
     <div className="rounded-[14px] p-2">
-      <p className="m-0 px-2.5 text-xs font-extrabold tracking-[1.2px] text-muted uppercase">
+      <p className="m-0 px-2.5 text-[13px] font-semibold text-grey-500">
         {group.heading}
       </p>
-      <p className="m-0 mt-0.5 mb-2 px-2.5 text-[13px] font-medium text-subtle">
+      <p className="m-0 mt-0.5 mb-2 px-2.5 text-[13px] text-grey-500">
         {group.line}
       </p>
       <ul className="m-0 grid list-none gap-0.5 p-0">
@@ -266,7 +266,7 @@ function MenuGroup({
             <SmartLink
               href={l.href}
               onClick={onNavigate}
-              className="flex items-center justify-between gap-2 rounded-[10px] px-2.5 py-2 text-[15px] font-bold text-ink no-underline hover:bg-coral-50 hover:text-ink"
+              className="flex items-center justify-between gap-2 rounded-[10px] px-2.5 py-2 text-[15px] font-semibold text-navy no-underline hover:bg-grey-50 hover:text-navy"
             >
               {l.label}
               {l.note && (
@@ -299,7 +299,7 @@ function MobileNav({
     <nav
       id="mobile-nav"
       aria-label="Mobile"
-      className="border-t border-[var(--line-color)] bg-white lg:hidden"
+      className="border-t border-grey-200 bg-white lg:hidden"
     >
       <div className="wrap flex flex-col py-2">
         {mainNav.map((item) =>
@@ -314,7 +314,7 @@ function MobileNav({
           ) : (
             <div
               key={item.key}
-              className="border-b border-line-4 last:border-b-0"
+              className="border-b border-grey-200 last:border-b-0"
             >
               <div className="flex items-center justify-between">
                 <Link
@@ -322,8 +322,8 @@ function MobileNav({
                   onClick={onNavigate}
                   aria-current={item.key === active ? "page" : undefined}
                   className={cn(
-                    "flex-1 py-3.5 text-base font-semibold text-ink no-underline",
-                    item.key === active && "text-brand",
+                    "flex-1 py-3.5 text-base font-semibold text-navy no-underline",
+                    item.key === active && "underline decoration-pink decoration-2 underline-offset-[6px]",
                   )}
                 >
                   {item.label}
@@ -336,7 +336,7 @@ function MobileNav({
                     onClick={() =>
                       setExpanded((v) => (v === item.key ? null : item.key))
                     }
-                    className="flex size-10 cursor-pointer items-center justify-center rounded-lg border-none bg-cloud"
+                    className="flex size-10 cursor-pointer items-center justify-center rounded-full border-none bg-grey-100"
                   >
                     <svg
                       width="14"
@@ -364,7 +364,7 @@ function MobileNav({
                 <div className="grid gap-3 pb-3">
                   {item.dropdown.map((g) => (
                     <div key={g.heading}>
-                      <p className="m-0 mb-1 text-xs font-extrabold tracking-[1.2px] text-muted uppercase">
+                      <p className="m-0 mb-1 text-[13px] font-semibold text-grey-500">
                         {g.heading}
                       </p>
                       {g.links.map((l) => (
@@ -372,7 +372,7 @@ function MobileNav({
                           key={l.label}
                           href={l.href}
                           onClick={onNavigate}
-                          className="flex items-center justify-between py-2 pl-3 text-[15px] font-semibold text-ink no-underline"
+                          className="flex items-center justify-between py-2 pl-3 text-[15px] font-medium text-navy no-underline"
                         >
                           {l.label}
                           {l.note && (
@@ -391,7 +391,7 @@ function MobileNav({
         )}
         <SmartLink
           href={headerCtas.secondary.href}
-          className="btn btn-coral my-3"
+          className="ui-btn ui-btn-primary my-3"
         >
           Get a {headerCtas.secondary.label.toLowerCase()}
         </SmartLink>

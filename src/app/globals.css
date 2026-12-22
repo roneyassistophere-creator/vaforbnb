@@ -92,6 +92,18 @@
   --color-steel-50: #e8eef3;
   --color-steel-100: #eef1f4;
 
+  /* Brand design system (Apple-like redesign, Dec 2026): navy, pink, white, black and neutral greys only. */
+  --color-navy: #14212b;
+  --color-navy-deep: #0e1820;
+  --color-pink: #f0595a;
+  --color-grey-50: #f5f5f7;
+  --color-grey-100: #ececef;
+  --color-grey-200: #e2e2e6;
+  --color-grey-300: #d2d2d7;
+  --color-grey-400: #a1a1a6;
+  --color-grey-500: #6e6e73;
+  --color-grey-700: #424245;
+
   /* Dark surfaces */
   --color-night-line: #22313c;
   --color-night-2: #2a3a46;
@@ -118,6 +130,19 @@
 /* --------------------------------------------------------------------------
    Page flavors
    -------------------------------------------------------------------------- */
+/* One font everywhere: the old per-page font names all point at the site font (Inter, from layout.tsx). */
+:root {
+  --font-manrope: var(--font-inter);
+  --font-instrument-serif: var(--font-inter);
+  --font-sora: var(--font-inter);
+  --font-plus-jakarta: var(--font-inter);
+  --font-outfit: var(--font-inter);
+  --font-plex-mono: var(--font-inter);
+  --font-jetbrains-mono: var(--font-inter);
+  --font-bricolage: var(--font-inter);
+  --font-dm-serif: var(--font-inter);
+}
+
 :root {
   --display-font: var(--font-manrope), system-ui, sans-serif;
   --page-bg: #ffffff;
@@ -275,12 +300,14 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
   a {
-    color: var(--color-brand);
+    color: var(--color-navy);
   }
   a:hover {
-    color: var(--color-brand-deep);
+    color: var(--color-navy-deep);
   }
   button,
   input,
@@ -494,6 +521,235 @@
   .sr-only-label {
     position: absolute;
     left: -9999px;
+  }
+
+  /* ------------------------------------------------------------------------
+     Design system (Dec 2026): minimal and premium, brand colours only.
+     Pages move onto these classes one at a time; the homepage, header and
+     footer use them first. Pink is only for large text, decorations and
+     on navy (it's 3.3:1 on white, too low for small text).
+     ------------------------------------------------------------------------ */
+  .ui-section {
+    padding: 120px 0;
+  }
+  @media (max-width: 899px) {
+    .ui-section {
+      padding: 76px 0;
+    }
+  }
+  .ui-grey {
+    background: var(--color-grey-50);
+  }
+  .ui-dark {
+    background: var(--color-navy);
+    color: #ffffff;
+  }
+
+  .ui-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-grey-500);
+  }
+  .ui-eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--color-pink);
+  }
+  .ui-dark .ui-eyebrow {
+    color: var(--color-grey-400);
+  }
+
+  .ui-h1 {
+    margin: 0;
+    font-size: clamp(42px, 6.2vw, 80px);
+    line-height: 1.04;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    color: var(--color-navy);
+    text-wrap: balance;
+  }
+  .ui-h2 {
+    margin: 0;
+    font-size: clamp(32px, 4.2vw, 54px);
+    line-height: 1.07;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: var(--color-navy);
+    text-wrap: balance;
+  }
+  .ui-h3 {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.25;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--color-navy);
+  }
+  .ui-dark .ui-h2,
+  .ui-dark .ui-h3 {
+    color: #ffffff;
+  }
+  /* The key words of a heading. */
+  .ui-accent {
+    color: var(--color-pink);
+  }
+
+  .ui-lead {
+    margin: 0;
+    font-size: clamp(18px, 1.55vw, 21px);
+    line-height: 1.5;
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    color: var(--color-grey-500);
+    text-wrap: pretty;
+  }
+  .ui-dark .ui-lead {
+    color: var(--color-grey-400);
+  }
+  .ui-text {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--color-grey-500);
+  }
+
+  .ui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 0 26px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+  .ui-btn:active {
+    transform: scale(0.98);
+  }
+  .ui-btn-sm {
+    min-height: 40px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+  .ui-btn-primary {
+    background: var(--color-navy);
+    color: #ffffff;
+  }
+  .ui-btn-primary:hover {
+    background: #000000;
+    color: #ffffff;
+  }
+  .ui-btn-secondary {
+    background: transparent;
+    color: var(--color-navy);
+    border-color: var(--color-grey-300);
+  }
+  .ui-btn-secondary:hover {
+    border-color: var(--color-navy);
+    color: var(--color-navy);
+  }
+  .ui-btn-pink {
+    background: var(--color-pink);
+    color: var(--color-navy);
+  }
+  .ui-btn-pink:hover {
+    background: #ffffff;
+    color: var(--color-navy);
+  }
+  .ui-btn-light {
+    background: #ffffff;
+    color: var(--color-navy);
+  }
+  .ui-btn-light:hover {
+    background: var(--color-grey-100);
+    color: var(--color-navy);
+  }
+  .ui-btn-ghost-light {
+    background: transparent;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .ui-btn-ghost-light:hover {
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+
+  /* A text link with a chevron, like "Learn more ›". */
+  .ui-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-navy);
+    text-decoration: none;
+  }
+  .ui-link::after {
+    content: "›";
+    font-size: 1.25em;
+    line-height: 1;
+    color: var(--color-pink);
+    transition: transform 0.2s ease;
+  }
+  .ui-link:hover {
+    color: var(--color-navy);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  .ui-link:hover::after {
+    transform: translateX(2px);
+  }
+  .ui-dark .ui-link,
+  .ui-dark .ui-link:hover {
+    color: #ffffff;
+  }
+
+  .ui-card {
+    background: var(--color-grey-50);
+    border-radius: 24px;
+  }
+  .ui-grey .ui-card {
+    background: #ffffff;
+  }
+
+  .ui-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--color-grey-100);
+    color: var(--color-navy);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+  }
+  .ui-grey .ui-card .ui-tag {
+    background: var(--color-grey-50);
   }
 }
 

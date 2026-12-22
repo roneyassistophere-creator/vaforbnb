@@ -87,7 +87,7 @@ export const brand = {
 
   /** Figures shown in copy. Replace bracketed placeholders with real numbers. */
   stats: {
-    propertiesSupported: "[X]", // TODO
+    propertiesSupported: "137",
     freeToolsCount: 23,
     startWithinDays: "[X]", // TODO
   },
