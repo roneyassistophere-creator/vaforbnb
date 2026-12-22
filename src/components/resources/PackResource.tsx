@@ -41,9 +41,9 @@ export function PackResource({ r }: { r: Resource }) {
           steps={steps}
           nations={p.nations.map((n) => nationNote(n))}
           doneText={p.plan.doneText}
-          planTitle="Your fire safety routine, step by step"
+          planTitle={p.planTitle || "Your fire safety routine, step by step"}
           eyebrow="Routine"
-          pickerHint="Choose a nation to see its fire safety notes, from our UK Rules Hub. Remembered on this device only."
+          pickerHint={p.pickerHint || "Choose a nation to see its fire safety notes, from our UK Rules Hub. Remembered on this device only."}
           noteInPicker
           between={
             p.fits ? (

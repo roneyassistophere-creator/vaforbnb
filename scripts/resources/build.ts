@@ -46,6 +46,8 @@ import * as guestRegister from "../../src/lib/resources/docs/guestRegisterTempla
 import { layout as guestRegisterLayout, registerDocx, registerXlsx } from "../../src/lib/resources/docs/guestRegisterTemplateFiles";
 import * as damageReport from "../../src/lib/resources/docs/damageIncidentReport";
 import { layout as damageLayout, logXlsx as damageXlsx, reportDocx as damageDocx } from "../../src/lib/resources/docs/damageIncidentReportFiles";
+import * as cleanerPack from "../../src/lib/resources/docs/cleanerOnboardingPack";
+import { editables as cleanerEditables, layouts as cleanerLayouts, packZip as cleanerZip } from "../../src/lib/resources/docs/cleanerOnboardingPackFiles";
 import postgres from "postgres";
 import { formatDate, londonToday } from "../../src/lib/tools/figures";
 
@@ -292,7 +294,44 @@ function damageIncidentReport(): Built {
   return { slug: damageReport.slug, version: damageReport.version, title: damageReport.title, doc, pages: pdfPages(bytes) ?? 0, files: { [damageReport.files.pdf]: bytes, [damageReport.files.docx]: damageDocx(), [damageReport.files.xlsx]: damageXlsx() }, previewPages: [0, 1, 2] };
 }
 
-const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupAndFurnishingBudget, "photo-shoot-prep-checklist": photoShootPrepChecklist, "certificate-and-renewal-log": certificateAndRenewalLog, "guest-register-template-printable": guestRegisterTemplate, "damage-incident-report": damageIncidentReport };
+/** The cleaner onboarding pack: six items (PDF + Word/Excel), Start here, README, and the "Download all" zip. */
+function cleanerOnboardingPack(): Built {
+  const updated = formatDate(londonToday());
+  const render = (doc: Doc, title: string) => {
+    const pdf = new jsPDF({ unit: "pt", format: "a4" });
+    renderPdf(pdf, doc);
+    pdf.setProperties({ title, author: "VA for BnB", creator: "VA for BnB", keywords: "Airbnb cleaner onboarding, cleaner checklist, holiday let cleaner agreement" });
+    pdf.setLanguage("en-GB");
+    return new Uint8Array(pdf.output("arraybuffer"));
+  };
+  const L = cleanerLayouts(pdfMeasure(new jsPDF({ unit: "pt", format: "a4" })), updated);
+  const startHere = render(L.startHere, `${cleanerPack.title}: start here`);
+  const pdfs = L.items.map((d, n) => render(d, cleanerPack.items[n].title));
+  const eds = cleanerEditables();
+  const files: Record<string, Uint8Array> = { [cleanerPack.zipFile]: cleanerZip({ startHere, pdfs, editables: eds }, updated) };
+  cleanerPack.items.forEach((it, n) => {
+    files[cleanerPack.fileName(it, "pdf")] = pdfs[n];
+    files[cleanerPack.fileName(it, it.editable)] = eds[n];
+  });
+  return {
+    slug: cleanerPack.slug,
+    version: cleanerPack.version,
+    title: cleanerPack.title,
+    doc: L.startHere,
+    pages: pdfPages(startHere) ?? 0,
+    files,
+    previewPages: [],
+    extraPreviews: [
+      { file: "preview-property-brief.png", doc: L.items[0] },
+      { file: "preview-sign-off.png", doc: L.items[2] },
+      { file: "preview-report-card.png", doc: L.items[4] },
+      { file: "preview-start-here.png", doc: L.startHere },
+    ],
+    reviewDocs: L.items.map((doc, n) => ({ name: cleanerPack.items[n].base, doc })),
+  };
+}
+
+const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupAndFurnishingBudget, "photo-shoot-prep-checklist": photoShootPrepChecklist, "certificate-and-renewal-log": certificateAndRenewalLog, "guest-register-template-printable": guestRegisterTemplate, "damage-incident-report": damageIncidentReport, "cleaner-onboarding-pack": cleanerOnboardingPack };
 
 async function main() {
   const slug = process.argv[2];

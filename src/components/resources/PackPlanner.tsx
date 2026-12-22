@@ -101,24 +101,26 @@ export function PackPlanner({
 
   return (
     <div className="grid gap-10">
-      <section aria-labelledby="personalise" className="rounded-[20px] border border-sand-line bg-white p-5 md:p-6" data-personalise>
-        <h2 id="personalise" className="m-0 text-[22px] font-extrabold tracking-[-0.4px]">
-          Where’s your property?
-        </h2>
-        <p className="m-0 mt-1 text-[14.5px] text-body">{pickerHint}</p>
-        <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Where’s your property?">
-          {nations.map((n) => (
-            <button key={n.key} type="button" role="radio" aria-checked={nation === n.key} onClick={() => setNation(nation === n.key ? "" : n.key)} className={cn("btn min-h-11 rounded-full px-4", nation === n.key ? "btn-ink" : "btn-outline")} data-nation={n.key}>
-              {n.label}
-            </button>
-          ))}
-        </div>
-        {noteInPicker && note && (
-          <div className="mt-4">
-            <NoteBox note={note} />
+      {nations.length > 0 && (
+        <section aria-labelledby="personalise" className="rounded-[20px] border border-sand-line bg-white p-5 md:p-6" data-personalise>
+          <h2 id="personalise" className="m-0 text-[22px] font-extrabold tracking-[-0.4px]">
+            Where’s your property?
+          </h2>
+          <p className="m-0 mt-1 text-[14.5px] text-body">{pickerHint}</p>
+          <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Where’s your property?">
+            {nations.map((n) => (
+              <button key={n.key} type="button" role="radio" aria-checked={nation === n.key} onClick={() => setNation(nation === n.key ? "" : n.key)} className={cn("btn min-h-11 rounded-full px-4", nation === n.key ? "btn-ink" : "btn-outline")} data-nation={n.key}>
+                {n.label}
+              </button>
+            ))}
           </div>
-        )}
-      </section>
+          {noteInPicker && note && (
+            <div className="mt-4">
+              <NoteBox note={note} />
+            </div>
+          )}
+        </section>
+      )}
 
       {between}
 

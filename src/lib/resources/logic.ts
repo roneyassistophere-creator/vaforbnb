@@ -346,7 +346,7 @@ export function cleanResourcePack(x: unknown): ResourceContent["pack"] {
     })
     .filter((i) => i.key && i.title)
     .slice(0, 20);
-  return { counts: str(o.counts, 80), warning: str(o.warning, 400), fitsTitle: str(o.fitsTitle, 120), fits: str(o.fits, 900), plan: base.plan, nations: base.nations, items };
+  return { counts: str(o.counts, 80), warning: str(o.warning, 400), fitsTitle: str(o.fitsTitle, 120), fits: str(o.fits, 900), plan: base.plan, nations: base.nations, items, ...(str(o.planTitle, 120) ? { planTitle: str(o.planTitle, 120) } : {}), ...(str(o.pickerHint, 300) ? { pickerHint: str(o.pickerHint, 300) } : {}) };
 }
 
 /** A spreadsheet resource's page blocks (see SheetBlock). */

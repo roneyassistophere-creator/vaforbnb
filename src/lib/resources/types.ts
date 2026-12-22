@@ -106,6 +106,10 @@ export type ResourcePack = {
   plan: PackPlan | null;
   nations: PackNation[];
   items: ResourcePackItem[];
+  /** Heading over the routine (default: the fire safety pack's). */
+  planTitle?: string;
+  /** Line under "Where's your property?" (hidden when there are no nation notes). */
+  pickerHint?: string;
 };
 
 /**
