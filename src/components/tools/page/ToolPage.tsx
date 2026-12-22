@@ -17,19 +17,7 @@ import { formatDate } from "@/lib/tools/figures";
 type DataProps = { [key: `data-${string}`]: string | number | boolean | undefined };
 
 /** White hero: breadcrumbs, a centred title, a short answer and badges. Kept compact so the tool sits near the top. */
-export function ToolHero({
-  seo,
-  title,
-  lead,
-  badges,
-  children,
-}: {
-  seo: PageSeo;
-  title: ReactNode;
-  lead?: ReactNode;
-  badges?: ReactNode;
-  children?: ReactNode;
-}) {
+export function ToolHero({ seo, title, lead, badges, children }: { seo: PageSeo; title: ReactNode; lead?: ReactNode; badges?: ReactNode; children?: ReactNode }) {
   return (
     <section className="bg-white">
       <div className="wrap pt-6 pb-12 md:pt-8 md:pb-16">
@@ -159,7 +147,9 @@ export function RelatedTools({
             className="group flex min-h-[168px] flex-col gap-2 rounded-[24px] bg-grey-50 p-6 text-navy no-underline transition-colors hover:bg-grey-100 hover:text-navy"
             {...(dataAttr ? { "data-related": t.id } : {})}
           >
-            <span className={cn("self-start rounded-full px-2.5 py-[3px] text-[12px] font-semibold", isLive(t) ? "bg-white text-navy" : "bg-white text-grey-500")}>{isLive(t) ? "Free" : "Coming soon"}</span>
+            <span className={cn("self-start rounded-full px-2.5 py-[3px] text-[12px] font-semibold", isLive(t) ? "bg-white text-navy" : "bg-white text-grey-500")}>
+              {isLive(t) ? "Free" : "Coming soon"}
+            </span>
             <span className="mt-1 text-[18px] leading-[1.25] font-semibold tracking-[-0.02em]">{t.name}</span>
             <span className="flex-1 text-[15px] leading-[1.5] text-grey-500">{t.q}</span>
             <span aria-hidden="true" className="text-[20px] leading-none text-pink transition-transform group-hover:translate-x-1">
@@ -207,7 +197,9 @@ export function Changelog({ items, children, title = "Changelog" }: { items?: { 
 
 /** Small tag that marks one of our own assumptions in "How it works". */
 export function AssumptionTag({ className }: { className?: string }) {
-  return <span className={cn("mr-2 inline-block rounded-full bg-white px-2 py-[2px] align-[1px] text-[10px] font-semibold tracking-[0.06em] text-navy ring-1 ring-grey-200", className)}>ASSUMPTION</span>;
+  return (
+    <span className={cn("mr-2 inline-block rounded-full bg-white px-2 py-[2px] align-[1px] text-[10px] font-semibold tracking-[0.06em] text-navy ring-1 ring-grey-200", className)}>ASSUMPTION</span>
+  );
 }
 
 /** "Your figures stay on your device" line under the hero. */

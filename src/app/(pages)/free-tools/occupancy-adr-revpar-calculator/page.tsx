@@ -37,7 +37,8 @@ async function Changelog_() {
       <time dateTime={c.model.versionDate} className="font-semibold text-navy">
         {formatDate(c.model.versionDate)}
       </time>{" "}
-      · Version {c.model.version}: Quick, Monthly tracker and Booking list modes; year-on-year comparison with the RevPAR breakdown, targets, before/after test, weekend and weekday analysis, gap nights, portfolio and insights.
+      · Version {c.model.version}: Quick, Monthly tracker and Booking list modes; year-on-year comparison with the RevPAR breakdown, targets, before/after test, weekend and weekday analysis, gap
+      nights, portfolio and insights.
     </p>
   );
 }
