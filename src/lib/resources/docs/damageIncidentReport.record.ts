@@ -91,6 +91,7 @@ export const record = {
     rulesSnapshot: [],
     linkedSnapshot: [],
     showRulesDate: false,
+    spreadsheetWorksIn: ["Microsoft Excel", "Google Sheets"],
     templates: {
       cardsTitle: "Step 2: The messages",
       banner: null,

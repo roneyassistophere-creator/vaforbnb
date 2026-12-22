@@ -20,11 +20,11 @@ const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => (
 );
 
 /** The spreadsheet apps the workbook was tested in. */
-export function WorksIn({ apps }: { apps: string[] }) {
+export function WorksIn({ apps, label = "Works in:" }: { apps: string[]; label?: string }) {
   if (!apps.length) return null;
   return (
     <p className="m-0 mt-4 flex flex-wrap items-center gap-2 text-[14px] font-bold text-body" data-works-in>
-      <span>Works in:</span>
+      <span>{label}</span>
       {apps.map((a) => (
         <span key={a} className="inline-flex items-center gap-1.5 rounded-full border border-green-100 bg-green-50 px-3 py-1 text-[13.5px] text-ink" data-works-in-app={a}>
           <Tick />

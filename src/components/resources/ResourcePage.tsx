@@ -73,7 +73,7 @@ export function ResourcePage({ r, seo, related, today, emailToMe, rulesLastCheck
               {c.showRulesDate && rulesLastChecked && <span data-rules-date>Rules last checked {dayMonthYear(rulesLastChecked)}</span>}
               <span className="text-green">Free · No sign-up</span>
             </p>
-            {sheet && <WorksIn apps={sheet.worksIn} />}
+            {sheet ? <WorksIn apps={sheet.worksIn} /> : c.spreadsheetWorksIn?.length ? <WorksIn apps={c.spreadsheetWorksIn} label="Spreadsheet works in:" /> : null}
             {c.pack?.counts && (
               <p className="m-0 mt-3 text-[15px] font-extrabold" data-pack-counts>
                 {c.pack.counts}

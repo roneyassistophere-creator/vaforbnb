@@ -110,6 +110,7 @@ export const record = {
     rulesSnapshot: [],
     linkedSnapshot: [],
     showRulesDate: true,
+    spreadsheetWorksIn: ["Microsoft Excel", "Google Sheets"],
     templates: null,
     guide: null,
     sheet: null,

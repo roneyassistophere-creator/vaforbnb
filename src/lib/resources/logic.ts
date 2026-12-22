@@ -325,6 +325,7 @@ export function cleanContent(x: unknown): ResourceContent {
       .filter((x) => x.key && x.hash)
       .slice(0, 10),
     showRulesDate: o.showRulesDate === true,
+    ...(list(o.spreadsheetWorksIn, 6, 40).length ? { spreadsheetWorksIn: list(o.spreadsheetWorksIn, 6, 40) } : {}),
     templates: cleanTemplates(o.templates),
     guide: cleanGuide(o.guide),
     sheet: cleanSheet(o.sheet),

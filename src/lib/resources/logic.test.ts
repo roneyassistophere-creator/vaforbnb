@@ -5,6 +5,7 @@ import {
   addFileVersion,
   applyFilters,
   buildMenu,
+  cleanContent,
   cleanSettings,
   countLabel,
   currentFiles,
@@ -274,5 +275,13 @@ describe("files: zip, PDF pages, sheets, image sizes", () => {
     new DataView(png.buffer).setUint32(16, 1240);
     new DataView(png.buffer).setUint32(20, 1754);
     expect(imageSize(png)).toEqual({ width: 1240, height: 1754 });
+  });
+});
+
+describe("spreadsheetWorksIn (Excel downloads on non-sheet pages)", () => {
+  it("keeps up to 6 app names, and leaves the field out when there are none", () => {
+    expect(cleanContent({ spreadsheetWorksIn: ["Microsoft Excel", "Google Sheets", 3] }).spreadsheetWorksIn).toEqual(["Microsoft Excel", "Google Sheets"]);
+    expect("spreadsheetWorksIn" in cleanContent({})).toBe(false);
+    expect("spreadsheetWorksIn" in cleanContent({ spreadsheetWorksIn: [] })).toBe(false);
   });
 });

@@ -83,6 +83,8 @@ export type ResourceContent = {
   linkedSnapshot: { key: string; label: string; hash: string }[];
   /** Show "Rules last checked [date]" (the Rules Hub date) on the page. */
   showRulesDate: boolean;
+  /** Non-sheet pages with an Excel download: the spreadsheet apps that file was tested in (only apps that passed). Sheet pages use sheet.worksIn. */
+  spreadsheetWorksIn?: string[];
   /** Template resources: copyable message cards, timeline, placeholder guide and checklist. */
   templates: TemplateBlock | null;
   /** Guide resources: the article on the page (key takeaways, contents, sections). */
