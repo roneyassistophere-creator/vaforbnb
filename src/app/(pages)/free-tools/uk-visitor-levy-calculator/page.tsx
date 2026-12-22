@@ -29,7 +29,7 @@ export default async function VisitorLevyPage() {
           <h1 className="m-0 mt-5 mb-4 max-w-[860px] text-[34px] leading-[1.08] font-bold tracking-[-1.6px] md:text-[52px]">{hero.title}</h1>
           <p className="m-0 max-w-[780px] text-[17px] leading-[1.65] text-ink-copy md:text-lg">{hero.shortAnswer}</p>
           <div className="mt-5 flex flex-wrap gap-2">
-            <InfoBadge dot="#14212B">Rates last checked {checked}</InfoBadge>
+            <InfoBadge dot="#F0595A">Rates last checked {checked}</InfoBadge>
             <InfoBadge dot="#14212B">{hero.badges[0]}</InfoBadge>
             <InfoBadge dot="#14212B">{hero.badges[1]}</InfoBadge>
             <InfoBadge dot="#F0595A">{hero.badges[2]}</InfoBadge>

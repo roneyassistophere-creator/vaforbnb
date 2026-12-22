@@ -120,7 +120,7 @@ export function ToolNote({ children, className, ...data }: { children: ReactNode
 }
 
 /** FAQ on grey: sticky title on the left, the questions on the right. */
-export function ToolFaq({ title, items, className }: { title: ReactNode; items: FaqEntry[]; className?: string }) {
+export function ToolFaq({ title, items, children, className }: { title: ReactNode; items?: FaqEntry[]; children?: ReactNode; className?: string }) {
   return (
     <section className={cn("ui-grey", className)}>
       <div className="wrap grid grid-cols-1 items-start gap-10 py-[72px] md:py-24 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-20">
@@ -128,7 +128,7 @@ export function ToolFaq({ title, items, className }: { title: ReactNode; items: 
           <p className="ui-eyebrow">FAQ</p>
           <h2 className="ui-h2 text-[clamp(30px,3.6vw,44px)]">{title}</h2>
         </div>
-        <Faq items={items} variant="home" />
+        {items ? <Faq items={items} variant="home" /> : children}
       </div>
     </section>
   );

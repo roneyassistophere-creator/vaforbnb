@@ -357,7 +357,7 @@ export function Questions({
       {sectionTitles.map((title, i) => {
         const isOpen = open === i;
         return (
-          <section key={title} className={cn("rounded-[18px] border bg-white", isOpen ? "border-ink" : "border-line")}>
+          <section key={title} className={cn("rounded-[18px] border bg-white", isOpen ? "border-grey-300" : "border-line")}>
             <h3 className="m-0">
               <button
                 type="button"

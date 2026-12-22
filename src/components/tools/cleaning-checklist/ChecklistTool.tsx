@@ -55,7 +55,7 @@ const blank = (c: ReturnType<typeof readContent>): PropertyRec => ({ id: "main",
 
 function Step({ n, title, done, open, onToggle, children, id }: { n: number; title: string; done: boolean; open: boolean; onToggle: (o: boolean) => void; children: ReactNode; id: string }) {
   return (
-    <details className="group rounded-[18px] border border-line bg-white open:border-ink" open={open} onToggle={(e) => onToggle(e.currentTarget.open)} data-step={id}>
+    <details className="group rounded-[18px] border border-line bg-white open:border-grey-300" open={open} onToggle={(e) => onToggle(e.currentTarget.open)} data-step={id}>
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 md:px-5 [&::-webkit-details-marker]:hidden">
         <span className={cn("grid size-7 flex-none place-items-center rounded-full text-[13px] font-bold", done ? "bg-green-100 text-green" : "bg-violet-50 text-violet")} aria-hidden="true">
           {done ? "✓" : n}

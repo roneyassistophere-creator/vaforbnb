@@ -19,7 +19,7 @@ async function content() {
 
 async function LastUpdatedBadge() {
   const c = await content();
-  return <InfoBadge dot="#14212B">Figures last checked {c.lastChecked ? formatDate(c.lastChecked) : ""}</InfoBadge>;
+  return <InfoBadge dot="#F0595A">Figures last checked {c.lastChecked ? formatDate(c.lastChecked) : ""}</InfoBadge>;
 }
 
 async function HowItWorks() {

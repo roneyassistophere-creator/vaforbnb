@@ -22,7 +22,7 @@ async function load() {
 
 async function FeesBadge() {
   const { c } = await load();
-  return <InfoBadge dot="#14212B">Fees last checked {c.feesLastChecked ? formatDate(c.feesLastChecked) : ""}</InfoBadge>;
+  return <InfoBadge dot="#F0595A">Fees last checked {c.feesLastChecked ? formatDate(c.feesLastChecked) : ""}</InfoBadge>;
 }
 
 /** All-in pricing: the rule comes from the UK Rules Hub entry. */

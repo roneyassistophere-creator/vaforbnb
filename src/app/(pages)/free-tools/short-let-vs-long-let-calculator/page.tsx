@@ -22,7 +22,7 @@ async function load() {
 
 async function RulesBadge() {
   const { c } = await load();
-  return <InfoBadge dot="#14212B">Rules last checked {c.rulesLastChecked ? formatDate(c.rulesLastChecked) : ""}</InfoBadge>;
+  return <InfoBadge dot="#F0595A">Rules last checked {c.rulesLastChecked ? formatDate(c.rulesLastChecked) : ""}</InfoBadge>;
 }
 
 /** "Other things to weigh": stored cards; regulatory lines come from the UK Rules Hub entries. */

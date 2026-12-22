@@ -14,7 +14,7 @@ import { seo } from "./seo";
 async function Checked({ kind }: { kind: "badge" | "disclaimer" | "changelog" }) {
   const c = readContent(await getFigures());
   const date = formatDate(c.emergency.checked);
-  if (kind === "badge") return <InfoBadge dot="#14212B">Rules last checked {date}</InfoBadge>;
+  if (kind === "badge") return <InfoBadge dot="#F0595A">Rules last checked {date}</InfoBadge>;
   if (kind === "disclaimer")
     return (
       <p className="m-0 self-start rounded-[14px] bg-amber-25 px-[18px] py-4 text-sm leading-[1.6] font-semibold text-ink-copy" data-disclaimer>

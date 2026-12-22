@@ -119,7 +119,7 @@ export function Chips<T extends string>({ legend, value, options, onChange, name
 /** A collapsible input section: a tick when complete, and a £/month subtotal in the header. */
 export function Section({ id, title, subtotal, complete, open, onToggle, optional, children }: { id: string; title: string; subtotal?: string; complete: boolean; open: boolean; onToggle: (open: boolean) => void; optional?: boolean; children: ReactNode }) {
   return (
-    <details className="group rounded-[18px] border border-line bg-white open:border-ink" open={open} onToggle={(e) => onToggle(e.currentTarget.open)} data-section={id}>
+    <details className="group rounded-[24px] border border-white bg-white" open={open} onToggle={(e) => onToggle(e.currentTarget.open)} data-section={id}>
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 md:px-5 [&::-webkit-details-marker]:hidden">
         <span className={cn("grid size-6 flex-none place-items-center rounded-full text-[13px] font-bold", complete ? "bg-green-100 text-green" : "bg-amber-50 text-amber")} aria-hidden="true">
           {complete ? "✓" : "!"}

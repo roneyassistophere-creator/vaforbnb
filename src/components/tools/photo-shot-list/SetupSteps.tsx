@@ -246,7 +246,7 @@ export function SetupSteps({
         const isOpen = open === n;
         const done = visited.has(n) && !isOpen;
         return (
-          <li key={title} className={cn("rounded-[18px] border bg-white", isOpen ? "border-ink" : "border-line")}>
+          <li key={title} className={cn("rounded-[18px] border bg-white", isOpen ? "border-grey-300" : "border-line")}>
             <h3 className="m-0">
               <button
                 type="button"
