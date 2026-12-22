@@ -31,8 +31,17 @@ export function readContent(figures: Figures): Content {
   // Use the title checker's stored limit and counting method when present.
   const title = figures["titleChecker.limit"] ? numberFigure(figures, "titleChecker.limit") : limits.title;
   const counting: CountMethod = figures["titleChecker.counting"]?.value === "codepoints" ? "codepoints" : "graphemes";
-  return { model, limits: { ...limits, title }, source, counting };
+  // Band colours follow the site palette, whatever colours the stored model carries.
+  const bands = model.bands.map((b) => ({ ...b, ...(bandTones[b.id] ?? {}) }));
+  return { model: { ...model, bands }, limits: { ...limits, title }, source, counting };
 }
+
+/** Brand-palette band colours (navy, pink tint, greys), keyed by band id. */
+const bandTones: Record<string, { fg: string; bg: string }> = {
+  "needs-work": { fg: "#14212B", bg: "#FDECEC" },
+  "getting-there": { fg: "#14212B", bg: "#ECECEF" },
+  "ai-ready": { fg: "#FFFFFF", bg: "#14212B" },
+};
 
 /** Replace {tokens}. Unknown tokens are left as they are, so a missing one is easy to spot. */
 export function fill(t: string, vars: Record<string, string | number>): string {

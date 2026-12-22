@@ -49,7 +49,7 @@ export function ScorePanel({
         {copy.panel.live.replace("{score}", String(score.total)).replace("{band}", score.band.label)}
       </p>
       <div className="flex flex-wrap items-center gap-5">
-        <ProgressRing value={score.total} max={100} label={`${score.total} / 100`} color={score.band.fg} size={150} />
+        <ProgressRing value={score.total} max={100} label={`${score.total} / 100`} color={score.band.id === "needs-work" ? "#F0595A" : "#14212B"} size={150} />
         <div className="grid min-w-[150px] flex-1 gap-2">
           <BandPill band={score.band} className="justify-self-start text-[14px]" />
           {change && (

@@ -589,6 +589,14 @@
   .flavor-tools .btn-ink:hover {
     background: #000000;
   }
+  .flavor-tools .btn-violet {
+    background: #14212b;
+    color: #ffffff;
+  }
+  .flavor-tools .btn-violet:hover {
+    background: #000000;
+    color: #ffffff;
+  }
   .flavor-tools .btn-outline {
     background: transparent;
     border-color: var(--color-grey-300);
@@ -896,7 +904,7 @@
   }
 }
 
-/* Tool pages (redesign): text, links and buttons inside the navy panels. Unlayered so it
+/* Tool pages (redesign):  text, links and buttons inside the navy panels. Unlayered so it
    wins over the colour utilities the older tool components set. */
 .flavor-tools .ui-dark .eyebrow {
   color: var(--color-grey-400);
@@ -907,11 +915,11 @@
 .flavor-tools .ui-dark :is(.text-ink-copy, .text-body, .text-muted) {
   color: var(--color-grey-400);
 }
-.flavor-tools .ui-dark :is(.btn-ink, .btn-coral) {
+.flavor-tools .ui-dark :is(.btn-ink, .btn-coral, .btn-violet) {
   background: var(--color-pink);
   color: var(--color-navy);
 }
-.flavor-tools .ui-dark :is(.btn-ink, .btn-coral):hover {
+.flavor-tools .ui-dark :is(.btn-ink, .btn-coral, .btn-violet):hover {
   background: #ffffff;
   color: var(--color-navy);
 }

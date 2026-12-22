@@ -1,17 +1,15 @@
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Faq } from "@/components/ui/Faq";
 import { InfoBadge } from "@/components/tools/Badges";
 import { AiReadinessSection } from "@/components/tools/ai-readiness/AiReadinessSection";
 import { AiReadinessResultProvider, KitBadge, NextStepCard, WhatThisMeans } from "@/components/tools/ai-readiness/ResultContext";
-import { routes } from "@/config/navigation";
 import { copy } from "@/content/tools/aiReadiness";
-import { isLive, toolById, toolLink } from "@/content/tools/catalog";
+import { toolById } from "@/content/tools/catalog";
 import { getFigures } from "@/lib/server/figures";
 import { readContent } from "@/lib/tools/ai-readiness";
 import { formatDate } from "@/lib/tools/figures";
 import { changelogNotes, faq, hero, howItWorks, keyPoints, limits, listingAiHref, nextStep, related, whatThisMeansFallback } from "./content";
 import { seo } from "./seo";
+import { Changelog, PrivacyLine, RelatedTools, ToolArea, ToolFaq, ToolHero, ToolNote, ToolSectionHead, WhiteSection } from "@/components/tools/page/ToolPage";
 
 /** Stored model (version, points, source), read on the server so it's in the page's HTML. */
 async function model() {
@@ -28,10 +26,10 @@ async function HowItWorksTable() {
   const { model: M, source } = await model();
   return (
     <>
-      <div className="overflow-x-auto rounded-[16px] border border-line">
+      <div className="overflow-x-auto rounded-[20px] border border-grey-200">
         <table className="w-full min-w-[560px] border-collapse text-left text-sm">
           <caption className="sr-only-label">The eight checks and their points</caption>
-          <thead className="bg-cloud-2 text-[13px] font-semibold text-muted">
+          <thead className="bg-grey-50 text-[13px] font-semibold text-grey-500">
             <tr>
               <th className="px-4 py-3 font-bold">Check</th>
               <th className="px-4 py-3 font-bold">What it looks for</th>
@@ -40,15 +38,15 @@ async function HowItWorksTable() {
           </thead>
           <tbody>
             {M.checks.map((c) => (
-              <tr key={c.id} className="border-t border-line align-top">
-                <th scope="row" className="px-4 py-3 font-bold whitespace-nowrap text-ink">
+              <tr key={c.id} className="border-t border-grey-200 align-top">
+                <th scope="row" className="px-4 py-3 font-bold whitespace-nowrap text-navy">
                   {c.id}. {c.name}
                 </th>
-                <td className="px-4 py-3 leading-[1.55] text-ink-copy">{howItWorks.checks[c.id]}</td>
+                <td className="px-4 py-3 leading-[1.55] text-grey-700">{howItWorks.checks[c.id]}</td>
                 <td className="px-4 py-3 text-right font-bold tabular-nums">{c.max}</td>
               </tr>
             ))}
-            <tr className="border-t border-line bg-cloud-2">
+            <tr className="border-t border-grey-200 bg-grey-50">
               <th scope="row" className="px-4 py-3 font-bold" colSpan={2}>
                 Total
               </th>
@@ -57,7 +55,7 @@ async function HowItWorksTable() {
           </tbody>
         </table>
       </div>
-      <p className="m-0 mt-3 text-[13px] text-muted">
+      <p className="m-0 mt-3 text-[13px] text-grey-500">
         Bands:{" "}
         {M.bands
           .map((b, n) => {
@@ -67,16 +65,16 @@ async function HowItWorksTable() {
           .join(" · ")}
         . Scoring model v{M.version}.
       </p>
-      <p className="m-0 mt-5 rounded-[14px] bg-violet-50 px-[18px] py-4 text-sm leading-[1.6] text-ink-copy">
-        <strong className="text-violet">Honest note:</strong> {howItWorks.honest}
+      <p className="m-0 mt-5 rounded-[20px] bg-grey-50 px-5 py-4 text-sm leading-[1.6] text-grey-700">
+        <strong className="text-navy">Honest note:</strong> {howItWorks.honest}
       </p>
-      <p className="m-0 mt-3 text-[13px] text-muted">
+      <p className="m-0 mt-3 text-[13px] text-grey-500">
         Source:{" "}
-        <a href={source.url} className="font-bold text-brand" rel="noopener" target="_blank">
+        <a href={source.url} className="font-semibold text-navy underline underline-offset-2" rel="noopener" target="_blank">
           {source.title}
         </a>{" "}
         ({formatDate(source.date)}). ·{" "}
-        <Link href={listingAiHref} className="font-bold text-brand">
+        <Link href={listingAiHref} className="font-semibold text-navy underline underline-offset-2">
           What AI search changes →
         </Link>
       </p>
@@ -84,13 +82,13 @@ async function HowItWorksTable() {
   );
 }
 
-async function Changelog() {
+async function ChangelogText() {
   const { model: M } = await model();
   const v = new Date(`${M.versionDate}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   return (
     <ul className="m-0 grid list-none gap-2 p-0">
-      <li className="flex flex-wrap gap-x-3 text-sm leading-[1.6] text-ink-copy" data-model-version>
-        <time dateTime={M.versionDate} className="font-bold text-ink">
+      <li className="flex flex-wrap gap-x-3 text-[14px] leading-[1.6] text-grey-500" data-model-version>
+        <time dateTime={M.versionDate} className="font-semibold text-navy">
           {formatDate(M.versionDate)}
         </time>
         <span>
@@ -98,8 +96,8 @@ async function Changelog() {
         </span>
       </li>
       {changelogNotes.map((c) => (
-        <li key={c.date + c.note} className="flex flex-wrap gap-x-3 text-sm leading-[1.6] text-ink-copy">
-          <time dateTime={c.date} className="font-bold text-ink">
+        <li key={c.date + c.note} className="flex flex-wrap gap-x-3 text-[14px] leading-[1.6] text-grey-500">
+          <time dateTime={c.date} className="font-semibold text-navy">
             {formatDate(c.date)}
           </time>
           <span>{c.note}</span>
@@ -114,43 +112,42 @@ export default function AiReadinessPage() {
 
   return (
     <AiReadinessResultProvider>
-      {/* 1. HERO */}
-      <section className="border-b border-line bg-white">
-        <div className="wrap pt-10 pb-10 md:pt-12">
-          <Breadcrumbs seo={seo} separator="›" />
-          <h1 className="m-0 mt-5 mb-4 max-w-[900px] text-[34px] leading-[1.08] font-bold tracking-[-1.6px] md:text-[52px]">
-            Is my listing ready for <span className="text-violet">Airbnb’s AI search?</span>
-          </h1>
-          <p className="m-0 max-w-[800px] text-[17px] leading-[1.65] text-ink-copy md:text-lg">{hero.shortAnswer}</p>
-          <div className="mt-5 flex flex-wrap gap-2">
+      <ToolHero
+        seo={seo}
+        title={
+          <>
+            Is my listing ready for <span className="ui-accent">Airbnb’s AI search?</span>
+          </>
+        }
+        lead={hero.shortAnswer}
+        badges={
+          <>
             <InfoBadge dot="#14212B">{hero.badges[0]}</InfoBadge>
             <InfoBadge dot="#F0595A">{hero.badges[1]}</InfoBadge>
             <InfoBadge dot="#14212B">{hero.badges[2]}</InfoBadge>
             <LastUpdatedBadge />
             <KitBadge label={hero.kitBadge} />
-          </div>
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <a href="#how-it-works" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-violet-50 px-4 text-sm font-bold text-violet no-underline hover:text-violet-deep">
-              <span aria-hidden="true">ⓘ</span>
-              {hero.honest}
-            </a>
-            <p className="m-0 flex items-center gap-2 text-sm font-semibold text-ink-copy">
-              <span aria-hidden="true">🔒</span>
-              {copy.privacy}
-            </p>
-          </div>
+          </>
+        }
+      >
+        <PrivacyLine>{copy.privacy}</PrivacyLine>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          <a href="#how-it-works" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-grey-50 px-4 text-sm font-semibold text-navy no-underline hover:bg-grey-100 hover:text-navy">
+            <span aria-hidden="true">ⓘ</span>
+            {hero.honest}
+          </a>
         </div>
-      </section>
+      </ToolHero>
 
       {/* 2. KEY POINTS */}
-      <section className="pt-8 md:pt-10">
+      <section className="pt-10 md:pt-14">
         <div className="wrap">
-          <div className="rounded-[20px] bg-violet-50 p-6 md:p-7">
-            <h2 className="m-0 mb-3 text-[13px] font-semibold text-violet">Key points</h2>
+          <div className="rounded-[28px] bg-white p-7 md:p-9">
+            <h2 className="ui-eyebrow m-0 mb-4">Key points</h2>
             <ul className="m-0 grid list-none gap-2.5 p-0 md:grid-cols-2">
               {keyPoints.map((k) => (
-                <li key={k} className="flex gap-2.5 text-[15px] leading-[1.55] font-semibold text-ink">
-                  <span aria-hidden="true" className="mt-[7px] size-2 flex-none rounded-full bg-violet" />
+                <li key={k} className="flex gap-2.5 text-[15px] leading-[1.55] font-semibold text-navy">
+                  <span aria-hidden="true" className="mt-[7px] size-2 flex-none rounded-full bg-pink" />
                   {k}
                 </li>
               ))}
@@ -158,80 +155,39 @@ export default function AiReadinessPage() {
           </div>
         </div>
       </section>
-
-      {/* 3–4. THE TOOL AND RESULTS */}
-      <section className="pt-8 pb-14 md:pt-10">
-        <div className="wrap">
-          <AiReadinessSection />
-        </div>
-      </section>
+      <ToolArea className="pt-4 md:pt-6">
+        <AiReadinessSection />
+      </ToolArea>
 
       {/* 5. WHAT THIS MEANS + 6. NEXT STEP */}
-      <section className="pb-14">
+      <section className="pb-14 md:pb-20">
         <div className="wrap grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          <div className="rounded-[28px] border border-white bg-white p-6 md:p-8">
-            <h2 className="h2">What this means</h2>
-            <WhatThisMeans className="m-0 text-base leading-[1.7] text-ink-copy" fallback={whatThisMeansFallback} />
+          <div className="rounded-[28px] bg-white p-7 md:p-10">
+            <p className="ui-eyebrow">In plain English</p>
+            <h2 className="ui-h3 mb-3 text-[24px]">What this means</h2>
+            <WhatThisMeans className="m-0 text-[16px] leading-[1.7] text-grey-700" fallback={whatThisMeansFallback} />
           </div>
           <NextStepCard regular={nextStep} />
         </div>
       </section>
-
-      {/* 7. HOW IT WORKS + 8. LIMITS */}
-      <section className="scroll-mt-4 border-y border-line bg-white" id="how-it-works">
-        <div className="wrap sec">
-          <h2 className="h2 mb-2">How it works</h2>
-          <p className="m-0 mb-6 max-w-[760px] text-[15px] leading-[1.65] text-ink-copy">{howItWorks.intro}</p>
-          <HowItWorksTable />
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-            <div>
-              <h2 className="h2 mb-4">{limits.title}</h2>
-              <p className="m-0 text-[15px] leading-[1.65] text-ink-copy">{limits.text}</p>
-            </div>
-            <p className="m-0 self-start rounded-[14px] bg-amber-25 px-[18px] py-4 text-sm leading-[1.6] font-semibold text-ink-copy">{limits.disclaimer}</p>
+      <WhiteSection id="how-it-works">
+        <ToolSectionHead eyebrow="The maths" title="How it works" intro={<>{howItWorks.intro}</>} />
+        <HowItWorksTable />
+        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-12">
+          <div>
+            <h2 className="ui-h2 mb-5 text-[clamp(28px,3vw,36px)]">{limits.title}</h2>
+            <p className="m-0 text-[15px] leading-[1.65] text-grey-700">{limits.text}</p>
           </div>
+          <ToolNote className="self-start">{limits.disclaimer}</ToolNote>
         </div>
-      </section>
-
-      {/* 9. FAQ */}
-      <section className="sec">
-        <div className="wrap max-w-[860px]">
-          <p className="eyebrow">FAQ</p>
-          <h2 className="h2 mb-5">Questions about AI search and your listing</h2>
-          <Faq items={faq} variant="tools" />
-        </div>
-      </section>
-
-      {/* 10. RELATED TOOLS + 11. CHANGELOG */}
-      <section className="pb-[110px] md:pb-[72px]">
-        <div className="wrap">
-          <h2 className="h2 mb-5">{related.title}</h2>
-          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-4">
-            {relatedTools.map((t) => (
-              <Link
-                key={t.id}
-                href={toolLink(t)}
-                className="flex min-h-[150px] flex-col gap-2 rounded-[18px] border border-line bg-white p-5 text-ink no-underline hover:border-ink hover:text-ink"
-              >
-                <span className={`pill self-start ${isLive(t) ? "bg-green-100 text-green" : "bg-fog text-muted"}`}>{isLive(t) ? "Free" : "Coming soon"}</span>
-                <span className="text-[17px] font-bold">{t.name}</span>
-                <span className="text-sm text-body">{t.q}</span>
-              </Link>
-            ))}
-            <Link
-              href={routes.freeTools}
-              className="flex min-h-[150px] flex-col justify-center gap-2 rounded-[18px] border border-dashed border-line-strong p-5 text-ink no-underline hover:border-ink hover:text-ink"
-            >
-              <span className="text-[17px] font-bold">All free tools →</span>
-              <span className="text-sm text-body">Rules, bookings, numbers and time savers.</span>
-            </Link>
-          </div>
-          <div className="mt-10 max-w-[860px]">
-            <h2 className="m-0 mb-3 text-lg font-bold">Changelog</h2>
-            <Changelog />
-          </div>
-        </div>
-      </section>
+      </WhiteSection>
+      <ToolFaq title="Questions about AI search and your listing" items={faq} />
+      <WhiteSection>
+        <RelatedTools title={related.title} tools={relatedTools} dataAttr={false} />
+        <Changelog>
+          <ChangelogText />
+        </Changelog>
+      </WhiteSection>
     </AiReadinessResultProvider>
   );
 }

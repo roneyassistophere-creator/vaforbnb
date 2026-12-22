@@ -143,9 +143,9 @@ export const model = {
   topFixes: 3,
 
   bands: [
-    { id: "needs-work", label: "Needs work", min: 0, fg: "#B8383A", bg: "#FDECEC" },
-    { id: "getting-there", label: "Getting there", min: 50, fg: "#6B4A00", bg: "#FFF2CC" },
-    { id: "ai-ready", label: "AI-ready", min: 80, fg: "#1F6B45", bg: "#E3F2EA" },
+    { id: "needs-work", label: "Needs work", min: 0, fg: "#14212B", bg: "#FDECEC" },
+    { id: "getting-there", label: "Getting there", min: 50, fg: "#14212B", bg: "#ECECEF" },
+    { id: "ai-ready", label: "AI-ready", min: 80, fg: "#FFFFFF", bg: "#14212B" },
   ],
 
   /** "What this means", by band. {points} = points available in the top three fixes. */
