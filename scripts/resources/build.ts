@@ -50,6 +50,8 @@ import * as cleanerPack from "../../src/lib/resources/docs/cleanerOnboardingPack
 import { editables as cleanerEditables, layouts as cleanerLayouts, packZip as cleanerZip } from "../../src/lib/resources/docs/cleanerOnboardingPackFiles";
 import * as sopPack from "../../src/lib/resources/docs/sopStarterPack";
 import { editables as sopEditables, layouts as sopLayouts, packZip as sopZip } from "../../src/lib/resources/docs/sopStarterPackFiles";
+import * as listingAudit from "../../src/lib/resources/docs/listingAudit";
+import { auditDocx, auditXlsx } from "../../src/lib/resources/docs/listingAuditFiles";
 import postgres from "postgres";
 import { formatDate, londonToday } from "../../src/lib/tools/figures";
 
@@ -276,6 +278,16 @@ function photoShootPrepChecklist(): Built {
   return { slug: photoPrep.slug, version: photoPrep.version, title: photoPrep.title, doc, pages: pdfPages(bytes) ?? 0, files: { [photoPrep.files.pdf]: bytes, [photoPrep.files.docx]: prepDocx(), [photoPrep.files.xlsx]: prepXlsx() }, previewPages: [0, 1] };
 }
 
+function listingAuditChecklist(): Built {
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const doc = listingAudit.layout(pdfMeasure(pdf));
+  renderPdf(pdf, doc);
+  pdf.setProperties({ title: listingAudit.title, subject: listingAudit.subtitle, author: "VA for BnB", creator: "VA for BnB", keywords: "Airbnb listing audit, Airbnb listing checklist, Airbnb AI search" });
+  pdf.setLanguage("en-GB");
+  const bytes = new Uint8Array(pdf.output("arraybuffer"));
+  return { slug: listingAudit.slug, version: listingAudit.version, title: listingAudit.title, doc, pages: pdfPages(bytes) ?? 0, files: { [listingAudit.files.pdf]: bytes, [listingAudit.files.docx]: auditDocx(), [listingAudit.files.xlsx]: auditXlsx() }, previewPages: [0, 1, 2] };
+}
+
 function guestRegisterTemplate(): Built {
   const pdf = new jsPDF({ unit: "pt", format: "a4" });
   const doc = guestRegisterLayout(pdfMeasure(pdf));
@@ -370,7 +382,7 @@ function sopStarterPack(): Built {
   };
 }
 
-const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupAndFurnishingBudget, "photo-shoot-prep-checklist": photoShootPrepChecklist, "certificate-and-renewal-log": certificateAndRenewalLog, "guest-register-template-printable": guestRegisterTemplate, "damage-incident-report": damageIncidentReport, "cleaner-onboarding-pack": cleanerOnboardingPack, "sop-starter-pack": sopStarterPack };
+const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupAndFurnishingBudget, "photo-shoot-prep-checklist": photoShootPrepChecklist, "certificate-and-renewal-log": certificateAndRenewalLog, "guest-register-template-printable": guestRegisterTemplate, "damage-incident-report": damageIncidentReport, "cleaner-onboarding-pack": cleanerOnboardingPack, "sop-starter-pack": sopStarterPack, "listing-audit-checklist": listingAuditChecklist };
 
 async function main() {
   const slug = process.argv[2];

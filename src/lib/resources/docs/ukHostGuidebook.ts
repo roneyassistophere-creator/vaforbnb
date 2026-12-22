@@ -87,6 +87,21 @@ const R = {
 
 const text = (t: string) => gi("text", { text: t });
 const steps = (...s: string[]) => gi("steps", { items: s });
+
+/** The listing chapter's advice (shared text: the Listing audit checklist uses it too). */
+export const listingAdvice = {
+  twoReaders: "Your listing has two readers: guests scrolling on their phones, and the search tools and AI assistants that recommend places to stay. Both want the same things: clear, specific facts. Say who the place is perfect for, what's near it and how far, and what makes it different. Show it in great photos, in the right order.",
+  title: ["Lead with what makes it special, not the town name alone.", "Name a nearby station or landmark, with the walking time.", "Add one standout feature (parking, hot tub, sea view, garden).", "Keep it short enough to read in full on a phone."],
+  description: ["Open with who it's perfect for and the best thing about it.", "Then the space, room by room, with bed sizes.", "Then the location, with real distances and times.", "Then the practical facts: parking, check-in method, stairs, Wi-Fi speed.", "Keep paragraphs short. Use the same facts in every section of your listing."],
+  photos: ["Lead with your strongest photo, then follow the guest's path through the property.", "Shoot in daylight, with lights on and the property tidy.", "Show every bedroom and bathroom, the kitchen, the outside space and the view.", "Add captions saying what each photo shows."],
+  amenities: ["Tick every amenity you really have, and nothing you don't.", "Guests filter by amenities, so a missing tick can hide you from searches."],
+  search: {
+    text: "Airbnb says its search results consider many factors, and that the quality, popularity, price and, for homes, location of a listing heavily influence where it appears. We can't tell you exactly how any ranking works, and anyone who says they can is guessing. Clear facts, good photos and good reviews help with all of them.",
+    label: "How Airbnb search results work (Airbnb Help Centre)",
+    href: "https://www.airbnb.co.uk/help/article/39",
+  },
+};
+
 const list = (title: string, ...items: string[]) => gi("list", { title, items });
 
 export const chapters: GuideSection[] = [
@@ -135,16 +150,12 @@ export const chapters: GuideSection[] = [
     title: "Write a listing that gets booked",
     lead: "Write a title, description and photo set that make the right guests choose you.",
     items: [
-      text("Your listing has two readers: guests scrolling on their phones, and the search tools and AI assistants that recommend places to stay. Both want the same things: clear, specific facts. Say who the place is perfect for, what's near it and how far, and what makes it different. Show it in great photos, in the right order."),
-      list("Your title", "Lead with what makes it special, not the town name alone.", "Name a nearby station or landmark, with the walking time.", "Add one standout feature (parking, hot tub, sea view, garden).", "Keep it short enough to read in full on a phone."),
-      list("Your description", "Open with who it's perfect for and the best thing about it.", "Then the space, room by room, with bed sizes.", "Then the location, with real distances and times.", "Then the practical facts: parking, check-in method, stairs, Wi-Fi speed.", "Keep paragraphs short. Use the same facts in every section of your listing."),
-      list("Your photos", "Lead with your strongest photo, then follow the guest's path through the property.", "Shoot in daylight, with lights on and the property tidy.", "Show every bedroom and bathroom, the kitchen, the outside space and the view.", "Add captions saying what each photo shows."),
-      list("Your amenities", "Tick every amenity you really have, and nothing you don't.", "Guests filter by amenities, so a missing tick can hide you from searches."),
-      gi("callout", {
-        text: "Airbnb says its search results consider many factors, and that the quality, popularity, price and, for homes, location of a listing heavily influence where it appears. We can't tell you exactly how any ranking works, and anyone who says they can is guessing. Clear facts, good photos and good reviews help with all of them.",
-        label: "How Airbnb search results work (Airbnb Help Centre)",
-        href: "https://www.airbnb.co.uk/help/article/39",
-      }),
+      text(listingAdvice.twoReaders),
+      list("Your title", ...listingAdvice.title),
+      list("Your description", ...listingAdvice.description),
+      list("Your photos", ...listingAdvice.photos),
+      list("Your amenities", ...listingAdvice.amenities),
+      gi("callout", listingAdvice.search),
       gi("plan", { items: ["My title", "Who it's perfect for", "Three places nearby, with walking times", "My standout feature", "Photos to retake"] }),
       tools(T.aiScore, T.title, T.description, T.shotList, R.audit),
       service("listing"),
