@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { pdfMeasure, renderPdf, type Item } from "@/lib/tools/print-layout";
 import { pdfPages } from "../fileInfo";
 import { cleanContent } from "../logic";
-import { hubAnchors } from "../rulesLink";
+import { findCard, hubAnchors } from "../rulesLink";
 import * as cl from "./certificateLog";
 import { record } from "./certificateLog.record";
 import { quickStartLayout } from "./certificateLogFiles";
@@ -69,7 +69,9 @@ describe("certificate and renewal log", () => {
     const all = JSON.stringify(c) + pdfText;
     expect(all).not.toMatch(/(you'?re|you are|stay|keeps? you) (fully )?(compliant|covered)|\d+\s?%|24\/7|guarantee|background check|Gas Safe Register®/i);
     expect(all).not.toMatch(/Google|Apple|Microsoft Outlook|Numbers app/);
-    // FAQ 4 states no period that isn't on a Rules Hub card (12 months: #guest-register).
-    expect(c.faq[3].a).not.toMatch(/two years|2 years|\d+ years/);
+    // FAQ 4 states only periods that are on a Rules Hub card (2 years: #gas-safety; 12 months: #guest-register).
+    expect(c.faq[3].a).toContain("gas safety record for at least 2 years");
+    expect(findCard("gas-safety")!.a).toContain("at least 2 years");
+    expect(findCard("guest-register")!.a).toContain("at least 12 months");
   });
 });
