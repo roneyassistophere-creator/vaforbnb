@@ -251,7 +251,7 @@ export function PhotoShotListTool({ figures, vague }: { figures: Figures; vague:
           <div>
             <p className="m-0 mb-1.5 text-sm font-bold text-ink">{fill(copy.stepsDone, { done: visited.size, total: steps.length })}</p>
             <div className="h-2 max-w-[320px] overflow-hidden rounded-full bg-fog" aria-hidden="true">
-              <div className="h-full rounded-full bg-coral transition-[width]" style={{ width: `${(visited.size / steps.length) * 100}%` }} />
+              <div className="h-full rounded-full bg-navy transition-[width]" style={{ width: `${(visited.size / steps.length) * 100}%` }} />
             </div>
           </div>
           {saveFailed && (
