@@ -308,7 +308,7 @@ export function EventCalendarTool({ data, today: serverToday, initialCity }: { d
         <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <TownPicker cities={data.cities} place={place} onPick={pickCity} onMessage={setMessage} />
           <button type="button" className="btn btn-outline min-h-12" onClick={useMyLocation} disabled={locating} data-locate>
-            <span aria-hidden="true">📍</span> {locating ? "Finding you…" : place?.kind === "me" ? `Near ${place.near.name}` : "Use my location"}
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[18px] shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg> {locating ? "Finding you…" : place?.kind === "me" ? `Near ${place.near.name}` : "Use my location"}
           </button>
         </div>
         {place?.kind === "me" && <p className="m-0 -mt-2 text-[13px] text-muted">Your location is used on this device only. It isn’t saved or sent anywhere.</p>}

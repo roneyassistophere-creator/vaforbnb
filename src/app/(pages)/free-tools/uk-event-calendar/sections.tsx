@@ -1,15 +1,14 @@
 import Link from "next/link";
 import { InfoBadge } from "@/components/tools/Badges";
 import { EventCalendarTool } from "@/components/tools/events/EventCalendarTool";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Faq } from "@/components/ui/Faq";
-import { routes } from "@/config/navigation";
-import { isLive, toolById, toolLink } from "@/content/tools/catalog";
+import { toolById } from "@/content/tools/catalog";
 import { toolPath as levyPath } from "@/content/tools/visitorLevyId";
 import type { PageSeo } from "@/lib/seo";
 import { formatMedium } from "@/lib/tools/dates";
 import type { City, PublicData } from "@/lib/tools/events";
 import { cityLinks, faqFor, hero, howItWorks, limits, related } from "./content";
+import { PrivacyLine, RelatedTools, ToolArea, ToolFaq, ToolHero, ToolNote, ToolSectionHead, WhiteSection, infoCard } from "@/components/tools/page/ToolPage";
 
 /** The whole page below the header, shared by the main page and the city pages. */
 export function EventCalendarPage({ seo, data, today, city }: { seo: PageSeo; data: PublicData; today: string; city?: City }) {
@@ -18,93 +17,85 @@ export function EventCalendarPage({ seo, data, today, city }: { seo: PageSeo; da
   const levy = city && (city.nation === "scotland" || city.nation === "wales");
   return (
     <>
-      {/* 1. HERO */}
-      <section className="border-b border-line bg-white">
-        <div className="wrap pt-10 pb-10 md:pt-12">
-          <Breadcrumbs seo={seo} separator="›" />
-          <h1 className="m-0 mt-5 mb-4 max-w-[900px] text-[34px] leading-[1.08] font-bold tracking-[-1.6px] md:text-[52px]">
-            {city ? (
-              <>
-                Events coming up in <span className="text-brand">{city.name}</span> for short-let hosts
-              </>
-            ) : (
-              <>
-                What events are coming <span className="text-brand">near my property?</span>
-              </>
-            )}
-          </h1>
-          <p className="m-0 max-w-[800px] text-[17px] leading-[1.65] text-ink-copy md:text-lg">{city ? (city.intro ?? hero.cityAnswer(city.name)) : hero.shortAnswer}</p>
-          <div className="mt-5 flex flex-wrap gap-2">
+      <ToolHero
+        seo={seo}
+        title={
+          city ? (
+            <>
+              Events coming up in <span className="ui-accent">{city.name}</span> for short-let hosts
+            </>
+          ) : (
+            <>
+              What events are coming <span className="ui-accent">near my property?</span>
+            </>
+          )
+        }
+        lead={city ? (city.intro ?? hero.cityAnswer(city.name)) : hero.shortAnswer}
+        badges={
+          <>
             <InfoBadge dot="#F0595A">Get more bookings</InfoBadge>
-            {data.lastReviewed && <InfoBadge dot="#14212B">Events last reviewed {formatMedium(data.lastReviewed)}</InfoBadge>}
-            <InfoBadge dot="#14212B">
+            {data.lastReviewed && <InfoBadge dot="#F0595A">Events last reviewed {formatMedium(data.lastReviewed)}</InfoBadge>}
+            <InfoBadge>
               {covered.length} {covered.length === 1 ? "city" : "cities"} covered
             </InfoBadge>
-          </div>
-          <p className="m-0 mt-4 flex items-center gap-2 text-sm font-semibold text-ink-copy">
-            <span aria-hidden="true">🔒</span>
-            {hero.privacy}
+          </>
+        }
+      >
+        <PrivacyLine>{hero.privacy}</PrivacyLine>
+        {levy && (
+          <p className="m-0 mt-4">
+            <Link href={levyPath} className="ui-link" data-levy-link>
+              Check the visitor levy for these dates
+            </Link>
           </p>
-          {levy && (
-            <p className="m-0 mt-4">
-              <Link href={levyPath} className="font-bold text-brand" data-levy-link>
-                Check the visitor levy for these dates →
-              </Link>
-            </p>
-          )}
-        </div>
-      </section>
+        )}
+      </ToolHero>
 
-      {/* 2–11. THE TOOL */}
-      <section className="pt-8 pb-14 md:pt-10">
-        <div className="wrap">
-          <EventCalendarTool data={data} today={today} initialCity={city?.slug} />
-        </div>
-      </section>
+      <ToolArea>
+        <EventCalendarTool data={data} today={today} initialCity={city?.slug} />
+      </ToolArea>
 
-      {/* 12. HOW IT WORKS + 13. LIMITS */}
-      <section className="scroll-mt-4 border-y border-line bg-white" id="how-it-works">
-        <div className="wrap sec">
-          <h2 className="h2 mb-6">How it works</h2>
-          <div className="grid gap-4 md:grid-cols-2">
-            {howItWorks(data.settings).map((s) => (
-              <div key={s.id} className="rounded-[18px] border border-line p-5" data-how={s.id}>
-                <h3 className="m-0 mb-2 text-lg font-bold text-ink">{s.title}</h3>
-                <p className="m-0 text-[15px] leading-[1.65] whitespace-pre-line text-ink-copy">{s.text}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-            <div>
-              <h2 className="h2 mb-4">{limits.title}</h2>
-              <ul className="m-0 grid list-disc gap-2 pl-5 text-[15px] leading-[1.65] text-ink-copy">
-                {limits.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
+      <WhiteSection id="how-it-works">
+        <ToolSectionHead eyebrow="The method" title="How it works" />
+        <div className="grid gap-4 md:grid-cols-2">
+          {howItWorks(data.settings).map((s) => (
+            <div key={s.id} className={`grid content-start gap-3 ${infoCard}`} data-how={s.id}>
+              <h3 className="ui-h3">{s.title}</h3>
+              <p className="m-0 text-[15px] leading-[1.65] whitespace-pre-line text-grey-700">{s.text}</p>
             </div>
-            <p className="m-0 self-start rounded-[14px] bg-amber-25 px-[18px] py-4 text-sm leading-[1.6] font-semibold text-ink-copy" data-disclaimer>
-              {limits.disclaimer}
-            </p>
-          </div>
+          ))}
         </div>
-      </section>
+        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-12">
+          <div>
+            <h2 className="ui-h2 mb-5 text-[clamp(28px,3vw,36px)]">{limits.title}</h2>
+            <ul className="m-0 grid list-disc gap-2 pl-5 text-[16px] leading-[1.65] text-grey-700 marker:text-pink">
+              {limits.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </div>
+          <ToolNote className="self-start" data-disclaimer>
+            {limits.disclaimer}
+          </ToolNote>
+        </div>
+      </WhiteSection>
 
-      {/* 14. FAQ + covered cities */}
-      <section className="sec">
-        <div className="wrap max-w-[860px]">
-          <p className="eyebrow">FAQ</p>
-          <h2 className="h2 mb-5">Questions about the event calendar</h2>
-          <Faq items={faqFor(data.cities, data.settings)} variant="tools" />
+      <ToolFaq title="Questions about the event calendar">
+        <div>
+          <Faq items={faqFor(data.cities, data.settings)} variant="home" />
           {covered.length > 0 && (
-            <nav aria-labelledby="cities-h" className="mt-8">
-              <h2 id="cities-h" className="m-0 mb-3 text-lg font-bold">
+            <nav aria-labelledby="cities-h" className="mt-12">
+              <h2 id="cities-h" className="ui-h3 m-0 mb-4">
                 Cities covered
               </h2>
               <ul className="m-0 flex list-none flex-wrap gap-2 p-0" data-city-links>
                 {cityLinks(data.cities).map((c) => (
                   <li key={c.href}>
-                    <Link href={c.href} aria-current={city && c.href.endsWith(`/${city.slug}`) ? "page" : undefined} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 text-sm font-bold text-ink no-underline hover:border-ink hover:text-ink aria-[current=page]:border-ink aria-[current=page]:bg-sand">
+                    <Link
+                      href={c.href}
+                      aria-current={city && c.href.endsWith(`/${city.slug}`) ? "page" : undefined}
+                      className="inline-flex min-h-11 items-center rounded-full bg-white px-4 text-[15px] font-semibold text-navy no-underline transition-colors hover:bg-grey-100 hover:text-navy aria-[current=page]:bg-navy aria-[current=page]:text-white"
+                    >
                       {c.name}
                     </Link>
                   </li>
@@ -113,35 +104,11 @@ export function EventCalendarPage({ seo, data, today, city }: { seo: PageSeo; da
             </nav>
           )}
         </div>
-      </section>
+      </ToolFaq>
 
-      {/* 15. RELATED TOOLS */}
-      <section className="pb-[110px] md:pb-[72px]">
-        <div className="wrap">
-          <h2 className="h2 mb-5">{related.title}</h2>
-          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-4">
-            {relatedTools.map((t) => (
-              <Link
-                key={t.id}
-                href={toolLink(t)}
-                className="flex min-h-[150px] flex-col gap-2 rounded-[18px] border border-line bg-white p-5 text-ink no-underline hover:border-ink hover:text-ink"
-                data-related={t.id}
-              >
-                <span className={`pill self-start ${isLive(t) ? "bg-green-100 text-green" : "bg-fog text-muted"}`}>{isLive(t) ? "Free" : "Coming soon"}</span>
-                <span className="text-[17px] font-bold">{t.name}</span>
-                <span className="text-sm text-body">{t.q}</span>
-              </Link>
-            ))}
-            <Link
-              href={routes.freeTools}
-              className="flex min-h-[150px] flex-col justify-center gap-2 rounded-[18px] border border-dashed border-line-strong p-5 text-ink no-underline hover:border-ink hover:text-ink"
-            >
-              <span className="text-[17px] font-bold">All free tools →</span>
-              <span className="text-sm text-body">Rules, bookings, numbers and time savers.</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <WhiteSection>
+        <RelatedTools title={related.title} tools={relatedTools} />
+      </WhiteSection>
     </>
   );
 }
