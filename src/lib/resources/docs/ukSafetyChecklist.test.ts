@@ -113,7 +113,7 @@ describe("UK safety checklist page copy", () => {
     expect(`${c.seoTitle} | VA for BnB`.length).toBeLessThanOrEqual(60);
     expect(c.seoDescription.length).toBeLessThanOrEqual(155);
   });
-  it("the FAQ uses the six searched questions; answers 40–80 words", () => {
+  it("the FAQ uses the six searched questions and the Google Sheets one; answers 40–80 words", () => {
     expect(c.faq.map((f) => f.q)).toEqual([
       "What safety certificates do I need for an Airbnb in the UK?",
       "Do I need a fire risk assessment for a holiday let?",
@@ -121,6 +121,7 @@ describe("UK safety checklist page copy", () => {
       "Is an EICR required for a holiday let?",
       "Do I need a carbon monoxide alarm in my Airbnb?",
       "How often should I test smoke alarms in a holiday let?",
+      "Does the Excel version work in Google Sheets?",
     ]);
     for (const f of c.faq) {
       expect(wc(f.a), f.q).toBeGreaterThanOrEqual(40);

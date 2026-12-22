@@ -85,6 +85,10 @@ export const record = {
         q: "What should my Airbnb title include?",
         a: "Say what the place is, name a nearby station or landmark, and add one standout feature, such as parking, a garden or a hot tub. Search already shows the town and bedrooms, so you don't need to repeat them. Our free title checker counts the characters and checks the rest for you.",
       },
+      {
+        q: "Does the Excel version work in Google Sheets?",
+        a: "Yes. We've tested the Excel version in Microsoft Excel and Google Sheets: every check and guest type comes through, and the drop-downs work in both. In Google Sheets, use File, then Import, to open the .xlsx file, or upload it to Google Drive. If you'd rather tick it off on paper, print the PDF instead.",
+      },
     ],
     disclaimer: la.disclaimer,
     changelog: [],

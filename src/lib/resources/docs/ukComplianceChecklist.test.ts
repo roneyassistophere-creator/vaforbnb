@@ -159,6 +159,7 @@ describe("UK compliance checklist editable files and page copy", () => {
       "Do I need permission from my mortgage lender or freeholder?",
       "What records do I need to keep as a holiday let host?",
       "How often do short-let rules change?",
+      "Does the Excel version work in Google Sheets?",
     ]);
     for (const f of c.faq) {
       const n = f.a.trim().split(/\s+/).length;

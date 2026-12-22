@@ -75,6 +75,10 @@ export const record = {
         q: "When is the best time to take Airbnb photos?",
         a: "In daylight, on a bright day, with every light on and the blinds open. Our Photo shot list planner suggests the best time of day from the way your rooms face. Take any outside shots when the garden or view looks its best, and keep cars off the driveway.",
       },
+      {
+        q: "Does the Excel version work in Google Sheets?",
+        a: "Yes. We've tested the Excel version in Microsoft Excel and Google Sheets: every task comes through, and the Y/N drop-downs work in both. In Google Sheets, use File, then Import, to open the .xlsx file, or upload it to Google Drive. If you'd rather tick it off on paper, print the PDF instead.",
+      },
     ],
     disclaimer: pp.disclaimer,
     changelog: [],

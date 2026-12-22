@@ -117,7 +117,7 @@ test("downloads with no sign-up: the zip matches What's inside; each item downlo
   expect((await one).suggestedFilename()).toBe("vaforbnb-fire-action-notice-v1-1.pdf");
   await expect(page.locator("[data-email-signup]")).toHaveCount(0);
   const html = await page.content();
-  expect(html.match(/"@type":"Question"/g)).toHaveLength(6);
+  expect(html.match(/"@type":"Question"/g)).toHaveLength(7);
   expect(html).toContain('"@type":"ItemList"');
   expect(html).toContain('"@type":"BreadcrumbList"');
   expect(html).not.toMatch(/VERIFY|24\/7|guarantee|fire safety certificate/i);

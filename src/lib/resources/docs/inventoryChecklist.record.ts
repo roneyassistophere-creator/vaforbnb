@@ -103,6 +103,10 @@ export const record = {
         q: "Should I take photos for my holiday let inventory?",
         a: "Yes. Photograph every room, plus close-ups of valuable items, serial numbers and anything already marked or worn. Name or date the photos so they match the inventory date. Your cleaner’s before and after photos at each turnover then show any change. Together, they’re your evidence for damage claims.",
       },
+      {
+        q: "Does the Excel version work in Google Sheets?",
+        a: "Yes. We've tested the Excel version in Microsoft Excel and Google Sheets: the Difference column, the Order? flags on Spare stock and the missing and damaged total give the same results in both, and the drop-downs work too. In Google Sheets, use File, then Import, to open the .xlsx file, or upload it to Google Drive.",
+      },
     ],
     disclaimer,
     changelog: [],

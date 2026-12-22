@@ -103,6 +103,10 @@ export const record = {
         q: "Should maintenance be part of my cleaner’s job?",
         a: "Your cleaner can do the quick checks at each turnover: lights, alarms, taps, drains and anything broken or worn. Agree what they check and how they report issues, ideally with photos. Leave repairs, gas and electrical work to qualified tradespeople. This checklist marks which jobs are for the cleaner.",
       },
+      {
+        q: "Does the Excel version work in Google Sheets?",
+        a: "Yes. We've tested the Excel version in Microsoft Excel and Google Sheets: the Next due dates, the Overdue and Due soon flags and the repairs totals give the same results in both, and the drop-downs work too. In Google Sheets, use File, then Import, to open the .xlsx file, or upload it to Google Drive.",
+      },
     ],
     disclaimer,
     changelog: [],

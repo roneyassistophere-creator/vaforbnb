@@ -80,6 +80,10 @@ export const record = {
         q: "How do I stop damage happening again?",
         a: "Use the incident log to spot patterns, such as the same item breaking or issues with longer stays. Then act: clearer house rules, sturdier items, a better welcome book or a check-in message that explains how things work. Ask your cleaner to report damage with photos at every turnover.",
       },
+      {
+        q: "Does the Excel version work in Google Sheets?",
+        a: "Yes. We've tested the Excel incident log in Microsoft Excel and Google Sheets: the Still to recover column gives the same results in both, and the Type, Photos and Status drop-downs work too. In Google Sheets, use File, then Import, to open the .xlsx file, or upload it to Google Drive.",
+      },
     ],
     disclaimer: dr.disclaimer,
     changelog: [],

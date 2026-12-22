@@ -77,6 +77,10 @@ export const record = {
         q: "What should a cleaner report after a turnover?",
         a: "Anything unsafe, damage, missing items and signs of a house rule breach should be reported straight away, with photos. Low stock, maintenance jobs and lost property can be reported at the end of the clean. The what-to-report card lists each one, and fits on a cupboard door.",
       },
+      {
+        q: "Does the turnover and pay log work in Google Sheets?",
+        a: "Yes. We've tested the Excel log in Microsoft Excel and Google Sheets: Hours comes out the same in both, including a clean that runs past midnight, and the photo drop-downs and the Paid (date) filter work too. In Google Sheets, use File, then Import, to open the .xlsx file, or upload it to Google Drive.",
+      },
     ],
     disclaimer: cp.disclaimer,
     changelog: [],

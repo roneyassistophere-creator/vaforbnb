@@ -60,7 +60,7 @@ test("live: the page, files with no sign-up, menu (Checklists, 2nd), hub card, S
   expect(html).toContain("UK safety checklist for Airbnb and holiday lets");
   expect(html).not.toMatch(/<meta name="robots" content="noindex/);
   expect(html).not.toMatch(/VERIFY/);
-  expect(html.match(/"@type":"Question"/g)).toHaveLength(6);
+  expect(html.match(/"@type":"Question"/g)).toHaveLength(7);
   await page.goto("/free-resources");
   await expect(page.locator(`[data-resource-card='${SLUG}'] a`)).toHaveAttribute("href", `/free-resources/${SLUG}`);
   await page.locator("[data-resources-button]").click();
@@ -107,7 +107,7 @@ test("signed-in preview: labels, nation table, two tools, service line, sources,
   expect(readFileSync(await file.path(), "latin1").startsWith("%PDF")).toBe(true);
   const html = await page.content();
   expect(html).not.toMatch(/VERIFY/);
-  expect(html.match(/"@type":"Question"/g)).toHaveLength(6);
+  expect(html.match(/"@type":"Question"/g)).toHaveLength(7);
   expect(await page.title()).toBe("UK Holiday Let Safety Checklist (Free PDF) | VA for BnB");
 });
 

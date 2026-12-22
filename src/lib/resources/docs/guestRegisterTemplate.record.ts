@@ -86,6 +86,10 @@ export const record = {
         q: "Does data protection law apply to my guest register?",
         a: "Yes. The register holds personal data, so collect only what the law asks for, store it securely, tell guests why you collect it and delete it when you no longer need it. The Information Commissioner's Office (ICO) has guidance for small businesses, and this template includes a short privacy note you can adapt.",
       },
+      {
+        q: "Does the Excel version work in Google Sheets?",
+        a: "Yes. We've tested the Excel version in Microsoft Excel and Google Sheets: the Keep until dates come out the same in both, and the Platform drop-down works too. In Google Sheets, use File, then Import, to open the .xlsx file, or upload it to Google Drive. Keep the file somewhere private, as it holds your guests' personal details.",
+      },
     ],
     disclaimer: gr.disclaimer,
     changelog: [],

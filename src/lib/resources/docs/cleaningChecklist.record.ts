@@ -92,6 +92,10 @@ export const record = {
         q: "Can I edit this cleaning checklist for my property?",
         a: "Yes. Download the editable Word or spreadsheet version to add or remove tasks, or use our free Cleaning checklist generator to build a checklist for your exact rooms, beds and appliances, with a phone version your cleaner can tick off on site.",
       },
+      {
+        q: "Does the Excel version work in Google Sheets?",
+        a: "Yes. We've tested the Excel version in Microsoft Excel and Google Sheets: every task comes through, and the Y/N drop-downs work in both. In Google Sheets, use File, then Import, to open the .xlsx file, or upload it to Google Drive. If you'd rather tick it off on paper, print the PDF instead.",
+      },
     ],
     disclaimer: "A general turnover checklist. Adapt it to your property. Safety checks don’t replace your fire risk assessment, gas safety checks or other legal duties.",
     changelog: [],

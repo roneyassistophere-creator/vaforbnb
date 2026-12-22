@@ -99,6 +99,10 @@ export const record = {
         q: "What should a fire action notice say?",
         a: "What to do if there’s a fire: warn others, get out by the nearest safe exit, call 999 from outside, give the full address and postcode, and where to meet. For flats, say not to use the lift and explain the building’s fire policy. This pack includes a fire action notice to fill in and print.",
       },
+      {
+        q: "Does the fire safety log book work in Google Sheets?",
+        a: "Yes. We've tested the Excel log book in Microsoft Excel and Google Sheets: the Next due dates, the Overdue flags, the changeover Problems column and the monthly dates give the same results in both, and the drop-downs work too. In Google Sheets, use File, then Import, to open the .xlsx file, or upload it to Google Drive.",
+      },
     ],
     disclaimer: fp.disclaimer,
     changelog: [],

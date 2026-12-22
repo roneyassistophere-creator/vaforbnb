@@ -107,7 +107,7 @@ test("signed-in preview: header, download box with PDF, Word and Excel, previews
   await expect(page.locator("[data-disclaimer]")).toContainText("Safety checks don’t replace your fire risk assessment");
   const html = await page.content();
   expect(html).toContain('"@type":"FAQPage"');
-  expect(html.match(/"@type":"Question"/g)).toHaveLength(6);
+  expect(html.match(/"@type":"Question"/g)).toHaveLength(7);
   expect(html).toContain('"@type":"DigitalDocument"');
   expect(await page.title()).toBe("Airbnb Cleaning Checklist (Free PDF) | VA for BnB");
 });

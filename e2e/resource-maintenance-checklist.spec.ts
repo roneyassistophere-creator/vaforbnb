@@ -75,7 +75,7 @@ test("signed-in preview: 3 pages, three files, the LAW note link, two tools, rel
   for (const a of ["gas-safety", "electrical-safety", "fire-risk-assessment", "legionella"]) await expect(page.locator(`[data-section='sources'] a[href='/uk-short-let-rules#${a}']`)).toBeVisible();
   await expect(page.locator("[data-preview-thumb]")).toHaveCount(2);
   const html = await page.content();
-  expect(html.match(/"@type":"Question"/g)).toHaveLength(6);
+  expect(html.match(/"@type":"Question"/g)).toHaveLength(7);
   expect(await page.title()).toBe("Holiday Let Maintenance Checklist (Free PDF) | VA for BnB");
 });
 

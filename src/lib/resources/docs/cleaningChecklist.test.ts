@@ -93,7 +93,7 @@ describe("cleaning checklist page copy (SEO and writing checks)", () => {
   it("the primary keyword is in the title, H1, short answer and meta description", () => {
     for (const s of [record.title, c.h1, c.shortAnswer, c.seoDescription]) expect(s.toLowerCase()).toContain("airbnb cleaning checklist");
   });
-  it("the FAQ uses the six searched questions, answers 40–80 words", () => {
+  it("the FAQ uses the six searched questions and the Google Sheets one, answers 40–80 words", () => {
     expect(c.faq.map((f) => f.q)).toEqual([
       "What should an Airbnb cleaning checklist include?",
       "How long does an Airbnb turnover clean take?",
@@ -101,6 +101,7 @@ describe("cleaning checklist page copy (SEO and writing checks)", () => {
       "How often should you deep clean a holiday let?",
       "Should my cleaner take photos after every clean?",
       "Can I edit this cleaning checklist for my property?",
+      "Does the Excel version work in Google Sheets?",
     ]);
     for (const f of c.faq) {
       expect(words(f.a), f.q).toBeGreaterThanOrEqual(40);

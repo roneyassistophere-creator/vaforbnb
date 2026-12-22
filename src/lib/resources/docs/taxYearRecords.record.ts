@@ -85,6 +85,10 @@ export const record = {
         q: "Does this checklist work out my tax?",
         a: "No. It's a record-keeping checklist, not tax advice. It helps you keep complete records and know what to check, so your accountant has what they need. Your tax depends on your whole income and situation. Our Short-let profit calculator gives an estimate, and the UK Rules Hub shows the current rules.",
       },
+      {
+        q: "Does the Excel version work in Google Sheets?",
+        a: "Yes. We've tested the Excel version in Microsoft Excel and Google Sheets: every task comes through, and the Y/N drop-downs work in both. In Google Sheets, use File, then Import, to open the .xlsx file, or upload it to Google Drive. If you'd rather tick it off on paper, print the PDF instead.",
+      },
     ],
     disclaimer: tx.disclaimer,
     changelog: [],

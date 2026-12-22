@@ -151,6 +151,10 @@ export const record = {
         q: "How often do short-let rules change?",
         a: "Often. Between 2025 and 2028, the UK has new registration schemes, visitor levies, higher property income tax rates and Making Tax Digital. This checklist shows the date we last checked every rule. Our UK Rules Hub is checked monthly, and you can sign up for an alert whenever a rule changes.",
       },
+      {
+        q: "Does the Excel version work in Google Sheets?",
+        a: "Yes. We've tested the Excel version in Microsoft Excel and Google Sheets: every item comes through, and the Y/N drop-downs work in both. In Google Sheets, use File, then Import, to open the .xlsx file, or upload it to Google Drive. If you'd rather tick it off on paper, print the PDF instead.",
+      },
     ],
     disclaimer,
     changelog: [],

@@ -91,7 +91,7 @@ test("downloads with no sign-up: the zip matches What's inside; each item downlo
   expect((await one).suggestedFilename()).toBe("vaforbnb-turnover-and-pay-log-v1-1.xlsx");
   await expect(page.locator("[data-related-service]")).toHaveAttribute("href", "/services/cleaning-coordination");
   const html = await page.content();
-  expect(html.match(/"@type":"Question"/g)).toHaveLength(5);
+  expect(html.match(/"@type":"Question"/g)).toHaveLength(6);
   expect(html).not.toMatch(/VERIFY|24\/7|guarantee|background check|vaforbnb\.co\.uk/i);
   expect(await page.title()).toBe("Airbnb Cleaner Onboarding Pack (Free) | VA for BnB");
 });

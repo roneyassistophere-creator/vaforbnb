@@ -77,6 +77,10 @@ export const record = {
         q: "Can my VA or co-host use these SOPs?",
         a: "Yes, that's what they're for. Fill in the owner on each SOP, save them somewhere everyone can open, and walk through each one together the first time. The SOPs point to message numbers in our Guest message templates, so everyone sends the same messages.",
       },
+      {
+        q: "Does the SOP tracker work in Google Sheets?",
+        a: "Yes. We've tested the Excel tracker in Microsoft Excel and Google Sheets: the Next review dates and the Due soon, OK and Overdue statuses give the same results in both. In Google Sheets, use File, then Import, to open the .xlsx file, or upload it to Google Drive.",
+      },
     ],
     disclaimer: sp.disclaimer,
     changelog: [],

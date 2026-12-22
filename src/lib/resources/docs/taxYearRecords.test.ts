@@ -65,7 +65,7 @@ describe("tax year records checklist", () => {
     const c = record.content;
     expect(`${c.seoTitle} | VA for BnB`.length).toBeLessThanOrEqual(60);
     expect(c.seoDescription.length).toBeLessThanOrEqual(155);
-    expect(c.faq).toHaveLength(5);
+    expect(c.faq).toHaveLength(6);
     for (const f of c.faq) {
       const n = f.a.split(/\s+/).length;
       expect(n, f.q).toBeGreaterThanOrEqual(40);

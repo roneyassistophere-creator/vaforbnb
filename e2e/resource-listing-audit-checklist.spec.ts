@@ -100,7 +100,7 @@ test("signed-in preview: header, PDF, Word and Excel, previews, sections, FAQ, l
   await expect(page.locator("[data-section='sources'] a, [data-sources] a").first()).toHaveAttribute("href", "https://www.airbnb.co.uk/help/article/39");
   const html = await page.content();
   expect(html).not.toMatch(/24\/7|vaforbnb\.co\.uk|VERIFY/);
-  expect(html.match(/"@type":"Question"/g)).toHaveLength(5);
+  expect(html.match(/"@type":"Question"/g)).toHaveLength(6);
   expect(html).toContain('"@type":"DigitalDocument"');
   expect(await page.title()).toBe("Airbnb Listing Audit Checklist (Free) | VA for BnB");
 });

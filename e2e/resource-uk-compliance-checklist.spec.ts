@@ -70,7 +70,7 @@ test("signed-in preview: Rules Hub date, 5 tools, sources from the cards, the hu
   expect(readFileSync(await file.path(), "latin1").startsWith("%PDF")).toBe(true);
   const html = await page.content();
   expect(html).not.toMatch(/VERIFY/);
-  expect(html.match(/"@type":"Question"/g)).toHaveLength(6);
+  expect(html.match(/"@type":"Question"/g)).toHaveLength(7);
   expect(await page.title()).toBe("UK Airbnb Compliance Checklist (Free PDF) | VA for BnB");
 });
 

@@ -100,7 +100,7 @@ test("signed-in preview: header, PDF, Word and Excel, previews, sections, FAQ, l
   await expect(page.locator("a[href='/uk-short-let-rules#insurance']").first()).toBeVisible();
   const html = await page.content();
   expect(html).not.toMatch(/24\/7|vaforbnb\.co\.uk/);
-  expect(html.match(/"@type":"Question"/g)).toHaveLength(5);
+  expect(html.match(/"@type":"Question"/g)).toHaveLength(6);
   expect(await page.title()).toBe("Airbnb Damage Report Form UK (Free) | VA for BnB");
 });
 

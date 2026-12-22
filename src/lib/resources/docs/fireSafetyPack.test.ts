@@ -170,7 +170,7 @@ describe("accuracy and copy", () => {
     expect(`${c.seoTitle} | VA for BnB`).toBe("Holiday Let Fire Risk Assessment Template | VA for BnB");
     expect(`${c.seoTitle} | VA for BnB`.length).toBeLessThanOrEqual(60);
     expect(c.seoDescription.length).toBeLessThanOrEqual(155);
-    expect(c.faq.map((f) => f.q)).toEqual(["Can I do my own fire risk assessment for a holiday let?", "What should a holiday let fire risk assessment include?", "What smoke alarms does a holiday let need?", "Do I need a fire extinguisher in my holiday let?", "Do I need emergency lighting in a holiday let?", "What should a fire action notice say?"]);
+    expect(c.faq.map((f) => f.q)).toEqual(["Can I do my own fire risk assessment for a holiday let?", "What should a holiday let fire risk assessment include?", "What smoke alarms does a holiday let need?", "Do I need a fire extinguisher in my holiday let?", "Do I need emergency lighting in a holiday let?", "What should a fire action notice say?", "Does the fire safety log book work in Google Sheets?"]);
     for (const f of c.faq) {
       const n = f.a.split(/\s+/).length;
       expect(n, f.q).toBeGreaterThanOrEqual(40);

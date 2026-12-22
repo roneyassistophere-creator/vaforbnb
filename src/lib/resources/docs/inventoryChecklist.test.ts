@@ -215,6 +215,7 @@ describe("inventory checklist Word file and page copy", () => {
       "How does an inventory help with an Airbnb damage claim?",
       "How many towels and sheets do I need for an Airbnb?",
       "Should I take photos for my holiday let inventory?",
+      "Does the Excel version work in Google Sheets?",
     ]);
     for (const f of c.faq) {
       const n = f.a.trim().split(/\s+/).length;

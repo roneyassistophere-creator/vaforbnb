@@ -99,7 +99,7 @@ test("signed-in preview: header, PDF, Word and Excel, previews, sections, FAQ, l
   await expect(page.locator("[data-disclaimer]")).toContainText("Each booking platform has its own settings and rules");
   const html = await page.content();
   expect(html).not.toMatch(/24\/7|vaforbnb\.co\.uk|VERIFY/);
-  expect(html.match(/"@type":"Question"/g)).toHaveLength(5);
+  expect(html.match(/"@type":"Question"/g)).toHaveLength(6);
   expect(html).toContain('"@type":"DigitalDocument"');
   expect(await page.title()).toBe("New Airbnb Listing Launch Checklist (Free) | VA for BnB");
 });

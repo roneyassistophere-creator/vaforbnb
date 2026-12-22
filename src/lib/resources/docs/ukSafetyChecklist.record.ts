@@ -119,6 +119,10 @@ export const record = {
         q: "How often should I test smoke alarms in a holiday let?",
         a: "Check that every alarm is present and not covered at each turnover, and press the test button at least monthly. Replace batteries and alarms as the manufacturer says. Your fire risk assessment may set its own schedule. Record the tests in the dates log on page 3 of this checklist.",
       },
+      {
+        q: "Does the Excel version work in Google Sheets?",
+        a: "Yes. We've tested the Excel version in Microsoft Excel and Google Sheets: every check comes through, and the Y/N drop-downs work in both. In Google Sheets, use File, then Import, to open the .xlsx file, or upload it to Google Drive. If you'd rather tick it off on paper, print the PDF instead.",
+      },
     ],
     disclaimer,
     changelog: [],

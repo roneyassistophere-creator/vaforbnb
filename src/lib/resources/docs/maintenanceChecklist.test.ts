@@ -149,6 +149,7 @@ describe("maintenance checklist Word file and page copy", () => {
       "How do I stop pipes freezing in an empty holiday let?",
       "What should I do if something breaks during a guest’s stay?",
       "Should maintenance be part of my cleaner’s job?",
+      "Does the Excel version work in Google Sheets?",
     ]);
     for (const f of c.faq) {
       const n = f.a.trim().split(/\s+/).length;
