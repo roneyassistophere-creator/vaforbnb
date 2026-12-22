@@ -43,6 +43,7 @@ import { record as certificateLog } from "../../src/lib/resources/docs/certifica
 import { intervalHash, intervalKeys, INTERVALS_KEY, INTERVALS_LABEL } from "../../src/lib/tools/certificates/intervals";
 import { figuresSeed } from "../../src/data/figures.seed";
 import { record as guestRegister } from "../../src/lib/resources/docs/guestRegisterTemplate.record";
+import { record as damageReport } from "../../src/lib/resources/docs/damageIncidentReport.record";
 import { record as photoPrep } from "../../src/lib/resources/docs/photoShootPrep.record";
 import { EMERGENCY_KEY, emergencyHash } from "../../src/lib/resources/emergency";
 import { storedEmergency } from "../../src/lib/resources/docs/welcomeBookTemplate";
@@ -56,7 +57,7 @@ try {
   // No .env file: rely on the environment.
 }
 
-const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance, "guest-message-templates": templates, "house-rules-template": houseRules, "welcome-book-template": welcomeBook, "check-in-check-out-guide": checkInGuide, "uk-host-guidebook": guidebook, "short-let-finance-sheet": financeSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupBudget, "photo-shoot-prep-checklist": photoPrep, "certificate-and-renewal-log": certificateLog, "guest-register-template-printable": guestRegister };
+const records = { "cleaning-checklist": cleaning, "uk-safety-checklist": safety, "inventory-checklist": inventory, "maintenance-checklist": maintenance, "uk-short-let-compliance-checklist": compliance, "guest-message-templates": templates, "house-rules-template": houseRules, "welcome-book-template": welcomeBook, "check-in-check-out-guide": checkInGuide, "uk-host-guidebook": guidebook, "short-let-finance-sheet": financeSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupBudget, "photo-shoot-prep-checklist": photoPrep, "certificate-and-renewal-log": certificateLog, "guest-register-template-printable": guestRegister, "damage-incident-report": damageReport };
 const WHO = "script:resources-apply";
 /** Packs with a record in scripts/resources/apply-pack.ts. */
 const packRecords = ["new-host-pack"];

@@ -197,7 +197,7 @@ export function TemplatesSection({ block, today, nations = [] }: { block: Templa
         </div>
         {replies.length > 0 && (
           <>
-            <h2 className="m-0 mt-12 mb-4 text-[24px] font-extrabold tracking-[-0.5px]">{replies.length} ready replies</h2>
+            <h2 className="m-0 mt-12 mb-4 text-[24px] font-extrabold tracking-[-0.5px]">{replies.length === 1 ? "1 ready reply" : `${replies.length} ready replies`}</h2>
             <div className="grid gap-5">
               {replies.map((m) => (
                 <Card key={cardId(m)} m={m} values={values} copied={copied} copy={copy} />

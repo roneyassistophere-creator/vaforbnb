@@ -44,6 +44,8 @@ import * as photoPrep from "../../src/lib/resources/docs/photoShootPrep";
 import { prepDocx, prepXlsx } from "../../src/lib/resources/docs/photoShootPrepFiles";
 import * as guestRegister from "../../src/lib/resources/docs/guestRegisterTemplate";
 import { layout as guestRegisterLayout, registerDocx, registerXlsx } from "../../src/lib/resources/docs/guestRegisterTemplateFiles";
+import * as damageReport from "../../src/lib/resources/docs/damageIncidentReport";
+import { layout as damageLayout, logXlsx as damageXlsx, reportDocx as damageDocx } from "../../src/lib/resources/docs/damageIncidentReportFiles";
 import postgres from "postgres";
 import { formatDate, londonToday } from "../../src/lib/tools/figures";
 
@@ -280,7 +282,17 @@ function guestRegisterTemplate(): Built {
   return { slug: guestRegister.slug, version: guestRegister.version, title: guestRegister.title, doc, pages: pdfPages(bytes) ?? 0, files: { [guestRegister.files.pdf]: bytes, [guestRegister.files.docx]: registerDocx(), [guestRegister.files.xlsx]: registerXlsx() }, previewPages: [1, 2, 0] };
 }
 
-const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupAndFurnishingBudget, "photo-shoot-prep-checklist": photoShootPrepChecklist, "certificate-and-renewal-log": certificateAndRenewalLog, "guest-register-template-printable": guestRegisterTemplate };
+function damageIncidentReport(): Built {
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const doc = damageLayout(pdfMeasure(pdf));
+  renderPdf(pdf, doc);
+  pdf.setProperties({ title: damageReport.title, subject: damageReport.subtitle, author: "VA for BnB", creator: "VA for BnB", keywords: "Airbnb damage report form, holiday let incident report, short let damage claim" });
+  pdf.setLanguage("en-GB");
+  const bytes = new Uint8Array(pdf.output("arraybuffer"));
+  return { slug: damageReport.slug, version: damageReport.version, title: damageReport.title, doc, pages: pdfPages(bytes) ?? 0, files: { [damageReport.files.pdf]: bytes, [damageReport.files.docx]: damageDocx(), [damageReport.files.xlsx]: damageXlsx() }, previewPages: [0, 1, 2] };
+}
+
+const builders: Record<string, () => Built | Promise<Built>> = { "cleaning-checklist": cleaningChecklist, "uk-safety-checklist": ukSafetyChecklist, "inventory-checklist": inventoryChecklist, "maintenance-checklist": maintenanceChecklist, "uk-short-let-compliance-checklist": ukComplianceChecklist, "guest-message-templates": guestMessageTemplates, "house-rules-template": houseRulesTemplate, "welcome-book-template": welcomeBookTemplate, "check-in-check-out-guide": checkInCheckOutGuide, "uk-host-guidebook": ukHostGuidebook, "short-let-finance-sheet": monthlyFinanceSheet, "fire-safety-pack": fireSafetyPack, "setup-and-furnishing-budget": setupAndFurnishingBudget, "photo-shoot-prep-checklist": photoShootPrepChecklist, "certificate-and-renewal-log": certificateAndRenewalLog, "guest-register-template-printable": guestRegisterTemplate, "damage-incident-report": damageIncidentReport };
 
 async function main() {
   const slug = process.argv[2];
