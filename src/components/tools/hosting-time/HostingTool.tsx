@@ -420,7 +420,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
               Fix the fields marked in red to see your hours.
             </p>
           ) : (
-            <section aria-label="Your hosting time" className="grid gap-4 rounded-[22px] border-2 bg-white p-5" style={{ borderColor: VIOLET }} data-headline>
+            <section aria-label="Your hosting time" className="grid gap-4 rounded-[28px] border border-white bg-white p-5 shadow-[0_10px_40px_rgba(20,33,43,0.10)]" data-headline>
               <div aria-live="polite" aria-atomic="true" className="grid gap-1">
                 <p className="m-0 text-[13px] font-semibold text-muted">Your hosting time</p>
                 <p className="m-0 text-[36px] leading-[1.05] font-bold tracking-[-1px] tabular-nums" data-hours>
@@ -760,7 +760,7 @@ export function HostingTool({ figures }: { figures: Figures }) {
           </p>
         </div>
         {inKit ? (
-          <div className="flex flex-col rounded-[20px] p-6 text-white md:p-8" style={{ background: VIOLET }} data-next-step="kit">
+          <div className="ui-dark flex flex-col rounded-[28px] p-7 md:p-10" data-next-step="kit">
             <p className="eyebrow text-white/80">{copy.kit.eyebrow}</p>
             <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-bold text-white">{copy.kit.title}</h2>
             <p className="m-0 mb-5 flex-1 text-[15px] leading-[1.6] text-white/85">{copy.kit.text}</p>
@@ -771,8 +771,8 @@ export function HostingTool({ figures }: { figures: Figures }) {
             </div>
           </div>
         ) : (
-          <div className="flex flex-col rounded-[20px] bg-[#F5F5F7] p-6 md:p-8" data-next-step="service">
-            <p className="eyebrow text-[#14212B]">{copy.nextStep.eyebrow}</p>
+          <div className="ui-dark flex flex-col rounded-[28px] p-7 md:p-10" data-next-step="service">
+            <p className="eyebrow">{copy.nextStep.eyebrow}</p>
             <h2 className="m-0 mb-2 text-[22px] leading-[1.2] font-bold">{copy.nextStep.title.replace("{hours}", r && r.delegable > 0 ? `about ${h1(r.delegable)}` : "some")}</h2>
             <p className="m-0 mb-5 flex-1 text-[15px] leading-[1.6] text-ink-copy">{copy.nextStep.text}</p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
