@@ -2,10 +2,11 @@ import type { ReactNode } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader, type HeaderCta } from "./SiteHeader";
+import { ToolBackBar, ToolBackEnd, ToolBackFloat } from "@/components/tools/ToolBackNav";
 import { getHeaderResources } from "@/lib/server/resources";
 import { breadcrumbSchema, faqSchema, webPageSchema, type FaqEntry, type PageSeo } from "@/lib/seo";
 
-export type Flavor = "home" | "services" | "pricing" | "tools" | "who" | "rules" | "service" | "resources";
+export type Flavor = "home" | "services" | "pricing" | "tools" | "tools-hub" | "who" | "rules" | "service" | "resources";
 
 type Props = {
   /** The page's SEO definition (from its co-located seo.ts). */
@@ -33,9 +34,16 @@ export async function PageShell({ seo, flavor, faq, schema = [], headerCta, chil
     <div className={`page flavor-${flavor} flex min-h-full flex-col`}>
       <JsonLd data={[webPageSchema(seo), breadcrumbSchema(seo), faq ? faqSchema(faq) : null, ...schema]} />
       <SiteHeader active={seo.navKey} cta={headerCta} resources={resources} />
+      {flavor === "tools" && <ToolBackBar path={seo.path} />}
       <main id="main" className="flex-1">
         {children}
       </main>
+      {flavor === "tools" && (
+        <>
+          <ToolBackEnd path={seo.path} />
+          <ToolBackFloat path={seo.path} />
+        </>
+      )}
       <SiteFooter />
     </div>
   );

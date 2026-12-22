@@ -148,7 +148,7 @@ test("live: 4th in Know my numbers; linked from the profit calculator, Finance c
   const hub = page.locator("#short-let-vs-long-let");
   await expect(hub).toHaveAttribute("href", PATH);
   await expect(hub).not.toContainText("Coming soon");
-  await expect.poll(async () => (await page.locator("#all [id] p.font-extrabold").allTextContents()).slice(0, 4)).toEqual(["Short-let profit calculator", "Direct booking savings", "Booking performance", "Short-let vs long-let"]);
+  await expect.poll(async () => (await page.locator("#all [id] [data-tool-name]").allTextContents()).slice(0, 4)).toEqual(["Short-let profit calculator", "Direct booking savings", "Booking performance", "Short-let vs long-let"]);
   await page.goto("/services/finance-check");
   await expect(page.locator("[data-svl-link]")).toHaveAttribute("href", PATH);
   await page.goto("/who-we-help");

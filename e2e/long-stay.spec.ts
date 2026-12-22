@@ -175,7 +175,7 @@ test("hub: 5th in Get more bookings and live; linked from Pricing optimisation a
   await expect(card).toHaveAttribute("href", PATH);
   await expect(card).not.toContainText("Coming soon");
   await expect(card).toContainText("Should I discount a 28-night stay?");
-  const names = await page.locator("#all [id] p.font-extrabold").allTextContents();
+  const names = await page.locator("#all [id] [data-tool-name]").allTextContents();
   expect(names.slice(0, 5)).toEqual(["AI-readiness listing scorer", "Airbnb title checker", "AI-ready description builder", "Photo shot list planner", "Long-stay discount calculator"]);
   await page.goto("/services/pricing-optimisation");
   await expect(page.locator("[data-long-stay-link] a")).toHaveAttribute("href", PATH);

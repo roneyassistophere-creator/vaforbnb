@@ -199,7 +199,7 @@ test("live: first in Know my numbers with Popular; linked from Home, Finance che
   await expect(card).toHaveAttribute("href", PATH);
   await expect(card).toContainText("Popular");
   await expect(card).not.toContainText("Coming soon");
-  await expect.poll(async () => (await page.locator("#all [id] p.font-extrabold").allTextContents()).slice(0, 2)).toEqual(["Short-let profit calculator", "Direct booking savings"]);
+  await expect.poll(async () => (await page.locator("#all [id] [data-tool-name]").allTextContents()).slice(0, 2)).toEqual(["Short-let profit calculator", "Direct booking savings"]);
   await expect(page.locator(`a[href="${PATH}?kit=growing"]`).first()).toBeAttached();
   await page.goto("/");
   await expect(page.locator(`#free a[href="${PATH}"]`)).toBeVisible();

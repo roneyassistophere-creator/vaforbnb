@@ -273,7 +273,7 @@ test("hub: 3rd in Get more bookings and live; linked from the scorer, house rule
   await expect(card).not.toContainText("Coming soon");
   await expect(card).toContainText("How do I write my description?");
   await expect(card).toContainText("Text to copy");
-  const names = await page.locator("#all [id] p.font-extrabold").allTextContents();
+  const names = await page.locator("#all [id] [data-tool-name]").allTextContents();
   expect(names.slice(0, 3)).toEqual(["AI-readiness listing scorer", "Airbnb title checker", "AI-ready description builder"]);
 
   await page.goto("/services/listing-optimisation");

@@ -189,7 +189,7 @@ test("live: 3rd in Know my numbers; linked from Pricing optimisation, Finance ch
   const hub = page.locator("#booking-performance");
   await expect(hub).toHaveAttribute("href", PATH);
   await expect(hub).not.toContainText("Coming soon");
-  await expect.poll(async () => (await page.locator("#all [id] p.font-extrabold").allTextContents()).slice(0, 3)).toEqual(["Short-let profit calculator", "Direct booking savings", "Booking performance"]);
+  await expect.poll(async () => (await page.locator("#all [id] [data-tool-name]").allTextContents()).slice(0, 3)).toEqual(["Short-let profit calculator", "Direct booking savings", "Booking performance"]);
   await page.goto("/services/pricing-optimisation");
   await expect(page.locator("[data-perf-link]")).toHaveText("Check your RevPAR");
   await page.goto("/services/finance-check");

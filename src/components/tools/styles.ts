@@ -18,8 +18,8 @@ export type StatusKey = keyof typeof statusMeta;
 /** Result groups. */
 export const groupMeta = {
   "must-do": { label: "Must do now", bg: "#FDECEC", fg: "#B8383A", dot: "#F0595A" },
-  "coming-soon": { label: "Coming soon", bg: "#FFF2CC", fg: "#6B4A00", dot: "#E0A800" },
-  "check-contract": { label: "Check your contract", bg: "#EDF0F2", fg: "#3A4650", dot: "#7A8691" },
+  "coming-soon": { label: "Coming soon", bg: "#ECECEF", fg: "#14212B", dot: "#8E8E93" },
+  "check-contract": { label: "Check your contract", bg: "#F5F5F7", fg: "#424245", dot: "#D2D2D7" },
 } as const satisfies Record<string, BadgeTone & { label: string; dot: string }>;
 
 export type GroupKey = keyof typeof groupMeta;

@@ -226,7 +226,7 @@ test("live: 3rd in Save time; linked from Guest communication, the compliance ch
   const hub = page.locator("#welcome-guide-builder");
   await expect(hub).toHaveAttribute("href", PATH);
   await expect(hub).not.toContainText("Coming soon");
-  await expect.poll(async () => (await page.locator("#all [id] p.font-extrabold").allTextContents()).slice(0, 3)).toEqual(["Hosting time calculator", "Guest message generator", "Welcome guide builder"]);
+  await expect.poll(async () => (await page.locator("#all [id] [data-tool-name]").allTextContents()).slice(0, 3)).toEqual(["Hosting time calculator", "Guest message generator", "Welcome guide builder"]);
   await page.goto("/services/guest-communication");
   await expect(page.locator("[data-guide-link]")).toHaveAttribute("href", PATH);
   await page.goto("/free-tools/uk-short-let-compliance-checker");

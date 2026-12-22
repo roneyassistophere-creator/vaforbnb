@@ -188,10 +188,13 @@ test("hub: first in Get more bookings, live with the New badge, featured, and th
   const card = page.locator("#ai-readiness-listing-scorer");
   await expect(card).not.toContainText("Coming soon");
   await expect(card).toHaveAttribute("href", PATH);
-  await expect(page.locator("[data-featured-ai]")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Start the kit →" }).nth(1)).toHaveAttribute("href", `${PATH}?kit=more-bookings`);
   await expect(card).toContainText("New");
   await expect(card).toContainText("Score + fixes");
-  const names = await page.locator("#all [id] p.font-extrabold").allTextContents();
+  const names = await page.locator("#all [id] [data-tool-name]").allTextContents();
   expect(names.slice(0, 6)).toEqual(["AI-readiness listing scorer", "Airbnb title checker", "AI-ready description builder", "Photo shot list planner", "Long-stay discount calculator", "UK event calendar"]);
+  // The featured panel and starter kits show with the full list (filtered results come straight after the filter).
+  await expect(page.locator("[data-featured-ai]")).toHaveCount(0);
+  await page.getByRole("button", { name: /All tools/ }).click();
+  await expect(page.locator("[data-featured-ai]")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Start the kit" }).nth(1)).toHaveAttribute("href", `${PATH}?kit=more-bookings`);
 });

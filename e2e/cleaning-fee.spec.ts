@@ -160,7 +160,7 @@ test("live: 5th in Know my numbers; linked from Cleaning coordination, Laundry, 
   const hub = page.locator("#cleaning-fee-calculator");
   await expect(hub).toHaveAttribute("href", PATH);
   await expect(hub).not.toContainText("Coming soon");
-  await expect.poll(async () => (await page.locator("#all [id] p.font-extrabold").allTextContents()).slice(0, 5)).toEqual(["Short-let profit calculator", "Direct booking savings", "Booking performance", "Short-let vs long-let", "Cleaning fee calculator"]);
+  await expect.poll(async () => (await page.locator("#all [id] [data-tool-name]").allTextContents()).slice(0, 5)).toEqual(["Short-let profit calculator", "Direct booking savings", "Booking performance", "Short-let vs long-let", "Cleaning fee calculator"]);
   await page.goto("/services/cleaning-coordination");
   await expect(page.locator("[data-cleaning-tool-link]")).toHaveText("Work out your cleaning fee");
   await page.goto("/services/laundry-and-maintenance");

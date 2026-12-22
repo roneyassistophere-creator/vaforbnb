@@ -167,7 +167,7 @@ test("live: 2nd in Know my numbers; linked from the profit calculator, Direct bo
   const hub = page.locator("#direct-booking-savings");
   await expect(hub).toHaveAttribute("href", PATH);
   await expect(hub).not.toContainText("Coming soon");
-  await expect.poll(async () => (await page.locator("#all [id] p.font-extrabold").allTextContents()).slice(0, 2)).toEqual(["Short-let profit calculator", "Direct booking savings"]);
+  await expect.poll(async () => (await page.locator("#all [id] [data-tool-name]").allTextContents()).slice(0, 2)).toEqual(["Short-let profit calculator", "Direct booking savings"]);
   for (const svc of ["direct-booking-websites", "seo-for-short-lets", "social-media"]) {
     await page.goto(`/services/${svc}`);
     await expect(page.locator("[data-direct-tool-link]")).toHaveAttribute("href", PATH);

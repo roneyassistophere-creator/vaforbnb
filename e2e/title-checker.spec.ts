@@ -270,7 +270,7 @@ test("hub: second in Get more bookings, live, with its card text; links from the
   await expect(card).toContainText("Is my title good enough?");
   await expect(card).toContainText("Result + title ideas");
   await expect(card).toContainText("All UK");
-  const names = await page.locator("#all [id] p.font-extrabold").allTextContents();
+  const names = await page.locator("#all [id] [data-tool-name]").allTextContents();
   expect(names.slice(0, 2)).toEqual(["AI-readiness listing scorer", "Airbnb title checker"]);
 
   await page.goto("/services/listing-optimisation#title");

@@ -207,7 +207,7 @@ test("live: 4th in Save time; linked from Cleaning coordination, Hosting time, P
   const hub = page.locator("#cleaning-checklist-generator");
   await expect(hub).toHaveAttribute("href", PATH);
   await expect(hub).not.toContainText("Coming soon");
-  await expect.poll(async () => (await page.locator("#all [id] p.font-extrabold").allTextContents()).slice(0, 4)).toEqual(["Hosting time calculator", "Guest message generator", "Welcome guide builder", "Cleaning checklist generator"]);
+  await expect.poll(async () => (await page.locator("#all [id] [data-tool-name]").allTextContents()).slice(0, 4)).toEqual(["Hosting time calculator", "Guest message generator", "Welcome guide builder", "Cleaning checklist generator"]);
   await page.goto("/services/cleaning-coordination");
   await expect(page.locator("[data-checklist-link='hero']")).toHaveAttribute("href", PATH);
   await expect(page.locator("[data-checklist-link='checklist']")).toHaveAttribute("href", PATH);

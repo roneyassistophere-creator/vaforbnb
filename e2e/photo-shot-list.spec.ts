@@ -236,7 +236,7 @@ test("hub: 4th in Get more bookings and live; linked from the scorer and the Lis
   await expect(card).not.toContainText("Coming soon");
   await expect(card).toContainText("Which photos, in what order?");
   await expect(card).toContainText("Shot list + PDF");
-  const names = await page.locator("#all [id] p.font-extrabold").allTextContents();
+  const names = await page.locator("#all [id] [data-tool-name]").allTextContents();
   expect(names.slice(0, 4)).toEqual(["AI-readiness listing scorer", "Airbnb title checker", "AI-ready description builder", "Photo shot list planner"]);
   await page.goto("/services/listing-optimisation");
   await expect(page.locator("[data-photo-planner-link] a")).toHaveAttribute("href", PATH);

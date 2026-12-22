@@ -198,7 +198,7 @@ test("live: 5th in Save time; linked from Laundry and maintenance, Cleaning fee,
   const hub = page.locator("#linen-and-supplies-calculator");
   await expect(hub).toHaveAttribute("href", PATH);
   await expect(hub).not.toContainText("Coming soon");
-  await expect.poll(async () => (await page.locator("#all [id] p.font-extrabold").allTextContents()).slice(0, 5)).toEqual(["Hosting time calculator", "Guest message generator", "Welcome guide builder", "Cleaning checklist generator", "Linen and supplies calculator"]);
+  await expect.poll(async () => (await page.locator("#all [id] [data-tool-name]").allTextContents()).slice(0, 5)).toEqual(["Hosting time calculator", "Guest message generator", "Welcome guide builder", "Cleaning checklist generator", "Linen and supplies calculator"]);
   // Service page: a secondary button, after the service's own call to action.
   await page.goto("/services/laundry-and-maintenance");
   await expect(page.locator("[data-linen-link]")).toHaveAttribute("href", PATH);

@@ -152,7 +152,7 @@ test("hub: listed under Stay legal as live, and ?job=stay-legal filters", async 
   await expect(card).toContainText("Free");
   await expect(card).toHaveAttribute("href", "/free-tools/holiday-let-business-rates-checker");
   await expect(card).toContainText("England · Scotland · Wales");
-  const order = await page.locator("#all h3:has-text('Stay legal') ~ * p.font-extrabold, #all [id] p.font-extrabold").allTextContents();
+  const order = await page.locator("#all h3:has-text('Stay legal') ~ * [data-tool-name], #all [id] [data-tool-name]").allTextContents();
   expect(order.slice(0, 7)).toEqual([
     "UK compliance checker",
     "Business rates qualifier",

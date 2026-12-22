@@ -13,7 +13,7 @@ export const metadata = createMetadata(seo);
 
 export default function FreeToolsLayout({ children }: LayoutProps<"/free-tools">) {
   return (
-    <PageShell seo={seo} flavor="tools" faq={faq} schema={schema}>
+    <PageShell seo={seo} flavor="tools-hub" faq={faq} schema={schema}>
       {children}
     </PageShell>
   );

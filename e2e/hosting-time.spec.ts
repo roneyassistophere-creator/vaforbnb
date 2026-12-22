@@ -153,7 +153,7 @@ test("live: 1st in Save time; linked from Home, Services, Pricing, Guest communi
   const hub = page.locator("#hosting-time-calculator");
   await expect(hub).toHaveAttribute("href", PATH);
   await expect(hub).not.toContainText("Coming soon");
-  await expect.poll(async () => (await page.locator("#all [id] p.font-extrabold").allTextContents())[0]).toBe("Hosting time calculator");
+  await expect.poll(async () => (await page.locator("#all [id] [data-tool-name]").allTextContents())[0]).toBe("Hosting time calculator");
   for (const url of ["/services", "/pricing", "/services/guest-communication", "/services/cleaning-coordination"]) {
     await page.goto(url);
     await expect(page.locator("[data-hosting-link]").first()).toHaveAttribute("href", PATH);

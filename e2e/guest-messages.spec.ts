@@ -205,7 +205,7 @@ test("live: 2nd in Save time; linked from Guest communication, Review management
   const hub = page.locator("#guest-message-generator");
   await expect(hub).toHaveAttribute("href", PATH);
   await expect(hub).not.toContainText("Coming soon");
-  await expect.poll(async () => (await page.locator("#all [id] p.font-extrabold").allTextContents()).slice(0, 2)).toEqual(["Hosting time calculator", "Guest message generator"]);
+  await expect.poll(async () => (await page.locator("#all [id] [data-tool-name]").allTextContents()).slice(0, 2)).toEqual(["Hosting time calculator", "Guest message generator"]);
   await page.goto("/services/guest-communication");
   await expect(page.locator("[data-messages-link='hero']")).toHaveAttribute("href", PATH);
   await expect(page.locator("[data-messages-link='templates']")).toHaveAttribute("href", PATH);

@@ -82,9 +82,15 @@ export function SiteHeader({ active, cta, resources }: Props) {
           >
             {headerCtas.secondary.label}
           </SmartLink>
+          {cta && (
+            // Page-specific labels can be long: phones get the short default so the menu button stays on screen.
+            <SmartLink href={headerCtas.primary.href} className="ui-btn ui-btn-primary ui-btn-sm sm:hidden">
+              {headerCtas.primary.label}
+            </SmartLink>
+          )}
           <SmartLink
             href={primary.href}
-            className="ui-btn ui-btn-primary ui-btn-sm"
+            className={cn("ui-btn ui-btn-primary ui-btn-sm", cta && "hidden sm:inline-flex")}
           >
             {primary.label}
           </SmartLink>
