@@ -34,12 +34,11 @@ export const record = {
     { file: "tab-regular-costs.png", alt: "Monthly finance sheet Regular costs tab, with example monthly costs" },
     { file: "tab-blocked-nights.png", alt: "Monthly finance sheet Blocked nights tab, with an example owner stay" },
   ],
-  changelogNote: "The workbook’s Start here tab now links to vaforbnb.com/services/finance-check (it said vaforbnb.co.uk). Nothing else in the workbook changed.",
+  changelogNote: "Cleaning and laundry costs on This month now include laundry in Google Sheets too (the formula is now two sums; Excel’s results are unchanged). Tested in Google Sheets.",
   content: {
     h1: "Free Airbnb spreadsheet template: track income, costs and profit every month",
-    // "and Google Sheets" only once the Google Sheets test passes (see VERIFY).
     shortAnswer:
-      "This free Airbnb spreadsheet template tracks income and expenses for up to 5 UK short lets. Add each booking and cost, and it works out your monthly profit, occupancy, average nightly rate and RevPAR, splits stays across months, and shows a 12-month trend. It works in Excel. No sign-up needed.",
+      "This free Airbnb spreadsheet template tracks income and expenses for up to 5 UK short lets. Add each booking and cost, and it works out your monthly profit, occupancy, average nightly rate and RevPAR, splits stays across months, and shows a 12-month trend. It works in Excel and Google Sheets. No sign-up needed.",
     forLine: "Track income, costs, profit, occupancy and nightly rate for up to 5 properties, every month",
     keywords: [
       "Airbnb spreadsheet template",
@@ -89,19 +88,16 @@ export const record = {
         a: "Yes. It handles up to 5 properties, each with its own column, plus a column for costs shared between them, such as software or accountancy. Each property can have its own start date, so a new listing’s occupancy isn’t dragged down by months before it opened.",
       },
       {
-        // Rewrite once Google Sheets is tested (brief section 9).
         q: "Does it work in Google Sheets?",
-        a: "We’ve tested it in Microsoft Excel, where the formulas, drop-downs, Check messages and 12-month chart all work. We haven’t finished testing it in Google Sheets yet, so we don’t list it. It’s a standard .xlsx file, so you can open it in any spreadsheet app; check the example figures match before you rely on it.",
+        a: "Yes. We’ve tested it in Microsoft Excel and Google Sheets: the profit, occupancy, nightly rate, breakdowns, Check messages, drop-downs and 12-month chart all work, and every figure matches between the two. In Google Sheets, use File, then Import, to open the .xlsx file, or upload it to Google Drive.",
       },
     ],
     disclaimer: fs.disclaimer,
     changelog: [],
     /** "| VA for BnB" is added by the site: "Free Airbnb Spreadsheet Template (UK) | VA for BnB". */
     seoTitle: "Free Airbnb Spreadsheet Template (UK)",
-    seoDescription: "Free Airbnb spreadsheet template for UK hosts: track income and expenses, profit, occupancy, ADR and RevPAR for up to 5 properties. Excel, no sign-up.",
+    seoDescription: "Free Airbnb spreadsheet template for UK hosts: track income and expenses, profit, occupancy, ADR and RevPAR for up to 5 properties. Excel or Google Sheets.",
     countOverride: null,
-    // Google Sheets isn't tested yet (needs a Google account): the page names only Excel, and FAQ 6 says so.
-    // If it passes later: add it to sheet.worksIn, the short answer ("It works in Excel and Google Sheets.") and FAQ 6.
     verify: [],
     rulesSnapshot: [],
     linkedSnapshot: [],

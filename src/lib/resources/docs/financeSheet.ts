@@ -3,16 +3,19 @@
  * use it, how the numbers work) and the PDF quick start text. The workbook
  * itself is the supplied file (v1.0, kept as supplied). v1.1 changes one
  * line only, at the user's request: the Start here address, from
- * vaforbnb.co.uk to vaforbnb.com/services/finance-check.
+ * vaforbnb.co.uk to vaforbnb.com/services/finance-check. v1.2, also at the
+ * user's request, changes the 6 "Cleaning and laundry costs" formulas on This
+ * month: two SUMIFS instead of one with a {list}, which Google Sheets only
+ * counted the first item of. Excel's results are unchanged.
  */
 import { brand } from "@/config/brand";
 import type { SheetBlock, SheetTab } from "../types";
 
 export const slug = "short-let-finance-sheet";
-export const version = "1.1";
+export const version = "1.2";
 export const site = brand.domain;
 export const title = "Monthly finance sheet";
-export const workbookFile = "vaforbnb-short-let-finance-sheet-v1-1.xlsx";
+export const workbookFile = "vaforbnb-short-let-finance-sheet-v1-2.xlsx";
 /** The quick start's own version (it reached v1.1 before the workbook did). */
 export const quickStartVersion = "1.1";
 export const quickStartFile = "vaforbnb-short-let-finance-sheet-quick-start-v1-1.pdf";
@@ -73,9 +76,9 @@ export const extras = [
 
 /**
  * Apps the workbook was opened and checked in (test 8 figures, drop-downs, Check messages, profit colours, chart).
- * Only apps that passed. Google Sheets: not tested yet (needs a Google account), so not listed.
+ * Only apps that passed. Google Sheets passed from v1.2 (every result matches Excel).
  */
-export const worksIn = ["Microsoft Excel"];
+export const worksIn = ["Microsoft Excel", "Google Sheets"];
 
 export const colourKey: { label: string; swatch: "yellow" | "white" | "blue" | "red" }[] = [
   { label: "Yellow cells: type here", swatch: "yellow" },

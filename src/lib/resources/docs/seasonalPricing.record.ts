@@ -80,14 +80,14 @@ export const record = {
       },
       {
         q: "Does it work in Google Sheets?",
-        a: "We've built and tested it for Microsoft Excel, where every formula, drop-down and summary works. We haven't finished testing it in Google Sheets yet, so we don't list it. It's a standard .xlsx file, so you can open it in any spreadsheet app; check the prices on the Calendar tab update before you rely on it.",
+        a: "Yes. We've tested it in Microsoft Excel and Google Sheets: the same settings give the same price and minimum stay for every night, and the same Summary, in both. The drop-downs work too. In Google Sheets, use File, then Import, to open the .xlsx file, or upload it to Google Drive.",
       },
     ],
     disclaimer: sp.disclaimer,
     changelog: [],
     /** "| VA for BnB" is added by the site: "Airbnb Seasonal Pricing Planner (UK, Free) | VA for BnB". */
     seoTitle: "Airbnb Seasonal Pricing Planner (UK, Free)",
-    seoDescription: "Free Airbnb pricing planner for UK hosts: a price and minimum stay for every night, by season, weekend, bank holiday and event. Excel, no sign-up.",
+    seoDescription: "Free Airbnb pricing planner for UK hosts: a price and minimum stay for every night, by season, weekend, bank holiday and event. Excel or Google Sheets.",
     countOverride: null,
     verify: [],
     rulesSnapshot: [],

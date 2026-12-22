@@ -16,16 +16,22 @@ const doc = layout(pdfMeasure(new jsPDF({ unit: "pt", format: "a4" })), "4 Decem
 const text = doc.pages.flatMap((p) => p.items.filter((i): i is Extract<Item, { k: "text" }> => i.k === "text").map((i) => i.text)).join(" ");
 
 describe("the workbook", () => {
-  it("v1.1 is the supplied file with one change: the Start here address is vaforbnb.com (v1.0 kept as supplied)", () => {
+  it("v1.2 is the supplied file with two changes: the Start here address (v1.1) and the 6 cleaning and laundry formulas (v1.2)", () => {
     const original = new Uint8Array(readFileSync(`${dir}/vaforbnb-short-let-finance-sheet-v1-0.xlsx`));
     expect(createHash("sha256").update(original).digest("hex")).toBe("41944da03c472dbcdbedb3ea396f89406307442e5a2cf8ccb41d0b28a307ad48");
-    expect(fs.workbookFile).toBe("vaforbnb-short-let-finance-sheet-v1-1.xlsx");
+    expect(fs.workbookFile).toBe("vaforbnb-short-let-finance-sheet-v1-2.xlsx");
     expect(zipNames(workbook)).toEqual(zipNames(original));
     const read = (z: Uint8Array, n: string) => new TextDecoder().decode(readZipEntry(z, n)!);
+    // {"Cleaning","Laundry & linen"} inside SUMIFS: Google Sheets counts only "Cleaning". Two SUMIFS count both everywhere.
+    const split = (x: string) =>
+      x.replace(/SUMPRODUCT\(SUMIFS\((Costs!\$E\$6:\$E\$1005,Costs!\$B\$6:\$B\$1005,[^,]+,Costs!\$C\$6:\$C\$1005,)\{"Cleaning","Laundry &amp; linen"\}(,Costs!\$A\$6:\$A\$1005,"&gt;="&amp;Settings!\$D\$4,Costs!\$A\$6:\$A\$1005,"&lt;"&amp;EDATE\(Settings!\$D\$4,1\))\)\)/g, '(SUMIFS($1"Cleaning"$2)+SUMIFS($1"Laundry &amp; linen"$2))');
     for (const n of zipNames(original)) {
-      const want = n === "xl/worksheets/sheet1.xml" ? read(original, n).replace("every month: vaforbnb.co.uk", "every month: vaforbnb.com/services/finance-check") : read(original, n);
+      const was = read(original, n);
+      const want = n === "xl/worksheets/sheet1.xml" ? was.replace("every month: vaforbnb.co.uk", "every month: vaforbnb.com/services/finance-check") : n === "xl/worksheets/sheet2.xml" ? split(was) : was;
       expect(read(workbook, n), n).toBe(want);
     }
+    expect(read(workbook, "xl/worksheets/sheet2.xml").match(/\(SUMIFS\([^<]*"Cleaning"[^<]*\)\+SUMIFS\([^<]*"Laundry &amp; linen"/g)).toHaveLength(6);
+    expect(zipNames(workbook).some((n) => /<f>[^<]*\{/.test(read(workbook, n)))).toBe(false);
     expect(zipNames(workbook).some((n) => read(workbook, n).includes("vaforbnb.co.uk"))).toBe(false);
   });
   it("the tab tour lists the workbook's 8 tabs in order, each with a screenshot", () => {
@@ -68,11 +74,10 @@ describe("page copy", () => {
     expect(record).toMatchObject({ job: "numbers", format: "sheet", menuColumn: "sheets", menuOrder: 1 });
     expect(cleanContent(c).sheet).toEqual(fs.sheet);
   });
-  it("only tested apps are named; Google Sheets stays out until its test passes", () => {
-    expect(fs.worksIn).toEqual(["Microsoft Excel"]);
-    expect(c.shortAnswer).toContain("It works in Excel.");
-    expect(c.shortAnswer).not.toContain("Google Sheets");
-    expect(c.faq[5].a).toContain("haven\u2019t finished testing it in Google Sheets");
+  it("only tested apps are named: Excel, and Google Sheets from v1.2", () => {
+    expect(fs.worksIn).toEqual(["Microsoft Excel", "Google Sheets"]);
+    expect(c.shortAnswer).toContain("It works in Excel and Google Sheets.");
+    expect(c.faq[5].a).toMatch(/^Yes\. We’ve tested it in Microsoft Excel and Google Sheets/);
     expect(c.verify).toEqual([]);
   });
   it("no tax calculation claimed, no VAT figure, no banned words or promises", () => {

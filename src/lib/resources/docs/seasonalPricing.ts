@@ -103,7 +103,8 @@ export const eventTips = categories.map((c) => [c.name, c.tip]);
 
 export const disclaimer = "A planning template, not pricing advice. Every price and change is yours: we don't suggest any. Bank holidays are from GOV.UK; check event dates with the organiser before you rely on them.";
 
-export const worksIn = ["Microsoft Excel"];
+/** Apps the planner was tested in (the same test values give the same prices, Summary and Scotland bank holidays in both). */
+export const worksIn = ["Microsoft Excel", "Google Sheets"];
 
 export const sheet: SheetBlock = {
   takeaways,

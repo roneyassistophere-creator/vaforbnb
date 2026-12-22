@@ -52,7 +52,7 @@ test("while it's a draft: the page 404s", async ({ request }) => {
 test("the page: hero, Works in, tab tour (7), steps, numbers, list, structured data", async ({ page }) => {
   await open(page);
   await expect(page.locator("h1")).toHaveText("Airbnb seasonal pricing planner: a price for every night of the year");
-  await expect(page.locator("[data-works-in-app]")).toHaveText(["Microsoft Excel"]);
+  await expect(page.locator("[data-works-in-app]")).toHaveText(["Microsoft Excel", "Google Sheets"]);
   await expect(page.locator("[data-tab-card]")).toHaveCount(7);
   // A tab shows its screenshot once the Excel screenshot is in the record.
   await expect(page.locator("[data-tab-card] img")).toHaveCount(record.previews.filter((p) => p.file.startsWith("tab-")).length);
