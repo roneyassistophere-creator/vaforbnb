@@ -13,7 +13,7 @@ export const seo = definePageSeo({
   schemaType: "ContactPage",
   changeFrequency: "yearly",
   priority: 0.6,
-  lastModified: "2026-12-18",
+  lastModified: "2026-12-22",
 });
 
 /** How to reach us, for search engines. */
