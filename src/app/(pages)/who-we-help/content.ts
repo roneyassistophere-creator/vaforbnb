@@ -33,8 +33,9 @@ export type Persona = {
   tools: ToolLink[];
   cta: string;
   pkg: string;
-  quote: string;
-  quoteBy: string;
+  /** A real client quote, shared with permission. Leave out until you have one. */
+  quote?: string;
+  quoteBy?: string;
 };
 
 export const personas: Persona[] = [
@@ -47,7 +48,6 @@ export const personas: Persona[] = [
     services: ["Guest communication", "Cleaning coordination", "Pricing optimisation"],
     tools: [tool("Hosting time calculator", "hosting-time-calculator"), tool("Short-let profit calculator", "short-let-profit-calculator"), tool("Short-let vs long-let", "short-let-vs-long-let"), { label: "UK compliance checker", href: anchors.complianceChecker }, tool("AI-readiness listing scorer", "ai-readiness-listing-scorer")],
     cta: "Get my free audit", pkg: "Run package",
-    quote: "[Short quote from a side-hustle host about getting evenings back]", quoteBy: "[First name · area · 2 properties]",
   },
   {
     id: "holiday", icon: "cottage", tab: "Holiday let owners", sub: "Cottages and seaside homes",
@@ -58,7 +58,6 @@ export const personas: Persona[] = [
     services: ["Pricing optimisation", "Listing optimisation", "Laundry and maintenance"],
     tools: [tool("AI-readiness listing scorer", "ai-readiness-listing-scorer"), tool("Long-stay discount calculator", "long-stay-discount-calculator"), tool("Business rates qualifier", "business-rates-qualifier"), tool("Visitor levy calculator", "visitor-levy-calculator"), tool("UK event calendar", "uk-event-calendar")],
     cta: "Get my free audit", pkg: "Run package",
-    quote: "[Short quote from a holiday let owner about winter bookings]", quoteBy: "[First name · area · cottage]",
   },
   {
     id: "sa", icon: "building", tab: "SA and rent-to-rent", sub: "Serviced accommodation operators",
@@ -69,7 +68,6 @@ export const personas: Persona[] = [
     services: ["Guest communication", "Cleaning coordination", "Finance check", "Systemise your business"],
     tools: [tool("Short-let profit calculator", "short-let-profit-calculator"), tool("Short-let vs long-let", "short-let-vs-long-let"), tool("Long-stay discount calculator", "long-stay-discount-calculator"), tool("Booking performance tracker", "booking-performance")],
     cta: "Talk about your units", pkg: "Run + Build",
-    quote: "[Short quote from an SA operator about time saved]", quoteBy: "[First name · city · 8 units]",
   },
   {
     id: "pm", icon: "manager", tab: "Property managers", sub: "Managing homes for owners",
@@ -80,7 +78,6 @@ export const personas: Persona[] = [
     services: ["Guest communication", "Review management", "Finance check"],
     tools: [tool("Hosting time calculator", "hosting-time-calculator"), tool("Booking performance tracker", "booking-performance"), tool("Certificate reminders", "certificate-reminders")],
     cta: "See how we work with managers", pkg: "Run, custom",
-    quote: "[Short quote from a property manager about scaling]", quoteBy: "[First name · company · 20 homes]",
   },
   {
     id: "london", icon: "london", tab: "London hosts", sub: "90-night rule, busy market",
@@ -91,7 +88,6 @@ export const personas: Persona[] = [
     services: ["Listing optimisation", "Pricing optimisation", "Guest communication"],
     tools: [tool("London 90-night counter", "london-90-night-counter"), tool("UK event calendar", "uk-event-calendar"), tool("Long-stay discount calculator", "long-stay-discount-calculator"), { label: "UK compliance checker", href: anchors.complianceChecker }],
     cta: "London hosts: talk to us", pkg: "Run package",
-    quote: "[Short quote from a London host]", quoteBy: "[First name · borough · 1-bed flat]",
   },
   {
     id: "scale", icon: "chart", tab: "Building systems", sub: "Growing and scaling",
@@ -102,7 +98,6 @@ export const personas: Persona[] = [
     services: ["Systemise your business", "Direct booking websites", "SEO for short lets"],
     tools: [tool("Direct booking savings calculator", "direct-booking-savings"), tool("Hosting time calculator", "hosting-time-calculator")],
     cta: "See the Build package", pkg: "Build + Grow",
-    quote: "[Short quote about SOPs and training]", quoteBy: "[First name · company]",
   },
 ];
 
@@ -140,15 +135,16 @@ export const sizes = [
   { n: "20+", l: "properties", h: "Scaling operator", pts: ["Custom set-up in your systems", "Owner or investor reporting", "Direct booking growth"], pkg: "Custom" },
 ];
 
+/** Flags: England for London and the rest of England; the Union Flag is Northern Ireland's official flag. */
 export const nations = [
-  { t: "London", c: "#F0595A", r: "Whole-home short lets are limited to 90 nights a calendar year without planning permission." },
-  { t: "Rest of England", c: "#14212B", r: "A national short-let register is planned. Safety, guest records and business rates rules apply now." },
-  { t: "Scotland", c: "#5B3FA0", r: "A short-term let licence is needed, and the licence number must appear in your listings." },
-  { t: "Wales", c: "#1F6B45", r: "A national registration scheme is coming, plus local tax premiums in some areas." },
-  { t: "Northern Ireland", c: "#B8383A", r: "Short lets need a Tourism NI certificate." },
+  { t: "London", flag: "/flags/england.svg", r: "Whole-home short lets are limited to 90 nights a calendar year without planning permission." },
+  { t: "Rest of England", flag: "/flags/england.svg", r: "A national short-let register is planned. Safety, guest records and business rates rules apply now." },
+  { t: "Scotland", flag: "/flags/scotland.svg", r: "A short-term let licence is needed, and the licence number must appear in your listings." },
+  { t: "Wales", flag: "/flags/wales.svg", r: "A national registration scheme is coming, plus local tax premiums in some areas." },
+  { t: "Northern Ireland", flag: "/flags/union.svg", r: "Short lets need a Tourism NI certificate." },
 ];
 
-export const stack = ["Airbnb", "Booking.com", "Vrbo", "Hostaway", "Uplisting", "Lodgify", "Tokeet", "PriceLabs", "WhatsApp", "Google Workspace"];
+export const stack = ["Airbnb", "Booking.com", "Vrbo", "Your channel manager", "Your pricing tool", "Your property management system", "WhatsApp and email", "Shared documents and drives"];
 
 export const fitYes = [
   "Want the daily work handled but stay in control of big decisions",
