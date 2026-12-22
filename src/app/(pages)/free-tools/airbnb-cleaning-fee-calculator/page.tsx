@@ -4,16 +4,14 @@ import { InfoBadge } from "@/components/tools/Badges";
 import { CleaningSection } from "@/components/tools/cleaning-fee/CleaningSection";
 import { CleaningProvider } from "@/components/tools/cleaning-fee/Context";
 import { Outcome } from "@/components/tools/cleaning-fee/Outcome";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Faq } from "@/components/ui/Faq";
-import { routes } from "@/config/navigation";
-import { isLive, toolById, toolLink } from "@/content/tools/catalog";
+import { toolById } from "@/content/tools/catalog";
 import { copy } from "@/content/tools/cleaningFeeCopy";
 import { getFigures } from "@/lib/server/figures";
 import { figureKeys, readContent } from "@/lib/tools/cleaning-fee";
 import { formatDate, pickFigures } from "@/lib/tools/figures";
 import { faq, hero, howItWorks, limits, related } from "./content";
 import { seo } from "./seo";
+import { AssumptionTag, Changelog, PrivacyLine, RelatedTools, ToolArea, ToolFaq, ToolHero, ToolNote, ToolSectionHead, WhiteSection, infoCard } from "@/components/tools/page/ToolPage";
 
 async function load() {
   const figures = await getFigures();
@@ -29,18 +27,18 @@ async function FeesBadge() {
 function AllInCard() {
   const rule = hubRules.find((r) => r.anchor === "all-in-pricing");
   return (
-    <section aria-labelledby="all-in-h" className="grid gap-2 rounded-[20px] border border-ink bg-white p-6" data-all-in>
-      <h2 id="all-in-h" className="m-0 text-[20px] font-bold">
+    <section aria-labelledby="all-in-h" className="grid gap-3 rounded-[28px] bg-white p-7 md:p-8" data-all-in>
+      <h2 id="all-in-h" className="ui-h3">
         All-in pricing
       </h2>
-      <p className="m-0 text-[15px] leading-[1.6] text-ink-copy">If the cleaning fee is compulsory, include it in any headline price you advertise, for example on your own website or social posts.</p>
+      <p className="m-0 text-[15px] leading-[1.6] text-grey-700">If the cleaning fee is compulsory, include it in any headline price you advertise, for example on your own website or social posts.</p>
       {rule && (
-        <p className="m-0 text-sm leading-[1.55] text-ink-copy">
+        <p className="m-0 text-[14px] leading-[1.55] text-grey-500">
           <strong className="text-ink">{rule.status}:</strong> {rule.a}
         </p>
       )}
-      <Link href="/uk-short-let-rules#all-in-pricing" className="text-sm font-bold text-brand">
-        All-in pricing in the UK Rules Hub →
+      <Link href="/uk-short-let-rules#all-in-pricing" className="ui-link min-h-11 text-[15px]">
+        All-in pricing in the UK Rules Hub
       </Link>
     </section>
   );
@@ -58,12 +56,12 @@ async function HowItWorks() {
     <>
       <div className="grid gap-4 md:grid-cols-2">
         {howItWorks(c).map((s) => (
-          <div key={s.id} className="grid content-start gap-2 rounded-[18px] border border-line p-5" data-how={s.id}>
-            <h3 className="m-0 text-lg font-bold">{s.title}</h3>
-            <p className="m-0 text-[15px] leading-[1.65] text-ink-copy">{s.text}</p>
+          <div key={s.id} className={`grid content-start gap-3 ${infoCard}`} data-how={s.id}>
+            <h3 className="ui-h3">{s.title}</h3>
+            <p className="m-0 text-[15px] leading-[1.65] text-grey-700">{s.text}</p>
             {s.assumption && (
-              <p className="m-0 text-sm leading-[1.55] text-ink-copy">
-                <span className="mr-1.5 rounded-md bg-amber-50 px-1.5 py-[2px] text-[11px] font-bold tracking-[0.6px] text-amber">ASSUMPTION</span>
+              <p className="m-0 text-[14px] leading-[1.55] text-grey-500">
+                <AssumptionTag />
                 {s.assumption}
               </p>
             )}
@@ -71,19 +69,27 @@ async function HowItWorks() {
         ))}
       </div>
       {src?.sourceTitle && (
-        <p className="m-0 mt-4 text-[13px] text-muted">
-          Fee presets: {src.sourceUrl ? <a href={src.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-brand">{src.sourceTitle}</a> : src.sourceTitle}. Check your own account.
+        <p className="m-0 mt-5 text-[13px] text-grey-500">
+          Fee presets:{" "}
+          {src.sourceUrl ? (
+            <a href={src.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-navy underline underline-offset-2">
+              {src.sourceTitle}
+            </a>
+          ) : (
+            src.sourceTitle
+          )}
+          . Check your own account.
         </p>
       )}
     </>
   );
 }
 
-async function Changelog() {
+async function ChangelogText() {
   const { c } = await load();
   return (
-    <p className="m-0 text-sm leading-[1.6] text-ink-copy" data-model-version>
-      <time dateTime={c.model.versionDate} className="font-bold text-ink">
+    <p className="m-0 text-[14px] leading-[1.6] text-grey-500" data-model-version>
+      <time dateTime={c.model.versionDate} className="font-semibold text-navy">
         {formatDate(c.model.versionDate)}
       </time>{" "}
       · Version {c.model.version}: turnover cost builder, fee gross-up after platform, management and VAT, four ways to charge by stay length, stay mix and mid-stay cleans.
@@ -95,83 +101,59 @@ export default function CleaningPage() {
   const relatedTools = related.ids.map(toolById).filter((t) => !!t);
   return (
     <CleaningProvider>
-      <section className="border-b border-line bg-white">
-        <div className="wrap pt-10 pb-10 md:pt-12">
-          <Breadcrumbs seo={seo} separator="›" />
-          <h1 className="m-0 mt-5 mb-4 max-w-[900px] text-[34px] leading-[1.08] font-bold tracking-[-1.6px] md:text-[52px]">
-            What should my <span className="text-brand">cleaning fee</span> be?
-          </h1>
-          <p className="m-0 max-w-[820px] text-[17px] leading-[1.65] text-ink-copy md:text-lg">{hero.shortAnswer}</p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <InfoBadge dot="#14212B">Know my numbers</InfoBadge>
-            <InfoBadge dot="#14212B">All UK</InfoBadge>
+      <ToolHero
+        seo={seo}
+        title={
+          <>
+            What should my <span className="ui-accent">cleaning fee</span> be?
+          </>
+        }
+        lead={hero.shortAnswer}
+        badges={
+          <>
+            <InfoBadge dot="#424245">Know my numbers</InfoBadge>
+            <InfoBadge>All UK</InfoBadge>
             <FeesBadge />
-          </div>
-          <p className="m-0 mt-4 flex items-center gap-2 text-sm font-semibold text-ink-copy">
-            <span aria-hidden="true">🔒</span>
-            {hero.privacy}
-          </p>
-        </div>
-      </section>
+          </>
+        }
+      >
+        <PrivacyLine>{hero.privacy}</PrivacyLine>
+      </ToolHero>
 
-      <section className="pt-8 pb-14 md:pt-10">
-        <div className="wrap grid gap-8">
+      <ToolArea>
+        <div className="grid gap-12">
           <CleaningSection />
           <AllInCard />
           <OutcomeSection />
         </div>
-      </section>
+      </ToolArea>
 
-      <section className="scroll-mt-4 border-y border-line bg-white" id="how-it-works">
-        <div className="wrap sec">
-          <h2 className="h2 mb-6">How it works</h2>
-          <HowItWorks />
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-            <div>
-              <h2 className="h2 mb-4">{limits.title}</h2>
-              <ul className="m-0 grid list-disc gap-2 pl-5 text-[15px] leading-[1.65] text-ink-copy">
-                {limits.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </div>
-            <p className="m-0 self-start rounded-[14px] bg-amber-25 px-[18px] py-4 text-sm leading-[1.6] font-semibold text-ink-copy" data-disclaimer>
-              {copy.disclaimer}
-            </p>
+      <WhiteSection id="how-it-works">
+        <ToolSectionHead eyebrow="The maths" title="How it works" />
+        <HowItWorks />
+        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-12">
+          <div>
+            <h2 className="ui-h2 mb-5 text-[clamp(28px,3vw,36px)]">{limits.title}</h2>
+            <ul className="m-0 grid list-disc gap-2 pl-5 text-[16px] leading-[1.65] text-grey-700 marker:text-pink">
+              {limits.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
           </div>
+          <ToolNote className="self-start" data-disclaimer>
+            {copy.disclaimer}
+          </ToolNote>
         </div>
-      </section>
+      </WhiteSection>
 
-      <section className="sec">
-        <div className="wrap max-w-[860px]">
-          <p className="eyebrow">FAQ</p>
-          <h2 className="h2 mb-5">Questions about cleaning fees</h2>
-          <Faq items={faq} variant="tools" />
-        </div>
-      </section>
+      <ToolFaq title="Questions about cleaning fees" items={faq} />
 
-      <section className="pb-[110px] md:pb-[72px]">
-        <div className="wrap">
-          <h2 className="h2 mb-5">{related.title}</h2>
-          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-4">
-            {relatedTools.map((t) => (
-              <Link key={t.id} href={toolLink(t)} className="flex min-h-[150px] flex-col gap-2 rounded-[18px] border border-line bg-white p-5 text-ink no-underline hover:border-ink hover:text-ink" data-related={t.id}>
-                <span className={`pill self-start ${isLive(t) ? "bg-green-100 text-green" : "bg-fog text-muted"}`}>{isLive(t) ? "Free" : "Coming soon"}</span>
-                <span className="text-[17px] font-bold">{t.name}</span>
-                <span className="text-sm text-body">{t.q}</span>
-              </Link>
-            ))}
-            <Link href={routes.freeTools} className="flex min-h-[150px] flex-col justify-center gap-2 rounded-[18px] border border-dashed border-line-strong p-5 text-ink no-underline hover:border-ink hover:text-ink">
-              <span className="text-[17px] font-bold">All free tools →</span>
-              <span className="text-sm text-body">Rules, bookings, numbers and time savers.</span>
-            </Link>
-          </div>
-          <div className="mt-10 max-w-[860px]">
-            <h2 className="m-0 mb-3 text-lg font-bold">Changelog</h2>
-            <Changelog />
-          </div>
-        </div>
-      </section>
+      <WhiteSection>
+        <RelatedTools title={related.title} tools={relatedTools} />
+        <Changelog>
+          <ChangelogText />
+        </Changelog>
+      </WhiteSection>
     </CleaningProvider>
   );
 }
