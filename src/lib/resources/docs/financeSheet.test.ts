@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { pdfMeasure, renderPdf, type Item } from "@/lib/tools/print-layout";
 import { pdfPages } from "../fileInfo";
 import { cleanContent, primaryFile } from "../logic";
-import { readZipEntry } from "../zip";
+import { readZipEntry, zipNames } from "../zip";
 import * as fs from "./financeSheet";
 import { record } from "./financeSheet.record";
 import { layout } from "./financeSheetFiles";
@@ -16,9 +16,17 @@ const doc = layout(pdfMeasure(new jsPDF({ unit: "pt", format: "a4" })), "4 Decem
 const text = doc.pages.flatMap((p) => p.items.filter((i): i is Extract<Item, { k: "text" }> => i.k === "text").map((i) => i.text)).join(" ");
 
 describe("the workbook", () => {
-  it("is the supplied file, unchanged (v2, 140,495 bytes)", () => {
-    expect(workbook.length).toBe(140495);
-    expect(createHash("sha256").update(workbook).digest("hex")).toBe("41944da03c472dbcdbedb3ea396f89406307442e5a2cf8ccb41d0b28a307ad48");
+  it("v1.1 is the supplied file with one change: the Start here address is vaforbnb.com (v1.0 kept as supplied)", () => {
+    const original = new Uint8Array(readFileSync(`${dir}/vaforbnb-short-let-finance-sheet-v1-0.xlsx`));
+    expect(createHash("sha256").update(original).digest("hex")).toBe("41944da03c472dbcdbedb3ea396f89406307442e5a2cf8ccb41d0b28a307ad48");
+    expect(fs.workbookFile).toBe("vaforbnb-short-let-finance-sheet-v1-1.xlsx");
+    expect(zipNames(workbook)).toEqual(zipNames(original));
+    const read = (z: Uint8Array, n: string) => new TextDecoder().decode(readZipEntry(z, n)!);
+    for (const n of zipNames(original)) {
+      const want = n === "xl/worksheets/sheet1.xml" ? read(original, n).replace("every month: vaforbnb.co.uk", "every month: vaforbnb.com/services/finance-check") : read(original, n);
+      expect(read(workbook, n), n).toBe(want);
+    }
+    expect(zipNames(workbook).some((n) => read(workbook, n).includes("vaforbnb.co.uk"))).toBe(false);
   });
   it("the tab tour lists the workbook's 8 tabs in order, each with a screenshot", () => {
     const names = [...new TextDecoder().decode(readZipEntry(workbook, "xl/workbook.xml")!).matchAll(/<sheet [^>]*name="([^"]+)"/g)].map((m) => m[1]);

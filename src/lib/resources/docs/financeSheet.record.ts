@@ -1,7 +1,7 @@
 /**
  * Resource 11 page copy, applied to the admin record by
  * `npm run resources:apply -- short-let-finance-sheet` (the record stays a draft).
- * The workbook is the supplied file, uploaded unchanged; the quick start and
+ * The workbook is the supplied file (v1.1 changes only its Start here address); the quick start and
  * the page blocks come from ./financeSheet.
  */
 import { findCard } from "../rulesLink";
@@ -34,7 +34,7 @@ export const record = {
     { file: "tab-regular-costs.png", alt: "Monthly finance sheet Regular costs tab, with example monthly costs" },
     { file: "tab-blocked-nights.png", alt: "Monthly finance sheet Blocked nights tab, with an example owner stay" },
   ],
-  changelogNote: "The PDF quick start’s web addresses now use vaforbnb.com (the workbook is unchanged).",
+  changelogNote: "The workbook’s Start here tab now links to vaforbnb.com/services/finance-check (it said vaforbnb.co.uk). Nothing else in the workbook changed.",
   content: {
     h1: "Free Airbnb spreadsheet template: track income, costs and profit every month",
     // "and Google Sheets" only once the Google Sheets test passes (see VERIFY).

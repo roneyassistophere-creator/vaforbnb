@@ -1,6 +1,6 @@
 /**
  * Monthly finance sheet: the 1-page PDF quick start (shared spreadsheet quick
- * start layout). The workbook is the supplied file, published unchanged.
+ * start layout). The workbook is the supplied file (v1.1 changes only its Start here address).
  */
 import type { Doc, Measure, RGB } from "@/lib/tools/print-layout";
 import { sheetQuickStart } from "../print/sheetQuickStart";

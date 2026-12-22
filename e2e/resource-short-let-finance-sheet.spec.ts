@@ -19,7 +19,7 @@ try {
 const PASSWORD = "e2e-Test-password-1";
 const ADMIN = "e2e-resources-admin@example.com";
 const SLUG = "short-let-finance-sheet";
-const WORKBOOK = "resources/short-let-finance-sheet/vaforbnb-short-let-finance-sheet-v1-0.xlsx";
+const WORKBOOK = "resources/short-let-finance-sheet/vaforbnb-short-let-finance-sheet-v1-1.xlsx";
 let id = "";
 let status = "";
 
@@ -66,10 +66,10 @@ test("hero, download panel, Works in, takeaways, tab tour, steps, numbers and th
   await expect(page.locator("[data-works-in-app]")).toHaveText(["Microsoft Excel"]);
   await expect(page.locator("[data-hero-screenshot] img")).toHaveAttribute("alt", /This month tab/);
   const box = page.locator("[data-download-box]");
-  await expect(box.locator("[data-detail='file']")).toHaveText("vaforbnb-short-let-finance-sheet-v1-0.xlsx");
+  await expect(box.locator("[data-detail='file']")).toHaveText("vaforbnb-short-let-finance-sheet-v1-1.xlsx");
   await expect(box.locator("[data-detail='format']")).toHaveText("Excel workbook (.xlsx)");
   await expect(box.locator("[data-detail='size']")).toHaveText("137 KB");
-  await expect(box.locator("[data-detail='version']")).toHaveText("v1.0");
+  await expect(box.locator("[data-detail='version']")).toHaveText("v1.1");
   await expect(box.locator("[data-detail='updated']")).toHaveText(/^\d{1,2} \w+ \d{4}$/);
   await expect(box.locator("[data-download-note]")).toHaveText("Free, no sign-up. Your data stays in your own copy.");
   await expect(page.locator("[data-key-takeaways] li")).toHaveCount(5);
@@ -164,7 +164,7 @@ test("downloads with no sign-up: the workbook byte for byte, and the 1-page PDF 
   let dl = page.waitForEvent("download");
   await box.locator("[data-download='Excel workbook']").click();
   let file = await dl;
-  expect(file.suggestedFilename()).toBe("vaforbnb-short-let-finance-sheet-v1-0.xlsx");
+  expect(file.suggestedFilename()).toBe("vaforbnb-short-let-finance-sheet-v1-1.xlsx");
   expect(Buffer.compare(readFileSync(await file.path()), readFileSync(WORKBOOK))).toBe(0);
   dl = page.waitForEvent("download");
   await box.locator("[data-download='PDF quick start']").click();

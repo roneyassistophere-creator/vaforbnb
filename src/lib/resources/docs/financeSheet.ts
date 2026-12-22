@@ -1,18 +1,19 @@
 /**
  * Resource 11, the Monthly finance sheet: the page blocks (tab tour, how to
  * use it, how the numbers work) and the PDF quick start text. The workbook
- * itself is the supplied file, published unchanged
- * (resources/short-let-finance-sheet/vaforbnb-short-let-finance-sheet-v1-0.xlsx).
+ * itself is the supplied file (v1.0, kept as supplied). v1.1 changes one
+ * line only, at the user's request: the Start here address, from
+ * vaforbnb.co.uk to vaforbnb.com/services/finance-check.
  */
 import { brand } from "@/config/brand";
 import type { SheetBlock, SheetTab } from "../types";
 
 export const slug = "short-let-finance-sheet";
-export const version = "1.0";
+export const version = "1.1";
 export const site = brand.domain;
 export const title = "Monthly finance sheet";
-export const workbookFile = "vaforbnb-short-let-finance-sheet-v1-0.xlsx";
-/** The quick start's own version (the workbook is the supplied file, still v1.0). */
+export const workbookFile = "vaforbnb-short-let-finance-sheet-v1-1.xlsx";
+/** The quick start's own version (it reached v1.1 before the workbook did). */
 export const quickStartVersion = "1.1";
 export const quickStartFile = "vaforbnb-short-let-finance-sheet-quick-start-v1-1.pdf";
 
