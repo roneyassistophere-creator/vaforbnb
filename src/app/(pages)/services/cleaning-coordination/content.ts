@@ -23,7 +23,12 @@ export const comparePairs: [string, string][] = [
 ];
 
 export const facts = [
-  { n: "62%", t: "of UK adults wouldn’t book a property that looks dirty or outdated in photos or reviews.", m: "One “not clean” review can cost future bookings.", s: "YouGov, July 2025, 2,108 UK adults" },
+  {
+    n: "62%",
+    t: "of UK adults wouldn’t book a property that looks dirty or outdated in photos or reviews.",
+    m: "One “not clean” review can cost future bookings.",
+    s: "YouGov, July 2025, 2,108 UK adults",
+  },
   { n: "8%", t: "have cancelled or left a stay after finding signs of previous guests, like used towels.", m: "A missed bed change can lose the whole booking.", s: "YouGov, July 2025" },
   { n: "72h", t: "Airbnb gives guests 72 hours from discovery to report an issue, and tells them to take photos.", m: "Guests gather evidence. You need yours too.", s: "Airbnb Help, article 2993" },
   { n: "14 days", t: "to file an AirCover damage request after check-out, with photos or videos and receipts.", m: "Without before photos, a claim is hard to prove.", s: "Airbnb Help, article 279" },
@@ -62,12 +67,12 @@ export const shotLists = {
 };
 
 export const tiles = [
-  { l: "Oven", bg: "#D9DEE3" },
-  { l: "Fridge", bg: "#E4E8EC" },
-  { l: "Hob", bg: "#CFD6DC" },
-  { l: "Bathroom", bg: "#DDE3E8" },
-  { l: "Bedroom", bg: "#E8E2D8" },
-  { l: "Living room", bg: "#D6DDE2" },
+  { l: "Oven", bg: "#E2E2E6" },
+  { l: "Fridge", bg: "#ECECEF" },
+  { l: "Hob", bg: "#D2D2D7" },
+  { l: "Bathroom", bg: "#ECECEF" },
+  { l: "Bedroom", bg: "#D2D2D7" },
+  { l: "Living room", bg: "#E2E2E6" },
 ];
 
 export const proofRules = [
@@ -78,7 +83,11 @@ export const proofRules = [
 ];
 
 export const cases = [
-  { if: "A guest says the fridge or oven was dirty", we: "reply kindly with the timestamped “after” photos and offer to fix anything still wrong.", why: "Most complaints settle before they become a refund request or a review." },
+  {
+    if: "A guest says the fridge or oven was dirty",
+    we: "reply kindly with the timestamped “after” photos and offer to fix anything still wrong.",
+    why: "Most complaints settle before they become a refund request or a review.",
+  },
   { if: "A guest asks Airbnb for a cleanliness refund", we: "give you, or Airbnb, the dated photos and videos from that turnover.", why: "Shows the property was cleaned before they arrived." },
   { if: "A guest leaves damage or extra mess", we: "pull the “before” photos, plus quotes or receipts, within the 14-day window.", why: "Gives you the evidence AirCover asks for." },
   { if: "Something is missing", we: "compare the before photos with your inventory photos.", why: "Shows what was there, and when." },
@@ -94,13 +103,13 @@ export const fair = [
 
 export const stock = [
   { n: "Toilet roll", w: "80%", low: false, st: "OK" },
-  { n: "Coffee", w: "18%", low: true, st: "LOW" },
+  { n: "Coffee", w: "18%", low: true, st: "Low" },
   { n: "Tea", w: "60%", low: false, st: "OK" },
   { n: "Sugar", w: "45%", low: false, st: "OK" },
-  { n: "Hand soap", w: "22%", low: true, st: "LOW" },
+  { n: "Hand soap", w: "22%", low: true, st: "Low" },
   { n: "Dishwasher tabs", w: "70%", low: false, st: "OK" },
   { n: "Bin bags", w: "55%", low: false, st: "OK" },
-  { n: "Spare linen sets", w: "100%", low: false, st: "2 SETS" },
+  { n: "Spare linen sets", w: "100%", low: false, st: "2 sets" },
 ];
 
 export const stockCats = [
@@ -124,14 +133,14 @@ export const log = [
   { t: "07:45", d: "Backup cleaner contacted with the window and access notes", c: "#14212B" },
   { t: "08:10", d: "Backup confirmed for 11:15", c: "#14212B" },
   { t: "08:12", d: "Host updated; checklist and photo routine sent to backup", c: "#14212B" },
-  { t: "14:50", d: "After photos checked; property ready for 15:00 check-in", c: "#1F6B45" },
+  { t: "14:50", d: "After photos checked; property ready for 15:00 check-in", c: "#14212B" },
 ];
 
 export const quad = [
   { h: "Guests", t: "A clean, stocked home that matches the photos, ready on time.", bg: "#14212B", fg: "#FFFFFF" },
   { h: "Cleaners", t: "Schedules in advance, realistic windows, one checklist, quick answers, and photos that protect them from unfair blame.", bg: "#FDECEC", fg: "#14212B" },
-  { h: "Hosts", t: "Proof of every clean, early warning of problems, fewer surprises in reviews.", bg: "#F7F3EC", fg: "#14212B" },
-  { h: "Your VA", t: "Clear standards to check against, so feedback is about the checklist, never personal.", bg: "#EDF1F4", fg: "#14212B" },
+  { h: "Hosts", t: "Proof of every clean, early warning of problems, fewer surprises in reviews.", bg: "#F5F5F7", fg: "#14212B" },
+  { h: "Your VA", t: "Clear standards to check against, so feedback is about the checklist, never personal.", bg: "#ECECEF", fg: "#14212B" },
 ];
 
 export const missed = [
@@ -144,13 +153,7 @@ export const missed = [
   "Smells: fresh air, not heavy air freshener",
 ];
 
-export const docLines = [
-  "Strip beds, start laundry",
-  "Kitchen: inside oven and fridge",
-  "Bathroom: plughole and toilet base",
-  "Restock: tea, coffee, toiletries",
-  "Upload before and after photos",
-];
+export const docLines = ["Strip beds, start laundry", "Kitchen: inside oven and fridge", "Bathroom: plughole and toilet base", "Restock: tea, coffee, toiletries", "Upload before and after photos"];
 
 export const steps = [
   { n: "01", h: "Onboarding call", t: "Your properties, cleaners, standards and supplies." },
@@ -180,41 +183,41 @@ export const packageCta = {
 };
 
 export const faq: FaqEntry[] = [
-  { q: "How do I manage Airbnb cleaners remotely?", a: "One schedule linked to your bookings, a confirmation the day before, before and after photos every time, and a backup cleaner list. That’s what our team runs for you each day." },
-  { q: "What if a guest says my Airbnb wasn’t clean?", a: "Reply quickly and politely, offer to fix it, keep it on the platform, and send timestamped photos from the clean. Airbnb tells guests to message the host first and gives them 72 hours to report an issue." },
-  { q: "How long do I have to make an Airbnb damage claim?", a: "Airbnb asks hosts to file a reimbursement request within 14 days of the guest’s check-out, with photos or videos and estimates or receipts." },
+  {
+    q: "How do I manage Airbnb cleaners remotely?",
+    a: "One schedule linked to your bookings, a confirmation the day before, before and after photos every time, and a backup cleaner list. That’s what our team runs for you each day.",
+  },
+  {
+    q: "What if a guest says my Airbnb wasn’t clean?",
+    a: "Reply quickly and politely, offer to fix it, keep it on the platform, and send timestamped photos from the clean. Airbnb tells guests to message the host first and gives them 72 hours to report an issue.",
+  },
+  {
+    q: "How long do I have to make an Airbnb damage claim?",
+    a: "Airbnb asks hosts to file a reimbursement request within 14 days of the guest’s check-out, with photos or videos and estimates or receipts.",
+  },
   { q: "Should my cleaner take photos after every clean?", a: "Yes. Before photos record how the guest left it; after photos record how the next guest found it. Both matter in disputes." },
   { q: "What if my cleaner cancels at the last minute?", a: "We contact your backup cleaners straight away and keep you updated. No backups yet? We help you set them up." },
   { q: "Do you provide the cleaners?", a: "[We coordinate your existing cleaners, and can help you find and brief local cleaners if needed.] You pay cleaners directly." },
   { q: "How do you check the cleaning is good enough?", a: "Every photo set is checked against the checklist before check-in, and we can do random video spot checks on cleaning days." },
-  { q: "What supplies should an Airbnb always have?", a: "Toilet roll, soap, shampoo, body wash, tea, coffee, sugar, washing-up liquid, sponges, bin bags, spare linen and towels, and cleaning materials." },
+  {
+    q: "What supplies should an Airbnb always have?",
+    a: "Toilet roll, soap, shampoo, body wash, tea, coffee, sugar, washing-up liquid, sponges, bin bags, spare linen and towels, and cleaning materials.",
+  },
   { q: "Is the cleaning checklist really free?", a: "Yes. Download it from our free resources, with no obligation." },
 ];
 
-export const sources =
-  "YouGov, Top booking factors for UK travellers (July 2025) · Airbnb Help, place not clean at check-in (article 2993) · Airbnb Help, damage reimbursement (article 279) · Airbnb Resource Centre, 5-step cleaning process · Timemark, cleaning disputes guide.";
-
-/** "On this page" sidebar: [section id, label], in page order. */
-export const sidebarToc = [
-  ["compare", "Why coordination"],
-  ["facts", "Why turnovers matter"],
-  ["turnover", "Booking to check-in"],
-  ["photo-standard", "Photo standard"],
-  ["evidence", "When things go wrong"],
-  ["spot-checks", "Video spot checks"],
+/** Sticky turnover-clock nav: [section id, label]. */
+export const stops = [
+  ["compare", "Coordination"],
+  ["turnover", "The turnover"],
+  ["photo-standard", "Photos"],
+  ["evidence", "Evidence"],
   ["restocking", "Restocking"],
-  ["backup", "Backup cleaners"],
-  ["fair", "Fair for everyone"],
-  ["checklist", "Cleaning checklist"],
-  ["maintenance", "Maintenance issues"],
+  ["backup", "Backup"],
+  ["checklist", "Checklist"],
   ["process", "How it works"],
-  ["proof", "Proof"],
-  ["call", "Run package"],
   ["faq", "FAQ"],
 ] as const;
 
-export const sidebarCta = {
-  text: "Every turnover tracked, checked and photographed.",
-  label: "Free cleaning checklist",
-  href: "#checklist",
-};
+export const sources =
+  "YouGov, Top booking factors for UK travellers (July 2025) · Airbnb Help, place not clean at check-in (article 2993) · Airbnb Help, damage reimbursement (article 279) · Airbnb Resource Centre, 5-step cleaning process · Timemark, cleaning disputes guide.";
