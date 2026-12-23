@@ -4,8 +4,20 @@ import type { FaqEntry } from "@/lib/seo";
 /** All copy for /services/review-management. */
 
 export const wall = [
-  { stars: 5, who: "Guest · Oct", t: "Spotless, exactly like the photos, and the host replied within minutes when we couldn’t find the parking.", reply: "Thank you, Laura! So glad the parking photos helped in the end. You’re welcome back any time.", offset: "md:mt-10" },
-  { stars: 3, who: "Guest · Sep", t: "Great location, but the oven was dirty and the shower was barely warm.", reply: "Thank you for the honest feedback. You’re right, and we’re sorry. Our cleaner now checks the oven at every turnover, and the shower has been fixed.", offset: "" },
+  {
+    stars: 5,
+    who: "Guest · Oct",
+    t: "Spotless, exactly like the photos, and the host replied within minutes when we couldn’t find the parking.",
+    reply: "Thank you, Laura! So glad the parking photos helped in the end. You’re welcome back any time.",
+    offset: "md:mt-10",
+  },
+  {
+    stars: 3,
+    who: "Guest · Sep",
+    t: "Great location, but the oven was dirty and the shower was barely warm.",
+    reply: "Thank you for the honest feedback. You’re right, and we’re sorry. Our cleaner now checks the oven at every turnover, and the shower has been fixed.",
+    offset: "",
+  },
   { stars: 5, who: "Guest · Aug", t: "Perfect for our work trip: proper desk, fast Wi-Fi, quiet street. Would book again.", reply: "", offset: "md:mt-16" },
 ];
 
@@ -32,10 +44,10 @@ export const replies = {
 };
 
 export const anatomy = [
-  { h: "Thank them", t: "For staying and for the feedback, even when it stings.", bg: "#FDE2D4" },
-  { h: "Acknowledge, don’t argue", t: "Own what went wrong, without excuses or blame. Never share personal details.", bg: "#FCEFC7" },
-  { h: "Show the fix", t: "Say specifically what’s been done.", bg: "#DDEFE4" },
-  { h: "Close warmly", t: "A short, genuine line for future guests.", bg: "#DCE6F2" },
+  { h: "Thank them", t: "For staying and for the feedback, even when it stings.", bg: "#FDECEC" },
+  { h: "Acknowledge, don’t argue", t: "Own what went wrong, without excuses or blame. Never share personal details.", bg: "#ECECEF" },
+  { h: "Show the fix", t: "Say specifically what’s been done.", bg: "#F8D3D3" },
+  { h: "Close warmly", t: "A short, genuine line for future guests.", bg: "#E2E2E6" },
 ];
 
 export const anatomyReply = [
@@ -46,9 +58,24 @@ export const anatomyReply = [
 ];
 
 export const stays = [
-  { t: "Smooth stay, happy guest", dot: "#1F6B45", do: "A warm, personal thank-you with a gentle request for an honest review.", msg: "Hi Emma, thank you so much for staying with us, and for leaving the flat so lovely. We hope the trip home was easy. If you have a moment, an honest review really helps small hosts like us. Warm regards, Reservations Team" },
-  { t: "A small issue, quickly fixed", dot: "#C9A227", do: "Thank them, acknowledge the issue and what was done, then invite honest feedback.", msg: "Hi James, thank you for staying, and for letting us know about the Wi-Fi on Saturday. Sorry for the hassle; the router has now been replaced. We’d really value your honest feedback on the stay. Warm regards, Reservations Team" },
-  { t: "A real problem during the stay", dot: "#B8383A", do: "Make sure it’s resolved and apologise properly first. No cheerful template that ignores what happened.", msg: "Hi Priya, thank you for your patience when the heating failed. We’re truly sorry it affected your stay. An engineer has repaired the boiler, and we’ve added a backup heater. If there’s anything else we can do, please tell us. Warm regards, Reservations Team" },
+  {
+    t: "Smooth stay, happy guest",
+    dot: "#14212B",
+    do: "A warm, personal thank-you with a gentle request for an honest review.",
+    msg: "Hi Emma, thank you so much for staying with us, and for leaving the flat so lovely. We hope the trip home was easy. If you have a moment, an honest review really helps small hosts like us. Warm regards, Reservations Team",
+  },
+  {
+    t: "A small issue, quickly fixed",
+    dot: "#A1A1A6",
+    do: "Thank them, acknowledge the issue and what was done, then invite honest feedback.",
+    msg: "Hi James, thank you for staying, and for letting us know about the Wi-Fi on Saturday. Sorry for the hassle; the router has now been replaced. We’d really value your honest feedback on the stay. Warm regards, Reservations Team",
+  },
+  {
+    t: "A real problem during the stay",
+    dot: "#F0595A",
+    do: "Make sure it’s resolved and apologise properly first. No cheerful template that ignores what happened.",
+    msg: "Hi Priya, thank you for your patience when the heating failed. We’re truly sorry it affected your stay. An engineer has repaired the boiler, and we’ve added a backup heater. If there’s anything else we can do, please tell us. Warm regards, Reservations Team",
+  },
 ];
 
 export const catchEarly = [
@@ -78,7 +105,7 @@ export const cantGo = ["You disagree with the star rating", "It mentions things 
 
 export const owned = [
   { h: "Google reviews", t: "Can show in Google Search and Maps, where direct guests look first.", bg: "#14212B", fg: "#FFFFFF" },
-  { h: "Trustpilot", t: "A company-level reputation if you run several properties.", bg: "#F7F3EC", fg: "#14212B" },
+  { h: "Trustpilot", t: "A company-level reputation if you run several properties.", bg: "#ECECEF", fg: "#14212B" },
   { h: "Your website", t: "Linked to your Google or Trustpilot reviews, for direct bookings.", bg: "#FDECEC", fg: "#14212B" },
 ];
 
@@ -134,37 +161,30 @@ export const packageCta = {
 };
 
 export const faq: FaqEntry[] = [
-  { q: "How should I respond to a bad Airbnb review?", a: "Thank the guest, acknowledge the problem without arguing, explain specifically what you’ve fixed, and close warmly. You’re writing for future guests, who want to see problems solved." },
-  { q: "Can I get a bad Airbnb review removed?", a: "Only if it breaks Airbnb’s reviews policy: irrelevant, retaliatory, coerced or fake, for example. Disagreeing with a rating isn’t enough. Otherwise, a professional reply is your best tool." },
+  {
+    q: "How should I respond to a bad Airbnb review?",
+    a: "Thank the guest, acknowledge the problem without arguing, explain specifically what you’ve fixed, and close warmly. You’re writing for future guests, who want to see problems solved.",
+  },
+  {
+    q: "Can I get a bad Airbnb review removed?",
+    a: "Only if it breaks Airbnb’s reviews policy: irrelevant, retaliatory, coerced or fake, for example. Disagreeing with a rating isn’t enough. Otherwise, a professional reply is your best tool.",
+  },
   { q: "How long do guests have to leave an Airbnb review?", a: "14 days after check-out. Reviews publish when both guest and host have reviewed, or when the 14 days end." },
-  { q: "Should I use automated review requests?", a: "We don’t. A personal message timed to how the stay went works better, and avoids a cheerful template to a guest who had a problem. Airbnb also prompts guests itself." },
-  { q: "How do I get more 5-star reviews?", a: "Deliver a stay that matches the listing, fix issues fast during the stay, communicate warmly, and ask for honest reviews personally. Incentives break platform rules." },
-  { q: "Can I ask guests for Google or Trustpilot reviews?", a: "Yes, but invite every guest in the same way. Google and Trustpilot don’t allow asking only happy customers, UK guidance warns against it, and incentives aren’t allowed." },
+  {
+    q: "Should I use automated review requests?",
+    a: "We don’t. A personal message timed to how the stay went works better, and avoids a cheerful template to a guest who had a problem. Airbnb also prompts guests itself.",
+  },
+  {
+    q: "How do I get more 5-star reviews?",
+    a: "Deliver a stay that matches the listing, fix issues fast during the stay, communicate warmly, and ask for honest reviews personally. Incentives break platform rules.",
+  },
+  {
+    q: "Can I ask guests for Google or Trustpilot reviews?",
+    a: "Yes, but invite every guest in the same way. Google and Trustpilot don’t allow asking only happy customers, UK guidance warns against it, and incentives aren’t allowed.",
+  },
   { q: "Do you write my guest reviews too?", a: "Yes. Fair, factual reviews of every guest, in your name." },
   { q: "How does Booking.com calculate my review score?", a: "From guests’ overall scores over the last three years, with newer reviews weighted more heavily." },
 ];
 
 export const sources =
   "Airbnb Help: how reviews work (13), reviews policy (2673), Guest favourites (3495) · Airbnb, How search works · Holidu guide to Booking.com review scores · Search Engine Land on Google review guidelines · Trustpilot Guidelines for Businesses · CMA fake reviews guidance (CMA208).";
-
-/** "On this page" sidebar: [section id, label], in page order. */
-export const sidebarToc = [
-  ["why", "Why ratings matter"],
-  ["simulator", "Reply simulator"],
-  ["anatomy", "Four-step replies"],
-  ["outcome", "After a bad stay"],
-  ["prevent", "Prevent bad reviews"],
-  ["removal", "Review removal"],
-  ["beyond", "Beyond the OTAs"],
-  ["never", "What we never do"],
-  ["guest-reviews", "Reviewing guests"],
-  ["audit", "Free review audit"],
-  ["call", "Run package"],
-  ["faq", "FAQ"],
-] as const;
-
-export const sidebarCta = {
-  text: "Every review answered, every pattern fixed.",
-  label: "Free review audit",
-  href: "#audit",
-};
