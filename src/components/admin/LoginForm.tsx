@@ -9,9 +9,9 @@ export function LoginForm() {
     <form action={action} className="grid gap-4">
       <div className="grid gap-1.5">
         <label htmlFor="admin-email" className="text-[15px] font-bold">
-          Email
+          Email or username
         </label>
-        <input id="admin-email" name="email" type="email" autoComplete="username" required className="field min-h-12" />
+        <input id="admin-email" name="email" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false} required className="field min-h-12" />
       </div>
       <div className="grid gap-1.5">
         <label htmlFor="admin-password" className="text-[15px] font-bold">

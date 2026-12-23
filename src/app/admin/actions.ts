@@ -45,7 +45,7 @@ export async function loginAction(_: { error: string }, form: FormData): Promise
   const user = email && password ? await signIn(email, password) : null;
   if (!user) {
     noteFailure(keys);
-    return { error: "That email and password don’t match an active account." };
+    return { error: "Those sign-in details don’t match an active account." };
   }
   redirect("/admin");
 }

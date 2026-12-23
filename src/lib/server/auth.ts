@@ -1,5 +1,5 @@
 import "server-only";
-import { createHash, randomBytes } from "node:crypto";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { and, eq, gt, lt } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { connection } from "next/server";
@@ -36,13 +36,54 @@ export function noteFailure(keys: string[]) {
   for (const k of keys) failures.set(k, [...(failures.get(k) ?? []).filter((t) => now - t < WINDOW), now]);
 }
 
-/** Check an email and password; on success, start a session (sets the cookie). */
+/**
+ * The admin account set in the environment: ADMIN_LOGIN_USERNAME and ADMIN_LOGIN_PASSWORD
+ * (see .env.example). Off when either is empty. In production it's also off unless the
+ * password is at least 12 characters and isn't the username, so a local admin/admin can
+ * never open the live site.
+ */
+export function envAdmin(): { username: string; password: string } | null {
+  const username = process.env.ADMIN_LOGIN_USERNAME?.trim().toLowerCase();
+  const password = process.env.ADMIN_LOGIN_PASSWORD;
+  if (!username || !password) return null;
+  if (process.env.NODE_ENV === "production" && (password.length < 12 || password.toLowerCase() === username)) {
+    console.warn("ADMIN_LOGIN_USERNAME / ADMIN_LOGIN_PASSWORD ignored: in production the password must be at least 12 characters and differ from the username.");
+    return null;
+  }
+  return { username, password };
+}
+
+/** Constant-time comparison (both sides hashed first, so the lengths always match). */
+const same = (a: string, b: string) => timingSafeEqual(createHash("sha256").update(a).digest(), createHash("sha256").update(b).digest());
+
+/** The env admin's database row (sessions and the audit log point at a user), created or refreshed on sign-in. */
+async function envAdminRow(username: string, password: string) {
+  const db = getDb();
+  const passwordHash = await hashPassword(password);
+  const [existing] = await db.select().from(appUsers).where(eq(appUsers.email, username)).limit(1);
+  if (existing) {
+    const [u] = await db.update(appUsers).set({ role: "admin", active: true, passwordHash }).where(eq(appUsers.id, existing.id)).returning();
+    return u;
+  }
+  const [u] = await db.insert(appUsers).values({ email: username, name: "Admin", role: "admin", passwordHash }).returning();
+  return u;
+}
+
+/** Check an email (or the env admin's username) and password; on success, start a session (sets the cookie). */
 export async function signIn(email: string, password: string): Promise<SessionUser | null> {
   const db = getDb();
-  const [u] = await db.select().from(appUsers).where(eq(appUsers.email, email.trim().toLowerCase())).limit(1);
-  // Always hash, so a wrong email takes as long as a wrong password.
-  const ok = u ? await verifyPassword(password, u.passwordHash) : (await hashPassword(password), false);
-  if (!u || !ok || !u.active) return null;
+  const id = email.trim().toLowerCase();
+  const env = envAdmin();
+  let u: typeof appUsers.$inferSelect | undefined;
+  if (env && id === env.username) {
+    if (!same(password, env.password)) return null;
+    u = await envAdminRow(env.username, env.password);
+  } else {
+    [u] = await db.select().from(appUsers).where(eq(appUsers.email, id)).limit(1);
+    // Always hash, so a wrong email takes as long as a wrong password.
+    const ok = u ? await verifyPassword(password, u.passwordHash) : (await hashPassword(password), false);
+    if (!u || !ok || !u.active) return null;
+  }
   const token = randomBytes(32).toString("base64url");
   const expiresAt = new Date(Date.now() + SESSION_DAYS * 864e5);
   await db.insert(appSessions).values({ tokenHash: sha256(token), userId: u.id, expiresAt });
