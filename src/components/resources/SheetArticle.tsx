@@ -14,7 +14,7 @@ import { QuickMonthCheck } from "./QuickMonthCheck";
 export type TabImage = { src: string; width: number; height: number };
 
 const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => (
-  <h2 id={id} className="m-0 mb-4 text-[24px] font-extrabold tracking-[-0.5px]">
+  <h2 id={id} className="m-0 mb-4 text-[24px] font-bold tracking-[-0.5px]">
     {children}
   </h2>
 );
@@ -46,7 +46,7 @@ export function TabTour({ tabs, images }: { tabs: SheetTab[]; images: Record<str
         {tabs.map((t, i) => {
           const img = images[t.image];
           return (
-            <article key={t.name} className="relative flex w-[78%] max-w-[300px] flex-none snap-start flex-col overflow-hidden rounded-[16px] border border-sand-line bg-white md:w-auto md:max-w-none" data-tab-card={t.name}>
+            <article key={t.name} className="relative flex w-[78%] max-w-[300px] flex-none snap-start flex-col overflow-hidden rounded-[20px] border border-sand-line bg-white md:w-auto md:max-w-none" data-tab-card={t.name}>
               {img && (
                 <div className="aspect-[16/10] overflow-hidden border-b border-sand-line bg-white">
                   {/* eslint-disable-next-line @next/next/no-img-element -- fixed size, lazy */}
@@ -55,10 +55,10 @@ export function TabTour({ tabs, images }: { tabs: SheetTab[]; images: Record<str
               )}
               <div className="grid gap-2 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="m-0 text-[16px] font-extrabold">
+                  <h3 className="m-0 text-[16px] font-bold">
                     <span className="text-muted">{i + 1}.</span> {t.name}
                   </h3>
-                  <span className={cn("rounded-full px-2.5 py-0.5 text-[12px] font-extrabold", chip[t.kind])} data-tab-kind={t.kind}>
+                  <span className={cn("rounded-full px-2.5 py-0.5 text-[12px] font-bold", chip[t.kind])} data-tab-kind={t.kind}>
                     {sheetTabKinds[t.kind]}
                   </span>
                 </div>
@@ -82,7 +82,7 @@ export function SheetSteps({ steps }: { steps: string[] }) {
       <ol className="m-0 grid gap-3 p-0" data-steps>
         {steps.map((x, i) => (
           <li key={x} className="flex list-none gap-3 text-[15.5px] leading-[1.55]" data-step>
-            <span className="flex size-8 flex-none items-center justify-center rounded-full bg-green text-[14px] font-extrabold text-white">{i + 1}</span>
+            <span className="flex size-8 flex-none items-center justify-center rounded-full bg-green text-[14px] font-bold text-white">{i + 1}</span>
             <span className="pt-1">{x}</span>
           </li>
         ))}
@@ -108,12 +108,12 @@ export function IntervalsTable({ rows }: { rows: IntervalRow[] }) {
     <section aria-labelledby="intervals" data-section="intervals">
       <H2 id="intervals">Usual intervals</H2>
       <p className="m-0 mb-4 text-[15px] leading-[1.55] text-body">The starting points the sheet uses when you don’t enter your own interval or a due date. Always follow the date on your certificate if it differs.</p>
-      <div className="max-w-full overflow-x-auto rounded-[16px] border border-sand-line bg-white" data-scroll-box tabIndex={0} role="region" aria-label="Usual intervals">
+      <div className="max-w-full overflow-x-auto rounded-[20px] border border-sand-line bg-white" data-scroll-box tabIndex={0} role="region" aria-label="Usual intervals">
         <table className="w-full min-w-[680px] border-collapse text-left text-[14.5px]" data-intervals-table>
           <thead>
             <tr className="bg-sand text-[13px]">
               {["Item", "Usual interval", "Basis", "Rules Hub"].map((c) => (
-                <th key={c} scope="col" className="px-4 py-2.5 font-extrabold">
+                <th key={c} scope="col" className="px-4 py-2.5 font-bold">
                   {c}
                 </th>
               ))}
@@ -170,7 +170,7 @@ export function SheetArticle({ sheet, images, today, downloadHref, intervals = [
           <H2 id="extras">{sheet.extrasTitle || "What it does"}</H2>
           <ul className="m-0 grid gap-2 p-0 sm:grid-cols-2">
             {sheet.extras.map((t) => (
-              <li key={t} className="flex list-none gap-2 rounded-[12px] border border-green-100 bg-green-50 px-4 py-3 text-[15px] leading-[1.5]" data-extra>
+              <li key={t} className="flex list-none gap-2 rounded-[16px] border border-green-100 bg-green-50 px-4 py-3 text-[15px] leading-[1.5]" data-extra>
                 <Tick />
                 {t}
               </li>

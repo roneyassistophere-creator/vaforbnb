@@ -45,7 +45,7 @@ export function Contents({ guide, id }: { guide: GuideBlock; id: string }) {
 export function KeyTakeaways({ items }: { items: string[] }) {
   return (
     <section aria-labelledby="takeaways" className="rounded-[20px] bg-violet-50 px-5 py-5 md:px-6" data-key-takeaways>
-      <h2 id="takeaways" className="m-0 mb-3 text-[20px] font-extrabold tracking-[-0.3px]">
+      <h2 id="takeaways" className="m-0 mb-3 text-[20px] font-bold tracking-[-0.3px]">
         Key takeaways
       </h2>
       <ul className="m-0 grid gap-2 p-0">
@@ -65,7 +65,7 @@ export function Steps({ items }: { items: { title: string; text?: string; tip?: 
     <ol className="m-0 grid gap-3 p-0" data-steps>
       {items.map((s, i) => (
         <li key={s.title} className="flex list-none gap-3" data-step>
-          <span className="flex size-8 flex-none items-center justify-center rounded-full bg-violet text-[14px] font-extrabold text-white">{i + 1}</span>
+          <span className="flex size-8 flex-none items-center justify-center rounded-full bg-violet text-[14px] font-bold text-white">{i + 1}</span>
           <div className="grid gap-1 pt-1">
             <p className="m-0 text-[15.5px] leading-[1.55] font-semibold text-ink">{s.title}</p>
             {s.text && <p className="m-0 text-[15px] leading-[1.6] text-body">{s.text}</p>}
@@ -80,12 +80,12 @@ export function Steps({ items }: { items: { title: string; text?: string; tip?: 
 /** A table that scrolls sideways inside its own box on phones (the page never does). */
 export function GuideTable({ columns, rows, kind }: { columns: string[]; rows: string[][]; kind: "compare" | "problems" | "numbers" }) {
   return (
-    <div className="max-w-full overflow-x-auto rounded-[16px] border border-sand-line bg-white" data-scroll-box data-guide-table={kind} tabIndex={0} role="region" aria-label={kind === "compare" ? "Comparison table" : kind === "numbers" ? "How the numbers work" : "Problems and fixes"}>
+    <div className="max-w-full overflow-x-auto rounded-[20px] border border-sand-line bg-white" data-scroll-box data-guide-table={kind} tabIndex={0} role="region" aria-label={kind === "compare" ? "Comparison table" : kind === "numbers" ? "How the numbers work" : "Problems and fixes"}>
       <table className="w-full min-w-[640px] border-collapse text-left text-[14.5px]">
         <thead>
           <tr className="bg-sand text-[13px]">
             {columns.map((c) => (
-              <th key={c} scope="col" className="px-4 py-2.5 font-extrabold">
+              <th key={c} scope="col" className="px-4 py-2.5 font-bold">
                 {c}
               </th>
             ))}
@@ -115,8 +115,8 @@ export function GuideTable({ columns, rows, kind }: { columns: string[]; rows: s
 
 export function DoDont({ dos, donts }: { dos: string[]; donts: string[] }) {
   const col = (label: string, list: string[], good: boolean) => (
-    <div className={`rounded-[16px] border p-4 ${good ? "border-green-100 bg-green-50" : "border-coral-100 bg-coral-50"}`} data-dodont={good ? "do" : "dont"}>
-      <h3 className="m-0 mb-2 flex items-center gap-2 text-[16px] font-extrabold">
+    <div className={`rounded-[20px] border p-4 ${good ? "border-green-100 bg-green-50" : "border-coral-100 bg-coral-50"}`} data-dodont={good ? "do" : "dont"}>
+      <h3 className="m-0 mb-2 flex items-center gap-2 text-[16px] font-bold">
         {good ? <Tick /> : <Cross />}
         {label}
       </h3>
@@ -143,8 +143,8 @@ export function DoDont({ dos, donts }: { dos: string[]; donts: string[] }) {
 
 export function PlanIt({ fields }: { fields: string[] }) {
   return (
-    <div className="rounded-[16px] border-2 border-dashed border-sand-border bg-white p-4" data-plan-it>
-      <h3 className="m-0 mb-1 text-[16px] font-extrabold">Plan it</h3>
+    <div className="rounded-[20px] border-2 border-dashed border-sand-border bg-white p-4" data-plan-it>
+      <h3 className="m-0 mb-1 text-[16px] font-bold">Plan it</h3>
       <p className="m-0 mb-3 text-[13.5px] text-muted">Fill these in on the PDF workbook or the editable “My check-in plan”.</p>
       <dl className="m-0 grid gap-2 sm:grid-cols-2">
         {fields.map((f) => (
@@ -161,11 +161,11 @@ export function PlanIt({ fields }: { fields: string[] }) {
 export function Checklist({ title, items, numbered }: { title?: string; items: string[]; numbered?: boolean }) {
   return (
     <div data-guide-checklist={numbered ? "numbered" : "ticks"}>
-      {title && <h3 className="m-0 mb-3 text-[17px] font-extrabold">{title}</h3>}
+      {title && <h3 className="m-0 mb-3 text-[17px] font-bold">{title}</h3>}
       <ul className="m-0 grid gap-2 p-0">
         {items.map((t, i) => (
-          <li key={t} className="flex list-none gap-3 rounded-[12px] border border-sand-line bg-white px-4 py-3 text-[15px] leading-[1.5]">
-            {numbered ? <span className="flex size-6 flex-none items-center justify-center rounded-full bg-ink text-[12.5px] font-extrabold text-white">{i + 1}</span> : <span aria-hidden="true" className="mt-0.5 size-5 flex-none rounded-[4px] border-2 border-ink" />}
+          <li key={t} className="flex list-none gap-3 rounded-[16px] border border-sand-line bg-white px-4 py-3 text-[15px] leading-[1.5]">
+            {numbered ? <span className="flex size-6 flex-none items-center justify-center rounded-full bg-ink text-[12.5px] font-bold text-white">{i + 1}</span> : <span aria-hidden="true" className="mt-0.5 size-5 flex-none rounded-[4px] border-2 border-ink" />}
             {t}
           </li>
         ))}
@@ -178,18 +178,18 @@ function RuleCard({ item, checked }: { item: GuideItem; checked: string | null }
   const card = ruleFor(item);
   if (!card) return null;
   return (
-    <div className="rounded-[18px] border border-sand-line bg-white p-5" data-rule-card={item.resource}>
+    <div className="rounded-[20px] border border-sand-line bg-white p-5" data-rule-card={item.resource}>
       <p className="m-0 flex flex-wrap items-center gap-2 text-[13px]">
-        <span className="rounded-full bg-ink px-2.5 py-1 font-extrabold text-white" data-rule-status>
+        <span className="rounded-full bg-ink px-2.5 py-1 font-bold text-white" data-rule-status>
           {card.status}
         </span>
         <span className="font-semibold text-muted">{card.where}</span>
       </p>
-      <p className="m-0 mt-3 text-[16px] font-extrabold">{card.q}</p>
+      <p className="m-0 mt-3 text-[16px] font-bold">{card.q}</p>
       <p className="m-0 mt-2 text-[15px] leading-[1.6] text-body" data-rule-answer>
         {card.a}
       </p>
-      <h4 className="m-0 mt-3 text-[14px] font-extrabold">What to do</h4>
+      <h4 className="m-0 mt-3 text-[14px] font-bold">What to do</h4>
       <ul className="m-0 mt-1 grid gap-1 pl-5" data-rule-todo>
         {card.todo.map((t) => (
           <li key={t} className="text-[15px] leading-[1.55]">
@@ -217,8 +217,8 @@ function RuleCard({ item, checked }: { item: GuideItem; checked: string | null }
 /** "Your tools for this step": chips that link once live, plain text with "(coming soon)" until then. */
 function ToolChips({ item, published }: { item: GuideItem; published: ReadonlySet<string> }) {
   return (
-    <div className="rounded-[16px] border border-sand-line bg-white p-4" data-tool-chips>
-      <h3 className="m-0 mb-2 text-[15px] font-extrabold">{item.title || "Your tools for this step"}</h3>
+    <div className="rounded-[20px] border border-sand-line bg-white p-4" data-tool-chips>
+      <h3 className="m-0 mb-2 text-[15px] font-bold">{item.title || "Your tools for this step"}</h3>
       <ul className="m-0 flex flex-wrap gap-2 p-0">
         {linksFor(item, published).map((l) => (
           <li key={l.ref} className="list-none">
@@ -261,9 +261,9 @@ function RuleCards({ item, checked }: { item: GuideItem; checked: string | null 
   return (
     <ul className="m-0 grid gap-2 p-0" data-rule-cards>
       {cards.map((c) => (
-        <li key={c.anchor} className="list-none rounded-[14px] border border-sand-line bg-white px-4 py-3" data-rule-summary={c.anchor}>
+        <li key={c.anchor} className="list-none rounded-[20px] border border-sand-line bg-white px-4 py-3" data-rule-summary={c.anchor}>
           <p className="m-0 flex flex-wrap items-center gap-2 text-[13px]">
-            <span className="rounded-full bg-ink px-2.5 py-0.5 font-extrabold text-white" data-rule-status>
+            <span className="rounded-full bg-ink px-2.5 py-0.5 font-bold text-white" data-rule-status>
               {c.status}
             </span>
             <span className="font-semibold text-muted">{c.where}</span>
@@ -308,7 +308,7 @@ function Block({ item, shared, checked, published }: { item: GuideItem; shared: 
       return <Steps items={item.items.map((t) => ({ title: t }))} />;
     case "tip":
       return (
-        <p className="m-0 rounded-[12px] border border-sand-line bg-white px-4 py-3 text-[15px] leading-[1.6]" data-guide-tip>
+        <p className="m-0 rounded-[16px] border border-sand-line bg-white px-4 py-3 text-[15px] leading-[1.6]" data-guide-tip>
           <strong>Tip:</strong> {item.text}
           {item.href && (
             <>
@@ -332,12 +332,12 @@ function Block({ item, shared, checked, published }: { item: GuideItem; shared: 
     case "callout":
       if (item.items.length)
         return (
-          <div className="rounded-[18px] bg-violet-50 px-5 py-5" data-guide-callout data-next-steps>
-            {item.title && <h3 className="m-0 mb-3 text-[19px] font-extrabold">{item.title}</h3>}
+          <div className="rounded-[20px] bg-violet-50 px-5 py-5" data-guide-callout data-next-steps>
+            {item.title && <h3 className="m-0 mb-3 text-[19px] font-bold">{item.title}</h3>}
             <ol className="m-0 grid gap-2 p-0">
               {item.items.map((t, i) => (
                 <li key={t} className="flex list-none gap-3 text-[15.5px] leading-[1.5] font-semibold">
-                  <span className="flex size-7 flex-none items-center justify-center rounded-full bg-violet text-[13px] font-extrabold text-white">{i + 1}</span>
+                  <span className="flex size-7 flex-none items-center justify-center rounded-full bg-violet text-[13px] font-bold text-white">{i + 1}</span>
                   <span className="pt-0.5">{t}</span>
                 </li>
               ))}
@@ -345,7 +345,7 @@ function Block({ item, shared, checked, published }: { item: GuideItem; shared: 
           </div>
         );
       return (
-        <div className="rounded-[16px] bg-violet-50 px-5 py-4 text-[15.5px] leading-[1.6] font-semibold" data-guide-callout>
+        <div className="rounded-[20px] bg-violet-50 px-5 py-4 text-[15.5px] leading-[1.6] font-semibold" data-guide-callout>
           <p className="m-0">{item.text}</p>
           {item.href && (
             <a href={item.href} className="mt-2 inline-block text-[14px] font-bold text-brand" rel="noopener noreferrer" target="_blank">
@@ -357,7 +357,7 @@ function Block({ item, shared, checked, published }: { item: GuideItem; shared: 
     case "list":
       return (
         <div data-guide-list>
-          {item.title && <h3 className="m-0 mb-2 text-[18px] font-extrabold">{item.title}</h3>}
+          {item.title && <h3 className="m-0 mb-2 text-[18px] font-bold">{item.title}</h3>}
           <ul className="m-0 grid gap-1.5 pl-5">
             {item.items.map((t) => (
               <li key={t} className="text-[15.5px] leading-[1.6] text-body">
@@ -394,14 +394,14 @@ function Block({ item, shared, checked, published }: { item: GuideItem; shared: 
 function Journey({ guide }: { guide: GuideBlock }) {
   return (
     <nav aria-labelledby="journey-h" data-journey>
-      <h2 id="journey-h" className="m-0 mb-3 text-[20px] font-extrabold">
+      <h2 id="journey-h" className="m-0 mb-3 text-[20px] font-bold">
         Your journey
       </h2>
       <ol className="m-0 grid gap-2 p-0 md:grid-cols-5">
         {guide.sections.map((s, i) => (
           <li key={s.id} className="list-none">
-            <a href={`#${s.id}`} className="flex h-full min-h-11 items-start gap-2 rounded-[14px] border border-sand-line bg-white px-3 py-2.5 text-[13.5px] leading-[1.35] font-bold text-ink no-underline hover:border-violet" data-journey-step={s.id}>
-              <span className="flex size-6 flex-none items-center justify-center rounded-full bg-violet text-[12px] font-extrabold text-white">{i + 1}</span>
+            <a href={`#${s.id}`} className="flex h-full min-h-11 items-start gap-2 rounded-[20px] border border-sand-line bg-white px-3 py-2.5 text-[13.5px] leading-[1.35] font-bold text-ink no-underline hover:border-violet" data-journey-step={s.id}>
+              <span className="flex size-6 flex-none items-center justify-center rounded-full bg-violet text-[12px] font-bold text-white">{i + 1}</span>
               {s.title}
             </a>
           </li>
@@ -417,8 +417,8 @@ export function GuideArticle({ guide, shared, rulesLastChecked, published = new 
   const body = (
     <div className="wrap grid gap-10 pt-12 lg:grid-cols-[250px_minmax(0,1fr)]" data-guide>
       <aside className="hidden lg:block" aria-label="Contents">
-        <nav className="sticky top-6 rounded-[18px] border border-sand-line bg-white p-3" data-contents="desktop">
-          <h2 id="contents-desktop" className="m-0 mb-2 px-2 text-[15px] font-extrabold">
+        <nav className="sticky top-6 rounded-[20px] border border-sand-line bg-white p-3" data-contents="desktop">
+          <h2 id="contents-desktop" className="m-0 mb-2 px-2 text-[15px] font-bold">
             Contents
           </h2>
           <Contents guide={guide} id="contents-desktop" />
@@ -428,8 +428,8 @@ export function GuideArticle({ guide, shared, rulesLastChecked, published = new 
         <KeyTakeaways items={guide.takeaways} />
         {guide.journey && <Journey guide={guide} />}
         {guide.progress && <ProgressCount />}
-        <details className="rounded-[16px] border border-sand-line bg-white lg:hidden" data-contents="mobile">
-          <summary className="flex min-h-12 cursor-pointer items-center justify-between px-4 text-[16px] font-extrabold [&::-webkit-details-marker]:hidden">
+        <details className="rounded-[20px] border border-sand-line bg-white lg:hidden" data-contents="mobile">
+          <summary className="flex min-h-12 cursor-pointer items-center justify-between px-4 text-[16px] font-bold [&::-webkit-details-marker]:hidden">
             <span id="contents-mobile">Contents</span>
             <span aria-hidden="true" className="text-muted">
               ▾
@@ -442,8 +442,8 @@ export function GuideArticle({ guide, shared, rulesLastChecked, published = new 
         {guide.sections.map((s, i) => (
           <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className="grid scroll-mt-24 gap-5" data-guide-section={s.id}>
             <div className="grid gap-1.5">
-              {guide.unit === "chapter" && <p className="m-0 text-[13px] font-extrabold tracking-[0.6px] text-violet uppercase">Chapter {i + 1}</p>}
-              <h2 id={`${s.id}-h`} className="m-0 flex gap-3 text-[26px] leading-[1.2] font-extrabold tracking-[-0.5px]">
+              {guide.unit === "chapter" && <p className="m-0 text-[15px] font-semibold text-pink">Chapter {i + 1}</p>}
+              <h2 id={`${s.id}-h`} className="m-0 flex gap-3 text-[26px] leading-[1.2] font-bold tracking-[-0.5px]">
                 {guide.unit !== "chapter" && <span className="text-violet">{i + 1}.</span>}
                 {s.title}
               </h2>

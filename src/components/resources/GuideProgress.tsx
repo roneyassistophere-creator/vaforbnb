@@ -54,7 +54,7 @@ export function DoneButton({ id }: { id: string }) {
   if (!c) return null;
   const on = c.done.includes(id);
   return (
-    <button type="button" aria-pressed={on} onClick={() => c.toggle(id)} className={`inline-flex min-h-11 items-center gap-2 self-start rounded-[12px] border-2 px-4 text-[14.5px] font-bold ${on ? "border-green bg-green-50 text-green" : "border-sand-border bg-white text-ink"}`} data-done-button={id}>
+    <button type="button" aria-pressed={on} onClick={() => c.toggle(id)} className={`inline-flex min-h-11 items-center gap-2 self-start rounded-[16px] border-2 px-4 text-[14.5px] font-bold ${on ? "border-green bg-green-50 text-green" : "border-sand-border bg-white text-ink"}`} data-done-button={id}>
       <span aria-hidden="true" className={`flex size-5 items-center justify-center rounded-[4px] border-2 ${on ? "border-green bg-green text-white" : "border-ink"}`}>
         {on ? "✓" : ""}
       </span>

@@ -29,7 +29,7 @@ export function PackResource({ r }: { r: Resource }) {
   return (
     <div className="wrap grid max-w-[1080px] grid-cols-[minmax(0,1fr)] gap-10 pt-12" data-pack-resource>
       {p.warning && (
-        <p className="m-0 rounded-[18px] border-2 border-coral bg-white px-5 py-4 text-[16px] leading-[1.5] font-bold text-ink" role="note" data-pack-warning>
+        <p className="m-0 rounded-[20px] border-2 border-coral bg-white px-5 py-4 text-[16px] leading-[1.5] font-bold text-ink" role="note" data-pack-warning>
           {p.warning}
         </p>
       )}
@@ -48,7 +48,7 @@ export function PackResource({ r }: { r: Resource }) {
           between={
             p.fits ? (
               <section aria-labelledby="fits" className="rounded-[20px] border border-sand-line bg-white p-5 md:p-6" data-fits>
-                <h2 id="fits" className="m-0 mb-2 text-[20px] font-extrabold">
+                <h2 id="fits" className="m-0 mb-2 text-[20px] font-bold">
                   {p.fitsTitle}
                 </h2>
                 <p className="m-0 text-[15.5px] leading-[1.6] text-body">{p.fits}</p>
@@ -58,15 +58,15 @@ export function PackResource({ r }: { r: Resource }) {
         />
       )}
       <section aria-labelledby="inside" data-section="inside">
-        <h2 id="inside" className="m-0 mb-4 text-[24px] font-extrabold tracking-[-0.5px]">
+        <h2 id="inside" className="m-0 mb-4 text-[24px] font-bold tracking-[-0.5px]">
           What’s inside
         </h2>
-        <div className="max-w-full overflow-x-auto rounded-[16px] border border-sand-line bg-white" data-scroll-box tabIndex={0} role="region" aria-label="What’s inside, scroll sideways on small screens">
+        <div className="max-w-full overflow-x-auto rounded-[20px] border border-sand-line bg-white" data-scroll-box tabIndex={0} role="region" aria-label="What’s inside, scroll sideways on small screens">
           <table className="w-full min-w-[760px] border-collapse text-left text-[14.5px]" data-inside-table>
             <thead>
               <tr className="bg-sand text-[13px]">
                 {["Item", "What it’s for", "Version", "Size", "Download"].map((h) => (
-                  <th key={h} scope="col" className="px-4 py-2.5 font-extrabold">
+                  <th key={h} scope="col" className="px-4 py-2.5 font-bold">
                     {h}
                   </th>
                 ))}

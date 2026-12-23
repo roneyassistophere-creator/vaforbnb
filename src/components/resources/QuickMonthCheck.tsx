@@ -111,7 +111,7 @@ export function QuickMonthCheck({ today, downloadHref }: { today: string; downlo
 
   return (
     <section aria-labelledby="quick-check" className="rounded-[20px] border border-sand-line bg-white p-4 md:p-6" data-quick-check>
-      <h2 id="quick-check" className="m-0 text-[24px] font-extrabold tracking-[-0.5px]">
+      <h2 id="quick-check" className="m-0 text-[24px] font-bold tracking-[-0.5px]">
         Quick month check
       </h2>
       <p className="m-0 mt-2 text-[15.5px] leading-[1.55] text-body">One property, one month, worked out with the same rules as the sheet. Everything stays on your device: nothing is sent or stored by us.</p>
@@ -156,13 +156,13 @@ export function QuickMonthCheck({ today, downloadHref }: { today: string; downlo
         </label>
       </div>
 
-      <h3 className="m-0 mt-6 text-[18px] font-extrabold">Bookings</h3>
+      <h3 className="m-0 mt-6 text-[18px] font-bold">Bookings</h3>
       <div className="mt-2 grid gap-3">
         {f.bookings.map((b, i) => {
           const msg = r?.bookings[i]?.message ?? null;
           return (
-            <fieldset key={i} className={cn("m-0 grid min-w-0 grid-cols-2 items-end gap-2 rounded-[14px] border p-3 sm:grid-cols-4", msg ? "border-coral bg-coral-50" : "border-sand-line bg-sand/40")} data-booking-row={i}>
-              <legend className="px-1 text-[13px] font-extrabold">Booking {i + 1}</legend>
+            <fieldset key={i} className={cn("m-0 grid min-w-0 grid-cols-2 items-end gap-2 rounded-[20px] border p-3 sm:grid-cols-4", msg ? "border-coral bg-coral-50" : "border-sand-line bg-sand/40")} data-booking-row={i}>
+              <legend className="px-1 text-[13px] font-bold">Booking {i + 1}</legend>
               <label className={lab}>
                 Channel
                 <select className={field} value={b.channel} onChange={(e) => setB(i, { channel: e.target.value as Channel })} data-field="channel">
@@ -215,11 +215,11 @@ export function QuickMonthCheck({ today, downloadHref }: { today: string; downlo
         Add a booking{f.bookings.length >= MAX_ROWS ? ` (up to ${MAX_ROWS})` : ""}
       </button>
 
-      <h3 className="m-0 mt-6 text-[18px] font-extrabold">Costs this month</h3>
+      <h3 className="m-0 mt-6 text-[18px] font-bold">Costs this month</h3>
       <div className="mt-2 grid gap-3">
         {f.costs.map((c, i) => (
-          <fieldset key={i} className="m-0 grid min-w-0 grid-cols-2 items-end gap-2 rounded-[14px] border border-sand-line bg-sand/40 p-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto_auto]" data-cost-row={i}>
-            <legend className="px-1 text-[13px] font-extrabold">Cost {i + 1}</legend>
+          <fieldset key={i} className="m-0 grid min-w-0 grid-cols-2 items-end gap-2 rounded-[20px] border border-sand-line bg-sand/40 p-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto_auto]" data-cost-row={i}>
+            <legend className="px-1 text-[13px] font-bold">Cost {i + 1}</legend>
             <label className={cn(lab, "col-span-2 sm:col-span-1")}>
               Description
               <input className={field} value={c.description} maxLength={40} onChange={(e) => setC(i, { description: e.target.value })} data-field="description" />
@@ -243,9 +243,9 @@ export function QuickMonthCheck({ today, downloadHref }: { today: string; downlo
       </button>
 
       {r && (
-        <div className="mt-6 rounded-[18px] bg-green-50 p-4 md:p-5" aria-live="polite" data-results>
-          <p className="m-0 text-[13px] font-extrabold tracking-[1px] text-green uppercase">Your month</p>
-          <p className={cn("m-0 mt-1 text-[clamp(32px,6vw,44px)] leading-[1.1] font-extrabold tracking-[-1px]", r.profit < 0 ? "text-brand" : "text-ink")} data-result="profit" data-negative={r.profit < 0 ? "" : undefined}>
+        <div className="mt-6 rounded-[20px] bg-green-50 p-4 md:p-5" aria-live="polite" data-results>
+          <p className="m-0 text-[13px] font-bold text-green">Your month</p>
+          <p className={cn("m-0 mt-1 text-[clamp(32px,6vw,44px)] leading-[1.1] font-bold tracking-[-1px]", r.profit < 0 ? "text-brand" : "text-ink")} data-result="profit" data-negative={r.profit < 0 ? "" : undefined}>
             {money(r.profit)}
           </p>
           <p className="m-0 text-[14px] font-bold text-body">Profit {r.profit < 0 ? "(a loss)" : ""}</p>
@@ -263,7 +263,7 @@ export function QuickMonthCheck({ today, downloadHref }: { today: string; downlo
             ).map(([k, v, id]) => (
               <div key={id} className="min-w-0">
                 <dt className="text-[13px] font-bold text-body">{k}</dt>
-                <dd className="m-0 text-[17px] font-extrabold break-words text-ink" data-result={id}>
+                <dd className="m-0 text-[17px] font-bold break-words text-ink" data-result={id}>
                   {v}
                 </dd>
               </div>

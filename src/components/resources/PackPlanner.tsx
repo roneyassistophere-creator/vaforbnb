@@ -103,7 +103,7 @@ export function PackPlanner({
     <div className="grid gap-10">
       {nations.length > 0 && (
         <section aria-labelledby="personalise" className="rounded-[20px] border border-sand-line bg-white p-5 md:p-6" data-personalise>
-          <h2 id="personalise" className="m-0 text-[22px] font-extrabold tracking-[-0.4px]">
+          <h2 id="personalise" className="m-0 text-[22px] font-bold tracking-[-0.4px]">
             Where’s your property?
           </h2>
           <p className="m-0 mt-1 text-[14.5px] text-body">{pickerHint}</p>
@@ -138,7 +138,7 @@ export function PackPlanner({
         </div>
         <p className="m-0 mt-2 text-[15px] text-body">{intro}</p>
         <div className="mt-4 grid gap-2" data-progress>
-          <p className="m-0 text-[15px] font-extrabold" aria-live="polite" data-progress-count>
+          <p className="m-0 text-[15px] font-bold" aria-live="polite" data-progress-count>
             {done.length} of {steps.length} steps done
           </p>
           <div className="h-3 overflow-hidden rounded-full bg-sand" role="progressbar" aria-label="Launch plan progress" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={done.length}>
@@ -149,7 +149,7 @@ export function PackPlanner({
         <div className="mt-8 grid gap-10">
           {stages.map((title, si) => (
             <section key={title} aria-labelledby={`stage-${si + 1}`} data-stage={si + 1}>
-              <h3 id={`stage-${si + 1}`} className="m-0 mb-3 text-[19px] font-extrabold">
+              <h3 id={`stage-${si + 1}`} className="m-0 mb-3 text-[19px] font-bold">
                 {title}
               </h3>
               <ol className="m-0 grid grid-cols-1 gap-3 p-0">
@@ -158,17 +158,17 @@ export function PackPlanner({
                   .map((s) => {
                     const ticked = done.includes(s.n);
                     return (
-                      <li key={s.n} className={cn("grid list-none gap-3 rounded-[18px] border bg-white p-4 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-start md:p-5", ticked ? "border-green-100 bg-green-50/40" : "border-sand-line")} data-step={s.n} data-step-done={ticked || undefined}>
-                        <span className={cn("flex size-9 items-center justify-center rounded-full text-[14px] font-extrabold", ticked ? "bg-green text-white" : "bg-ink text-white")} aria-hidden="true">
+                      <li key={s.n} className={cn("grid list-none gap-3 rounded-[20px] border bg-white p-4 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-start md:p-5", ticked ? "border-green-100 bg-green-50/40" : "border-sand-line")} data-step={s.n} data-step-done={ticked || undefined}>
+                        <span className={cn("flex size-9 items-center justify-center rounded-full text-[14px] font-bold", ticked ? "bg-green text-white" : "bg-ink text-white")} aria-hidden="true">
                           {ticked ? "✓" : s.n}
                         </span>
                         <div className="grid min-w-0 gap-1.5">
                           <p className="m-0 flex flex-wrap items-center gap-2">
-                            <span className={cn("rounded-full px-2.5 py-0.5 text-[12px] font-extrabold", kindClass[s.kind])} data-step-kind>
+                            <span className={cn("rounded-full px-2.5 py-0.5 text-[12px] font-bold", kindClass[s.kind])} data-step-kind>
                               {kindChip[s.kind]}
                             </span>
                             {s.soon && (
-                              <span className="rounded-full border border-dashed border-sand-border px-2.5 py-0.5 text-[12px] font-extrabold text-muted" data-coming-soon>
+                              <span className="rounded-full border border-dashed border-sand-border px-2.5 py-0.5 text-[12px] font-bold text-muted" data-coming-soon>
                                 Coming soon
                               </span>
                             )}
@@ -178,7 +178,7 @@ export function PackPlanner({
                               </span>
                             )}
                           </p>
-                          <h4 className="m-0 text-[17px] font-extrabold">
+                          <h4 className="m-0 text-[17px] font-bold">
                             <span className="sr-only">Step {s.n}: </span>
                             {s.titleHref ? (
                               <Link href={s.titleHref} className="text-ink">
@@ -241,11 +241,11 @@ export function PackPlanner({
 /** A nation's note: card status lines (and opening sentences), typed lines with their source, and links. */
 function NoteBox({ note }: { note: NationNote }) {
   return (
-    <div className="mt-1 grid gap-2 rounded-[14px] bg-violet-50 p-3 text-[14.5px] leading-[1.5]" data-nation-note={note.key}>
-      <p className="m-0 text-[13px] font-extrabold">For {note.label}</p>
+    <div className="mt-1 grid gap-2 rounded-[20px] bg-violet-50 p-3 text-[14.5px] leading-[1.5]" data-nation-note={note.key}>
+      <p className="m-0 text-[13px] font-bold">For {note.label}</p>
       {note.cards.map((c) => (
         <p key={c.anchor} className="m-0" data-note-card={c.anchor}>
-          <span className="font-extrabold" data-note-status>
+          <span className="font-bold" data-note-status>
             {c.status}
           </span>
           {": "}
@@ -257,7 +257,7 @@ function NoteBox({ note }: { note: NationNote }) {
       ))}
       {note.brief.map((c) => (
         <p key={c.anchor} className="m-0" data-note-card={c.anchor}>
-          <span className="font-extrabold" data-note-status>
+          <span className="font-bold" data-note-status>
             {c.status}
           </span>
           {": "}

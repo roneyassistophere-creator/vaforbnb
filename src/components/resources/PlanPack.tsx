@@ -18,7 +18,7 @@ import { NextStepBand } from "./Sections";
  * comes from the pack record, its members and the live Rules Hub cards.
  */
 const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => (
-  <h2 id={id} className="m-0 mb-4 text-[24px] font-extrabold tracking-[-0.5px]">
+  <h2 id={id} className="m-0 mb-6 text-[26px] leading-[1.15] font-semibold tracking-[-0.03em] text-navy md:text-[30px]">
     {children}
   </h2>
 );
@@ -60,54 +60,65 @@ export function PlanPack({ pack, published, titles, seo, rulesLastChecked }: { p
 
   return (
     <>
-      <section className="border-b border-sand-line bg-sand" data-pack-hero>
-        <div className="wrap grid gap-8 pt-8 pb-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+      <section className="bg-white" data-pack-hero>
+        <div className="wrap grid gap-10 pt-8 pb-14 md:pb-20 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-14">
           <div className="min-w-0">
-            <Breadcrumbs seo={seo} separator="›" className="mb-5" />
+            <Breadcrumbs seo={seo} className="mb-10" />
             <div className="flex flex-wrap items-center gap-2">
-              <span className="pill bg-white font-bold text-ink">Starter pack</span>
+              <span className="rounded-full bg-grey-50 px-2.5 py-[3px] text-[12px] font-semibold text-navy ring-1 ring-grey-200">Starter pack</span>
               <FreeChip />
             </div>
-            <h1 className="m-0 mt-4 max-w-[820px] text-[clamp(30px,4.6vw,48px)] leading-[1.06] font-extrabold tracking-[-1.4px]">{c.h1 || pack.title}</h1>
+            <h1 className="ui-h1 m-0 mt-6 max-w-[820px] text-[clamp(34px,4.4vw,54px)]">{c.h1 || pack.title}</h1>
             {c.shortAnswer && (
-              <p className="lead m-0 mt-4 max-w-[760px]" data-short-answer>
+              <p className="ui-lead m-0 mt-5 max-w-[740px] !text-[clamp(17px,1.4vw,19px)]" data-short-answer>
                 {c.shortAnswer}
               </p>
             )}
             {c.whoForLine && (
-              <p className="m-0 mt-4 max-w-[760px] text-[15px] text-body" data-who-for>
-                <strong className="text-ink">Who it’s for:</strong> {c.whoForLine}
+              <p className="m-0 mt-5 max-w-[740px] text-[15px] text-grey-500" data-who-for>
+                <strong className="font-semibold text-navy">Who it’s for:</strong> {c.whoForLine}
               </p>
             )}
-            <p className="m-0 mt-4 text-[15px] font-extrabold" data-pack-counts>
+            <p className="m-0 mt-5 text-[15px] font-semibold text-navy" data-pack-counts>
               {counts.resources} resources · {counts.tools} free tools · {counts.stages} weeks
             </p>
           </div>
-          <aside className="rounded-[20px] border-2 border-ink bg-white p-5 shadow-[0_8px_0_#14212b]" aria-label={`Download ${pack.title}`} data-download-box>
-            <p className="m-0 text-[13px] font-extrabold tracking-[1px] text-green uppercase">Free · No sign-up</p>
-            {b ? <PackDownloadAll slug={pack.slug} href={packDownloadPath(pack.slug)} label={`Download all (ZIP, ${fileSize(b.zipSize)})`} /> : <p className="m-0 mt-3 rounded-[12px] bg-sand px-3 py-3 text-sm font-bold">The download is being prepared. Check back soon.</p>}
-            <a href={`${packPath(pack.slug)}/plan`} target="_blank" rel="noopener noreferrer" className="btn btn-outline mt-2 min-h-12 w-full" data-print-plan>
+          <aside
+            className="rounded-[28px] bg-white p-6 shadow-[0_10px_40px_rgba(20,33,43,0.10)] ring-1 ring-grey-200 md:p-7 lg:sticky lg:top-24"
+            aria-label={`Download ${pack.title}`}
+            data-download-box
+          >
+            <p className="m-0 flex items-center gap-2 text-[15px] font-semibold text-grey-500">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-pink" />
+              Free · No sign-up
+            </p>
+            {b ? (
+              <PackDownloadAll slug={pack.slug} href={packDownloadPath(pack.slug)} label={`Download all (ZIP, ${fileSize(b.zipSize)})`} />
+            ) : (
+              <p className="m-0 mt-3 rounded-[16px] bg-grey-50 px-4 py-3 text-sm font-semibold text-navy">The download is being prepared. Check back soon.</p>
+            )}
+            <a href={`${packPath(pack.slug)}/plan`} target="_blank" rel="noopener noreferrer" className="ui-btn ui-btn-secondary mt-2 min-h-12 w-full" data-print-plan>
               Print the plan<span className="sr-only"> (opens the PDF in a new tab)</span>
             </a>
-            <p className="m-0 mt-3 text-[13px] text-muted" data-pack-meta>
+            <p className="m-0 mt-3 text-[13px] text-grey-500" data-pack-meta>
               {[b ? `v${b.version}` : null, updated ? `Updated ${updated}` : null, b ? `${b.files.length + 2} files, one folder` : null].filter(Boolean).join(" · ")}
             </p>
-            <p className="m-0 mt-2 text-[13px] text-muted">Always the latest version of each resource. Or download each one below.</p>
+            <p className="m-0 mt-2 text-[13px] text-grey-500">Always the latest version of each resource. Or download each one below.</p>
           </aside>
         </div>
       </section>
 
-      <div className="wrap grid max-w-[1080px] grid-cols-[minmax(0,1fr)] gap-12 py-12">
+      <div className="wrap grid max-w-[1080px] grid-cols-[minmax(0,1fr)] gap-5 py-14 md:py-20">
         <PackPlanner slug={pack.slug} intro={plan.intro} stages={plan.stages.map((s) => s.title)} steps={steps} nations={nations} doneText={plan.doneText} />
 
-        <section aria-labelledby="inside" data-section="inside">
+        <section aria-labelledby="inside" className="rounded-[28px] bg-white p-7 md:p-10" data-section="inside">
           <H2 id="inside">What’s inside</H2>
-          <div className="max-w-full overflow-x-auto rounded-[16px] border border-sand-line bg-white" data-scroll-box tabIndex={0} role="region" aria-label="What’s inside, scroll sideways on small screens">
+          <div className="max-w-full overflow-x-auto rounded-[20px] ring-1 ring-grey-200" data-scroll-box tabIndex={0} role="region" aria-label="What’s inside, scroll sideways on small screens">
             <table className="w-full min-w-[720px] border-collapse text-left text-[14.5px]" data-inside-table>
               <thead>
-                <tr className="bg-sand text-[13px]">
+                <tr className="bg-grey-50 text-[13px] text-grey-500">
                   {["Resource", "Format", "Version", "Updated", "Size", "Download"].map((h) => (
-                    <th key={h} scope="col" className="px-4 py-2.5 font-extrabold">
+                    <th key={h} scope="col" className="px-4 py-3 font-semibold">
                       {h}
                     </th>
                   ))}
@@ -117,11 +128,11 @@ export function PlanPack({ pack, published, titles, seo, rulesLastChecked }: { p
                 {members.map(({ slug, r, title }, i) => {
                   const f = r ? primaryFile(r) : null;
                   return (
-                    <tr key={slug} className="border-t border-sand-line align-middle" data-inside-row={slug}>
-                      <th scope="row" className="px-4 py-3 font-bold">
-                        <span className="text-muted">{i + 1}.</span>{" "}
+                    <tr key={slug} className="border-t border-grey-200 align-middle" data-inside-row={slug}>
+                      <th scope="row" className="px-4 py-3 font-semibold text-navy">
+                        <span className="text-grey-400">{i + 1}.</span>{" "}
                         {r ? (
-                          <Link href={resourcePath(slug)} className="text-ink">
+                          <Link href={resourcePath(slug)} className="text-navy">
                             {title}
                           </Link>
                         ) : (
@@ -130,19 +141,19 @@ export function PlanPack({ pack, published, titles, seo, rulesLastChecked }: { p
                       </th>
                       {r && f ? (
                         <>
-                          <td className="px-4 py-3 text-body">{formats[r.format].label}</td>
-                          <td className="px-4 py-3 text-body" data-inside-version>
+                          <td className="px-4 py-3 text-grey-500">{formats[r.format].label}</td>
+                          <td className="px-4 py-3 text-grey-500" data-inside-version>
                             v{f.version}
                           </td>
-                          <td className="px-4 py-3 text-body">{r.lastUpdated ? dayMonthYear(r.lastUpdated) : ""}</td>
-                          <td className="px-4 py-3 text-body">{fileSize(f.size)}</td>
+                          <td className="px-4 py-3 text-grey-500">{r.lastUpdated ? dayMonthYear(r.lastUpdated) : ""}</td>
+                          <td className="px-4 py-3 text-grey-500">{fileSize(f.size)}</td>
                           <td className="px-4 py-3">
                             <TrackedDownload slug={slug} format={f.formatLabel} href={downloadPath(slug, f.id)} label={`Download (${f.formatLabel})`} name={title} />
                           </td>
                         </>
                       ) : (
                         <td colSpan={5} className="px-4 py-3">
-                          <span className="rounded-full border border-dashed border-sand-border px-2.5 py-0.5 text-[12px] font-extrabold text-muted" data-coming-soon>
+                          <span className="rounded-full bg-grey-50 px-2.5 py-1 text-[12px] font-semibold text-grey-500" data-coming-soon>
                             Coming soon
                           </span>
                         </td>
@@ -156,12 +167,12 @@ export function PlanPack({ pack, published, titles, seo, rulesLastChecked }: { p
         </section>
 
         {c.howTo.length > 0 && (
-          <section aria-labelledby="how" data-section="how">
+          <section aria-labelledby="how" className="rounded-[28px] bg-white p-7 md:p-10" data-section="how">
             <H2 id="how">How to use this pack</H2>
             <ul className="m-0 grid gap-2 p-0">
               {c.howTo.map((t) => (
-                <li key={t} className="flex list-none gap-3 text-[15.5px] leading-[1.55]">
-                  <span aria-hidden="true" className="mt-2.5 size-2 flex-none rounded-full bg-coral" />
+                <li key={t} className="flex list-none gap-3 text-[16px] leading-[1.6] text-grey-700">
+                  <span aria-hidden="true" className="mt-[10px] size-1.5 flex-none rounded-full bg-pink" />
                   {t}
                 </li>
               ))}
@@ -170,16 +181,21 @@ export function PlanPack({ pack, published, titles, seo, rulesLastChecked }: { p
         )}
 
         {c.faq.length > 0 && (
-          <section aria-labelledby="faq" data-section="faq">
-            <H2 id="faq">Questions</H2>
-            <Faq items={c.faq} variant="tools" />
+          <section aria-labelledby="faq" className="grid grid-cols-1 items-start gap-8 rounded-[28px] bg-white p-7 md:p-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-14" data-section="faq">
+            <div>
+              <p className="ui-eyebrow">FAQ</p>
+              <h2 id="faq" className="ui-h2 text-[clamp(28px,3vw,36px)]">
+                Questions
+              </h2>
+            </div>
+            <Faq items={c.faq} variant="home" />
           </section>
         )}
 
         {c.serviceLine && (
-          <p className="m-0 text-[15px] text-body" data-service-line>
+          <p className="m-0 mt-6 text-[15px] text-grey-500" data-service-line>
             {c.serviceLine.text.slice(0, c.serviceLine.text.indexOf(c.serviceLine.linkText))}
-            <a href={brandHref(c.serviceLine.href)} className="font-bold text-brand">
+            <a href={brandHref(c.serviceLine.href)} className="font-semibold text-navy underline underline-offset-2">
               {c.serviceLine.linkText}
             </a>
             {c.serviceLine.text.slice(c.serviceLine.text.indexOf(c.serviceLine.linkText) + c.serviceLine.linkText.length)}
@@ -187,16 +203,17 @@ export function PlanPack({ pack, published, titles, seo, rulesLastChecked }: { p
         )}
 
         {c.changelog.length > 0 && (
-          <section aria-labelledby="changelog" data-section="changelog">
-            <H2 id="changelog">Pack changelog</H2>
-            <ol className="m-0 grid gap-0 border-l-2 border-sand-border p-0 pl-5" data-changelog>
+          <section aria-labelledby="changelog" className="mt-10 border-t border-grey-200 pt-8" data-section="changelog">
+            <h2 id="changelog" className="m-0 mb-3 text-[15px] font-semibold text-navy">
+              Pack changelog
+            </h2>
+            <ol className="m-0 grid list-none gap-2 p-0" data-changelog>
               {c.changelog.map((e) => (
-                <li key={`${e.date}-${e.version}`} className="relative list-none pb-4 text-[15px] leading-[1.5]">
-                  <span className="absolute top-1.5 -left-[27px] size-3 rounded-full border-2 border-white bg-ink" />
-                  <strong>
-                    v{e.version}, {dayMonthYear(e.date)}
-                  </strong>
-                  : {e.note}
+                <li key={`${e.date}-${e.version}`} className="grid gap-x-4 text-[14px] leading-[1.6] text-grey-500 sm:grid-cols-[150px_minmax(0,1fr)]">
+                  <strong className="font-semibold text-navy">
+                    v{e.version}, {dayMonthYear(e.date)}:
+                  </strong>{" "}
+                  <span>{e.note}</span>
                 </li>
               ))}
             </ol>
@@ -204,7 +221,7 @@ export function PlanPack({ pack, published, titles, seo, rulesLastChecked }: { p
         )}
 
         {disclaimer && (
-          <p className="m-0 border-t border-sand-line pt-5 text-[13px] leading-[1.6] text-muted" data-disclaimer>
+          <p className="m-0 mt-2 text-[13px] leading-[1.6] text-grey-500" data-disclaimer>
             {disclaimer}
           </p>
         )}

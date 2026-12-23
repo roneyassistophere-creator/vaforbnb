@@ -216,7 +216,8 @@
 }
 /* Tool pages (redesign): Apple grey page, brand colours only. The old status
    colours (green, amber, violet, red, cream) point at navy, pink and greys here. */
-.flavor-tools {
+.flavor-tools,
+.flavor-resources {
   --page-bg: #f5f5f7;
   --line-color: #e2e2e6;
   --btn-radius: 999px;
@@ -282,19 +283,7 @@
 .flavor-tools-hub {
   --page-bg: #ffffff;
 }
-.flavor-resources {
-  --page-bg: #f7f3ec;
-  --line-color: #ece7de;
-  --h2-size: 34px;
-  --h2-size-m: 26px;
-  --h2-weight: 800;
-  --h2-tracking: -1px;
-  --h2-lh: 1.15;
-  --h2-mb: 10px;
-  --sec-pad: 72px;
-  --sec-pad-m: 52px;
-}
-/* Free resources hub and category pages: white page, sections set their own grey (redesign). Resource pages keep .flavor-resources until redesigned. */
+/* Free resources hub and category pages: white page, sections set their own grey (redesign). Resource pages use .flavor-resources (same palette as tool pages). */
 .flavor-resources-hub {
   --page-bg: #ffffff;
 }
@@ -558,7 +547,7 @@
   }
 
   /* Tool pages (redesign): the older shared classes take the new minimal look. */
-  .flavor-tools .eyebrow {
+  :is(.flavor-tools, .flavor-resources) .eyebrow {
     gap: 10px;
     font-family: inherit;
     font-size: 15px;
@@ -567,46 +556,46 @@
     text-transform: none;
     color: var(--color-grey-500);
   }
-  .flavor-tools .eyebrow::before {
+  :is(.flavor-tools, .flavor-resources) .eyebrow::before {
     content: "";
     width: 8px;
     height: 8px;
     border-radius: 999px;
     background: var(--color-pink);
   }
-  .flavor-tools .h2 {
+  :is(.flavor-tools, .flavor-resources) .h2 {
     color: var(--color-navy);
     text-wrap: balance;
   }
-  .flavor-tools .lead {
+  :is(.flavor-tools, .flavor-resources) .lead {
     color: var(--color-grey-500);
   }
-  .flavor-tools .btn {
+  :is(.flavor-tools, .flavor-resources) .btn {
     font-size: 16px;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
-  .flavor-tools .btn-ink:hover {
+  :is(.flavor-tools, .flavor-resources) .btn-ink:hover {
     background: #000000;
   }
-  .flavor-tools .btn-violet {
+  :is(.flavor-tools, .flavor-resources) .btn-violet {
     background: #14212b;
     color: #ffffff;
   }
-  .flavor-tools .btn-violet:hover {
+  :is(.flavor-tools, .flavor-resources) .btn-violet:hover {
     background: #000000;
     color: #ffffff;
   }
-  .flavor-tools .btn-outline {
+  :is(.flavor-tools, .flavor-resources) .btn-outline {
     background: transparent;
     border-color: var(--color-grey-300);
   }
-  .flavor-tools .pill {
+  :is(.flavor-tools, .flavor-resources) .pill {
     font-weight: 600;
     background: var(--color-grey-100);
     color: var(--color-navy);
   }
-  .flavor-tools .card {
+  :is(.flavor-tools, .flavor-resources) .card {
     border-color: var(--color-grey-200);
     border-radius: 24px;
   }
@@ -904,26 +893,26 @@
   }
 }
 
-/* Tool pages (redesign):  text, links and buttons inside the navy panels. Unlayered so it
+/* Tool pages (redesign): text, links and buttons inside the navy panels. Unlayered so it
    wins over the colour utilities the older tool components set. */
-.flavor-tools .ui-dark .eyebrow {
+:is(.flavor-tools, .flavor-resources) .ui-dark .eyebrow {
   color: var(--color-grey-400);
 }
-.flavor-tools .ui-dark :is(.text-ink, .text-brand, .text-green, .text-violet, .text-\[\#14212B\]) {
+:is(.flavor-tools, .flavor-resources) .ui-dark :is(.text-ink, .text-brand, .text-green, .text-violet, .text-\[\#14212B\]) {
   color: #ffffff;
 }
-.flavor-tools .ui-dark :is(.text-ink-copy, .text-body, .text-muted) {
+:is(.flavor-tools, .flavor-resources) .ui-dark :is(.text-ink-copy, .text-body, .text-muted) {
   color: var(--color-grey-400);
 }
-.flavor-tools .ui-dark :is(.btn-ink, .btn-coral, .btn-violet) {
+:is(.flavor-tools, .flavor-resources) .ui-dark :is(.btn-ink, .btn-coral, .btn-violet) {
   background: var(--color-pink);
   color: var(--color-navy);
 }
-.flavor-tools .ui-dark :is(.btn-ink, .btn-coral, .btn-violet):hover {
+:is(.flavor-tools, .flavor-resources) .ui-dark :is(.btn-ink, .btn-coral, .btn-violet):hover {
   background: #ffffff;
   color: var(--color-navy);
 }
-.flavor-tools .ui-dark .ui-link,
-.flavor-tools .ui-dark .ui-link:hover {
+:is(.flavor-tools, .flavor-resources) .ui-dark .ui-link,
+:is(.flavor-tools, .flavor-resources) .ui-dark .ui-link:hover {
   color: #ffffff;
 }
