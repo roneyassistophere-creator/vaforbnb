@@ -193,9 +193,7 @@ export function ComplianceChecker({ rules, figures, today }: Props) {
     if (Array.isArray(v)) return v.length ? v.map((x) => labelFor(k, x, a)).join(", ") : null;
     return v ? labelFor(k, v, a) : null;
   };
-  const answerRows = seq
-    .map((k) => ({ label: questions[k].short, value: answerValue(k) }))
-    .filter((r): r is { label: string; value: string } => !!r.value);
+  const answerRows = seq.map((k) => ({ label: questions[k].short, value: answerValue(k) })).filter((r): r is { label: string; value: string } => !!r.value);
 
   const dateLabel = `Created ${formatDate(today)}${rulesChecked ? ` · Rules last checked ${formatDate(rulesChecked)}` : ""}`;
   const disclaimer = "General information, not legal advice. Check each rule with its official source.";
@@ -234,7 +232,7 @@ export function ComplianceChecker({ rules, figures, today }: Props) {
               })
               .filter(Boolean)
               .join(" · ")}{" "}
-            <button type="button" onClick={edit} className="inline-flex min-h-11 cursor-pointer items-center border-none bg-transparent p-0 font-bold text-brand underline underline-offset-2">
+            <button type="button" onClick={edit} className="inline-flex min-h-11 cursor-pointer items-center border-none bg-transparent p-0 font-bold text-navy underline underline-offset-2">
               {C.edit}
             </button>
           </div>
@@ -267,8 +265,14 @@ export function ComplianceChecker({ rules, figures, today }: Props) {
                     source: r.source,
                     detailsHref: `${routes.ukRules}#${r.rulesHubAnchor}`,
                     detailsLabel: C.detailsLabel,
-                    action: ruleTools[r.ruleId] && isToolLive(ruleTools[r.ruleId].slug) ? { label: ruleTools[r.ruleId].label, href: toolBySlug(ruleTools[r.ruleId].slug)!.href! + toolQuery(ruleTools[r.ruleId].query, answers.area) } : undefined,
-                    extraLink: ruleExtraLinks[r.ruleId] && isToolLive(ruleExtraLinks[r.ruleId].slug) ? { label: ruleExtraLinks[r.ruleId].label, href: toolBySlug(ruleExtraLinks[r.ruleId].slug)!.href! } : undefined,
+                    action:
+                      ruleTools[r.ruleId] && isToolLive(ruleTools[r.ruleId].slug)
+                        ? { label: ruleTools[r.ruleId].label, href: toolBySlug(ruleTools[r.ruleId].slug)!.href! + toolQuery(ruleTools[r.ruleId].query, answers.area) }
+                        : undefined,
+                    extraLink:
+                      ruleExtraLinks[r.ruleId] && isToolLive(ruleExtraLinks[r.ruleId].slug)
+                        ? { label: ruleExtraLinks[r.ruleId].label, href: toolBySlug(ruleExtraLinks[r.ruleId].slug)!.href! }
+                        : undefined,
                   }}
                 />
               ))}
@@ -334,7 +338,7 @@ export function ComplianceChecker({ rules, figures, today }: Props) {
           <div className="min-w-[200px] flex-1">
             <ProgressBar current={index + 1} total={seq.length} />
           </div>
-          <button type="button" onClick={tryExample} className="min-h-11 cursor-pointer border-none bg-transparent p-0 text-sm font-bold text-brand underline underline-offset-2">
+          <button type="button" onClick={tryExample} className="min-h-11 cursor-pointer border-none bg-transparent p-0 text-sm font-bold text-navy underline underline-offset-2">
             {C.tryExample}
           </button>
         </div>
