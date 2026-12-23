@@ -8,7 +8,8 @@ const N = "#14212B";
 const W = "#FFFFFF";
 const CO = "#F0595A";
 const TI = "#FDECEC";
-const CR = "#F7F3EC";
+const CR = "#ECECEF";
+const G = "#F5F5F7";
 
 export const highlights = [
   { t: "New", c: CO },
@@ -18,19 +19,19 @@ export const highlights = [
 ];
 
 export const profileGrid = [
-  { t: "NEW IN [AREA]", c: CO, f: N },
-  { t: "TOUR", c: "#CFE1E2", f: N },
-  { t: "TEAM", c: N, f: W },
-  { t: "GUIDE", c: CR, f: N },
-  { t: "BEFORE/AFTER", c: N, f: W },
-  { t: "REVIEW", c: TI, f: N },
-  { t: "TURNOVER", c: "#D8D2BC", f: N },
-  { t: "EVENT", c: CO, f: N },
-  { t: "LONG STAYS", c: "#CFE1E2", f: N },
+  { t: "New in [area]", c: CO, f: N },
+  { t: "Tour", c: G, f: N },
+  { t: "Team", c: N, f: W },
+  { t: "Guide", c: CR, f: N },
+  { t: "Before/after", c: N, f: W },
+  { t: "Review", c: TI, f: N },
+  { t: "Turnover", c: "#E2E2E6", f: N },
+  { t: "Event", c: CO, f: N },
+  { t: "Long stays", c: G, f: N },
 ];
 
 export const stories = [
-  { h: "#fit", n: "?", t: "Right for you" },
+  { h: "#fit", n: "?", t: "For you?" },
   { h: "#why", n: "★", t: "Why" },
   { h: "#funnel", n: "→", t: "Bookings" },
   { h: "#pillars", n: "5", t: "Pillars" },
@@ -41,9 +42,30 @@ export const stories = [
 ];
 
 export const fit = [
-  { k: "1–2 PROPERTIES", t: "Happy on Airbnb, not looking to grow yet", v: "OPTIONAL", vb: "#EEF0F2", vf: N, x: "A tidy profile and occasional posts are enough for now. Put your budget into your listing and pricing first." },
-  { k: "GROWING", t: "I have a brand name and a direct booking website", v: "GREAT FIT", vb: "#DDF1E5", vf: "#1F6B45", x: "Social media gives your website traffic, trust and returning guests. This is where it starts paying back." },
-  { k: "EXPANDING", t: "I run SA or manage properties for landlords", v: "STRONG FIT", vb: "#DDF1E5", vf: "#1F6B45", x: "An active page shows guests, companies and landlords that you’re a real, growing business. Every new property becomes proof." },
+  {
+    k: "1–2 properties",
+    t: "Happy on Airbnb, not looking to grow yet",
+    v: "Optional",
+    vb: "#ECECEF",
+    vf: N,
+    x: "A tidy profile and occasional posts are enough for now. Put your budget into your listing and pricing first.",
+  },
+  {
+    k: "Growing",
+    t: "I have a brand name and a direct booking website",
+    v: "Great fit",
+    vb: N,
+    vf: W,
+    x: "Social media gives your website traffic, trust and returning guests. This is where it starts paying back.",
+  },
+  {
+    k: "Expanding",
+    t: "I run SA or manage properties for landlords",
+    v: "Strong fit",
+    vb: N,
+    vf: W,
+    x: "An active page shows guests, companies and landlords that you’re a real, growing business. Every new property becomes proof.",
+  },
 ];
 
 export const why = [
@@ -57,31 +79,148 @@ export const why = [
 
 type ScreenItem = { t: string; bg: string; fg: string; h?: number; w: number; al?: "flex-start" | "flex-end" };
 export const funnel: { t: string; d: string; app: string; bg: string; foot: string; items: ScreenItem[] }[] = [
-  { t: "Discover", d: "They see a reel of your new apartment.", app: "Explore", bg: "#F2F4F6", foot: "Reach: people outside the OTAs", items: [{ t: "NEW IN [AREA] · 2-bed with parking", bg: CO, fg: N, h: 220, w: 800 }, { t: "“Ready for you” · turnover clip", bg: N, fg: W, h: 120, w: 800 }] },
-  { t: "Follow", d: "Your content is useful and trustworthy.", app: "[Your Brand] Stays", bg: W, foot: "Trust: a real, active business", items: [{ t: "Following ✓", bg: TI, fg: N, w: 800 }, { t: "Local guide: 5 coffee spots near the flat", bg: CR, fg: N, h: 120, w: 700 }, { t: "Meet the team behind your stay", bg: CR, fg: N, h: 120, w: 700 }] },
-  { t: "Visit", d: "The link in your bio goes to your website.", app: "yourbrand.co.uk", bg: W, foot: "Tracked link: we count these visits", items: [{ t: "[Your Brand] Stays", bg: N, fg: W, h: 140, w: 800 }, { t: "Check availability →", bg: CO, fg: N, w: 800 }, { t: "Long stays · Contractors · Business", bg: "#F2F4F6", fg: N, w: 600 }] },
-  { t: "Enquire", d: "They message you on social, WhatsApp or email.", app: "Messages", bg: W, foot: "Enquiry received", items: [{ t: "Hi! Is the 2-bed free 3–24 March? It’s for 2 engineers. Is there parking for a van?", bg: "#F2F4F6", fg: N, w: 500, al: "flex-start" }] },
-  { t: "Convert", d: "Our team replies fast with a booking link.", app: "Messages", bg: W, foot: `Replied by ${brand.name} · ${brand.hours.range}`, items: [{ t: "Hi! Is the 2-bed free 3–24 March? It’s for 2 engineers. Is there parking for a van?", bg: "#F2F4F6", fg: N, w: 500, al: "flex-start" }, { t: "Yes, it’s free, with off-road parking for a van. Here’s your direct booking link with the full price for 21 nights: [link]", bg: CO, fg: N, w: 600, al: "flex-end" }] },
-  { t: "Return", d: "They keep following, and book direct next time.", app: "Messages", bg: W, foot: "Returning guest, booked direct", items: [{ t: "Saw your new place in [area]! Can we book it for the next project?", bg: "#F2F4F6", fg: N, w: 500, al: "flex-start" }, { t: "Lovely to hear from you again! Sending the details now.", bg: CO, fg: N, w: 600, al: "flex-end" }] },
+  {
+    t: "Discover",
+    d: "They see a reel of your new apartment.",
+    app: "Explore",
+    bg: G,
+    foot: "Reach: people outside the OTAs",
+    items: [
+      { t: "New in [area] · 2-bed with parking", bg: CO, fg: N, h: 220, w: 800 },
+      { t: "“Ready for you” · turnover clip", bg: N, fg: W, h: 120, w: 800 },
+    ],
+  },
+  {
+    t: "Follow",
+    d: "Your content is useful and trustworthy.",
+    app: "[Your Brand] Stays",
+    bg: W,
+    foot: "Trust: a real, active business",
+    items: [
+      { t: "Following ✓", bg: TI, fg: N, w: 800 },
+      { t: "Local guide: 5 coffee spots near the flat", bg: CR, fg: N, h: 120, w: 700 },
+      { t: "Meet the team behind your stay", bg: CR, fg: N, h: 120, w: 700 },
+    ],
+  },
+  {
+    t: "Visit",
+    d: "The link in your bio goes to your website.",
+    app: "yourbrand.co.uk",
+    bg: W,
+    foot: "Tracked link: we count these visits",
+    items: [
+      { t: "[Your Brand] Stays", bg: N, fg: W, h: 140, w: 800 },
+      { t: "Check availability →", bg: CO, fg: N, w: 800 },
+      { t: "Long stays · Contractors · Business", bg: G, fg: N, w: 600 },
+    ],
+  },
+  {
+    t: "Enquire",
+    d: "They message you on social, WhatsApp or email.",
+    app: "Messages",
+    bg: W,
+    foot: "Enquiry received",
+    items: [{ t: "Hi! Is the 2-bed free 3–24 March? It’s for 2 engineers. Is there parking for a van?", bg: G, fg: N, w: 500, al: "flex-start" }],
+  },
+  {
+    t: "Convert",
+    d: "Our team replies fast with a booking link.",
+    app: "Messages",
+    bg: W,
+    foot: `Replied by ${brand.name} · ${brand.hours.range}`,
+    items: [
+      { t: "Hi! Is the 2-bed free 3–24 March? It’s for 2 engineers. Is there parking for a van?", bg: G, fg: N, w: 500, al: "flex-start" },
+      { t: "Yes, it’s free, with off-road parking for a van. Here’s your direct booking link with the full price for 21 nights: [link]", bg: CO, fg: N, w: 600, al: "flex-end" },
+    ],
+  },
+  {
+    t: "Return",
+    d: "They keep following, and book direct next time.",
+    app: "Messages",
+    bg: W,
+    foot: "Returning guest, booked direct",
+    items: [
+      { t: "Saw your new place in [area]! Can we book it for the next project?", bg: G, fg: N, w: 500, al: "flex-start" },
+      { t: "Lovely to hear from you again! Sending the details now.", bg: CO, fg: N, w: 600, al: "flex-end" },
+    ],
+  },
 ];
 
 export const pillars = [
-  { t: "Growth and milestones", posts: [{ h: "We’ve just taken on a new home in [area]", fmt: "REEL", cap: "Launch reveal with a countdown to the first guests.", c: CO, f: N }, { h: "Before → after", fmt: "CAROUSEL", cap: "The refurb story, slide by slide.", c: N, f: W }, { h: "Welcome to the team, [name]", fmt: "POST", cap: "New faces show a growing business.", c: CR, f: N }] },
-  { t: "Behind the scenes", posts: [{ h: "Turnover day in 30 seconds", fmt: "REEL", cap: "Cleaning checklist in action, start to finish.", c: N, f: W }, { h: "Restock run", fmt: "STORY", cap: "Tea, coffee, the little things guests notice.", c: TI, f: N }, { h: "Getting ready for a work crew", fmt: "CAROUSEL", cap: "Beds, parking, laundry, all set.", c: CO, f: N }] },
-  { t: "The properties", posts: [{ h: "Room tour: the [name] apartment", fmt: "REEL", cap: "Walkthrough with the best features first.", c: CR, f: N }, { h: "Perfect for contractors", fmt: "CAROUSEL", cap: "Parking, beds, washing machine, invoices.", c: N, f: W }, { h: "Cosy autumn styling", fmt: "POST", cap: "Seasonal touches that make photos pop.", c: CO, f: N }] },
-  { t: "Local guides", posts: [{ h: "5 coffee spots near [property]", fmt: "CAROUSEL", cap: "Saveable, shareable, genuinely useful.", c: TI, f: N }, { h: "Coming up in [town]", fmt: "POST", cap: "Events worth booking a stay for.", c: CO, f: N }, { h: "Best walk within 10 minutes", fmt: "REEL", cap: "Your area, from a guest’s view.", c: N, f: W }] },
-  { t: "Guest love and trust", posts: [{ h: "“Spotless, and they replied in minutes.”", fmt: "POST", cap: "A real review, shared with permission.", c: CR, f: N }, { h: "How we fixed it in an hour", fmt: "CAROUSEL", cap: "Problems happen. Show how you solve them.", c: N, f: W }, { h: "FAQ: parking and check-in", fmt: "STORY", cap: "Answer questions before they’re asked.", c: CO, f: N }] },
+  {
+    t: "Growth and milestones",
+    posts: [
+      { h: "We’ve just taken on a new home in [area]", fmt: "Reel", cap: "Launch reveal with a countdown to the first guests.", c: CO, f: N },
+      { h: "Before → after", fmt: "Carousel", cap: "The refurb story, slide by slide.", c: N, f: W },
+      { h: "Welcome to the team, [name]", fmt: "Post", cap: "New faces show a growing business.", c: CR, f: N },
+    ],
+  },
+  {
+    t: "Behind the scenes",
+    posts: [
+      { h: "Turnover day in 30 seconds", fmt: "Reel", cap: "Cleaning checklist in action, start to finish.", c: N, f: W },
+      { h: "Restock run", fmt: "Story", cap: "Tea, coffee, the little things guests notice.", c: TI, f: N },
+      { h: "Getting ready for a work crew", fmt: "Carousel", cap: "Beds, parking, laundry, all set.", c: CO, f: N },
+    ],
+  },
+  {
+    t: "The properties",
+    posts: [
+      { h: "Room tour: the [name] apartment", fmt: "Reel", cap: "Walkthrough with the best features first.", c: CR, f: N },
+      { h: "Perfect for contractors", fmt: "Carousel", cap: "Parking, beds, washing machine, invoices.", c: N, f: W },
+      { h: "Cosy autumn styling", fmt: "Post", cap: "Seasonal touches that make photos pop.", c: CO, f: N },
+    ],
+  },
+  {
+    t: "Local guides",
+    posts: [
+      { h: "5 coffee spots near [property]", fmt: "Carousel", cap: "Saveable, shareable, genuinely useful.", c: TI, f: N },
+      { h: "Coming up in [town]", fmt: "Post", cap: "Events worth booking a stay for.", c: CO, f: N },
+      { h: "Best walk within 10 minutes", fmt: "Reel", cap: "Your area, from a guest’s view.", c: N, f: W },
+    ],
+  },
+  {
+    t: "Guest love and trust",
+    posts: [
+      { h: "“Spotless, and they replied in minutes.”", fmt: "Post", cap: "A real review, shared with permission.", c: CR, f: N },
+      { h: "How we fixed it in an hour", fmt: "Carousel", cap: "Problems happen. Show how you solve them.", c: N, f: W },
+      { h: "FAQ: parking and check-in", fmt: "Story", cap: "Answer questions before they’re asked.", c: CO, f: N },
+    ],
+  },
 ];
 
 export const pillarKeys = ["Growth", "Behind the scenes", "Properties", "Local guides", "Guest love"];
-export const pillarColours = [CO, "#E3E7EB", CR, TI, "#DDF1E5"];
+/** Tile colours for each pillar in the sample month: [background, text]. */
+export const pillarColours: [string, string][] = [
+  [CO, N],
+  [N, W],
+  [CR, N],
+  [TI, N],
+  [W, N],
+];
 
 /** [pillar index, post title] for each week of the sample month. */
 export const weeks: [number, string][][] = [
-  [[0, "New property reveal (reel)"], [3, "Local guide: [area] coffee spots"], [1, "Turnover day behind the scenes"]],
-  [[2, "“Perfect for contractors” carousel"], [4, "Guest review (with permission)"], [3, "Upcoming event in [town]"]],
-  [[0, "Before and after refurb"], [4, "FAQ: parking and check-in"], [1, "Meet the team"]],
-  [[2, "Monthly availability for long stays"], [3, "Local walk or day trip"], [0, "Month in numbers: [real figures]"]],
+  [
+    [0, "New property reveal (reel)"],
+    [3, "Local guide: [area] coffee spots"],
+    [1, "Turnover day behind the scenes"],
+  ],
+  [
+    [2, "“Perfect for contractors” carousel"],
+    [4, "Guest review (with permission)"],
+    [3, "Upcoming event in [town]"],
+  ],
+  [
+    [0, "Before and after refurb"],
+    [4, "FAQ: parking and check-in"],
+    [1, "Meet the team"],
+  ],
+  [
+    [2, "Monthly availability for long stays"],
+    [3, "Local walk or day trip"],
+    [0, "Month in numbers: [real figures]"],
+  ],
 ];
 
 export const audiences = [
@@ -141,7 +280,10 @@ export const proof = [
 ];
 
 export const faq: FaqEntry[] = [
-  { q: "Is social media worth it for an Airbnb host?", a: "If you have one or two properties and you’re happy on Airbnb, it’s optional. If you’re building a brand, have a direct booking website or plan to expand, social media helps guests find, trust and return to you." },
+  {
+    q: "Is social media worth it for an Airbnb host?",
+    a: "If you have one or two properties and you’re happy on Airbnb, it’s optional. If you’re building a brand, have a direct booking website or plan to expand, social media helps guests find, trust and return to you.",
+  },
   { q: "Can I get direct bookings from Instagram?", a: "Yes, when your profile sends people to a booking website or inbox and someone replies quickly. We handle the content and the replies." },
   { q: "What should a short-let business post?", a: "Growth updates like new properties, behind-the-scenes turnovers, property tours, local guides and guest reviews shared with permission." },
   { q: "Do I have to film everything myself?", a: "No. Send short clips and photos, or ask your cleaner to film a quick clip at turnovers. We edit, write and post." },
@@ -158,24 +300,3 @@ export const related = [
   { label: "Review management", href: anchors.service("reviews") },
   { label: "Listing optimisation", href: anchors.service("listing") },
 ];
-
-/** "On this page" sidebar: [section id, label], in page order. */
-export const sidebarToc = [
-  ["fit", "Is it right for you?"],
-  ["why", "Why social"],
-  ["funnel", "The funnel"],
-  ["pillars", "Content pillars"],
-  ["month", "Sample month"],
-  ["platforms", "Platforms"],
-  ["split", "We do, you do"],
-  ["rules", "Post it or not?"],
-  ["expectations", "What we measure"],
-  ["price", "Proof and price"],
-  ["faq", "FAQ"],
-] as const;
-
-export const sidebarCta = {
-  text: "A month of posts planned, made and published.",
-  label: "Book a call",
-  href: "#price",
-};

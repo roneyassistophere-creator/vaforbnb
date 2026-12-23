@@ -217,7 +217,8 @@
 /* Tool pages (redesign): Apple grey page, brand colours only. The old status
    colours (green, amber, violet, red, cream) point at navy, pink and greys here. */
 .flavor-tools,
-.flavor-resources {
+.flavor-resources,
+.flavor-service {
   --page-bg: #f5f5f7;
   --line-color: #e2e2e6;
   --btn-radius: 999px;
@@ -300,22 +301,24 @@
   --sec-pad: 88px;
   --sec-pad-m: 60px;
 }
-/* Individual service pages (/services/*) */
+/* Individual service pages (/services/*), redesign: white page, each page sets its own theme
+   inside the brand palette. Shares the tool pages' colour remap above (old status colours point
+   at navy, pink and greys). */
 .flavor-service {
   --page-bg: #ffffff;
-  --w-max: 1160px;
-  --line-color: #eef0f2;
-  --btn-radius: 12px;
-  --btn-px: 24px;
-  --h2-size: 42px;
+  --w-max: 1200px;
+  --line-color: #e2e2e6;
+  --btn-radius: 999px;
+  --btn-px: 26px;
+  --h2-size: 48px;
   --h2-size-m: 32px;
-  --h2-weight: 800;
-  --h2-tracking: -1.4px;
-  --h2-lh: 1.12;
+  --h2-weight: 700;
+  --h2-tracking: -0.04em;
+  --h2-lh: 1.08;
   --h2-mb: 16px;
-  --lead-size: 18px;
-  --sec-pad: 104px;
-  --sec-pad-m: 68px;
+  --lead-size: 19px;
+  --sec-pad: 120px;
+  --sec-pad-m: 76px;
 }
 .flavor-rules {
   --page-bg: #ffffff;
@@ -547,7 +550,7 @@
   }
 
   /* Tool pages (redesign): the older shared classes take the new minimal look. */
-  :is(.flavor-tools, .flavor-resources) .eyebrow {
+  :is(.flavor-tools, .flavor-resources, .flavor-service) .eyebrow {
     gap: 10px;
     font-family: inherit;
     font-size: 15px;
@@ -556,46 +559,46 @@
     text-transform: none;
     color: var(--color-grey-500);
   }
-  :is(.flavor-tools, .flavor-resources) .eyebrow::before {
+  :is(.flavor-tools, .flavor-resources, .flavor-service) .eyebrow::before {
     content: "";
     width: 8px;
     height: 8px;
     border-radius: 999px;
     background: var(--color-pink);
   }
-  :is(.flavor-tools, .flavor-resources) .h2 {
+  :is(.flavor-tools, .flavor-resources, .flavor-service) .h2 {
     color: var(--color-navy);
     text-wrap: balance;
   }
-  :is(.flavor-tools, .flavor-resources) .lead {
+  :is(.flavor-tools, .flavor-resources, .flavor-service) .lead {
     color: var(--color-grey-500);
   }
-  :is(.flavor-tools, .flavor-resources) .btn {
+  :is(.flavor-tools, .flavor-resources, .flavor-service) .btn {
     font-size: 16px;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
-  :is(.flavor-tools, .flavor-resources) .btn-ink:hover {
+  :is(.flavor-tools, .flavor-resources, .flavor-service) .btn-ink:hover {
     background: #000000;
   }
-  :is(.flavor-tools, .flavor-resources) .btn-violet {
+  :is(.flavor-tools, .flavor-resources, .flavor-service) .btn-violet {
     background: #14212b;
     color: #ffffff;
   }
-  :is(.flavor-tools, .flavor-resources) .btn-violet:hover {
+  :is(.flavor-tools, .flavor-resources, .flavor-service) .btn-violet:hover {
     background: #000000;
     color: #ffffff;
   }
-  :is(.flavor-tools, .flavor-resources) .btn-outline {
+  :is(.flavor-tools, .flavor-resources, .flavor-service) .btn-outline {
     background: transparent;
     border-color: var(--color-grey-300);
   }
-  :is(.flavor-tools, .flavor-resources) .pill {
+  :is(.flavor-tools, .flavor-resources, .flavor-service) .pill {
     font-weight: 600;
     background: var(--color-grey-100);
     color: var(--color-navy);
   }
-  :is(.flavor-tools, .flavor-resources) .card {
+  :is(.flavor-tools, .flavor-resources, .flavor-service) .card {
     border-color: var(--color-grey-200);
     border-radius: 24px;
   }
@@ -895,24 +898,24 @@
 
 /* Tool pages (redesign): text, links and buttons inside the navy panels. Unlayered so it
    wins over the colour utilities the older tool components set. */
-:is(.flavor-tools, .flavor-resources) .ui-dark .eyebrow {
+:is(.flavor-tools, .flavor-resources, .flavor-service) .ui-dark .eyebrow {
   color: var(--color-grey-400);
 }
-:is(.flavor-tools, .flavor-resources) .ui-dark :is(.text-ink, .text-brand, .text-green, .text-violet, .text-\[\#14212B\]) {
+:is(.flavor-tools, .flavor-resources, .flavor-service) .ui-dark :is(.text-ink, .text-brand, .text-green, .text-violet, .text-\[\#14212B\]) {
   color: #ffffff;
 }
-:is(.flavor-tools, .flavor-resources) .ui-dark :is(.text-ink-copy, .text-body, .text-muted) {
+:is(.flavor-tools, .flavor-resources, .flavor-service) .ui-dark :is(.text-ink-copy, .text-body, .text-muted) {
   color: var(--color-grey-400);
 }
-:is(.flavor-tools, .flavor-resources) .ui-dark :is(.btn-ink, .btn-coral, .btn-violet) {
+:is(.flavor-tools, .flavor-resources, .flavor-service) .ui-dark :is(.btn-ink, .btn-coral, .btn-violet) {
   background: var(--color-pink);
   color: var(--color-navy);
 }
-:is(.flavor-tools, .flavor-resources) .ui-dark :is(.btn-ink, .btn-coral, .btn-violet):hover {
+:is(.flavor-tools, .flavor-resources, .flavor-service) .ui-dark :is(.btn-ink, .btn-coral, .btn-violet):hover {
   background: #ffffff;
   color: var(--color-navy);
 }
-:is(.flavor-tools, .flavor-resources) .ui-dark .ui-link,
-:is(.flavor-tools, .flavor-resources) .ui-dark .ui-link:hover {
+:is(.flavor-tools, .flavor-resources, .flavor-service) .ui-dark .ui-link,
+:is(.flavor-tools, .flavor-resources, .flavor-service) .ui-dark .ui-link:hover {
   color: #ffffff;
 }

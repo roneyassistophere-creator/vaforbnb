@@ -48,17 +48,17 @@ export function TocNav({ items }: { items: TocItems }) {
 
   return (
     <nav aria-label="On this page">
-      {items.map(([id, label], i) => (
+      {items.map(([id, label]) => (
         <a
           key={id}
           href={`#${id}`}
           aria-current={active === id ? "location" : undefined}
           className={cn(
-            "flex items-center gap-2.5 rounded-lg px-3 py-[9px] text-sm font-semibold text-ink-hover no-underline hover:bg-fog hover:text-ink",
-            active === id && "bg-fog text-ink",
+            "flex items-center gap-3 rounded-full px-3.5 py-2 text-[14px] font-medium tracking-[-0.01em] text-grey-500 no-underline transition-colors hover:bg-grey-50 hover:text-navy",
+            active === id && "bg-grey-50 text-navy",
           )}
         >
-          <span className="min-w-5 text-xs font-extrabold text-brand">{String(i + 1).padStart(2, "0")}</span>
+          <span className={cn("size-1.5 flex-none rounded-full bg-grey-300 transition-colors", active === id && "bg-pink")} aria-hidden="true" />
           {label}
         </a>
       ))}
@@ -69,10 +69,10 @@ export function TocNav({ items }: { items: TocItems }) {
 /** Dark call-to-action card under the links. */
 export function TocCard({ title = "Prefer we do it?", text, label, href }: TocCta) {
   return (
-    <div className="mt-6 rounded-[14px] bg-ink p-5 text-white">
-      <p className="m-0 mb-1.5 text-[15px] font-extrabold">{title}</p>
-      <p className="m-0 mb-3.5 text-[13px] leading-[1.55] text-mist">{text}</p>
-      <a href={href} className="btn btn-coral min-h-[44px] w-full rounded-[10px]">
+    <div className="mt-6 rounded-[22px] bg-navy p-5 text-white">
+      <p className="m-0 mb-1.5 text-[15px] font-semibold tracking-[-0.01em]">{title}</p>
+      <p className="m-0 mb-4 text-[13px] leading-[1.55] text-grey-400">{text}</p>
+      <a href={href} className="ui-btn ui-btn-pink ui-btn-sm w-full">
         {label}
       </a>
     </div>
@@ -87,9 +87,9 @@ export function TocCard({ title = "Prefer we do it?", text, label, href }: TocCt
 export function ServiceTocLayout({ items, cta, children }: { items: TocItems; cta: TocCta; children: ReactNode }) {
   return (
     <div className="toc:grid toc:grid-cols-[264px_minmax(0,1fr)]">
-      <aside className="hidden border-r border-line toc:block">
+      <aside className="hidden border-r border-grey-100 toc:block">
         <div className="sticky top-0 max-h-dvh overflow-y-auto px-4 pt-10 pb-8">
-          <p className="m-0 mb-2.5 ml-3 text-xs font-extrabold tracking-[1.2px] text-muted">ON THIS PAGE</p>
+          <p className="m-0 mb-3 ml-3.5 text-[13px] font-semibold text-grey-400">On this page</p>
           <TocNav items={items} />
           <TocCard {...cta} />
         </div>
