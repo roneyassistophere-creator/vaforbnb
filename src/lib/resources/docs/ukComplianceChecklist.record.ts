@@ -6,7 +6,7 @@
  */
 import { findCard } from "../rulesLink";
 import type { ResourceContent } from "../types";
-import { allCodes, disclaimer, rulesChecked } from "./ukComplianceChecklist";
+import { allCodes, disclaimer } from "./ukComplianceChecklist";
 
 /** Short link labels for the Rules Hub codes. */
 const labels: Record<string, string> = {
