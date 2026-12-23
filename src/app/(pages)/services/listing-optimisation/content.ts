@@ -22,23 +22,143 @@ export const facts = [
 ];
 
 export const launched = [
-  { k: "AI SEARCH", h: "Search in your own words or by voice", t: "Guests describe needs. Your listing must clearly contain the answers.", violet: true },
-  { k: "AI FILTERS", h: "Keywords surface related filters", t: "Airbnb’s example: “baby” brings up cribs and toys. Unticked amenities can hide you.", violet: false },
-  { k: "AI DESCRIPTIONS", h: "Results highlight key features", t: "Guests may see an AI summary first. It can only highlight what it can find.", violet: true },
-  { k: "AI COMPARISON", h: "Saved homes, side by side", t: "You’re judged next to competitors on facts: beds, desk, parking, distances.", violet: false },
-  { k: "AI HOST TOOLS", h: "Price ranges and earnings insights", t: "Announced for later in 2026. Useful, but still needs a human check.", violet: true },
+  { k: "AI search", h: "Search in your own words or by voice", t: "Guests describe needs. Your listing must clearly contain the answers.", dark: true },
+  { k: "AI filters", h: "Keywords surface related filters", t: "Airbnb’s example: “baby” brings up cribs and toys. Unticked amenities can hide you.", dark: false },
+  { k: "AI descriptions", h: "Results highlight key features", t: "Guests may see an AI summary first. It can only highlight what it can find.", dark: true },
+  { k: "AI comparison", h: "Saved homes, side by side", t: "You’re judged next to competitors on facts: beds, desk, parking, distances.", dark: false },
+  { k: "AI host tools", h: "Price ranges and earnings insights", t: "Announced for later in 2026. Useful, but still needs a human check.", dark: true },
 ];
 
 type Ev = [string, string][];
 export const needs: { t: string; short: string; q: string; title: string; vague: Ev; ready: Ev }[] = [
-  { t: "Quiet", short: "quiet", q: "a quiet place to sleep well", title: "Top-floor flat near the canal", vague: [["Amenities", "nothing relevant"], ["Photo caption", "none"], ["Description", "“peaceful flat” (no reason given)"]], ready: [["Description", "top floor, double glazing, bedroom at the back"], ["House rules", "quiet hours 10pm–8am"], ["Photo caption", "“Bedroom with blackout blinds, faces the courtyard”"]] },
-  { t: "15 min from the station", short: "near the station", q: "15 minutes from the station", title: "Two-bed flat in the city centre", vague: [["Description", "“close to transport”"], ["Neighbourhood", "no named places"], ["Photo caption", "none"]], ready: [["Description", "“12-minute walk (0.6 miles) to [Station name]”"], ["Neighbourhood", "station, supermarket and hospital with minutes"], ["Photo caption", "“Street view: 2 minutes to the bus stop”"]] },
-  { t: "A desk for work", short: "a desk", q: "quiet flat for a work trip with a proper desk", title: "Bright flat with a workspace", vague: [["Amenities", "dedicated workspace not ticked"], ["Photo caption", "desk visible, no caption"], ["Description", "“laptop friendly”"]], ready: [["Amenities", "dedicated workspace ticked"], ["Photo caption", "“Desk 120 cm, ergonomic chair, 300 Mbps Wi-Fi”"], ["Description", "Wi-Fi speed test photo mentioned"]] },
-  { t: "Dog + garden", short: "dog friendly with a garden", q: "dog friendly with an enclosed garden", title: "Cottage with a garden", vague: [["Amenities", "pets allowed not ticked"], ["Photo caption", "garden photo, no detail"], ["Description", "“pets welcome”"]], ready: [["Amenities", "pets allowed ticked"], ["Photo caption", "“Fully enclosed garden, 1.5 m fence”"], ["Description", "nearest dog walk named, 3 minutes away"]] },
-  { t: "Van parking", short: "van parking", q: "parking for two work vans", title: "Three-bed house", vague: [["Amenities", "free parking ticked"], ["Photo caption", "none"], ["Description", "“parking available”"]], ready: [["Amenities", "free parking ticked"], ["Photo caption", "“Driveway fits 2 vans, no height barrier”"], ["Description", "parking photo and space size stated"]] },
-  { t: "Travelling with a baby", short: "baby-friendly", q: "somewhere with a cot and high chair for our baby", title: "Family flat by the park", vague: [["Amenities", "cot and high chair not ticked"], ["Photo caption", "none"], ["Description", "“family friendly”"]], ready: [["Amenities", "cot, high chair and stair gate ticked"], ["Photo caption", "“Travel cot set up in the main bedroom”"], ["Description", "park and playground with walking minutes"]] },
-  { t: "Step-free", short: "step-free access", q: "step-free entrance and walk-in shower", title: "Ground-floor apartment", vague: [["Accessibility", "features not ticked"], ["Photo caption", "none"], ["Description", "“accessible”"]], ready: [["Accessibility", "step-free entrance and shower ticked"], ["Photo caption", "“Level entrance, 90 cm doorway”"], ["Description", "door widths and shower type stated"]] },
-  { t: "For contractors", short: "contractor-ready", q: "house for 4 workers with laundry and parking for a month", title: "Four-bed house near the ring road", vague: [["Description", "“ideal for workers”"], ["Bed list", "unclear"], ["Amenities", "washer not ticked"]], ready: [["Bed list", "4 single beds in 3 rooms"], ["Amenities", "washer, dryer and free parking ticked"], ["Description", "invoices available, monthly discount on"]] },
+  {
+    t: "Quiet",
+    short: "quiet",
+    q: "a quiet place to sleep well",
+    title: "Top-floor flat near the canal",
+    vague: [
+      ["Amenities", "nothing relevant"],
+      ["Photo caption", "none"],
+      ["Description", "“peaceful flat” (no reason given)"],
+    ],
+    ready: [
+      ["Description", "top floor, double glazing, bedroom at the back"],
+      ["House rules", "quiet hours 10pm–8am"],
+      ["Photo caption", "“Bedroom with blackout blinds, faces the courtyard”"],
+    ],
+  },
+  {
+    t: "15 min from the station",
+    short: "near the station",
+    q: "15 minutes from the station",
+    title: "Two-bed flat in the city centre",
+    vague: [
+      ["Description", "“close to transport”"],
+      ["Neighbourhood", "no named places"],
+      ["Photo caption", "none"],
+    ],
+    ready: [
+      ["Description", "“12-minute walk (0.6 miles) to [Station name]”"],
+      ["Neighbourhood", "station, supermarket and hospital with minutes"],
+      ["Photo caption", "“Street view: 2 minutes to the bus stop”"],
+    ],
+  },
+  {
+    t: "A desk for work",
+    short: "a desk",
+    q: "quiet flat for a work trip with a proper desk",
+    title: "Bright flat with a workspace",
+    vague: [
+      ["Amenities", "dedicated workspace not ticked"],
+      ["Photo caption", "desk visible, no caption"],
+      ["Description", "“laptop friendly”"],
+    ],
+    ready: [
+      ["Amenities", "dedicated workspace ticked"],
+      ["Photo caption", "“Desk 120 cm, ergonomic chair, 300 Mbps Wi-Fi”"],
+      ["Description", "Wi-Fi speed test photo mentioned"],
+    ],
+  },
+  {
+    t: "Dog + garden",
+    short: "dog friendly with a garden",
+    q: "dog friendly with an enclosed garden",
+    title: "Cottage with a garden",
+    vague: [
+      ["Amenities", "pets allowed not ticked"],
+      ["Photo caption", "garden photo, no detail"],
+      ["Description", "“pets welcome”"],
+    ],
+    ready: [
+      ["Amenities", "pets allowed ticked"],
+      ["Photo caption", "“Fully enclosed garden, 1.5 m fence”"],
+      ["Description", "nearest dog walk named, 3 minutes away"],
+    ],
+  },
+  {
+    t: "Van parking",
+    short: "van parking",
+    q: "parking for two work vans",
+    title: "Three-bed house",
+    vague: [
+      ["Amenities", "free parking ticked"],
+      ["Photo caption", "none"],
+      ["Description", "“parking available”"],
+    ],
+    ready: [
+      ["Amenities", "free parking ticked"],
+      ["Photo caption", "“Driveway fits 2 vans, no height barrier”"],
+      ["Description", "parking photo and space size stated"],
+    ],
+  },
+  {
+    t: "Travelling with a baby",
+    short: "baby-friendly",
+    q: "somewhere with a cot and high chair for our baby",
+    title: "Family flat by the park",
+    vague: [
+      ["Amenities", "cot and high chair not ticked"],
+      ["Photo caption", "none"],
+      ["Description", "“family friendly”"],
+    ],
+    ready: [
+      ["Amenities", "cot, high chair and stair gate ticked"],
+      ["Photo caption", "“Travel cot set up in the main bedroom”"],
+      ["Description", "park and playground with walking minutes"],
+    ],
+  },
+  {
+    t: "Step-free",
+    short: "step-free access",
+    q: "step-free entrance and walk-in shower",
+    title: "Ground-floor apartment",
+    vague: [
+      ["Accessibility", "features not ticked"],
+      ["Photo caption", "none"],
+      ["Description", "“accessible”"],
+    ],
+    ready: [
+      ["Accessibility", "step-free entrance and shower ticked"],
+      ["Photo caption", "“Level entrance, 90 cm doorway”"],
+      ["Description", "door widths and shower type stated"],
+    ],
+  },
+  {
+    t: "For contractors",
+    short: "contractor-ready",
+    q: "house for 4 workers with laundry and parking for a month",
+    title: "Four-bed house near the ring road",
+    vague: [
+      ["Description", "“ideal for workers”"],
+      ["Bed list", "unclear"],
+      ["Amenities", "washer not ticked"],
+    ],
+    ready: [
+      ["Bed list", "4 single beds in 3 rooms"],
+      ["Amenities", "washer, dryer and free parking ticked"],
+      ["Description", "invoices available, monthly discount on"],
+    ],
+  },
 ];
 
 export const oldNew = [
@@ -93,19 +213,21 @@ export const included = [
   { n: "09", h: "Ongoing checks", t: "Monthly performance and competitor reviews, with every change logged and measured." },
 ];
 
-export const toc = [
-  { href: "#ai", label: "AI search" },
-  { href: "#diagnose", label: "Diagnose" },
-  { href: "#ranking", label: "Ranking" },
-  { href: "#photos", label: "Photos" },
-  { href: "#title", label: "Title" },
-  { href: "#description", label: "Description" },
-  { href: "#amenities", label: "Amenities" },
-  { href: "#longstays", label: "Longer stays" },
-  { href: "#events", label: "Events" },
-  { href: "#platforms", label: "Other platforms" },
-  { href: "#faq", label: "FAQ" },
-];
+/** Sticky photo-tour nav: [section id, label], in page order. */
+export const tour = [
+  ["ai", "AI search"],
+  ["included", "Included"],
+  ["diagnose", "Diagnose"],
+  ["photos", "Photos"],
+  ["title", "Title"],
+  ["description", "Description"],
+  ["amenities", "Amenities"],
+  ["longstays", "Longer stays"],
+  ["events", "Events"],
+  ["platforms", "Platforms"],
+  ["audit", "Free audit"],
+  ["faq", "FAQ"],
+] as const;
 
 export const funnel = [
   { w: "100%", h: "First-page impressions", t: "How often guests see you on the first page of search.", fix: "price for your dates, availability, Instant Book, booking restrictions, reviews." },
@@ -155,8 +277,8 @@ export const photoMistakes = [
 ];
 
 export const titles = [
-  { weak: "Lovely 2 Bed Flat in Manchester", good: "Canal-view flat · free parking · fast Wi-Fi", len: "42", why: "Leads with the view; city already shows in search." },
-  { weak: "Cosy Cottage!!!", good: "Hot tub cottage, dog friendly, near the beach", len: "44", why: "Three reasons to click; no repeated punctuation." },
+  { weak: "Lovely 2 Bed Flat in Manchester", good: "Canal-view flat · free parking · fast Wi-Fi", len: "43", why: "Leads with the view; city already shows in search." },
+  { weak: "Cosy Cottage!!!", good: "Hot tub cottage, dog friendly, near the beach", len: "45", why: "Three reasons to click; no repeated punctuation." },
   { weak: "3 Bedroom House Near City Centre", good: "Contractor-ready 3-bed · parking for 3 vans", len: "43", why: "Speaks to a high-value long-stay audience." },
   { weak: "Studio Apartment", good: "Quiet studio with desk, 5 min to the station", len: "44", why: "Answers a remote worker’s two questions." },
 ];
@@ -198,14 +320,14 @@ export const longStayGuests = [
 ];
 
 export const events = [
-  { m: "FEB – MAR", ev: "Six Nations rugby; Cheltenham Festival", up: "Title: minutes to the stadium or racecourse" },
-  { m: "APRIL", ev: "Easter holidays; Grand National at Aintree", up: "Family features; racecourse distance" },
-  { m: "MAY – JUNE", ev: "Bank holidays; Royal Ascot; Glastonbury years", up: "Garden photos; “near [venue]”" },
-  { m: "JULY", ev: "Wimbledon; British Grand Prix at Silverstone", up: "Family and parking features" },
-  { m: "AUGUST", ev: "Edinburgh Fringe; Notting Hill Carnival", up: "Summer cover; walking times to venues" },
-  { m: "SEP – OCT", ev: "University move-in; half term; conferences", up: "Workspace and parking; mid-week stays" },
-  { m: "NOV – DEC", ev: "Christmas markets; Christmas and New Year’s Eve", up: "Cosy winter cover; festive first line" },
-  { m: "ALL YEAR", ev: "Stadium concerts, football, local festivals", up: "Event phrase in the title for those dates" },
+  { m: "Feb – Mar", ev: "Six Nations rugby; Cheltenham Festival", up: "Title: minutes to the stadium or racecourse" },
+  { m: "April", ev: "Easter holidays; Grand National at Aintree", up: "Family features; racecourse distance" },
+  { m: "May – June", ev: "Bank holidays; Royal Ascot; Glastonbury years", up: "Garden photos; “near [venue]”" },
+  { m: "July", ev: "Wimbledon; British Grand Prix at Silverstone", up: "Family and parking features" },
+  { m: "August", ev: "Edinburgh Fringe; Notting Hill Carnival", up: "Summer cover; walking times to venues" },
+  { m: "Sep – Oct", ev: "University move-in; half term; conferences", up: "Workspace and parking; mid-week stays" },
+  { m: "Nov – Dec", ev: "Christmas markets; Christmas and New Year’s Eve", up: "Cosy winter cover; festive first line" },
+  { m: "All year", ev: "Stadium concerts, football, local festivals", up: "Event phrase in the title for those dates" },
 ];
 
 export const competitorChecks = [
@@ -258,18 +380,45 @@ export const packageCta = {
 };
 
 export const faq: FaqEntry[] = [
-  { q: "What is Airbnb AI search?", a: "Announced in Airbnb’s 2026 Fall Update, it lets guests search using their own words or voice. Keywords surface related filters, results include AI-powered descriptions of key features, and guests can compare saved homes side by side." },
+  {
+    q: "What is Airbnb AI search?",
+    a: "Announced in Airbnb’s 2026 Fall Update, it lets guests search using their own words or voice. Keywords surface related filters, results include AI-powered descriptions of key features, and guests can compare saved homes side by side.",
+  },
   { q: "When is Airbnb AI search coming to the UK?", a: "Airbnb says it’s starting in the US and hasn’t announced a UK date. Preparing your listing now means you’re ready on day one." },
-  { q: "How do I optimise my Airbnb listing for AI search?", a: "Use specific facts instead of adjectives, tick every true amenity, caption every room, give minutes to named places, keep every section consistent, and be honest about downsides." },
-  { q: "Does AI search replace normal Airbnb ranking?", a: "No. Price, quality, popularity, availability and responsiveness still matter. AI readiness is an extra layer that helps guests understand and match your listing." },
-  { q: "Is Airbnb listing optimization for AI different from SEO?", a: "Similar in spirit: clear, accurate, specific information. On Airbnb, that means amenities, captions and descriptions that answer the needs guests describe." },
-  { q: "Why is my Airbnb not getting bookings?", a: "Check where guests drop off in Airbnb’s performance data. Few first-page impressions point to price, availability or booking restrictions; low search-to-listing conversion to the cover photo, title or price; low listing-to-booking conversion to photos, description, reviews or settings." },
-  { q: "How do I rank higher on Airbnb?", a: "Airbnb says price, quality and popularity have the strongest influence, alongside availability, responsiveness, Instant Book, fewer booking restrictions and ratings." },
+  {
+    q: "How do I optimise my Airbnb listing for AI search?",
+    a: "Use specific facts instead of adjectives, tick every true amenity, caption every room, give minutes to named places, keep every section consistent, and be honest about downsides.",
+  },
+  {
+    q: "Does AI search replace normal Airbnb ranking?",
+    a: "No. Price, quality, popularity, availability and responsiveness still matter. AI readiness is an extra layer that helps guests understand and match your listing.",
+  },
+  {
+    q: "Is Airbnb listing optimization for AI different from SEO?",
+    a: "Similar in spirit: clear, accurate, specific information. On Airbnb, that means amenities, captions and descriptions that answer the needs guests describe.",
+  },
+  {
+    q: "Why is my Airbnb not getting bookings?",
+    a: "Check where guests drop off in Airbnb’s performance data. Few first-page impressions point to price, availability or booking restrictions; low search-to-listing conversion to the cover photo, title or price; low listing-to-booking conversion to photos, description, reviews or settings.",
+  },
+  {
+    q: "How do I rank higher on Airbnb?",
+    a: "Airbnb says price, quality and popularity have the strongest influence, alongside availability, responsiveness, Instant Book, fewer booking restrictions and ratings.",
+  },
   { q: "What should my Airbnb cover photo be?", a: "Your single strongest selling point, bright and wide in landscape, easy to read on a phone. Test it against an alternative over 2 to 3 weeks." },
-  { q: "How many photos should an Airbnb listing have?", a: "Enough to show every space a guest uses, with at least one per room for the photo tour. Most well-presented listings use around 20 to 35; quality and order matter more than number." },
+  {
+    q: "How many photos should an Airbnb listing have?",
+    a: "Enough to show every space a guest uses, with at least one per room for the photo tour. Most well-presented listings use around 20 to 35; quality and order matter more than number.",
+  },
   { q: "How long can an Airbnb title be?", a: "Airbnb recommends fewer than 50 characters. Lead with your standout feature and don’t repeat the city or bed count." },
-  { q: "Which amenities do guests search for most?", a: "Airbnb’s 2025 list: pool, free parking, Wi-Fi, air conditioning or heating, kitchen, hot tub, washer or dryer, self check-in, TV and BBQ grill." },
-  { q: "How do I become a Guest Favourite?", a: "Airbnb looks at overall and category ratings, communication, cancellation rate, removed reviews and quality incidents, with at least 5 reviews in 4 years (1 in the past 2)." },
+  {
+    q: "Which amenities do guests search for most?",
+    a: "Airbnb’s 2025 list: pool, free parking, Wi-Fi, air conditioning or heating, kitchen, hot tub, washer or dryer, self check-in, TV and BBQ grill.",
+  },
+  {
+    q: "How do I become a Guest Favourite?",
+    a: "Airbnb looks at overall and category ratings, communication, cancellation rate, removed reviews and quality incidents, with at least 5 reviews in 4 years (1 in the past 2).",
+  },
   { q: "Should I offer weekly or monthly discounts?", a: "Often, yes, especially in quiet months. Weekly covers 7+ nights, monthly 28+, and discounts of 10% or more show in search." },
   { q: "Can I change my cover photo for Christmas or events?", a: "Yes. A real seasonal photo works on every platform. Avoid logos, contact details and links, and switch back afterwards." },
   { q: "Should I list on Booking.com and Vrbo too?", a: "For most UK hosts, yes, with a channel manager keeping calendars in sync. Adapt the listing to each platform rather than copying it." },
@@ -298,31 +447,3 @@ export const sources = [
   "Skift, Tripadvisor vacation rental bookings, September 2024",
   "Short Term Rentalz, Vrbo replaces HomeAway in the UK, October 2020",
 ];
-
-/** "On this page" sidebar: [section id, label], in page order. */
-export const sidebarToc = [
-  ["ai", "AI search"],
-  ["included", "What’s included"],
-  ["diagnose", "Diagnose"],
-  ["ranking", "Ranking"],
-  ["photos", "Photos"],
-  ["title", "Title"],
-  ["description", "Description"],
-  ["amenities", "Amenities"],
-  ["favourites", "Guest favourites"],
-  ["longstays", "Longer stays"],
-  ["events", "Events"],
-  ["competitors", "Competitors"],
-  ["platforms", "Other platforms"],
-  ["process", "How it works"],
-  ["proof", "Proof"],
-  ["audit", "Free audit"],
-  ["call", "Run package"],
-  ["faq", "FAQ"],
-] as const;
-
-export const sidebarCta = {
-  text: "A listing built for search, AI and guests.",
-  label: "Free listing audit",
-  href: "#audit",
-};

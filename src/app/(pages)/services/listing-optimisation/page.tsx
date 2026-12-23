@@ -7,7 +7,7 @@ import { isToolLive, toolBySlug, toolLink } from "@/content/tools/catalog";
 import { toolSlug as titleCheckerSlug } from "@/content/tools/titleCheckerId";
 import { toolSlug as photoShotListSlug } from "@/content/tools/photoShotListId";
 import { toolSlug as descriptionBuilderSlug } from "@/content/tools/descriptionBuilderId";
-import { AiSimulator, AuditForm, ReadinessCheck } from "./_components/Interactive";
+import { AiSimulator, AuditForm, PhotoTourNav, ReadinessCheck } from "./_components/Interactive";
 import {
   amenities,
   auditItems,
@@ -34,950 +34,962 @@ import {
   ranking,
   related,
   rules8,
-  sidebarCta,
-  sidebarToc,
   sources,
   struggle,
   titles,
-  toc,
   topFive,
 } from "./content";
 import { seo } from "./seo";
-import { ServiceTocLayout } from "@/components/service/ServiceToc";
 
-const W = "mx-auto box-border max-w-[1160px] px-4 md:px-6";
-const sec = "py-16 md:py-24";
-const split = "grid grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-14";
-const card = "box-border rounded-2xl border border-line bg-white p-6";
-const pill = "btn min-h-12 rounded-full px-[22px]";
-const pillOutline = "btn min-h-12 rounded-full border-[1.5px] border-ink bg-transparent px-[22px] text-ink hover:bg-ink hover:text-white";
+/*
+ * Theme: "The gallery". The page is built like a listing: a photo grid hero with numbered
+ * annotation pins, a sticky photo-tour strip, gallery tiles and captions. Brand palette only.
+ */
 
-function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cn("m-0 mb-3.5 text-[13px] font-bold tracking-[1.4px] text-brand uppercase", className)}>{children}</p>;
+const sec = "py-20 md:py-[120px]";
+
+function Label({ children, className }: { children: ReactNode; className?: string }) {
+  return <p className={cn("ui-eyebrow", className)}>{children}</p>;
 }
 
 function H2({ children, className }: { children: ReactNode; className?: string }) {
-  return <h2 className={cn("m-0 mb-4 text-[30px] leading-[1.15] font-extrabold tracking-[-1.2px] md:text-[40px]", className)}>{children}</h2>;
+  return <h2 className={cn("ui-h2 max-w-[820px]", className)}>{children}</h2>;
 }
 
 function H3({ children, className }: { children: ReactNode; className?: string }) {
-  return <h3 className={cn("m-0 mb-5 text-[26px] font-extrabold tracking-[-0.6px]", className)}>{children}</h3>;
+  return <h3 className={cn("m-0 mb-6 text-[26px] leading-[1.2] font-bold tracking-[-0.03em] text-navy md:text-[30px]", className)}>{children}</h3>;
 }
 
 function Lead({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cn("m-0 max-w-[720px] text-lg leading-[1.65] text-body", className)}>{children}</p>;
+  return <p className={cn("ui-lead mt-5 max-w-[660px]", className)}>{children}</p>;
 }
 
-function Src({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cn("m-0 mt-3.5 text-[13px] leading-normal text-muted", className)}>{children}</p>;
+function Src({ children, dark }: { children: ReactNode; dark?: boolean }) {
+  return <p className={cn("m-0 mt-5 text-[12px] leading-[1.6]", dark ? "text-white/45" : "text-grey-500")}>{children}</p>;
 }
 
-function Row({ k, children }: { k: ReactNode; children: ReactNode }) {
+const A = ({ children }: { children: ReactNode }) => <span className="ui-accent">{children}</span>;
+
+/** Numbered annotation pin: the page's signature. */
+function Pin({ n, className }: { n: number; className?: string }) {
   return (
-    <div className="grid grid-cols-1 gap-1.5 border-t border-line py-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)] md:gap-4">
-      <span className="text-[15px] font-bold">{k}</span>
-      {children}
+    <span
+      className={cn("flex size-7 flex-none items-center justify-center rounded-full bg-pink text-[12px] font-semibold text-white shadow-[0_0_0_4px_rgba(255,255,255,0.9)] tabular-nums", className)}
+      aria-hidden="true"
+    >
+      {n}
+    </span>
+  );
+}
+
+function Tick() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" className="mt-0.5 flex-none">
+      <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F0595A" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ToolCard({ data, children, href, cta }: { data: Record<string, string>; children: ReactNode; href: string; cta: string }) {
+  return (
+    <div className="mt-8 flex flex-wrap items-center justify-between gap-5 rounded-[24px] border border-grey-200 bg-white p-6 md:px-8" {...data}>
+      <p className="m-0 max-w-[680px] text-[15px] leading-[1.6] text-grey-700">{children}</p>
+      <SmartLink href={href} className="ui-btn ui-btn-primary ui-btn-sm">
+        {cta}
+      </SmartLink>
     </div>
   );
 }
 
-function PinkCheck() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" className="mt-0.5 flex-none">
-      <circle cx="12" cy="12" r="11" fill="#FDECEC" />
-      <path d="M7 12.5l3 3 7-7" fill="none" stroke="#B8383A" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function PlusIcon({ size = 20 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" className="flex-none transition-transform group-open:rotate-45">
-      <path d="M12 5v14M5 12h14" stroke="#14212B" strokeWidth="2.2" strokeLinecap="round" />
-    </svg>
-  );
-}
+const annotations = [
+  { n: 1, h: "Cover photo", t: "The canal view, not the hallway" },
+  { n: 2, h: "Title", t: "43 of 50 characters, front-loaded" },
+  { n: 3, h: "AI summary", t: "Built only from facts the listing gives" },
+  { n: 4, h: "Amenities", t: "Every true filter ticked" },
+];
 
 export default function ListingOptimisationPage() {
   return (
     <>
+      <PhotoTourNav />
+
       {/* HERO */}
-      <section className="bg-sand">
-        <div className={cn(W, "pt-7 pb-[88px]")}>
-          <Breadcrumbs seo={seo} className="mb-12" />
-          <div className={cn(split, "items-center")}>
-            <div>
-              <Eyebrow>Service · Part of the Run package</Eyebrow>
-              <h1 className="m-0 mb-6 text-[40px] leading-[1.06] font-extrabold tracking-[-2px] md:text-[56px]">
-                Airbnb listing optimisation for UK hosts, <span className="text-brand">ready for AI search</span>
-              </h1>
-              <p className="m-0 mb-8 text-lg leading-[1.7] text-ink-copy">
-                <strong className="text-ink">The short answer:</strong> Airbnb’s new AI search lets guests describe what
-                they need, like “a quiet flat near the station with a desk”. It’s starting in the US. Listings with
-                clear, specific, consistent facts are easiest to match; vague ones risk being skipped. We make every part
-                of your listing work harder: the cover photo that earns the click, the photo order, a title under 50
-                characters, a description that answers guests’ questions, accurate amenities, longer-stay settings and
-                timely event updates. No one can guarantee rankings, but a well-built listing gives every visitor the best
-                reason to book.
-              </p>
-              <div className="mb-8 flex flex-wrap gap-3">
-                <a href="#audit" className={cn(pill, "btn-coral")}>
-                  Get a free AI-readiness audit
-                </a>
-                <a href="#ai" className={pillOutline}>
-                  What AI search changes
-                </a>
-              </div>
-              <div className="flex items-center gap-3 text-sm text-body">
-                <div className="flex size-10 items-center justify-center rounded-full bg-ink text-sm font-bold text-white" aria-hidden="true">
-                  {brand.team.founder.name
-                    .split(" ")
-                    .map((p) => p[0])
-                    .join("")}
+      <section className="overflow-hidden bg-white">
+        <div className="wrap pt-14 pb-20 md:pt-20 md:pb-28">
+          <div className="mx-auto max-w-[980px] text-center">
+            <div className="mb-8 flex justify-center">
+              <Breadcrumbs seo={seo} />
+            </div>
+            <h1 className="ui-h1">
+              Airbnb listing optimisation for UK hosts, <A>ready for AI search</A>
+            </h1>
+            <p className="ui-lead mx-auto mt-7 max-w-[760px]">
+              Airbnb’s new AI search lets guests describe what they need, like “a quiet flat near the station with a desk”. It’s starting in the US. Listings with clear, specific, consistent facts are
+              easiest to match. We make every part of yours work harder: cover photo, photo order, title, description, amenities, longer-stay settings and event updates.
+            </p>
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <a href="#audit" className="ui-btn ui-btn-primary">
+                Get a free AI-readiness audit
+              </a>
+              <a href="#ai" className="ui-btn ui-btn-secondary">
+                What AI search changes
+              </a>
+            </div>
+          </div>
+
+          {/* Annotated listing */}
+          <div className="mx-auto mt-16 grid max-w-[1100px] grid-cols-1 items-center gap-10 md:mt-20 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-14">
+            <div className="relative" aria-hidden="true">
+              <div className="grid h-[300px] grid-cols-4 grid-rows-2 gap-2 md:h-[400px]">
+                <div className="relative col-span-2 row-span-2 overflow-hidden rounded-l-[28px] bg-grey-200">
+                  <div className="absolute inset-x-0 bottom-0 h-[38%] bg-grey-300" />
+                  <div className="absolute bottom-[38%] left-[12%] h-[40%] w-[46%] rounded-t-[10px] bg-grey-100" />
+                  <div className="absolute bottom-[56%] left-[18%] size-[12%] rounded-[4px] bg-grey-300" />
+                  <div className="absolute bottom-[56%] left-[38%] size-[12%] rounded-[4px] bg-grey-300" />
+                  <div className="absolute right-[10%] bottom-[38%] h-[52%] w-[26%] rounded-t-[10px] bg-white/70" />
+                  <Pin n={1} className="absolute top-5 left-5" />
                 </div>
-                <span>
-                  Reviewed by <strong className="text-ink">{brand.team.founder.name}</strong>, {brand.team.founder.role} · Updated
-                  November 2026
-                </span>
+                <div className="bg-grey-100" />
+                <div className="rounded-tr-[28px] bg-grey-300" />
+                <div className="bg-grey-300" />
+                <div className="relative rounded-br-[28px] bg-grey-100">
+                  <Pin n={4} className="absolute right-4 bottom-4" />
+                </div>
+              </div>
+              <div className="mt-5 px-1">
+                <div className="mb-1 flex items-center gap-3">
+                  <Pin n={2} />
+                  <p className="m-0 text-[20px] font-semibold tracking-[-0.02em] text-navy">Canal-view flat · free parking · fast Wi-Fi</p>
+                </div>
+                <p className="m-0 mb-4 pl-10 text-[14px] text-grey-400 line-through">Lovely 2 Bed Flat in Manchester</p>
+                <div className="flex items-start gap-3 rounded-[18px] bg-grey-50 p-4">
+                  <Pin n={3} />
+                  <p className="m-0 text-[14px] leading-[1.55] text-grey-700">
+                    <strong className="font-semibold text-navy">AI summary (how AI search may describe you):</strong> quiet top-floor flat · desk + 300 Mbps Wi-Fi · 4-min walk to Piccadilly · free
+                    parking
+                  </p>
+                </div>
               </div>
             </div>
-
-            <div className="relative">
-              <div className="rounded-[22px] bg-white p-5 shadow-[0_24px_60px_rgba(20,33,43,0.10)]">
-                <div className="mb-3.5 flex items-center justify-between">
-                  <span className="text-[13px] font-bold text-muted">How guests see you in search</span>
-                  <span className="rounded-full bg-coral-50 px-2.5 py-1.5 text-xs font-bold text-brand-deep">Example</span>
-                </div>
-                <div className="relative flex h-[230px] items-end overflow-hidden rounded-[14px] bg-[#DCE4E8]" aria-hidden="true">
-                  <div className="absolute inset-x-0 bottom-0 h-[90px] bg-[#9FB4BF]" />
-                  <div className="absolute inset-x-0 bottom-0 h-[34px] bg-[#7D98A6]" />
-                  <div className="absolute bottom-[60px] left-10 h-[120px] w-[150px] rounded bg-sand" />
-                  <div className="absolute bottom-[120px] left-[58px] size-10 bg-[#BFD3DC]" />
-                  <div className="absolute bottom-[120px] left-[112px] size-10 bg-[#BFD3DC]" />
-                  <div className="absolute bottom-[60px] left-[220px] h-[150px] w-[120px] rounded bg-[#EDE6DA]" />
-                  <span className="relative m-3.5 rounded-full bg-white px-2.5 py-1.5 text-xs font-bold text-ink">
-                    Cover photo: the canal view, not the hallway
-                  </span>
-                </div>
-                <div className="px-1 pt-[18px] pb-1">
-                  <div className="mb-2 flex items-center gap-2.5">
-                    <span className="text-[11px] font-extrabold tracking-[1px] text-muted">BEFORE</span>
-                    <span className="text-[15px] text-muted line-through">Lovely 2 Bed Flat in Manchester</span>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="text-[11px] font-extrabold tracking-[1px] text-brand-deep">AFTER</span>
-                    <span className="text-[17px] font-bold">Canal-view flat · free parking · fast Wi-Fi</span>
-                    <span className="rounded-md bg-green-100 px-2 py-1 text-xs font-bold text-green">42 / 50</span>
-                  </div>
-                  <div className="mt-3.5 flex items-start gap-2.5 rounded-xl bg-[#F5F3FA] px-3.5 py-3">
-                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" className="mt-px flex-none">
-                      <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="#5B3FA0" />
-                    </svg>
-                    <span className="text-[13px] leading-normal text-[#2E2650]">
-                      <strong>AI summary (how AI search may describe you):</strong> quiet top-floor flat · desk + 300 Mbps
-                      Wi-Fi · 4-min walk to Piccadilly · free parking
+            <div>
+              <p className="m-0 mb-5 text-[13px] font-medium text-grey-500">How guests see you in search · example</p>
+              <ol className="m-0 list-none border-t border-navy p-0">
+                {annotations.map((a) => (
+                  <li key={a.n} className="flex items-start gap-4 border-b border-grey-200 py-4">
+                    <Pin n={a.n} />
+                    <span>
+                      <span className="block text-[16px] font-semibold text-navy">{a.h}</span>
+                      <span className="block text-[14px] text-grey-500">{a.t}</span>
                     </span>
-                  </div>
-                </div>
-              </div>
+                  </li>
+                ))}
+              </ol>
+              <p className="m-0 mt-5 text-[13px] text-grey-500">
+                Reviewed by <strong className="font-semibold text-navy">{brand.team.founder.name}</strong>, {brand.team.founder.role} · Updated November 2026
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       {/* KEY POINTS */}
-      <section className="bg-sand">
-        <div className={cn(W, "pb-16")}>
-          <div className="rounded-3xl bg-white px-6 py-8 shadow-[0_20px_50px_rgba(20,33,43,0.08)] md:px-9">
-            <div className="mb-[22px] flex flex-wrap items-center justify-between gap-4">
-              <Eyebrow className="m-0">Key points · 10-second read</Eyebrow>
-              <span className="rounded-full bg-violet-50 px-3 py-1.5 text-xs font-bold text-violet">Airbnb 2026 Fall Update</span>
-            </div>
-            <div className="grid grid-cols-1 gap-[22px] sm:grid-cols-2 md:grid-cols-5">
-              {keyPoints.map((k, i) => (
-                <div key={k}>
-                  <p className="m-0 mb-2 text-[28px] font-extrabold tracking-[-1px] text-coral">{String(i + 1).padStart(2, "0")}</p>
-                  <p className="m-0 text-[15px] leading-[1.55] text-ink-copy">{k}</p>
-                </div>
-              ))}
-            </div>
+      <section className="bg-grey-50 py-16 md:py-20">
+        <div className="wrap">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+            <p className="m-0 text-[15px] font-semibold text-navy">Key points · 10-second read</p>
+            <span className="rounded-full bg-white px-3 py-1.5 text-[12px] font-medium text-grey-700">Airbnb 2026 Fall Update</span>
           </div>
-        </div>
-      </section>
-
-      {/* FACTS STRIP */}
-      <section className="bg-ink text-white">
-        <div className={cn(W, "py-11")}>
-          <p className="m-0 mb-[22px] text-[13px] font-bold tracking-[1.4px] text-coral-200 uppercase">Airbnb’s own numbers, in one place</p>
-          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 md:grid-cols-4">
-            {facts.map((f) => (
-              <div key={f.n} className="border-l-2 border-coral pl-[18px]">
-                <div className="text-4xl font-extrabold tracking-[-1px] text-white">{f.n}</div>
-                <div className="text-[15px] leading-normal text-mist">{f.t}</div>
+          <div className="grid grid-cols-1 border-t border-navy sm:grid-cols-2 lg:grid-cols-5">
+            {keyPoints.map((k, i) => (
+              <div key={k} className={cn("pt-6 pr-6 pb-2", i > 0 && "lg:border-l lg:border-grey-200 lg:pl-6")}>
+                <p className="m-0 mb-3 text-[13px] font-semibold text-pink tabular-nums">{String(i + 1).padStart(2, "0")}</p>
+                <p className="m-0 text-[15px] leading-[1.55] text-grey-700">{k}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <ServiceTocLayout items={sidebarToc} cta={sidebarCta}>
-        {/* AI SEARCH */}
-        <section id="ai" className={sec}>
-          <div className={W}>
-            <div className={cn(split, "mb-10 items-end")}>
-              <div>
-                <Eyebrow className="text-violet">New · AI search</Eyebrow>
-                <H2>Airbnb’s AI search is changing how guests find listings</H2>
+      {/* FACTS */}
+      <section className="ui-dark py-16 md:py-20">
+        <div className="wrap">
+          <p className="m-0 mb-10 text-[14px] font-medium text-white/60">Airbnb’s own numbers, in one place</p>
+          <div className="grid grid-cols-2 gap-y-10 lg:grid-cols-4">
+            {facts.map((f, i) => (
+              <div key={f.n} className={cn("pr-6", i > 0 && "lg:border-l lg:border-white/10 lg:pl-8")}>
+                <p className="m-0 mb-3 text-[48px] leading-none font-bold tracking-[-0.045em] text-white tabular-nums md:text-[64px]">{f.n}</p>
+                <p className="m-0 max-w-[240px] text-[14px] leading-[1.5] text-white/60">{f.t}</p>
               </div>
-              <Lead>
-                Guests can now{" "}
-                <strong className="text-ink">“search across homes, experiences, and services using your own words or voice.”</strong>{" "}
-                It’s starting in the US. Airbnb hasn’t announced a UK date, and we won’t guess one, but hosts who prepare now
-                will be ready on day one.
-              </Lead>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* AI SEARCH */}
+      <section id="ai" className={sec}>
+        <div className="wrap">
+          <div className="mb-14 grid grid-cols-1 items-end gap-8 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <Label>New · AI search</Label>
+              <H2>
+                Airbnb’s AI search is changing <A>how guests find listings</A>
+              </H2>
             </div>
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-5">
-              {launched.map((l) => (
-                <div key={l.k} className={cn("rounded-[18px] p-[22px]", l.violet ? "bg-violet-50" : "bg-sand")}>
-                  <p className="m-0 mb-2.5 text-xs font-extrabold tracking-[1px] text-violet">{l.k}</p>
-                  <p className="m-0 mb-2.5 text-[15px] leading-normal font-bold">{l.h}</p>
-                  <p className="m-0 text-sm leading-[1.55] text-body">{l.t}</p>
+            <Lead className="mt-0">
+              Guests can now <strong className="text-navy">“search across homes, experiences, and services using your own words or voice.”</strong> It’s starting in the US. Airbnb hasn’t announced a
+              UK date, and we won’t guess one, but hosts who prepare now will be ready on day one.
+            </Lead>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {launched.map((l) => (
+              <div key={l.k} className={cn("flex flex-col justify-between gap-6 rounded-[24px] p-6 sm:min-h-[220px]", l.dark ? "bg-navy text-white" : "bg-grey-50 text-navy")}>
+                <p className={cn("m-0 flex items-center gap-2 text-[13px] font-semibold", l.dark ? "text-[#F8A3A4]" : "text-pink")}>{l.k}</p>
+                <div>
+                  <p className="m-0 mb-2 text-[16px] leading-[1.35] font-semibold">{l.h}</p>
+                  <p className={cn("m-0 text-[14px] leading-[1.55]", l.dark ? "text-white/65" : "text-grey-500")}>{l.t}</p>
                 </div>
-              ))}
-            </div>
-            <Src>Sources: Airbnb Newsroom, Airbnb 2026 Fall Update (30 September 2026); Skift, 30 September 2026 (US-only availability).</Src>
+              </div>
+            ))}
+          </div>
+          <Src>Sources: Airbnb Newsroom, Airbnb 2026 Fall Update (30 September 2026); Skift, 30 September 2026 (US-only availability).</Src>
 
-            <AiSimulator />
+          <AiSimulator />
 
-            {/* old vs new */}
-            <div className={cn(split, "mt-16")}>
-              <div>
-                <Eyebrow>Old search vs AI search</Eyebrow>
-                <H3>The search pattern is changing</H3>
+          {/* old vs new + struggle */}
+          <div className="mt-24 grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20">
+            <div>
+              <Label>Old search vs AI search</Label>
+              <H3>The search pattern is changing</H3>
+              <div className="border-t border-navy">
                 {oldNew.map((o) => (
-                  <Row key={o.k} k={<span className="text-sm font-extrabold">{o.k}</span>}>
-                    <span className="text-sm leading-[1.55] text-body">
-                      <span className="mb-1 block text-muted line-through decoration-line-strong">{o.a}</span>
-                      <span className="font-semibold text-ink">{o.b}</span>
+                  <div key={o.k} className="grid grid-cols-1 gap-2 border-b border-grey-200 py-4 sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-5">
+                    <span className="text-[14px] font-semibold text-navy">{o.k}</span>
+                    <span className="text-[14px] leading-[1.55]">
+                      <span className="mb-1 block text-grey-400 line-through decoration-grey-300">{o.a}</span>
+                      <span className="font-medium text-navy">{o.b}</span>
                     </span>
-                  </Row>
+                  </div>
                 ))}
-                <div className="mt-5 rounded-[14px] bg-violet-50 px-5 py-[18px] text-[15px] leading-[1.6] text-[#2E2650]">
-                  <strong>An honest note:</strong> Airbnb hasn’t published exactly how AI search ranks or matches listings.
-                  What’s certain: an AI can only match, summarise and compare the information your listing gives it. That’s
-                  what we optimise for, and we’ll update this page as Airbnb shares more.
-                </div>
               </div>
-              <div>
-                <Eyebrow>Who will struggle</Eyebrow>
-                <H3>Five listing habits that won’t survive AI search</H3>
+              <div className="mt-6 rounded-[20px] bg-grey-50 p-5 text-[15px] leading-[1.6] text-grey-700">
+                <strong className="text-navy">An honest note:</strong> Airbnb hasn’t published exactly how AI search ranks or matches listings. What’s certain: an AI can only match, summarise and
+                compare the information your listing gives it. That’s what we optimise for, and we’ll update this page as Airbnb shares more.
+              </div>
+            </div>
+            <div>
+              <Label>Who will struggle</Label>
+              <H3>Five listing habits that won’t survive AI search</H3>
+              <div className="border-t border-navy">
                 {struggle.map((w) => (
-                  <div key={w.b} className="flex gap-3.5 border-t border-line py-3.5">
-                    <span className="flex size-[26px] flex-none items-center justify-center rounded-lg bg-coral-50 text-sm font-extrabold text-brand" aria-hidden="true">
+                  <div key={w.b} className="flex gap-4 border-b border-grey-200 py-4">
+                    <span className="flex size-6 flex-none items-center justify-center rounded-full bg-[#FDECEC] text-[13px] font-semibold text-pink" aria-hidden="true">
                       ×
                     </span>
-                    <p className="m-0 text-[15px] leading-[1.55] text-ink-copy">
-                      <strong className="text-ink">{w.b}</strong> {w.t}
+                    <p className="m-0 text-[15px] leading-[1.55] text-grey-700">
+                      <strong className="text-navy">{w.b}</strong> {w.t}
                     </p>
                   </div>
                 ))}
               </div>
             </div>
-
-            {/* 8 rules */}
-            <div className="mt-[72px]">
-              <Eyebrow>Our 8 rules for an AI-ready listing</Eyebrow>
-              <h3 className="m-0 mb-6 text-[30px] font-extrabold tracking-[-0.8px]">Write for people. Make it readable for AI.</h3>
-              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-4">
-                {rules8.map((r, i) => (
-                  <div key={r.h} className={cn(card, "rounded-[18px]")}>
-                    <p className="m-0 mb-2.5 text-[13px] font-extrabold text-violet">RULE {i + 1}</p>
-                    <p className="m-0 mb-2 text-[17px] leading-[1.3] font-extrabold">{r.h}</p>
-                    <p className="m-0 text-sm leading-[1.55] text-body">{r.t}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* before/after + checklist */}
-            <div className={cn(split, "mt-[72px]")}>
-              <div>
-                <Eyebrow>Before and after</Eyebrow>
-                <H3>Same flat. One version AI can match.</H3>
-                <div className="mb-3 rounded-[18px] bg-[#F5F6F7] p-[22px]">
-                  <p className="m-0 mb-2 text-xs font-extrabold tracking-[1px] text-muted">BEFORE · VAGUE</p>
-                  <p className="m-0 text-base leading-[1.65] text-muted">
-                    Cosy flat in a great location, close to everything. Perfect for business or leisure. Fast Wi-Fi and
-                    parking available.
-                  </p>
-                </div>
-                <div className="rounded-[18px] bg-coral-50 p-[22px]">
-                  <p className="m-0 mb-2 text-xs font-extrabold tracking-[1px] text-brand-deep">AFTER · AI-READY, STILL HUMAN</p>
-                  <p className="m-0 text-base leading-[1.65] text-ink">
-                    Quiet top-floor flat with double glazing, a 12-minute walk to [Station name]. A proper desk (120 cm) with
-                    300 Mbps Wi-Fi, a king bed with blackout blinds, and free parking for one car. Ideal for work trips and
-                    couples.
-                  </p>
-                </div>
-                <Src>Example only (invented property).</Src>
-                <div className="mt-5 rounded-2xl border border-dashed border-coral px-[22px] py-5 text-[15px] leading-[1.6] text-ink-copy">
-                  <strong className="text-ink">Why prepare before the UK launch?</strong> Rewriting a description is quick.
-                  Captioning 30 photos, re-shooting rooms, checking every amenity and fixing contradictions across platforms
-                  takes time. Start now and you’re ready the day AI search reaches UK guests.
-                </div>
-              </div>
-              <ReadinessCheck />
-            </div>
           </div>
-        </section>
 
-        {/* INCLUDED */}
-        <section id="included" className={sec}>
-          <div className={W}>
-            <Eyebrow>What’s included</Eyebrow>
-            <H2>Ten areas we audit, fix and maintain</H2>
-            <Lead className="mb-11">
-              From the first photo guests see in search to the platforms you list on. You approve every change before it
-              goes live.
-            </Lead>
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {included.map((i) => (
-                <div key={i.h} className={cn(card, "flex items-start gap-4")}>
-                  <div className="flex size-10 flex-none items-center justify-center rounded-xl bg-coral-50 text-sm font-extrabold text-brand">{i.n}</div>
-                  <div>
-                    <h3 className="m-0 mt-0.5 mb-1.5 text-[17px] font-bold">{i.h}</h3>
-                    <p className="m-0 text-[15px] leading-[1.55] text-body">{i.t}</p>
-                  </div>
+          {/* 8 rules */}
+          <div className="mt-24">
+            <Label>Our 8 rules for an AI-ready listing</Label>
+            <H3>
+              Write for people. <A>Make it readable for AI.</A>
+            </H3>
+            <div className="grid grid-cols-1 border-t border-l border-grey-200 sm:grid-cols-2 lg:grid-cols-4">
+              {rules8.map((r, i) => (
+                <div key={r.h} className="border-r border-b border-grey-200 p-6">
+                  <p className="m-0 mb-3 text-[12px] font-semibold text-pink tabular-nums">Rule {i + 1}</p>
+                  <p className="m-0 mb-2 text-[17px] leading-[1.3] font-semibold text-navy">{r.h}</p>
+                  <p className="m-0 text-[14px] leading-[1.55] text-grey-500">{r.t}</p>
                 </div>
               ))}
             </div>
           </div>
-        </section>
 
-        {/* ON THIS PAGE */}
-        <nav aria-label="On this page" className="bg-sand toc:hidden">
-          <div className={cn(W, "flex flex-wrap items-center gap-3 py-8")}>
-            <span className="mr-1.5 text-sm font-bold text-body">On this page</span>
-            {toc.map((t) => (
-              <a
-                key={t.href}
-                href={t.href}
-                className="inline-flex min-h-9 items-center rounded-full border border-line bg-white px-3.5 text-sm font-semibold text-ink no-underline hover:border-coral hover:text-ink"
-              >
-                {t.label}
-              </a>
+          {/* before/after + readiness */}
+          <div className="mt-24 grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-20">
+            <div>
+              <Label>Before and after</Label>
+              <H3>
+                Same flat. <A>One version AI can match.</A>
+              </H3>
+              <div className="mb-3 rounded-[24px] bg-grey-50 p-6">
+                <p className="m-0 mb-2 text-[12px] font-medium text-grey-500">Before · vague</p>
+                <p className="m-0 text-[16px] leading-[1.65] text-grey-500">Cosy flat in a great location, close to everything. Perfect for business or leisure. Fast Wi-Fi and parking available.</p>
+              </div>
+              <div className="rounded-[24px] bg-navy p-6 text-white">
+                <p className="m-0 mb-2 text-[12px] font-medium text-[#F8A3A4]">After · AI-ready, still human</p>
+                <p className="m-0 text-[16px] leading-[1.65]">
+                  Quiet top-floor flat with double glazing, a 12-minute walk to [Station name]. A proper desk (120 cm) with 300 Mbps Wi-Fi, a king bed with blackout blinds, and free parking for one
+                  car. Ideal for work trips and couples.
+                </p>
+              </div>
+              <Src>Example only (invented property).</Src>
+              <div className="mt-6 rounded-[20px] border border-dashed border-pink/60 p-5 text-[15px] leading-[1.6] text-grey-700">
+                <strong className="text-navy">Why prepare before the UK launch?</strong> Rewriting a description is quick. Captioning 30 photos, re-shooting rooms, checking every amenity and fixing
+                contradictions across platforms takes time. Start now and you’re ready the day AI search reaches UK guests.
+              </div>
+            </div>
+            <ReadinessCheck />
+          </div>
+        </div>
+      </section>
+
+      {/* INCLUDED */}
+      <section id="included" className={cn(sec, "bg-grey-50")}>
+        <div className="wrap">
+          <Label>What’s included</Label>
+          <H2>
+            Ten areas we audit, <A>fix and maintain</A>
+          </H2>
+          <Lead>From the first photo guests see in search to the platforms you list on. You approve every change before it goes live.</Lead>
+          <div className="mt-12 grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-5">
+            {included.map((i, idx) => (
+              <div key={i.h} className={cn("flex flex-col justify-between gap-5 rounded-[22px] p-5 sm:min-h-[220px]", idx === 0 ? "bg-navy text-white" : "bg-white text-navy")}>
+                <span className={cn("flex size-9 items-center justify-center rounded-[10px] text-[12px] font-semibold tabular-nums", idx === 0 ? "bg-pink text-white" : "bg-grey-100 text-grey-700")}>
+                  {i.n}
+                </span>
+                <div>
+                  <h3 className="m-0 mb-1.5 text-[16px] leading-[1.3] font-semibold">{i.h}</h3>
+                  <p className={cn("m-0 text-[13px] leading-[1.5]", idx === 0 ? "text-white/65" : "text-grey-500")}>{i.t}</p>
+                </div>
+              </div>
             ))}
           </div>
-        </nav>
+        </div>
+      </section>
 
-        {/* DIAGNOSE */}
-        <section id="diagnose" className={sec}>
-          <div className={W}>
-            <Eyebrow>Step one</Eyebrow>
-            <H2>Diagnose before you change anything</H2>
-            <Lead className="mb-12">
-              Most hosts react to slow bookings by dropping the price. Airbnb’s performance data splits the guest journey
-              into stages, and each stage points to a different fix.
-            </Lead>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              {funnel.map((s, i) => (
-                <div key={s.h} className={cn(card, "p-7")}>
-                  <div className="mb-[22px] h-2 overflow-hidden rounded bg-fog-2" aria-hidden="true">
-                    <div className="h-2 bg-coral" style={{ width: s.w }} />
-                  </div>
-                  <p className="m-0 mb-1 text-[13px] font-bold text-muted">Stage {i + 1}</p>
-                  <h3 className="m-0 mb-2.5 text-xl font-extrabold">{s.h}</h3>
-                  <p className="m-0 mb-[18px] text-[15px] leading-[1.55] text-body">{s.t}</p>
-                  <p className="m-0 text-sm leading-[1.55]">
-                    <strong>If weak, look at:</strong> {s.fix}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="flex flex-wrap items-center gap-6 rounded-2xl bg-ink p-7 text-white">
-                <div className="text-[56px] leading-none font-extrabold tracking-[-2px] text-coral-200">1 in 47</div>
-                <div className="flex-[1_1_220px]">
-                  <p className="m-0 mb-1.5 text-base font-bold">first-page search impressions turns into a booking</p>
-                  <p className="m-0 text-[13px] leading-normal text-mist">
-                    Median across 24,000+ US listings, Uplisting and IntelliHost, May 2026. A guide, not a UK benchmark.
-                  </p>
-                </div>
-              </div>
-              <div className="rounded-2xl bg-coral-50 p-7">
-                <p className="m-0 mb-2 text-base font-extrabold">Our rule: one big change at a time</p>
-                <p className="m-0 text-[15px] leading-[1.6] text-ink-copy">
-                  Change the cover photo, wait 2 to 3 weeks, compare the data. Change everything at once and you never know
-                  what worked.
-                </p>
-              </div>
-            </div>
-            <Src>Source: Airbnb Help, Understanding performance data for conversion.</Src>
-          </div>
-        </section>
-
-        {/* RANKING */}
-        <section id="ranking" className={cn(sec, "bg-sand")}>
-          <div className={cn(W, split)}>
+      {/* DIAGNOSE */}
+      <section id="diagnose" className={sec}>
+        <div className="wrap">
+          <div className="mb-14 grid grid-cols-1 items-end gap-8 lg:grid-cols-2 lg:gap-16">
             <div>
-              <Eyebrow>How search works</Eyebrow>
-              <H2>What Airbnb says it ranks on</H2>
-              <Lead>
-                Airbnb publishes its main ranking factors. It says they are not weighted equally, and that{" "}
-                <strong className="text-ink">price, quality and popularity</strong> have the strongest influence.
-              </Lead>
-              <Src>Source: Airbnb Resource Centre, How search works on Airbnb.</Src>
+              <Label>Step one</Label>
+              <H2>
+                Diagnose <A>before you change anything</A>
+              </H2>
             </div>
-            <div className={cn(card, "px-7 py-2")}>
-              <div className="hidden grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)] gap-4 pt-4 pb-3 text-xs font-extrabold tracking-[1px] text-muted md:grid">
-                <span>FACTOR</span>
-                <span>WHAT WE OPTIMISE</span>
+            <Lead className="mt-0">
+              Most hosts react to slow bookings by dropping the price. Airbnb’s performance data splits the guest journey into stages, and each stage points to a different fix.
+            </Lead>
+          </div>
+          <div className="grid gap-3">
+            {funnel.map((s, i) => (
+              <div key={s.h} className="grid grid-cols-1 items-center gap-4 rounded-[24px] border border-grey-200 p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:gap-10 md:p-7">
+                <div>
+                  <p className="m-0 mb-1 text-[12px] text-grey-500 tabular-nums">Stage {i + 1}</p>
+                  <h3 className="m-0 mb-2 text-[20px] font-semibold tracking-[-0.02em] text-navy">{s.h}</h3>
+                  <p className="m-0 mb-3 text-[14px] leading-[1.55] text-grey-500">{s.t}</p>
+                  <p className="m-0 text-[14px] leading-[1.55] text-grey-700">
+                    <strong className="text-navy">If weak, look at:</strong> {s.fix}
+                  </p>
+                </div>
+                <div className="h-12 overflow-hidden rounded-[12px] bg-grey-50" aria-hidden="true">
+                  <div className={cn("h-12 rounded-[12px]", i === 0 ? "bg-navy" : i === 1 ? "bg-grey-400" : "bg-pink")} style={{ width: s.w }} />
+                </div>
               </div>
-              {ranking.map((r) => (
-                <Row key={r.f} k={r.f}>
-                  <span className="text-[15px] leading-normal text-body">{r.o}</span>
-                </Row>
-              ))}
+            ))}
+          </div>
+          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="flex flex-wrap items-center gap-6 rounded-[24px] bg-navy p-7 text-white">
+              <p className="m-0 text-[56px] leading-none font-bold tracking-[-0.05em] text-pink tabular-nums">1 in 47</p>
+              <div className="flex-[1_1_220px]">
+                <p className="m-0 mb-1.5 text-[16px] font-semibold">first-page search impressions turns into a booking</p>
+                <p className="m-0 text-[12px] leading-[1.5] text-white/55">Median across 24,000+ US listings, Uplisting and IntelliHost, May 2026. A guide, not a UK benchmark.</p>
+              </div>
+            </div>
+            <div className="rounded-[24px] bg-grey-50 p-7">
+              <p className="m-0 mb-2 text-[17px] font-semibold text-navy">Our rule: one big change at a time</p>
+              <p className="m-0 text-[15px] leading-[1.6] text-grey-700">Change the cover photo, wait 2 to 3 weeks, compare the data. Change everything at once and you never know what worked.</p>
             </div>
           </div>
-        </section>
+          <Src>Source: Airbnb Help, Understanding performance data for conversion.</Src>
+        </div>
+      </section>
 
-        {/* PHOTOS */}
-        <section id="photos" className={sec}>
-          <div className={W}>
-            <Eyebrow>Photos</Eyebrow>
-            <H2>Win the click, then win the booking</H2>
-            <Lead className="mb-12">
-              Your first photo is the big image in search. Your first five make the grid at the top of your listing. Airbnb’s
-              advice: “Make sure the first one is amazing.”
+      {/* RANKING */}
+      <section id="ranking" className={cn(sec, "bg-grey-50")}>
+        <div className="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <Label>How search works</Label>
+            <H2>
+              What Airbnb says <A>it ranks on</A>
+            </H2>
+            <Lead>
+              Airbnb publishes its main ranking factors. It says they are not weighted equally, and that <strong className="text-navy">price, quality and popularity</strong> have the strongest
+              influence.
             </Lead>
-            <div className={cn(split, "items-center")}>
-              <div className="grid grid-cols-[2fr_1fr_1fr] grid-rows-[150px_150px] gap-2">
-                <div className="row-span-2 flex flex-col justify-between rounded-[16px_6px_6px_16px] bg-ink p-[18px] text-white">
-                  <span className="flex size-8 items-center justify-center rounded-full bg-coral font-extrabold text-ink">1</span>
-                  <span className="text-base font-bold">Cover: your standout feature</span>
-                </div>
-                {topFive.map((p) => (
-                  <div key={p.n} className="flex flex-col justify-between bg-sand p-3.5" style={{ borderRadius: p.r }}>
-                    <span className="flex size-7 items-center justify-center rounded-full bg-white text-[13px] font-extrabold">{p.n}</span>
-                    <span className="text-sm font-bold">{p.t}</span>
-                  </div>
-                ))}
+            <Src>Source: Airbnb Resource Centre, How search works on Airbnb.</Src>
+          </div>
+          <div className="rounded-[28px] bg-white p-6 md:p-8">
+            <div className="hidden grid-cols-[160px_minmax(0,1fr)] gap-4 border-b border-navy pb-3 text-[12px] font-medium text-grey-500 md:grid">
+              <span>Factor</span>
+              <span>What we optimise</span>
+            </div>
+            {ranking.map((r, i) => (
+              <div key={r.f} className="grid grid-cols-1 gap-1 border-b border-grey-200 py-4 last:border-b-0 md:grid-cols-[160px_minmax(0,1fr)] md:gap-4">
+                <span className="flex items-center gap-2 text-[15px] font-semibold text-navy">
+                  {i < 3 && <span className="size-1.5 rounded-full bg-pink" aria-hidden="true" />}
+                  {r.f}
+                </span>
+                <span className="text-[14px] leading-[1.55] text-grey-500">{r.o}</span>
               </div>
-              <div>
-                <h3 className="m-0 mb-[18px] text-[22px] font-extrabold">The cover photo</h3>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PHOTOS */}
+      <section id="photos" className={sec}>
+        <div className="wrap">
+          <Label>Photos</Label>
+          <H2>
+            Win the click, <A>then win the booking</A>
+          </H2>
+          <Lead>Your first photo is the big image in search. Your first five make the grid at the top of your listing. Airbnb’s advice: “Make sure the first one is amazing.”</Lead>
+          <div className="mt-14 grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16">
+            <div className="grid grid-cols-2 gap-2 md:h-[380px] md:grid-cols-[2fr_1fr_1fr] md:grid-rows-2">
+              <div className="col-span-2 flex min-h-[200px] flex-col justify-between rounded-[20px] bg-navy p-5 text-white md:col-span-1 md:row-span-2 md:rounded-l-[28px] md:rounded-r-none">
+                <Pin n={1} />
+                <span className="text-[18px] font-semibold tracking-[-0.015em]">Cover: your standout feature</span>
+              </div>
+              {topFive.map((p, i) => (
+                <div
+                  key={p.n}
+                  className={cn(
+                    "flex min-h-[120px] flex-col justify-between rounded-[16px] p-4 md:rounded-none",
+                    i % 2 ? "bg-grey-200" : "bg-grey-100",
+                    i === 1 && "md:rounded-tr-[28px]",
+                    i === 3 && "md:rounded-br-[28px]",
+                  )}
+                >
+                  <span className="flex size-7 items-center justify-center rounded-full bg-white text-[12px] font-semibold text-navy tabular-nums">{p.n}</span>
+                  <span className="text-[14px] font-semibold text-navy">{p.t}</span>
+                </div>
+              ))}
+            </div>
+            <div>
+              <H3 className="text-[24px] md:text-[26px]">The cover photo</H3>
+              <div className="border-t border-navy">
                 {cover.map((c) => (
-                  <div key={c.b} className="mb-4 flex gap-3">
-                    <PinkCheck />
-                    <p className="m-0 text-base leading-[1.55] text-ink-copy">
-                      <strong className="text-ink">{c.b}</strong> {c.t}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2">
-              <div className={cn(card, "p-7")}>
-                <h3 className="m-0 mb-4 text-[19px] font-extrabold">Airbnb’s photo tour, done properly</h3>
-                {photoTour.map((t) => (
-                  <p key={t} className="relative m-0 mb-3 pl-[18px] text-[15px] leading-[1.55] text-ink-copy">
-                    <span className="absolute top-[9px] left-0 size-1.5 rounded-full bg-coral" aria-hidden="true" />
-                    {t}
-                  </p>
-                ))}
-              </div>
-              <div className={cn(card, "bg-[#FAFAFB] p-7")}>
-                <h3 className="m-0 mb-4 text-[19px] font-extrabold">Photo mistakes we fix</h3>
-                {photoMistakes.map((m) => (
-                  <p key={m} className="m-0 mb-3 flex gap-2.5 text-[15px] leading-[1.55] text-ink-copy">
-                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" className="mt-[3px] flex-none">
-                      <path d="M6 6l12 12M18 6L6 18" stroke="#5F6B75" strokeWidth="2.4" strokeLinecap="round" />
-                    </svg>
-                    {m}
+                  <p key={c.b} className="m-0 flex gap-3 border-b border-grey-200 py-4 text-[15px] leading-[1.55] text-grey-700">
+                    <Tick />
+                    <span>
+                      <strong className="text-navy">{c.b}</strong> {c.t}
+                    </span>
                   </p>
                 ))}
               </div>
             </div>
-            {isToolLive(photoShotListSlug) && (
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[18px] border border-line bg-white px-6 py-5" data-photo-planner-link>
-                <p className="m-0 text-[15px] leading-[1.6] text-ink-copy">
-                  <strong className="text-ink">Plan your own shoot.</strong> Our free planner gives you your photo order, a shot list for every room and captions with your real details.
-                </p>
-                <SmartLink href={toolLink(toolBySlug(photoShotListSlug)!)} className="btn btn-coral rounded-full">
-                  Plan my photos (free tool) →
-                </SmartLink>
-              </div>
-            )}
-            <Src>Source: Airbnb Resource Centre, How to organise listing photos into a home tour.</Src>
           </div>
-        </section>
-
-        {/* TITLE */}
-        <section id="title" className={cn(sec, "bg-sand")}>
-          <div className={W}>
-            <Eyebrow>Title</Eyebrow>
-            <H2>Under 50 characters, front-loaded</H2>
-            <Lead className="mb-9">
-              Airbnb recommends fewer than 50 characters, because longer titles get cut off. No capitals on every word, no
-              emojis, and don’t repeat the city or bed count: search already shows them.
-            </Lead>
-            <div className="mb-10 flex flex-wrap items-center gap-2.5">
-              <span className="rounded-xl bg-ink px-[18px] py-3 text-base font-bold text-white">Standout feature</span>
-              <span className="text-[22px] font-extrabold text-brand">+</span>
-              <span className="rounded-xl border-[1.5px] border-ink bg-white px-[18px] py-3 text-base font-bold">Who it’s ideal for, or a key benefit</span>
-              <span className="text-[22px] font-extrabold text-brand">+</span>
-              <span className="rounded-xl border-[1.5px] border-ink bg-white px-[18px] py-3 text-base font-bold">Location hook</span>
-            </div>
-            <div className={cn(card, "overflow-hidden p-0")}>
-              {titles.map((t) => (
-                <div key={t.weak} className="grid grid-cols-1 items-center gap-x-6 gap-y-3 border-b border-line-4 px-7 py-[22px] last:border-b-0 md:grid-cols-3">
-                  <span className="text-[15px] text-muted line-through">{t.weak}</span>
-                  <span className="flex flex-wrap items-center gap-2.5 text-base font-bold">
-                    {t.good}
-                    <span className="rounded-md bg-green-100 px-2 py-[3px] text-xs font-bold text-green">{t.len}</span>
-                  </span>
-                  <span className="text-sm leading-normal text-body">{t.why}</span>
-                </div>
+          <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="rounded-[28px] bg-grey-50 p-7 md:p-8">
+              <h3 className="m-0 mb-5 text-[19px] font-semibold text-navy">Airbnb’s photo tour, done properly</h3>
+              {photoTour.map((t, i) => (
+                <p key={t} className="m-0 mb-3 flex gap-3 text-[15px] leading-[1.55] text-grey-700">
+                  <span className="mt-0.5 w-5 flex-none text-[12px] font-semibold text-pink tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  {t}
+                </p>
               ))}
             </div>
-            <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
-              <p className="m-0 text-[15px] leading-[1.6] text-ink-copy">
-                <strong className="text-ink">The data:</strong> in a 2026 study of 70,000+ US two-bed listings, titles of 1
-                to 20 characters sat about 7% below their area’s median nightly rate. The authors stress it’s a correlation,
-                not proof. Use the space you have, wisely.
-              </p>
-              <p className="m-0 text-[15px] leading-[1.6] text-ink-copy">
-                <strong className="text-ink">Seasonal tip:</strong> swap one phrase for an event, like “walk to the Christmas
-                market” or “10 min to the racecourse”, then switch back afterwards.
-              </p>
-            </div>
-            {isToolLive(titleCheckerSlug) && (
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[18px] border border-line bg-white px-6 py-5" data-title-checker-link>
-                <p className="m-0 text-[15px] leading-[1.6] text-ink-copy">
-                  <strong className="text-ink">Check your own title in a minute.</strong> Our free checker counts characters, flags capitals, emoji and repeated details, and suggests titles that fit.
+            <div className="rounded-[28px] border border-grey-200 p-7 md:p-8">
+              <h3 className="m-0 mb-5 text-[19px] font-semibold text-navy">Photo mistakes we fix</h3>
+              {photoMistakes.map((m) => (
+                <p key={m} className="m-0 mb-3 flex gap-3 text-[15px] leading-[1.55] text-grey-700">
+                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" className="mt-1 flex-none">
+                    <path d="M6 6l12 12M18 6L6 18" stroke="#A1A1A6" strokeWidth="2.6" strokeLinecap="round" />
+                  </svg>
+                  {m}
                 </p>
-                <SmartLink href={toolLink(toolBySlug(titleCheckerSlug)!)} className="btn btn-coral rounded-full">
-                  Check my title (free tool) →
-                </SmartLink>
-              </div>
-            )}
-            <Src>Sources: Airbnb, Guidelines for writing your listing title; IntelliHost, title length study (US data).</Src>
+              ))}
+            </div>
           </div>
-        </section>
+          {isToolLive(photoShotListSlug) && (
+            <ToolCard data={{ "data-photo-planner-link": "" }} href={toolLink(toolBySlug(photoShotListSlug)!)} cta="Plan my photos (free tool)">
+              <strong className="text-navy">Plan your own shoot.</strong> Our free planner gives you your photo order, a shot list for every room and captions with your real details.
+            </ToolCard>
+          )}
+          <Src>Source: Airbnb Resource Centre, How to organise listing photos into a home tour.</Src>
+        </div>
+      </section>
 
-        {/* DESCRIPTION */}
-        <section id="description" className={sec}>
-          <div className={cn(W, split)}>
+      {/* TITLE */}
+      <section id="title" className={cn(sec, "bg-grey-50")}>
+        <div className="wrap">
+          <Label>Title</Label>
+          <H2>
+            Under 50 characters, <A>front-loaded</A>
+          </H2>
+          <Lead>
+            Airbnb recommends fewer than 50 characters, because longer titles get cut off. No capitals on every word, no emojis, and don’t repeat the city or bed count: search already shows them.
+          </Lead>
+          <div className="mt-10 flex flex-wrap items-center gap-2.5">
+            <span className="rounded-full bg-navy px-5 py-3 text-[15px] font-semibold text-white">Standout feature</span>
+            <span className="text-[20px] font-semibold text-pink">+</span>
+            <span className="rounded-full bg-white px-5 py-3 text-[15px] font-semibold text-navy">Who it’s ideal for, or a key benefit</span>
+            <span className="text-[20px] font-semibold text-pink">+</span>
+            <span className="rounded-full bg-white px-5 py-3 text-[15px] font-semibold text-navy">Location hook</span>
+          </div>
+          <div className="mt-10 overflow-hidden rounded-[28px] bg-white">
+            {titles.map((t) => (
+              <div key={t.weak} className="grid grid-cols-1 items-center gap-x-8 gap-y-2 border-b border-grey-200 px-6 py-5 last:border-b-0 md:grid-cols-[1fr_1.3fr_1fr] md:px-8">
+                <span className="text-[14px] text-grey-400 line-through">{t.weak}</span>
+                <span className="flex flex-wrap items-center gap-2.5 text-[16px] font-semibold text-navy">
+                  {t.good}
+                  <span className="rounded-full bg-grey-100 px-2 py-0.5 text-[11px] font-semibold text-grey-700 tabular-nums">{t.len}/50</span>
+                </span>
+                <span className="text-[14px] leading-[1.5] text-grey-500">{t.why}</span>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <p className="m-0 text-[15px] leading-[1.6] text-grey-700">
+              <strong className="text-navy">The data:</strong> in a 2026 study of 70,000+ US two-bed listings, titles of 1 to 20 characters sat about 7% below their area’s median nightly rate. The
+              authors stress it’s a correlation, not proof. Use the space you have, wisely.
+            </p>
+            <p className="m-0 text-[15px] leading-[1.6] text-grey-700">
+              <strong className="text-navy">Seasonal tip:</strong> swap one phrase for an event, like “walk to the Christmas market” or “10 min to the racecourse”, then switch back afterwards.
+            </p>
+          </div>
+          {isToolLive(titleCheckerSlug) && (
+            <ToolCard data={{ "data-title-checker-link": "" }} href={toolLink(toolBySlug(titleCheckerSlug)!)} cta="Check my title (free tool)">
+              <strong className="text-navy">Check your own title in a minute.</strong> Our free checker counts characters, flags capitals, emoji and repeated details, and suggests titles that fit.
+            </ToolCard>
+          )}
+          <Src>Sources: Airbnb, Guidelines for writing your listing title; IntelliHost, title length study (US data).</Src>
+        </div>
+      </section>
+
+      {/* DESCRIPTION */}
+      <section id="description" className={sec}>
+        <div className="wrap">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-20">
             <div>
-              <Eyebrow>Description</Eyebrow>
-              <H2>Answer questions before guests ask them</H2>
-              <Lead className="mb-8">The main description holds 500 characters, and it’s what most guests read. Sell here; put the detail in the other sections.</Lead>
-              <ol className="m-0 list-none p-0">
+              <Label>Description</Label>
+              <H2>
+                Answer questions <A>before guests ask them</A>
+              </H2>
+              <Lead>The main description holds 500 characters, and it’s what most guests read. Sell here; put the detail in the other sections.</Lead>
+              <ol className="m-0 mt-8 list-none border-t border-navy p-0">
                 {descSteps.map((d, i) => (
-                  <li key={d.b} className="mb-[18px] flex items-start gap-4">
-                    <span className="flex size-[30px] flex-none items-center justify-center rounded-full border-[1.5px] border-ink text-[13px] font-extrabold">
-                      {i + 1}
-                    </span>
-                    <p className="m-0 mt-[3px] text-base leading-[1.55] text-ink-copy">
-                      <strong className="text-ink">{d.b}</strong> {d.t}
+                  <li key={d.b} className="flex items-start gap-4 border-b border-grey-200 py-4">
+                    <Pin n={i + 1} className="shadow-none" />
+                    <p className="m-0 mt-0.5 text-[15px] leading-[1.55] text-grey-700">
+                      <strong className="text-navy">{d.b}</strong> {d.t}
                     </p>
                   </li>
                 ))}
               </ol>
             </div>
             <div>
-              <div className="rounded-[20px] bg-white p-7 shadow-[0_18px_48px_rgba(20,33,43,0.08)]">
-                <div className="mb-[18px] flex items-center justify-between">
-                  <span className="text-[13px] font-bold text-muted">Example description</span>
-                  <span className="rounded-md bg-green-100 px-2 py-1 text-xs font-bold text-green">418 / 500</span>
+              <div className="rounded-[28px] border border-grey-200 p-7 md:p-8">
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="text-[13px] font-medium text-grey-500">Example description</span>
+                  <span className="rounded-full bg-grey-100 px-2.5 py-1 text-[12px] font-semibold text-grey-700 tabular-nums">418 / 500</span>
                 </div>
-                <p className="m-0 text-base leading-[1.75] text-ink">
-                  Wake up to canal views in this bright 2-bed flat, a 4-minute walk from Piccadilly station. Perfect for
-                  couples, small families and work trips: a king bed, a sofa bed, a proper desk and 300 Mbps Wi-Fi. Free
-                  secure parking for one car, self check-in, and a fully equipped kitchen. Bars and cafes on the doorstep,
-                  and the city centre 10 minutes away on foot. Book your dates; we look forward to hosting you.
+                <p className="m-0 text-[16px] leading-[1.75] text-navy">
+                  Wake up to canal views in this bright 2-bed flat, a 4-minute walk from Piccadilly station. Perfect for couples, small families and work trips: a king bed, a sofa bed, a proper desk
+                  and 300 Mbps Wi-Fi. Free secure parking for one car, self check-in, and a fully equipped kitchen. Bars and cafes on the doorstep, and the city centre 10 minutes away on foot. Book
+                  your dates; we look forward to hosting you.
                 </p>
               </div>
-              <div className="mt-5 rounded-2xl bg-coral-50 px-6 py-[22px]">
-                <p className="m-0 text-[15px] leading-[1.6] text-ink-copy">
-                  <strong className="text-ink">Honest note on keywords:</strong> Airbnb matches guests mainly on location,
-                  dates, price and filters. Your description drives the decision to book more than your ranking. Write for
-                  people first. With AI search (live in the US since the 2026 Fall Update), clear, specific facts matter even
-                  more, because they’re what AI can match and summarise. Say the downsides too (stairs, street noise): it
-                  protects your accuracy rating.
+              <div className="mt-4 rounded-[24px] bg-grey-50 p-6">
+                <p className="m-0 text-[15px] leading-[1.6] text-grey-700">
+                  <strong className="text-navy">Honest note on keywords:</strong> Airbnb matches guests mainly on location, dates, price and filters. Your description drives the decision to book more
+                  than your ranking. Write for people first. With AI search (live in the US since the 2026 Fall Update), clear, specific facts matter even more, because they’re what AI can match and
+                  summarise. Say the downsides too (stairs, street noise): it protects your accuracy rating.
                 </p>
               </div>
             </div>
-            {isToolLive(descriptionBuilderSlug) && (
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[18px] border border-line bg-white px-6 py-5" data-description-builder-link>
-                <p className="m-0 text-[15px] leading-[1.6] text-ink-copy">
-                  <strong className="text-ink">Write your own in three minutes.</strong> Our free builder turns your facts into all four description sections, within the limits and with no vague words.
-                </p>
-                <SmartLink href={toolLink(toolBySlug(descriptionBuilderSlug)!)} className="btn btn-coral rounded-full">
-                  Build my description (free tool) →
-                </SmartLink>
-              </div>
-            )}
           </div>
-        </section>
+          {isToolLive(descriptionBuilderSlug) && (
+            <ToolCard data={{ "data-description-builder-link": "" }} href={toolLink(toolBySlug(descriptionBuilderSlug)!)} cta="Build my description (free tool)">
+              <strong className="text-navy">Write your own in three minutes.</strong> Our free builder turns your facts into all four description sections, within the limits and with no vague words.
+            </ToolCard>
+          )}
+        </div>
+      </section>
 
-        {/* AMENITIES */}
-        <section id="amenities" className={cn(sec, "bg-ink text-white")}>
-          <div className={W}>
-            <Eyebrow className="text-coral-200">Amenities</Eyebrow>
-            <H2 className="text-white">Show up in every filter you qualify for</H2>
-            <Lead className="mb-10 text-mist">
-              Guests filter by amenities, so one missing tick can hide you from a search. Airbnb’s most-searched amenities
-              worldwide in 2025:
-            </Lead>
-            <ol className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 md:grid-cols-5">
-              {amenities.map((a, i) => (
-                <li key={a.h} className="rounded-[14px] bg-night-field px-5 py-[18px]">
-                  <div className="mb-1.5 flex items-baseline gap-2.5">
-                    <span className="text-sm font-extrabold text-coral-200">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="text-[17px] font-bold">{a.h}</span>
-                  </div>
-                  <p className="m-0 text-sm leading-normal text-mist">{a.t}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="m-0 mt-8 text-base leading-[1.6] text-[#E4E9ED]">
-              <strong className="text-white">Often missed in UK listings:</strong> dedicated workspace, EV charger, pets
-              allowed, travel cot and high chair, garden, step-free access, long-term stays allowed.
+      {/* AMENITIES */}
+      <section id="amenities" className={cn(sec, "ui-dark")}>
+        <div className="wrap">
+          <Label>Amenities</Label>
+          <H2>
+            Show up in every filter <A>you qualify for</A>
+          </H2>
+          <Lead>Guests filter by amenities, so one missing tick can hide you from a search. Airbnb’s most-searched amenities worldwide in 2025:</Lead>
+          <ol className="m-0 mt-12 grid list-none grid-cols-2 gap-2 p-0 md:grid-cols-3 lg:grid-cols-5">
+            {amenities.map((a, i) => (
+              <li key={a.h} className="flex min-h-[150px] flex-col justify-between gap-4 rounded-[22px] bg-white/[0.06] p-5">
+                <span className="text-[12px] font-semibold text-pink tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span>
+                  <span className="mb-1 block text-[17px] font-semibold text-white">{a.h}</span>
+                  <span className="block text-[13px] leading-[1.5] text-white/60">{a.t}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p className="m-0 mt-10 max-w-[860px] text-[16px] leading-[1.6] text-white/75">
+            <strong className="text-white">Often missed in UK listings:</strong> dedicated workspace, EV charger, pets allowed, travel cot and high chair, garden, step-free access, long-term stays
+            allowed.
+          </p>
+          <Src dark>Source: Airbnb Resource Centre, The amenities guests want (2025 search data).</Src>
+        </div>
+      </section>
+
+      {/* GUEST FAVOURITES */}
+      <section id="favourites" className={sec}>
+        <div className="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <Label>Reviews and badges</Label>
+            <H2>
+              How Guest Favourites <A>are chosen</A>
+            </H2>
+            <Lead>Airbnb’s Guest Favourite badge goes to its most-loved homes. Top listings can show a top 1%, 5% or 10% highlight; the bottom 10% get a label instead.</Lead>
+            <p className="m-0 mt-6 text-[15px] leading-[1.6] text-grey-700">
+              <strong className="text-navy">Where optimisation helps:</strong> accurate photos protect your accuracy score, clear check-in photos protect your check-in score, and honest notes prevent
+              the disappointment behind low ratings.
             </p>
-            <Src className="text-[#AEB9C2]">Source: Airbnb Resource Centre, The amenities guests want (2025 search data).</Src>
+            <Src>Source: Airbnb Help, Guest favourites and highlights.</Src>
           </div>
-        </section>
-
-        {/* GUEST FAVOURITES */}
-        <section id="favourites" className={sec}>
-          <div className={cn(W, split)}>
-            <div>
-              <Eyebrow>Reviews and badges</Eyebrow>
-              <H2>How Guest Favourites are chosen</H2>
-              <Lead>
-                Airbnb’s Guest Favourite badge goes to its most-loved homes. Top listings can show a top 1%, 5% or 10%
-                highlight; the bottom 10% get a label instead.
-              </Lead>
-              <p className="m-0 mt-6 text-base leading-[1.6] text-ink-copy">
-                <strong className="text-ink">Where optimisation helps:</strong> accurate photos protect your accuracy score,
-                clear check-in photos protect your check-in score, and honest notes prevent the disappointment behind low
-                ratings.
-              </p>
-              <Src>Source: Airbnb Help, Guest favourites and highlights.</Src>
-            </div>
-            <div className={cn(card, "p-7")}>
-              <p className="m-0 mb-[18px] text-[13px] font-extrabold tracking-[1px] text-muted">WHAT AIRBNB LOOKS AT</p>
-              {guestFavourite.map((g) => (
-                <div key={g} className="flex gap-3 border-t border-line-4 py-3.5">
-                  <PinkCheck />
-                  <span className="text-[15px] leading-normal">{g}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* LONG STAYS */}
-        <section id="longstays" className={cn(sec, "bg-sand")}>
-          <div className={W}>
-            <Eyebrow>Longer stays</Eyebrow>
-            <H2>Fill quiet months and cut turnovers</H2>
-            <Lead className="mb-10">Longer bookings mean fewer cleans, fewer empty nights and steadier income.</Lead>
-            <div className="mb-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-              {[
-                ["7+ nights", "Weekly discount applies"],
-                ["28+ nights", "Monthly discount applies"],
-                ["10% or more", "Discounts at this level show in search results"],
-              ].map(([h, t]) => (
-                <div key={h} className={card}>
-                  <div className="text-[32px] font-extrabold tracking-[-1px]">{h}</div>
-                  <p className="m-0 mt-1.5 text-[15px] text-body">{t}</p>
-                </div>
-              ))}
-            </div>
-            <h3 className="m-0 mb-[18px] text-[22px] font-extrabold">Write for the guests who stay longer</h3>
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-4">
-              {longStayGuests.map((g) => (
-                <div key={g.h} className={card}>
-                  <h4 className="m-0 mb-2.5 text-[17px] font-extrabold">{g.h}</h4>
-                  <p className="m-0 mb-3.5 text-sm leading-[1.55] text-body">{g.want}</p>
-                  <p className="m-0 border-t border-line-4 pt-3.5 text-sm leading-[1.55]">
-                    <strong>Show:</strong> {g.show}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 flex items-start gap-4 rounded-2xl border-[1.5px] border-ink bg-white px-6 py-[22px]">
-              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" className="flex-none">
-                <path d="M12 3l10 18H2L12 3z" fill="none" stroke="#14212B" strokeWidth="2" strokeLinejoin="round" />
-                <path d="M12 10v5M12 18v.5" stroke="#14212B" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-              <p className="m-0 text-[15px] leading-[1.6] text-ink-copy">
-                <strong className="text-ink">Check the rules first.</strong> In London, homes can be let short-term for up to
-                90 nights a year without planning permission. In England, a stay that becomes a guest’s main home may be
-                treated as a tenancy. For stays of several months, get advice before you accept.
-              </p>
-            </div>
-            <Src>Source: Airbnb Help, Weekly and monthly discounts.</Src>
-          </div>
-        </section>
-
-        {/* EVENTS */}
-        <section id="events" className={sec}>
-          <div className={W}>
-            <Eyebrow>Seasonal and event updates</Eyebrow>
-            <H2>Be the obvious choice when demand peaks</H2>
-            <Lead className="mb-10">Before big events, we update your cover photo, a title phrase and your opening line, then switch back afterwards.</Lead>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
-              {events.map((e) => (
-                <div key={e.m} className="rounded-[14px] border border-line p-5">
-                  <p className="m-0 mb-2 text-[13px] font-extrabold tracking-[0.6px] text-brand">{e.m}</p>
-                  <p className="m-0 mb-2.5 text-[15px] leading-[1.45] font-bold">{e.ev}</p>
-                  <p className="m-0 text-sm leading-normal text-body">{e.up}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
-              <div className="rounded-2xl bg-green-100 p-[26px]">
-                <h3 className="m-0 mb-3.5 text-lg font-extrabold text-ink">Event cover photos: do</h3>
-                <p className="m-0 mb-2.5 text-[15px] leading-[1.55] text-ink-hover">
-                  Use a real seasonal photo of your home: the living room at Christmas, the garden in bloom.
-                </p>
-                <p className="m-0 mb-2.5 text-[15px] leading-[1.55] text-ink-hover">
-                  Keep any caption small, with the property as the main image (Airbnb cover only).
-                </p>
-                <p className="m-0 text-[15px] leading-[1.55] text-ink-hover">Switch back after the event, so the listing stays accurate.</p>
+          <div className="rounded-[28px] bg-grey-50 p-7 md:p-8">
+            <p className="m-0 mb-4 text-[14px] font-semibold text-navy">What Airbnb looks at</p>
+            {guestFavourite.map((g) => (
+              <div key={g} className="flex gap-3 border-t border-grey-200 py-3.5">
+                <Tick />
+                <span className="text-[15px] leading-[1.5] text-grey-700">{g}</span>
               </div>
-              <div className="rounded-2xl bg-coral-50 p-[26px]">
-                <h3 className="m-0 mb-3.5 text-lg font-extrabold text-ink">Don’t</h3>
-                <p className="m-0 mb-2.5 text-[15px] leading-[1.55] text-[#3A2A2A]">
-                  Add logos, phone numbers, websites or QR codes: they break off-platform rules.
-                </p>
-                <p className="m-0 text-[15px] leading-[1.55] text-[#3A2A2A]">
-                  Use text on Vrbo or Booking.com photos: Vrbo reportedly blocks photos with text.
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* LONG STAYS */}
+      <section id="longstays" className={cn(sec, "bg-grey-50")}>
+        <div className="wrap">
+          <Label>Longer stays</Label>
+          <H2>
+            Fill quiet months <A>and cut turnovers</A>
+          </H2>
+          <Lead>Longer bookings mean fewer cleans, fewer empty nights and steadier income.</Lead>
+          <div className="mt-12 grid grid-cols-1 border-t border-navy md:grid-cols-3">
+            {[
+              ["7+ nights", "Weekly discount applies"],
+              ["28+ nights", "Monthly discount applies"],
+              ["10% or more", "Discounts at this level show in search results"],
+            ].map(([h, t], i) => (
+              <div key={h} className={cn("pt-6 pr-6 pb-2", i > 0 && "md:border-l md:border-grey-200 md:pl-8")}>
+                <p className="m-0 mb-2 text-[40px] leading-none font-bold tracking-[-0.045em] text-navy tabular-nums">{h}</p>
+                <p className="m-0 text-[14px] text-grey-500">{t}</p>
+              </div>
+            ))}
+          </div>
+          <H3 className="mt-16">Write for the guests who stay longer</H3>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {longStayGuests.map((g) => (
+              <div key={g.h} className="rounded-[24px] bg-white p-6">
+                <h4 className="m-0 mb-2.5 text-[17px] font-semibold text-navy">{g.h}</h4>
+                <p className="m-0 mb-4 text-[14px] leading-[1.55] text-grey-500">{g.want}</p>
+                <p className="m-0 border-t border-grey-200 pt-4 text-[14px] leading-[1.55] text-navy">
+                  <strong className="font-semibold">Show:</strong> {g.show}
                 </p>
               </div>
-            </div>
-            <Src>Check exact event dates every year; some, like Glastonbury, take fallow years.</Src>
+            ))}
           </div>
-        </section>
+          <div className="mt-4 flex items-start gap-4 rounded-[24px] bg-navy p-6 text-white">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" className="mt-0.5 flex-none">
+              <path d="M12 3l10 18H2L12 3z" fill="none" stroke="#F0595A" strokeWidth="2" strokeLinejoin="round" />
+              <path d="M12 10v5M12 18v.5" stroke="#F0595A" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+            <p className="m-0 text-[15px] leading-[1.6] text-white/80">
+              <strong className="text-white">Check the rules first.</strong> In London, homes can be let short-term for up to 90 nights a year without planning permission. In England, a stay that
+              becomes a guest’s main home may be treated as a tenancy. For stays of several months, get advice before you accept.
+            </p>
+          </div>
+          <Src>Source: Airbnb Help, Weekly and monthly discounts.</Src>
+        </div>
+      </section>
 
-        {/* COMPETITORS */}
-        <section id="competitors" className={cn(sec, "bg-sand")}>
-          <div className={cn(W, split)}>
-            <div>
-              <Eyebrow>Competitor analysis</Eyebrow>
-              <H2>See your listing the way guests do: next to the others</H2>
-              <Lead className="mb-7">For every audit we review 8 to 12 comparable listings: same area, similar size and guest numbers.</Lead>
+      {/* EVENTS */}
+      <section id="events" className={sec}>
+        <div className="wrap">
+          <Label>Seasonal and event updates</Label>
+          <H2>
+            Be the obvious choice <A>when demand peaks</A>
+          </H2>
+          <Lead>Before big events, we update your cover photo, a title phrase and your opening line, then switch back afterwards.</Lead>
+          <div className="mt-12 grid grid-cols-2 gap-2 md:grid-cols-4">
+            {events.map((e, i) => (
+              <div key={e.m} className={cn("flex flex-col justify-between gap-5 rounded-[22px] p-5 sm:min-h-[200px]", i === 7 ? "bg-navy text-white" : i % 2 ? "bg-grey-100" : "bg-grey-50")}>
+                <p className={cn("m-0 text-[13px] font-semibold", i === 7 ? "text-[#F8A3A4]" : "text-pink")}>{e.m}</p>
+                <div>
+                  <p className={cn("m-0 mb-2 text-[15px] leading-[1.4] font-semibold", i === 7 ? "text-white" : "text-navy")}>{e.ev}</p>
+                  <p className={cn("m-0 text-[13px] leading-[1.5]", i === 7 ? "text-white/65" : "text-grey-500")}>{e.up}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="rounded-[24px] border border-grey-200 p-7">
+              <h3 className="m-0 mb-4 flex items-center gap-2 text-[18px] font-semibold text-navy">
+                <Tick />
+                Event cover photos: do
+              </h3>
+              <p className="m-0 mb-2.5 text-[15px] leading-[1.55] text-grey-700">Use a real seasonal photo of your home: the living room at Christmas, the garden in bloom.</p>
+              <p className="m-0 mb-2.5 text-[15px] leading-[1.55] text-grey-700">Keep any caption small, with the property as the main image (Airbnb cover only).</p>
+              <p className="m-0 text-[15px] leading-[1.55] text-grey-700">Switch back after the event, so the listing stays accurate.</p>
+            </div>
+            <div className="rounded-[24px] bg-[#FDECEC] p-7">
+              <h3 className="m-0 mb-4 text-[18px] font-semibold text-navy">Don’t</h3>
+              <p className="m-0 mb-2.5 text-[15px] leading-[1.55] text-grey-700">Add logos, phone numbers, websites or QR codes: they break off-platform rules.</p>
+              <p className="m-0 text-[15px] leading-[1.55] text-grey-700">Use text on Vrbo or Booking.com photos: Vrbo reportedly blocks photos with text.</p>
+            </div>
+          </div>
+          <Src>Check exact event dates every year; some, like Glastonbury, take fallow years.</Src>
+        </div>
+      </section>
+
+      {/* COMPETITORS */}
+      <section id="competitors" className={cn(sec, "bg-grey-50")}>
+        <div className="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <Label>Competitor analysis</Label>
+            <H2>
+              See your listing the way guests do: <A>next to the others</A>
+            </H2>
+            <Lead>For every audit we review 8 to 12 comparable listings: same area, similar size and guest numbers.</Lead>
+            <div className="mt-8 border-t border-navy">
               {competitorChecks.map((c) => (
-                <Row key={c.w} k={c.w}>
-                  <span className="text-[15px] text-body">{c.s}</span>
-                </Row>
-              ))}
-            </div>
-            <div className="rounded-[20px] bg-white p-7 shadow-[0_18px_48px_rgba(20,33,43,0.08)]">
-              <div className="mb-[22px] flex items-center justify-between">
-                <span className="text-base font-extrabold">Your one-page snapshot</span>
-                <span className="rounded-full bg-coral-50 px-2.5 py-1.5 text-xs font-bold text-brand-deep">Sample layout</span>
-              </div>
-              <p className="m-0 mb-2 text-xs font-extrabold tracking-[1px] text-green">WHERE YOU LEAD</p>
-              <p className="m-0 mb-5 text-[15px] leading-[1.55]">[Rating above area average · Parking · Self check-in]</p>
-              <p className="m-0 mb-2 text-xs font-extrabold tracking-[1px] text-brand-deep">WHERE YOU LAG</p>
-              <p className="m-0 mb-[22px] text-[15px] leading-[1.55]">[Cover photo · No monthly discount · 3-night minimum]</p>
-              <div className="rounded-[14px] bg-ink p-5 text-white">
-                <p className="m-0 mb-3 text-xs font-extrabold tracking-[1px] text-coral-200">3 CHANGES MOST LIKELY TO HELP</p>
-                <p className="m-0 mb-2 text-[15px]">1. [Swap cover to the garden photo]</p>
-                <p className="m-0 mb-2 text-[15px]">2. [Add a 15% monthly discount]</p>
-                <p className="m-0 text-[15px]">3. [Allow 2-night stays mid-week]</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* PLATFORMS */}
-        <section id="platforms" className={sec}>
-          <div className={W}>
-            <Eyebrow>Multi-platform listing</Eyebrow>
-            <H2>Don’t rely on one platform</H2>
-            <Lead className="mb-10">
-              We set up and keep your listing consistent on other channels, connected through your channel manager so your
-              calendar never double-books.
-            </Lead>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {platforms.map((p) => (
-                <div key={p.n} className={card}>
-                  <h3 className="m-0 mb-1.5 text-lg font-extrabold">{p.n}</h3>
-                  <p className="m-0 mb-3 text-sm font-bold text-brand">{p.best}</p>
-                  <p className="m-0 text-sm leading-[1.55] text-body">{p.note}</p>
+                <div key={c.w} className="grid grid-cols-1 gap-1 border-b border-grey-200 py-3.5 sm:grid-cols-[1fr_1fr] sm:gap-4">
+                  <span className="text-[14px] font-semibold text-navy">{c.w}</span>
+                  <span className="text-[14px] text-grey-500">{c.s}</span>
                 </div>
               ))}
             </div>
-            <div className="mt-5 rounded-2xl bg-[#F5F6F7] px-[26px] py-6">
-              <p className="m-0 mb-2.5 text-base font-extrabold">Two platforms that no longer fit</p>
-              <p className="m-0 mb-2 text-[15px] leading-[1.6] text-ink-copy">
-                <strong className="text-ink">Holiday Lettings and FlipKey:</strong> Tripadvisor stopped taking holiday rental
-                bookings for stays from 1 November 2024.
-              </p>
-              <p className="m-0 text-[15px] leading-[1.6] text-ink-copy">
-                <strong className="text-ink">OpenRent:</strong> built for long-term tenancies, not short lets.
-              </p>
-            </div>
-            <Src>Sources: Skift, September 2024; Short Term Rentalz, October 2020 (HomeAway became Vrbo in the UK).</Src>
           </div>
-        </section>
+          <div className="rounded-[28px] bg-white p-7 md:p-8">
+            <div className="mb-6 flex items-center justify-between">
+              <span className="text-[16px] font-semibold text-navy">Your one-page snapshot</span>
+              <span className="rounded-full bg-grey-100 px-2.5 py-1 text-[12px] font-medium text-grey-700">Sample layout</span>
+            </div>
+            <p className="m-0 mb-1.5 text-[13px] font-semibold text-navy">Where you lead</p>
+            <p className="m-0 mb-5 text-[15px] leading-[1.55] text-grey-700">[Rating above area average · Parking · Self check-in]</p>
+            <p className="m-0 mb-1.5 text-[13px] font-semibold text-pink">Where you lag</p>
+            <p className="m-0 mb-6 text-[15px] leading-[1.55] text-grey-700">[Cover photo · No monthly discount · 3-night minimum]</p>
+            <div className="rounded-[20px] bg-navy p-5 text-white">
+              <p className="m-0 mb-3 text-[13px] font-semibold text-[#F8A3A4]">3 changes most likely to help</p>
+              <p className="m-0 mb-2 text-[15px]">1. [Swap cover to the garden photo]</p>
+              <p className="m-0 mb-2 text-[15px]">2. [Add a 15% monthly discount]</p>
+              <p className="m-0 text-[15px]">3. [Allow 2-night stays mid-week]</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        {/* PROCESS */}
-        <section id="process" className={cn(sec, "bg-sand")}>
-          <div className={W}>
-            <Eyebrow>How it works</Eyebrow>
-            <H2 className="mb-11">Six steps, and you approve every change</H2>
-            <ol className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 lg:grid-cols-3">
-              {process.map((s, i) => (
-                <li key={s.h} className="flex items-start gap-[18px] rounded-2xl bg-white p-6">
-                  <span className="flex-none text-[30px] leading-none font-extrabold tracking-[-1px] text-coral">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3 className="m-0 mt-0.5 mb-1.5 text-[17px] font-extrabold">{s.h}</h3>
-                    <p className="m-0 text-[15px] leading-[1.55] text-body">{s.t}</p>
+      {/* PLATFORMS */}
+      <section id="platforms" className={sec}>
+        <div className="wrap">
+          <Label>Multi-platform listing</Label>
+          <H2>
+            Don’t rely <A>on one platform</A>
+          </H2>
+          <Lead>We set up and keep your listing consistent on other channels, connected through your channel manager so your calendar never double-books.</Lead>
+          <div className="mt-12 border-t border-navy">
+            {platforms.map((p) => (
+              <div key={p.n} className="grid grid-cols-1 gap-2 border-b border-grey-200 py-5 md:grid-cols-[1fr_1fr_1.4fr] md:gap-8">
+                <span className="text-[17px] font-semibold tracking-[-0.01em] text-navy">{p.n}</span>
+                <span className="text-[14px] font-medium text-pink">{p.best}</span>
+                <span className="text-[14px] leading-[1.55] text-grey-500">{p.note}</span>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 rounded-[24px] bg-grey-50 p-6 md:p-7">
+            <p className="m-0 mb-3 text-[16px] font-semibold text-navy">Two platforms that no longer fit</p>
+            <p className="m-0 mb-2 text-[15px] leading-[1.6] text-grey-700">
+              <strong className="text-navy">Holiday Lettings and FlipKey:</strong> Tripadvisor stopped taking holiday rental bookings for stays from 1 November 2024.
+            </p>
+            <p className="m-0 text-[15px] leading-[1.6] text-grey-700">
+              <strong className="text-navy">OpenRent:</strong> built for long-term tenancies, not short lets.
+            </p>
+          </div>
+          <Src>Sources: Skift, September 2024; Short Term Rentalz, October 2020 (HomeAway became Vrbo in the UK).</Src>
+        </div>
+      </section>
+
+      {/* PROCESS */}
+      <section id="process" className={cn(sec, "bg-grey-50")}>
+        <div className="wrap">
+          <Label>How it works</Label>
+          <H2>
+            Six steps, <A>and you approve every change</A>
+          </H2>
+          <ol className="m-0 mt-12 grid list-none grid-cols-1 gap-2 p-0 md:grid-cols-2 lg:grid-cols-3">
+            {process.map((s, i) => (
+              <li key={s.h} className="flex items-start gap-4 rounded-[24px] bg-white p-6">
+                <Pin n={i + 1} className="shadow-none" />
+                <div>
+                  <h3 className="m-0 mt-0.5 mb-1.5 text-[17px] font-semibold text-navy">{s.h}</h3>
+                  <p className="m-0 text-[14px] leading-[1.55] text-grey-500">{s.t}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* HONEST + PROOF */}
+      <section id="proof" className={sec}>
+        <div className="wrap grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <Label>What to expect, honestly</Label>
+            <H2>
+              No hype, <A>no guaranteed rankings</A>
+            </H2>
+            <div className="mt-10 border-t border-navy">
+              {honest.map((h) => (
+                <div key={h.b} className="border-b border-grey-200 py-4">
+                  <p className="m-0 mb-1 text-[16px] font-semibold text-navy">{h.b}</p>
+                  <p className="m-0 text-[14px] leading-[1.55] text-grey-500">{h.t}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div>
+            <Label>Proof</Label>
+            <H2>
+              Before <A>and after</A>
+            </H2>
+            <div className="mt-10 grid gap-3">
+              {proof.map((p) => (
+                <div key={p.l} className="rounded-[24px] border border-grey-200 p-6">
+                  <div className="mb-4 flex flex-wrap justify-between gap-3">
+                    <span className="text-[16px] font-semibold text-navy">{p.l}</span>
+                    <span className="text-[13px] text-grey-500">{p.c}</span>
                   </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="rounded-[16px] bg-grey-50 p-4">
+                      <p className="m-0 mb-1 text-[12px] text-grey-500">Before</p>
+                      <p className="m-0 text-[24px] font-bold tracking-[-0.03em] text-grey-500 tabular-nums">{p.b}</p>
+                    </div>
+                    <div className="rounded-[16px] bg-navy p-4 text-white">
+                      <p className="m-0 mb-1 text-[12px] text-white/60">After</p>
+                      <p className="m-0 text-[24px] font-bold tracking-[-0.03em] tabular-nums">{p.a}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <Src>Real client data, shared with permission. Screenshots dated.</Src>
+          </div>
+        </div>
+      </section>
+
+      {/* AUDIT */}
+      <section id="audit" className={cn(sec, "ui-dark")}>
+        <div className="wrap grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <Label>Free listing audit</Label>
+            <H2>
+              Find out what’s holding <A>your listing back</A>
+            </H2>
+            <Lead>Send your listing link. Within 48 hours you get a scored report, plus the 3 changes most likely to make a difference, which you can make yourself.</Lead>
+            <ol className="m-0 mt-8 grid list-none grid-cols-1 gap-x-6 border-t border-white/10 p-0 sm:grid-cols-2">
+              {auditItems.map((a, i) => (
+                <li key={a} className="flex items-center gap-3 border-b border-white/10 py-3 text-[15px] text-white/80">
+                  <span className="text-[12px] font-semibold text-pink tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  {a}
                 </li>
               ))}
             </ol>
           </div>
-        </section>
+          <AuditForm />
+        </div>
+      </section>
 
-        {/* HONEST + PROOF */}
-        <section id="proof" className={sec}>
-          <div className={cn(W, split)}>
+      {/* PACKAGE */}
+      <section id="call" className="py-20 md:py-28">
+        <div className="wrap">
+          <div className="grid grid-cols-1 items-center gap-8 rounded-[32px] bg-grey-50 p-8 md:p-12 lg:grid-cols-[minmax(0,1.4fr)_auto]">
             <div>
-              <Eyebrow>What to expect, honestly</Eyebrow>
-              <H2 className="mb-7">No hype, no guaranteed rankings</H2>
-              {honest.map((h) => (
-                <div key={h.b} className="border-t border-line py-4">
-                  <p className="m-0 mb-1 text-base font-extrabold">{h.b}</p>
-                  <p className="m-0 text-[15px] leading-[1.55] text-body">{h.t}</p>
-                </div>
-              ))}
-            </div>
-            <div>
-              <Eyebrow>Proof</Eyebrow>
-              <H2 className="mb-7">Before and after</H2>
-              {proof.map((p) => (
-                <div key={p.l} className={cn(card, "mb-4")}>
-                  <div className="mb-3.5 flex flex-wrap justify-between gap-3">
-                    <span className="text-base font-extrabold">{p.l}</span>
-                    <span className="text-[13px] text-muted">{p.c}</span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="rounded-xl bg-[#F5F6F7] p-4">
-                      <p className="m-0 mb-1 text-xs font-extrabold text-muted">BEFORE</p>
-                      <p className="m-0 text-[22px] font-extrabold">{p.b}</p>
-                    </div>
-                    <div className="rounded-xl bg-coral-50 p-4">
-                      <p className="m-0 mb-1 text-xs font-extrabold text-brand-deep">AFTER</p>
-                      <p className="m-0 text-[22px] font-extrabold">{p.a}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-              <Src>Real client data, shared with permission. Screenshots dated.</Src>
-            </div>
-          </div>
-        </section>
-
-        {/* AUDIT FORM */}
-        <section id="audit" className="bg-ink text-white">
-          <div className={cn(W, split, sec, "items-center")}>
-            <div>
-              <Eyebrow className="text-coral-200">Free listing audit</Eyebrow>
-              <H2 className="text-white">Find out what’s holding your listing back</H2>
-              <Lead className="mb-6 text-mist">
-                Send your listing link. Within 48 hours you get a scored report, plus the 3 changes most likely to make a
-                difference, which you can make yourself.
-              </Lead>
-              <div className="flex flex-wrap gap-2">
-                {auditItems.map((a) => (
-                  <span key={a} className="rounded-full bg-night-field px-3.5 py-2 text-sm font-semibold text-[#E4E9ED]">
-                    {a}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <AuditForm />
-          </div>
-        </section>
-
-        {/* PACKAGE */}
-        <section id="call" className="bg-coral-50">
-          <div className={cn(W, "flex flex-wrap items-center justify-between gap-7 py-14")}>
-            <div className="flex-[1_1_520px]">
-              <h2 className="m-0 mb-2 text-[26px] font-extrabold tracking-[-0.6px]">{packageCta.title}</h2>
-              <p className="m-0 text-base leading-[1.6] text-ink-copy">{packageCta.text}</p>
+              <h2 className="m-0 mb-3 text-[28px] leading-[1.15] font-bold tracking-[-0.035em] text-navy md:text-[34px]">{packageCta.title}</h2>
+              <p className="m-0 max-w-[640px] text-[16px] leading-[1.6] text-grey-500">{packageCta.text}</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <a href="#audit" className={cn(pill, "btn-ink")}>
+              <a href="#audit" className="ui-btn ui-btn-primary">
                 Get a free audit
               </a>
-              <SmartLink href={brand.links.bookCall} className={pillOutline}>
+              <SmartLink href={brand.links.bookCall} className="ui-btn ui-btn-secondary">
                 Book a 20-minute call
               </SmartLink>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* FAQ */}
-        <section id="faq" className={sec}>
-          <div className={cn(W, split)}>
-            <div className="md:sticky md:top-6">
-              <Eyebrow>FAQ</Eyebrow>
-              <H2>Questions hosts ask us (and Google)</H2>
-              <Lead>Short, sourced answers. Can’t find yours? Ask us in the audit form.</Lead>
-            </div>
-            <div className="border-b border-line">
-              {faq.map((q) => (
-                <details key={q.q} className="group border-t border-line">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-[22px] text-lg font-bold text-ink [&::-webkit-details-marker]:hidden">
-                    {q.q}
-                    <PlusIcon />
-                  </summary>
-                  <p className="m-0 mb-[22px] text-base leading-[1.65] text-body">{q.a}</p>
-                </details>
-              ))}
-            </div>
+      {/* FAQ */}
+      <section id="faq" className={cn(sec, "pt-0 md:pt-0")}>
+        <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+          <div className="lg:sticky lg:top-24 lg:self-start">
+            <Label>FAQ</Label>
+            <H2>
+              Questions hosts ask us <A>(and Google)</A>
+            </H2>
+            <Lead>Short, sourced answers. Can’t find yours? Ask us in the audit form.</Lead>
           </div>
-        </section>
+          <div className="border-t border-navy">
+            {faq.map((q, i) => (
+              <details key={q.q} className="group border-b border-grey-200">
+                <summary className="flex cursor-pointer list-none items-start gap-5 py-5 [&::-webkit-details-marker]:hidden">
+                  <span className="w-7 flex-none pt-0.5 text-[13px] font-semibold text-pink tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="m-0 flex-1 text-[17px] leading-[1.4] font-semibold tracking-[-0.01em] text-navy">{q.q}</h3>
+                  <span className="mt-0.5 text-[20px] leading-none text-grey-400 transition-transform group-open:rotate-45" aria-hidden="true">
+                    +
+                  </span>
+                </summary>
+                <p className="m-0 pr-8 pb-5 pl-12 text-[16px] leading-[1.65] text-grey-700">{q.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
-        {/* RELATED + SOURCES */}
-        <section className="bg-sand">
-          <div className={cn(W, "py-[72px]")}>
-            <h2 className="m-0 mb-7 text-[26px] font-extrabold tracking-[-0.6px]">Keep going</h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
-              {related.map((r) => (
-                <SmartLink
-                  key={r.h}
-                  href={r.href}
-                  className="box-border flex min-h-[140px] flex-col gap-2 rounded-2xl bg-white p-6 text-ink no-underline hover:text-ink hover:shadow-[0_10px_28px_rgba(20,33,43,0.08)]"
-                >
-                  <span className="text-xs font-extrabold tracking-[1px] text-brand uppercase">{r.k}</span>
-                  <span className="text-[17px] font-extrabold">{r.h}</span>
-                  <span className="text-sm leading-normal text-body">{r.t}</span>
-                </SmartLink>
-              ))}
-            </div>
-            <details className="group mt-10 border-t border-[#DDD6C9]">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-[22px] text-[15px] font-bold text-ink [&::-webkit-details-marker]:hidden">
-                Sources used on this page
-                <PlusIcon size={18} />
-              </summary>
-              {sources.map((s) => (
-                <p key={s} className="m-0 mb-2 text-sm leading-normal text-body">
-                  {s}
-                </p>
-              ))}
-            </details>
+      {/* RELATED + SOURCES */}
+      <section className="bg-grey-50 py-16 md:py-20">
+        <div className="wrap">
+          <h2 className="m-0 mb-8 text-[24px] font-bold tracking-[-0.03em] text-navy">Keep going</h2>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map((r) => (
+              <SmartLink
+                key={r.h}
+                href={r.href}
+                className="group flex min-h-[150px] flex-col gap-2 rounded-[24px] bg-white p-6 text-navy no-underline transition-shadow hover:shadow-[0_20px_40px_-24px_rgba(20,33,43,0.35)]"
+              >
+                <span className="text-[12px] font-semibold text-pink">{r.k}</span>
+                <span className="text-[17px] font-semibold">{r.h}</span>
+                <span className="text-[14px] leading-[1.5] text-grey-500">{r.t}</span>
+              </SmartLink>
+            ))}
           </div>
-        </section>
-      </ServiceTocLayout>
+          <details className="group mt-10 border-t border-grey-200">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[15px] font-semibold text-navy [&::-webkit-details-marker]:hidden">
+              Sources used on this page
+              <span className="text-[20px] leading-none text-grey-400 transition-transform group-open:rotate-45" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            {sources.map((s) => (
+              <p key={s} className="m-0 mb-2 text-[14px] leading-[1.5] text-grey-500">
+                {s}
+              </p>
+            ))}
+          </details>
+        </div>
+      </section>
     </>
   );
 }
