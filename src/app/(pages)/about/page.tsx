@@ -82,7 +82,7 @@ export default function AboutPage() {
       {/* STORY */}
       <section className="ui-section ui-grey" aria-labelledby="story" data-story>
         <div className="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-          <div className="lg:sticky lg:top-8">
+          <div className="lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+2rem)]">
             <p className="ui-eyebrow">My story</p>
             <h2 id="story" className="ui-h2">
               How an SEO specialist ended up <span className="ui-accent">running a short-let team</span>
@@ -214,7 +214,7 @@ export default function AboutPage() {
       {/* FAQ */}
       <section className="ui-section">
         <div className="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-20">
-          <div className="lg:sticky lg:top-8">
+          <div className="lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+2rem)]">
             <p className="ui-eyebrow">FAQ</p>
             <h2 className="ui-h2">
               Questions <span className="ui-accent">about us</span>

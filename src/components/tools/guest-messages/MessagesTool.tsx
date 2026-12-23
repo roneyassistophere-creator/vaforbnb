@@ -428,7 +428,7 @@ export function MessagesTool({ figures }: { figures: Figures }) {
         </section>
 
         {/* 3. Preview, checker and copy. */}
-        <section aria-label="Message" className={cn("grid min-w-0 content-start gap-3 rounded-[28px] border border-white bg-white p-4 md:p-5 lg:sticky lg:top-4", step !== 2 && "max-md:hidden")} data-message>
+        <section aria-label="Message" className={cn("grid min-w-0 content-start gap-3 rounded-[28px] border border-white bg-white p-4 md:p-5 lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+1rem)]", step !== 2 && "max-md:hidden")} data-message>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="m-0 text-[18px] font-bold">Your message</h2>
             <button type="button" className="min-h-11 rounded-[10px] border border-line px-3 text-sm font-bold" onClick={() => setEditing(!editing)} data-edit aria-pressed={editing}>

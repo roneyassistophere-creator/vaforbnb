@@ -13,7 +13,7 @@ const ids: string[] = toc.map(([id]) => id);
 export function StatementBar() {
   const active = useActiveSection(ids);
   return (
-    <div className="sticky top-0 z-20 border-b border-grey-200 bg-white/85 backdrop-blur-xl">
+    <div className="sticky transition-[top] duration-300 ease-out top-[var(--hdr,0px)] z-20 border-b border-grey-200 bg-white/85 backdrop-blur-xl">
       <div className="wrap flex h-[60px] items-center gap-4">
         <span className="hidden flex-none text-[13px] leading-tight lg:block">
           <span className="block font-semibold text-navy">Monthly statement</span>
@@ -257,7 +257,7 @@ export function FaqMasterDetail() {
           </button>
         ))}
       </div>
-      <div id="fq-panel" role="tabpanel" aria-labelledby={`fq-${q}`} className="min-h-[260px] rounded-[28px] bg-grey-50 p-7 md:p-10 lg:sticky lg:top-24">
+      <div id="fq-panel" role="tabpanel" aria-labelledby={`fq-${q}`} className="min-h-[260px] rounded-[28px] bg-grey-50 p-7 md:p-10 lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+6rem)]">
         <p className="m-0 mb-3 text-[13px] font-medium text-pink">Answer</p>
         <h3 className="m-0 mb-4 text-[24px] leading-[1.3] font-semibold tracking-[-0.025em] text-navy">{a.q}</h3>
         <p className="m-0 text-[16px] leading-[1.75] text-grey-700">{a.a}</p>

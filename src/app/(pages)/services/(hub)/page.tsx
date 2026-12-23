@@ -21,7 +21,7 @@ export default function ServicesPage() {
       {/* PACKAGES COMPARE */}
       <section className="ui-section" id="packages">
         <div className="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-          <div className="lg:sticky lg:top-8">
+          <div className="lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+2rem)]">
             <p className="ui-eyebrow">Packages</p>
             <h2 className="ui-h2 text-[clamp(32px,3.6vw,46px)]">
               Prefer a package? <span className="ui-accent">Here’s what’s in each</span>
@@ -136,7 +136,7 @@ export default function ServicesPage() {
       {/* FAQ */}
       <section className="ui-section ui-grey">
         <div className="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-          <div className="lg:sticky lg:top-8">
+          <div className="lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+2rem)]">
             <p className="ui-eyebrow">FAQ</p>
             <h2 className="ui-h2">
               Questions about <span className="ui-accent">our services</span>

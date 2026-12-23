@@ -622,7 +622,7 @@ export function LinenTool({ figures }: { figures: Figures }) {
           )}
         </div>
 
-        <aside className="grid gap-3 rounded-[28px] border border-white bg-white p-4 md:p-5 lg:sticky lg:top-4" aria-label="Summary">
+        <aside className="grid gap-3 rounded-[28px] border border-white bg-white p-4 md:p-5 lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+1rem)]" aria-label="Summary">
           {summary}
           <div className="grid gap-2 border-t border-line pt-3">
             <button

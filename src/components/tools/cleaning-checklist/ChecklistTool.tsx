@@ -685,7 +685,7 @@ export function ChecklistTool({ figures }: { figures: Figures }) {
           ))}
         </div>
 
-        <aside className="grid gap-4 lg:sticky lg:top-4" aria-label="Summary">
+        <aside className="grid gap-4 lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+1rem)]" aria-label="Summary">
           <div className="grid gap-3 rounded-[28px] border border-white bg-white p-4 md:p-5">{summary}</div>
           <button type="button" className="min-h-14 rounded-[16px] bg-violet px-5 text-[17px] font-bold text-white" onClick={() => setPhone(true)} data-start-phone>
             Start phone checklist

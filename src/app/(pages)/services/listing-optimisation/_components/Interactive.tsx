@@ -22,7 +22,7 @@ function Sparkle({ size = 20 }: { size?: number }) {
 export function PhotoTourNav() {
   const active = useActiveSection(ids);
   return (
-    <div className="sticky top-0 z-20 border-b border-grey-200 bg-white/85 backdrop-blur-xl">
+    <div className="sticky transition-[top] duration-300 ease-out top-[var(--hdr,0px)] z-20 border-b border-grey-200 bg-white/85 backdrop-blur-xl">
       <div className="wrap flex h-[64px] items-center gap-4">
         <span className="hidden flex-none text-[14px] font-semibold tracking-[-0.01em] text-navy xl:inline">Listing optimisation</span>
         <nav aria-label="On this page" className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

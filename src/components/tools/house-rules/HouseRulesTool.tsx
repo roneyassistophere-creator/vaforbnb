@@ -241,7 +241,7 @@ export function HouseRulesTool({ figures }: { figures: Figures }) {
           aria-modal={sheet ? true : undefined}
           aria-label={sheet ? "Preview my rules" : undefined}
           className={cn(
-            "min-w-0 md:sticky md:top-6 md:block md:max-h-[calc(100dvh-3rem)] md:overflow-y-auto md:overscroll-contain",
+            "min-w-0 md:sticky transition-[top] duration-300 ease-out md:top-[calc(var(--hdr,0px)+1.5rem)] md:block md:max-h-[calc(100dvh-3rem)] md:overflow-y-auto md:overscroll-contain",
             sheet ? "fixed inset-0 z-50 block overflow-y-auto bg-cream p-3 pb-24 md:static md:bg-transparent md:p-0" : "hidden",
           )}
           data-preview-sheet={sheet ? "" : undefined}

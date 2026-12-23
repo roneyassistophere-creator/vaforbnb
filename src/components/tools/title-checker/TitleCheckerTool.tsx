@@ -315,7 +315,7 @@ export function TitleCheckerTool({ figures }: { figures: Figures }) {
         </div>
 
         {/* Verdict and checklist: to the right on desktop, below the title on mobile */}
-        <div className="min-w-0 rounded-[28px] border border-white bg-white p-5 md:sticky md:top-6 md:p-6 md:[grid-area:check]" id="tc-results" data-results>
+        <div className="min-w-0 rounded-[28px] border border-white bg-white p-5 md:sticky transition-[top] duration-300 ease-out md:top-[calc(var(--hdr,0px)+1.5rem)] md:p-6 md:[grid-area:check]" id="tc-results" data-results>
           {result.length === 0 ? (
             <div className="mb-3">
               <p className="m-0 text-lg font-bold text-ink">{copy.verdictEmpty}</p>

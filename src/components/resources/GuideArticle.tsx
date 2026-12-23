@@ -417,7 +417,7 @@ export function GuideArticle({ guide, shared, rulesLastChecked, published = new 
   const body = (
     <div className="wrap grid gap-10 pt-12 lg:grid-cols-[250px_minmax(0,1fr)]" data-guide>
       <aside className="hidden lg:block" aria-label="Contents">
-        <nav className="sticky top-6 rounded-[20px] border border-sand-line bg-white p-3" data-contents="desktop">
+        <nav className="sticky transition-[top] duration-300 ease-out top-[calc(var(--hdr,0px)+1.5rem)] rounded-[20px] border border-sand-line bg-white p-3" data-contents="desktop">
           <h2 id="contents-desktop" className="m-0 mb-2 px-2 text-[15px] font-bold">
             Contents
           </h2>

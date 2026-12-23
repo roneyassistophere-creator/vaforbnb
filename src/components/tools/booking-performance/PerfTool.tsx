@@ -243,7 +243,7 @@ export function PerfTool({ figures }: { figures: Figures }) {
           {mode === "monthly" && <MonthlyInputs m={p.monthly} set={(patch) => setP({ monthly: { ...p.monthly, ...patch } })} errors={r.errors} targets={p.targets} setTargets={(targets) => setP({ targets })} />}
           {mode === "list" && <ListInputs l={p.list} set={(patch) => setP({ list: { ...p.list, ...patch } })} errors={r.errors} flags={Object.fromEntries((r.bookings?.flags ?? []).map((f) => [f.id, f.message]))} onImported={() => track("import_used", toolSlug, { type: "csv" })} />}
         </div>
-        <div className="grid gap-2 lg:sticky lg:top-4">
+        <div className="grid gap-2 lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+1rem)]">
           <Tiles k={k} cmp={cmp} />
           {k && <p className="m-0 text-center text-[12px] text-muted">{r.label}</p>}
         </div>

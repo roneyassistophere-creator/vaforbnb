@@ -165,7 +165,7 @@ export function BusinessRatesChecker({ figures }: { figures: Figures }) {
       </form>
 
       {/* ---- Live result ---- */}
-      <section aria-labelledby="br-result" className="rounded-[28px] border border-white bg-white p-5 md:sticky md:top-6 md:p-7" data-result-panel>
+      <section aria-labelledby="br-result" className="rounded-[28px] border border-white bg-white p-5 md:sticky transition-[top] duration-300 ease-out md:top-[calc(var(--hdr,0px)+1.5rem)] md:p-7" data-result-panel>
         <h2 id="br-result" className="m-0 mb-4 text-xs font-semibold text-muted">
           {C.resultTitle}
         </h2>

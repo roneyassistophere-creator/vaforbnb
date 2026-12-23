@@ -346,7 +346,7 @@ export function DescriptionBuilderTool({ figures }: { figures: Figures }) {
         </div>
 
         {/* Live output: stays in view on desktop */}
-        <div className="min-w-0 max-md:hidden md:sticky md:top-6 md:max-h-[calc(100vh-3rem)] md:overflow-y-auto" data-output-desktop>
+        <div className="min-w-0 max-md:hidden md:sticky transition-[top] duration-300 ease-out md:top-[calc(var(--hdr,0px)+1.5rem)] md:max-h-[calc(100vh-3rem)] md:overflow-y-auto" data-output-desktop>
           {output}
         </div>
       </div>

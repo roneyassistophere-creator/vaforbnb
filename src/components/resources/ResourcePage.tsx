@@ -137,7 +137,7 @@ export function ResourcePage({
               </figure>
             )}
           </div>
-          <div className="lg:sticky lg:top-24 lg:row-span-2">
+          <div className="lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+6rem)] lg:row-span-2">
             <DownloadBox
               slug={r.slug}
               title={r.title}
@@ -342,7 +342,7 @@ export function ResourcePage({
       {c.faq.length > 0 && (
         <section aria-labelledby="faq" className="bg-white" data-section="faq">
           <div className="wrap grid grid-cols-1 items-start gap-10 py-[72px] md:py-24 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-20">
-            <div className="lg:sticky lg:top-24">
+            <div className="lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+6rem)]">
               <p className="ui-eyebrow">FAQ</p>
               <h2 id="faq" className="ui-h2 text-[clamp(30px,3.6vw,44px)]">
                 Questions

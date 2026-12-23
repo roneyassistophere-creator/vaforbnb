@@ -237,7 +237,7 @@ export function LongStayTool({ figures }: { figures: Figures }) {
         </div>
 
         {/* Result: stays in view on desktop */}
-        <div className="min-w-0 max-md:hidden md:sticky md:top-6" data-result-desktop>
+        <div className="min-w-0 max-md:hidden md:sticky transition-[top] duration-300 ease-out md:top-[calc(var(--hdr,0px)+1.5rem)]" data-result-desktop>
           {panel}
         </div>
       </div>

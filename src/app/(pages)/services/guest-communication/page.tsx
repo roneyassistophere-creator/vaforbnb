@@ -286,7 +286,7 @@ export default function GuestCommunicationPage() {
       {/* JOURNEY: a thread */}
       <section id="journey" className={sec}>
         <div className="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
-          <div className="lg:sticky lg:top-12">
+          <div className="lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+3rem)]">
             <p className="ui-eyebrow">The guest journey</p>
             <h2 className="ui-h2">
               Every stage, <A>handled</A>

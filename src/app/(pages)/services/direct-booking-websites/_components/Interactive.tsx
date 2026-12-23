@@ -20,7 +20,7 @@ export function ProductBar() {
     box.scrollTo({ left: link.offsetLeft - (box.clientWidth - link.offsetWidth) / 2, behavior: "smooth" });
   }, [active]);
   return (
-    <nav aria-label="On this page" className="sticky top-0 z-20 border-b border-grey-200 bg-white/80 backdrop-blur-xl">
+    <nav aria-label="On this page" className="sticky transition-[top] duration-300 ease-out top-[var(--hdr,0px)] z-20 border-b border-grey-200 bg-white/80 backdrop-blur-xl">
       <div className="wrap flex h-[52px] items-center gap-4 lg:gap-6">
         <span className="hidden flex-none text-[17px] font-semibold tracking-[-0.02em] text-navy md:inline">Direct booking websites</span>
         <div ref={row} className="relative -mx-1 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto px-1 md:justify-end lg:gap-2 [&::-webkit-scrollbar]:hidden">

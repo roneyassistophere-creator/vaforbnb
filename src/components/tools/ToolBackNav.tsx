@@ -104,7 +104,7 @@ export function ToolBackFloat({ path }: { path: string }) {
       tabIndex={show ? 0 : -1}
       aria-hidden={!show}
       className={cn(
-        "fixed top-3 left-3 z-50 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-navy/90 pr-4 pl-3 text-[14px] font-semibold text-white no-underline shadow-[0_8px_24px_rgba(20,33,43,0.2)] backdrop-blur-md transition-all duration-300 md:top-4 md:left-4",
+        "fixed top-[calc(var(--hdr,0px)+0.75rem)] left-3 z-50 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-navy/90 pr-4 pl-3 text-[14px] font-semibold text-white no-underline shadow-[0_8px_24px_rgba(20,33,43,0.2)] backdrop-blur-md transition-all duration-300 md:top-[calc(var(--hdr,0px)+1rem)] md:left-4",
         show ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0",
       )}
       data-back-link="float"

@@ -40,7 +40,7 @@ export function StarProgress() {
   const filled = p * 5;
 
   return (
-    <div className="sticky top-0 z-20 border-b border-grey-200 bg-white/85 backdrop-blur-xl">
+    <div className="sticky transition-[top] duration-300 ease-out top-[var(--hdr,0px)] z-20 border-b border-grey-200 bg-white/85 backdrop-blur-xl">
       <div className="wrap flex h-[56px] items-center gap-4">
         <span className="hidden text-[15px] font-semibold tracking-[-0.015em] text-navy sm:inline">Review management</span>
         <span className="flex items-center gap-1 sm:ml-3" aria-hidden="true">

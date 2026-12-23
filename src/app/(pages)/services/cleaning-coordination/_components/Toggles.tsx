@@ -32,7 +32,7 @@ export function TurnoverClock() {
   const label = stops.find(([id]) => id === active)?.[1];
 
   return (
-    <div className="sticky top-0 z-20 border-b border-grey-200 bg-white/85 backdrop-blur-xl">
+    <div className="sticky transition-[top] duration-300 ease-out top-[var(--hdr,0px)] z-20 border-b border-grey-200 bg-white/85 backdrop-blur-xl">
       <div className="wrap flex h-[60px] items-center gap-4 md:gap-6">
         <span className="flex flex-none items-baseline gap-2">
           <span className="text-[20px] font-bold tracking-[-0.03em] text-navy tabular-nums" aria-hidden="true">

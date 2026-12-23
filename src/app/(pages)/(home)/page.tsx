@@ -459,7 +459,7 @@ export default function HomePage() {
       {/* 13 FAQ */}
       <section className="ui-section">
         <div className="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-20">
-          <div className="lg:sticky lg:top-8">
+          <div className="lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+2rem)]">
             <p className="ui-eyebrow">FAQ</p>
             <h2 className="ui-h2">
               Questions hosts ask about <span className="ui-accent">Airbnb VAs</span>

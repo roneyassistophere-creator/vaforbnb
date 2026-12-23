@@ -374,7 +374,7 @@ export function ComplianceChecker({ rules, figures, today }: Props) {
       </form>
 
       <TallyCard
-        className="md:sticky md:top-6"
+        className="md:sticky transition-[top] duration-300 ease-out md:top-[calc(var(--hdr,0px)+1.5rem)]"
         title={C.tallyTitle}
         emptyText={C.tallyEmpty}
         rows={groupOrder.map((g) => ({

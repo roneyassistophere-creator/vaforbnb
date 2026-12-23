@@ -934,7 +934,7 @@ export default function ListingOptimisationPage() {
       {/* FAQ */}
       <section id="faq" className={cn(sec, "pt-0 md:pt-0")}>
         <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-          <div className="lg:sticky lg:top-24 lg:self-start">
+          <div className="lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+6rem)] lg:self-start">
             <Label>FAQ</Label>
             <H2>
               Questions hosts ask us <A>(and Google)</A>

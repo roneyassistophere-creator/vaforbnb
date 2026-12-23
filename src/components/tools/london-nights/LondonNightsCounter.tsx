@@ -273,7 +273,7 @@ export function LondonNightsCounter({ figures }: { figures: Figures }) {
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-start">
         {/* Right on desktop (sticky), first on mobile */}
-        <div className="order-1 grid gap-5 md:sticky md:top-6 md:order-2 md:max-h-[calc(100dvh-3rem)] md:overflow-y-auto md:overscroll-contain md:pb-1">
+        <div className="order-1 grid gap-5 md:sticky transition-[top] duration-300 ease-out md:top-[calc(var(--hdr,0px)+1.5rem)] md:order-2 md:max-h-[calc(100dvh-3rem)] md:overflow-y-auto md:overscroll-contain md:pb-1">
           {resultPanel}
           <div className="hidden md:block">
             <NightsCalendar result={result} bookings={bookings} today={today} />

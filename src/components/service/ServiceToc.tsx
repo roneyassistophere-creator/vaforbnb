@@ -88,7 +88,7 @@ export function ServiceTocLayout({ items, cta, children }: { items: TocItems; ct
   return (
     <div className="toc:grid toc:grid-cols-[264px_minmax(0,1fr)]">
       <aside className="hidden border-r border-grey-100 toc:block">
-        <div className="sticky top-0 max-h-dvh overflow-y-auto px-4 pt-10 pb-8">
+        <div className="sticky transition-[top] duration-300 ease-out top-[var(--hdr,0px)] max-h-dvh overflow-y-auto px-4 pt-10 pb-8">
           <p className="m-0 mb-3 ml-3.5 text-[13px] font-semibold text-grey-400">On this page</p>
           <TocNav items={items} />
           <TocCard {...cta} />

@@ -14,7 +14,7 @@ export function ChartAxis() {
   const active = useActiveSection(ids);
   const at = Math.max(0, ids.indexOf(active ?? ""));
   return (
-    <div className="sticky top-0 z-20 border-b border-white/10 bg-navy/95 text-white backdrop-blur-xl">
+    <div className="sticky transition-[top] duration-300 ease-out top-[var(--hdr,0px)] z-20 border-b border-white/10 bg-navy/95 text-white backdrop-blur-xl">
       <div className="wrap flex h-[56px] items-center gap-5">
         <span className="hidden flex-none text-[14px] font-semibold tracking-[-0.01em] lg:inline">Pricing optimisation</span>
         <nav aria-label="On this page" className="relative flex min-w-0 flex-1 items-stretch overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

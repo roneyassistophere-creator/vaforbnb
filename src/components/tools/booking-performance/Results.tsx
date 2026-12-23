@@ -79,7 +79,7 @@ export function Tiles({ k, cmp, vs = "vs last year" }: { k: Kpis | null; cmp: Co
 
 export function MobileBar({ k }: { k: Kpis }) {
   return (
-    <div className="sticky top-0 z-20 -mx-4 border-b border-ink bg-white px-4 py-2 text-center text-[14px] font-bold tabular-nums shadow-[0_6px_16px_rgba(20,33,43,0.08)] lg:hidden" data-mobile-bar>
+    <div className="sticky transition-[top] duration-300 ease-out top-[var(--hdr,0px)] z-20 -mx-4 border-b border-ink bg-white px-4 py-2 text-center text-[14px] font-bold tabular-nums shadow-[0_6px_16px_rgba(20,33,43,0.08)] lg:hidden" data-mobile-bar>
       Occ {pct1(k.occupancy)} · ADR {adrText(k)} · RevPAR {money(k.revpar)}
     </div>
   );

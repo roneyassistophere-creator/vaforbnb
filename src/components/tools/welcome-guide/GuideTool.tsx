@@ -647,7 +647,7 @@ export function GuideTool({ figures }: { figures: Figures }) {
             </button>
           </Box>
         </div>
-        <div className={cn("min-w-0 md:col-start-2 md:row-start-1 lg:col-start-3 lg:sticky lg:top-4", view !== "preview" && "max-md:hidden")}>
+        <div className={cn("min-w-0 md:col-start-2 md:row-start-1 lg:col-start-3 lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+1rem)]", view !== "preview" && "max-md:hidden")}>
           <Box title="Preview" id="preview">
             {previewBox}
           </Box>

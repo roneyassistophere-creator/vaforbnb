@@ -336,7 +336,7 @@ export function SvlTool({ figures }: { figures: Figures }) {
         </div>
 
         {/* HEAD TO HEAD */}
-        <div ref={panelRef} className="grid scroll-mt-4 gap-3 lg:sticky lg:top-4" data-panel-wrap>
+        <div ref={panelRef} className="grid scroll-mt-4 gap-3 lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+1rem)]" data-panel-wrap>
           {!cmp ? (
             <p className="m-0 rounded-[14px] bg-amber-25 px-4 py-3 text-sm font-bold" data-no-result>
               Fix the fields marked in red to see the comparison.

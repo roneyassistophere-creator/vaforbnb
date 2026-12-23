@@ -390,7 +390,7 @@ export function CertificateReminders({ figures, site, logHref = null }: { figure
       {/* Mobile: summary, checks, timeline, actions. Desktop: checks left, the rest right (sticky). */}
       <div className="flex flex-col gap-5 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-start">
         <div className="order-2 min-w-0 md:order-1">{checks}</div>
-        <div className="contents md:sticky md:top-6 md:order-2 md:grid md:max-h-[calc(100dvh-3rem)] md:gap-5 md:overflow-y-auto md:overscroll-contain md:pb-1">
+        <div className="contents md:sticky transition-[top] duration-300 ease-out md:top-[calc(var(--hdr,0px)+1.5rem)] md:order-2 md:grid md:max-h-[calc(100dvh-3rem)] md:gap-5 md:overflow-y-auto md:overscroll-contain md:pb-1">
           <div className="order-1">
             <SummaryPanel rows={rows} propertyName={property.name} />
           </div>

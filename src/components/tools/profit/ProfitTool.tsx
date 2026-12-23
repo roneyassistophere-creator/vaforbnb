@@ -257,7 +257,7 @@ export function ProfitTool({ figures }: { figures: Figures }) {
       {/* 3. INPUTS + HEADLINE */}
       <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start">
         <ProfitInputs inp={inp} set={set} errors={errors} r={r} c={c} />
-        <div className="grid gap-3 lg:sticky lg:top-4">
+        <div className="grid gap-3 lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+1rem)]">
           <Headline r={r} onSeeResults={seeResults} />
           <p className="m-0 text-center text-[12px] text-muted">Figures last checked {checked} · results update as you type</p>
         </div>

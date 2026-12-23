@@ -102,7 +102,7 @@ export function RulesExplorer() {
 
       <div className="flex flex-wrap items-start gap-10">
         {/* Filters */}
-        <div className="grid w-full max-w-none gap-[26px] md:sticky md:top-6 md:w-auto md:max-w-[280px] md:flex-[1_1_240px]">
+        <div className="grid w-full max-w-none gap-[26px] md:sticky transition-[top] duration-300 ease-out md:top-[calc(var(--hdr,0px)+1.5rem)] md:w-auto md:max-w-[280px] md:flex-[1_1_240px]">
           <label className="flex min-h-[52px] items-center gap-2.5 rounded-full bg-white px-5 ring-1 ring-grey-200 focus-within:ring-2 focus-within:ring-navy">
             <SearchIcon />
             <span className="sr-only-label">Search rules</span>

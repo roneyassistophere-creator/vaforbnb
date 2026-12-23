@@ -267,7 +267,7 @@ export function AiReadinessTool({ figures }: { figures: Figures }) {
         </div>
 
         {/* Score panel: stays in view on desktop */}
-        <div ref={panelRef} className="min-w-0 scroll-mt-4 md:sticky md:top-6">
+        <div ref={panelRef} className="min-w-0 scroll-mt-4 md:sticky transition-[top] duration-300 ease-out md:top-[calc(var(--hdr,0px)+1.5rem)]">
           <ScorePanel
             score={score}
             change={change}

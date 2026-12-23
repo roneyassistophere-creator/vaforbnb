@@ -108,7 +108,7 @@ export function Estimator() {
         </div>
       </div>
 
-      <div className="ui-dark rounded-[28px] p-7 md:p-9 lg:sticky lg:top-8" aria-live="polite">
+      <div className="ui-dark rounded-[28px] p-7 md:p-9 lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+2rem)]" aria-live="polite">
         <p className="m-0 mb-6 text-[14px] font-semibold text-grey-400">Your estimate</p>
 
         <p className="m-0 text-[14px] text-grey-400">Monthly</p>

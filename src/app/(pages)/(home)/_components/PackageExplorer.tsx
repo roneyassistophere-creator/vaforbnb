@@ -18,7 +18,7 @@ export function PackageExplorer() {
 
   return (
     <div className="grid grid-cols-1 items-start gap-14 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-      <div className="md:sticky md:top-6">
+      <div className="md:sticky transition-[top] duration-300 ease-out md:top-[calc(var(--hdr,0px)+1.5rem)]">
         <p className="ui-eyebrow">Everything we can take off your plate</p>
         <h2 className="ui-h2">
           Run it, grow it, or <span className="ui-accent">build systems</span>

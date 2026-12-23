@@ -283,7 +283,7 @@ export function PhotoShotListTool({ figures, vague }: { figures: Figures; vague:
         </div>
 
         {/* First five and totals: stays in view on desktop */}
-        <div className="min-w-0 md:sticky md:top-6">
+        <div className="min-w-0 md:sticky transition-[top] duration-300 ease-out md:top-[calc(var(--hdr,0px)+1.5rem)]">
           <SidePanel shots={shots} totals={totals} onSee={goList} />
         </div>
       </div>

@@ -114,7 +114,7 @@ export default function ContactPage() {
             />
           </div>
 
-          <div className="grid gap-4 lg:sticky lg:top-8">
+          <div className="grid gap-4 lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+2rem)]">
             <div className="ui-dark rounded-[28px] p-7 md:p-9" data-book-call>
               <span className="flex size-12 items-center justify-center rounded-full bg-white/10 text-white">
                 <Glyph d={ICON.calendar} />
@@ -185,7 +185,7 @@ export default function ContactPage() {
       {/* FAQ */}
       <section className="ui-section">
         <div className="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-20">
-          <div className="lg:sticky lg:top-8">
+          <div className="lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+2rem)]">
             <p className="ui-eyebrow">FAQ</p>
             <h2 className="ui-h2">
               Before you <span className="ui-accent">get in touch</span>

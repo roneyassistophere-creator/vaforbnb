@@ -127,7 +127,7 @@ export default function SocialMediaPage() {
       </section>
 
       {/* STORY NAV: the page's own "on this page", pinned while you scroll. */}
-      <nav aria-label="On this page" className="sticky top-0 z-20 border-y border-grey-100 bg-white/85 backdrop-blur-xl">
+      <nav aria-label="On this page" className="sticky transition-[top] duration-300 ease-out top-[var(--hdr,0px)] z-20 border-y border-grey-100 bg-white/85 backdrop-blur-xl">
         <div className="wrap flex gap-5 overflow-x-auto py-3.5 md:justify-center md:gap-7 [&::-webkit-scrollbar]:hidden">
           {stories.map((s) => (
             <a key={s.h} href={s.h} className="group flex-none text-center text-[12px] font-medium text-grey-500 no-underline hover:text-navy">
@@ -297,7 +297,7 @@ export default function SocialMediaPage() {
       {/* EXPECTATIONS */}
       <section id="expectations" className={sec}>
         <div className="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="lg:sticky lg:top-32">
+          <div className="lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+8rem)]">
             <Label>Honest expectations</Label>
             <H2>
               We measure enquiries, <span className="ui-accent">not likes.</span>
@@ -372,7 +372,7 @@ export default function SocialMediaPage() {
       {/* FAQ */}
       <section className={sec} id="faq">
         <div className="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-16">
-          <div className="lg:sticky lg:top-32">
+          <div className="lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+8rem)]">
             <Label>FAQ</Label>
             <H2>
               Questions <span className="ui-accent">hosts ask</span>

@@ -293,7 +293,7 @@ export function DirectBookingTool({ figures }: { figures: Figures }) {
           </div>
 
           {/* RESULT CARDS */}
-          <div className="grid min-w-0 content-start gap-4 lg:sticky lg:top-4" aria-live="polite" data-result-a>
+          <div className="grid min-w-0 content-start gap-4 lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+1rem)]" aria-live="polite" data-result-a>
             {!pb ? (
               <p className="m-0 rounded-[14px] bg-amber-25 px-4 py-3 text-sm font-bold" data-no-result>
                 Fix the fields marked in red to see your result.
@@ -425,7 +425,7 @@ export function DirectBookingTool({ figures }: { figures: Figures }) {
               <Num id="b-build" label="Website build (one-off, optional)" prefix="£" value={inp.websiteBuild} onChange={(websiteBuild) => set({ websiteBuild })} hint="Used for the payback time." error={errB.websiteBuild} className="sm:max-w-[280px]" />
             </div>
 
-            <div className="grid min-w-0 content-start gap-4 lg:sticky lg:top-4" aria-live="polite" data-result-b>
+            <div className="grid min-w-0 content-start gap-4 lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+1rem)]" aria-live="polite" data-result-b>
               {!y ? (
                 <p className="m-0 rounded-[14px] bg-amber-25 px-4 py-3 text-sm font-bold" data-no-result>
                   Fix the fields marked in red to see your year.

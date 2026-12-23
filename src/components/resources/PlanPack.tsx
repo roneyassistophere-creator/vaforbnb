@@ -84,7 +84,7 @@ export function PlanPack({ pack, published, titles, seo, rulesLastChecked }: { p
             </p>
           </div>
           <aside
-            className="rounded-[28px] bg-white p-6 shadow-[0_10px_40px_rgba(20,33,43,0.10)] ring-1 ring-grey-200 md:p-7 lg:sticky lg:top-24"
+            className="rounded-[28px] bg-white p-6 shadow-[0_10px_40px_rgba(20,33,43,0.10)] ring-1 ring-grey-200 md:p-7 lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+6rem)]"
             aria-label={`Download ${pack.title}`}
             data-download-box
           >

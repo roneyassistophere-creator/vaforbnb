@@ -40,7 +40,7 @@ export function SearchTabs() {
   const [ids] = useState(() => tabs.map(([id]) => id));
   const active = useActiveSection(ids);
   return (
-    <nav aria-label="On this page" className="sticky top-0 z-20 border-b border-grey-200 bg-white/85 backdrop-blur-xl">
+    <nav aria-label="On this page" className="sticky transition-[top] duration-300 ease-out top-[var(--hdr,0px)] z-20 border-b border-grey-200 bg-white/85 backdrop-blur-xl">
       <div className="wrap flex items-center gap-1 overflow-x-auto [&::-webkit-scrollbar]:hidden">
         <span className="mr-3 hidden items-center gap-2 py-3.5 text-[13px] font-medium text-grey-500 md:flex">
           <SearchIcon size={16} />
@@ -236,7 +236,7 @@ export function IncludedAreas({ heading }: { heading: ReactNode }) {
   const n = String(idx + 1).padStart(2, "0");
   return (
     <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
-      <div className="lg:sticky lg:top-24">
+      <div className="lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+6rem)]">
         {heading}
         <div className="mt-10 grid gap-1">
           {areas.map((x, i) => (

@@ -37,7 +37,7 @@ export function FlowNav() {
   const active = useActiveSection(ids);
   const at = ids.indexOf(active ?? "");
   return (
-    <div className="sticky top-0 z-20 border-b border-white/10 bg-navy/95 text-white backdrop-blur-xl">
+    <div className="sticky transition-[top] duration-300 ease-out top-[var(--hdr,0px)] z-20 border-b border-white/10 bg-navy/95 text-white backdrop-blur-xl">
       <div className="wrap flex h-[60px] items-center gap-5">
         <span className="hidden flex-none text-[14px] font-semibold tracking-[-0.01em] lg:inline">Systemise your business</span>
         <nav aria-label="On this page" className="flex min-w-0 flex-1 items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

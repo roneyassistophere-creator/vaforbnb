@@ -416,7 +416,7 @@ export function VisitorLevyCalculator({ figures, today: serverToday }: { figures
       {strip}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-start">
         {inputsCol}
-        <div ref={resultRef} className="min-w-0 md:sticky md:top-6 md:max-h-[calc(100dvh-3rem)] md:overflow-y-auto md:overscroll-contain">
+        <div ref={resultRef} className="min-w-0 md:sticky transition-[top] duration-300 ease-out md:top-[calc(var(--hdr,0px)+1.5rem)] md:max-h-[calc(100dvh-3rem)] md:overflow-y-auto md:overscroll-contain">
           {area ? (
             <LevyResultPanel
               area={area}

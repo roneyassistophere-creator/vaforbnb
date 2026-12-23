@@ -63,7 +63,7 @@ export default function UkRulesPage() {
       {/* TIMELINE */}
       <section className="ui-section ui-grey" id="changing">
         <div className="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
-          <div className="lg:sticky lg:top-8">
+          <div className="lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+2rem)]">
             <p className="ui-eyebrow">What’s changing</p>
             <h2 className="ui-h2">
               2026–2028 <span className="ui-accent">timeline</span>
@@ -211,7 +211,7 @@ export default function UkRulesPage() {
       {/* FAQ */}
       <section className="ui-section ui-grey">
         <div className="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-          <div className="lg:sticky lg:top-8">
+          <div className="lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+2rem)]">
             <p className="ui-eyebrow">FAQ</p>
             <h2 className="ui-h2">
               Frequently asked <span className="ui-accent">questions</span>

@@ -317,7 +317,7 @@ function BuilderTab({ content, details, setDetails, choices, setChoices, compare
       </div>
 
       {/* Ideas */}
-      <div className="grid content-start gap-3 lg:sticky lg:top-6">
+      <div className="grid content-start gap-3 lg:sticky transition-[top] duration-300 ease-out lg:top-[calc(var(--hdr,0px)+1.5rem)]">
         <h3 className="m-0 text-lg font-bold text-ink">{copy.builder.results}</h3>
         {!choices.features.length ? (
           <p className="m-0 rounded-[14px] bg-cloud-2 px-4 py-3 text-[15px] text-muted">{copy.builder.empty}</p>

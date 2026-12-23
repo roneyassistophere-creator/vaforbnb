@@ -34,12 +34,105 @@ const linkCls = (isActive: boolean) =>
       : "text-grey-700 hover:text-navy",
   );
 
+/**
+ * The header hides while you scroll down and slides back in as soon as you scroll up.
+ * Its visible height is published as --hdr on <html>, so the pages' own sticky menus and
+ * sidebars sit just below it (top: var(--hdr)) instead of underneath.
+ */
+function useRevealOnScrollUp(
+  ref: React.RefObject<HTMLElement | null>,
+  pinned: boolean,
+) {
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    let frame = 0;
+    // A jump link (#section) scrolls the page on its own: don't bring the header back mid-jump.
+    let jumping = false;
+    let jumpTimer: ReturnType<typeof setTimeout> | undefined;
+    const endJump = () => {
+      jumping = false;
+      last = window.scrollY;
+    };
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href^='#']");
+      if (!a || a.getAttribute("href") === "#") return;
+      jumping = true;
+      setHidden(true);
+      clearTimeout(jumpTimer);
+      jumpTimer = setTimeout(endJump, 1200);
+    };
+    const update = () => {
+      frame = 0;
+      const y = Math.max(0, window.scrollY);
+      const h = ref.current?.offsetHeight ?? 0;
+      if (y <= h) {
+        setHidden(false);
+        last = y;
+        return;
+      }
+      if (jumping) return;
+      const d = y - last;
+      if (d > 8) setHidden(true);
+      else if (d < -8) setHidden(false);
+      else return;
+      last = y;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const onScrollEnd = () => {
+      if (jumping) {
+        clearTimeout(jumpTimer);
+        endJump();
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scrollend", onScrollEnd);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scrollend", onScrollEnd);
+      document.removeEventListener("click", onClick);
+      cancelAnimationFrame(frame);
+      clearTimeout(jumpTimer);
+    };
+  }, [ref]);
+
+  const shown = pinned || !hidden;
+  useEffect(() => {
+    const root = document.documentElement;
+    const set = () => {
+      const el = ref.current;
+      // The bar only: an open phone menu shouldn't push the page's own menus down.
+      const bar = el
+        ? el.offsetHeight -
+          (el.querySelector<HTMLElement>("#mobile-nav")?.offsetHeight ?? 0)
+        : 0;
+      root.style.setProperty("--hdr", shown ? `${bar}px` : "0px");
+    };
+    set();
+    const ro = new ResizeObserver(set);
+    if (ref.current) ro.observe(ref.current);
+    return () => ro.disconnect();
+  }, [shown, ref]);
+  return shown;
+}
+
 export function SiteHeader({ active, cta, resources }: Props) {
   const [open, setOpen] = useState(false);
   const primary = cta ?? headerCtas.primary;
+  const ref = useRef<HTMLElement>(null);
+  const shown = useRevealOnScrollUp(ref, open);
 
   return (
-    <header className="relative z-30 border-b border-grey-200 bg-white">
+    <header
+      ref={ref}
+      className={cn(
+        "sticky top-0 z-30 border-b border-grey-200 bg-white transition-transform duration-300 ease-out motion-reduce:transition-none",
+        !shown && "-translate-y-full",
+      )}
+    >
       <div className="wrap flex min-h-16 items-center justify-between gap-5 md:min-h-[68px]">
         <Logo />
 
@@ -84,13 +177,19 @@ export function SiteHeader({ active, cta, resources }: Props) {
           </SmartLink>
           {cta && (
             // Page-specific labels can be long: phones get the short default so the menu button stays on screen.
-            <SmartLink href={headerCtas.primary.href} className="ui-btn ui-btn-primary ui-btn-sm sm:hidden">
+            <SmartLink
+              href={headerCtas.primary.href}
+              className="ui-btn ui-btn-primary ui-btn-sm sm:hidden"
+            >
               {headerCtas.primary.label}
             </SmartLink>
           )}
           <SmartLink
             href={primary.href}
-            className={cn("ui-btn ui-btn-primary ui-btn-sm", cta && "hidden sm:inline-flex")}
+            className={cn(
+              "ui-btn ui-btn-primary ui-btn-sm",
+              cta && "hidden sm:inline-flex",
+            )}
           >
             {primary.label}
           </SmartLink>
@@ -305,7 +404,7 @@ function MobileNav({
     <nav
       id="mobile-nav"
       aria-label="Mobile"
-      className="border-t border-grey-200 bg-white lg:hidden"
+      className="max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain border-t border-grey-200 bg-white lg:hidden"
     >
       <div className="wrap flex flex-col py-2">
         {mainNav.map((item) =>
@@ -329,7 +428,8 @@ function MobileNav({
                   aria-current={item.key === active ? "page" : undefined}
                   className={cn(
                     "flex-1 py-3.5 text-base font-semibold text-navy no-underline",
-                    item.key === active && "underline decoration-pink decoration-2 underline-offset-[6px]",
+                    item.key === active &&
+                      "underline decoration-pink decoration-2 underline-offset-[6px]",
                   )}
                 >
                   {item.label}
