@@ -14,7 +14,7 @@ export type TocCta = {
 };
 
 /** Tracks which section is currently being read. */
-function useActiveSection(ids: string[]) {
+export function useActiveSection(ids: string[]) {
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
