@@ -2,28 +2,27 @@
 
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import {
-  buildSteps,
-  builderVsCustom,
-  channelManagers,
-  faq,
-  sources,
-  themes,
-  type SourceKey,
-  type ThemeKey,
-} from "../content";
+import { buildSteps, builderVsCustom, channelManagers, faq, sources, themes, type SourceKey, type ThemeKey } from "../content";
 
-const code = "font-jetbrains text-xs font-bold tracking-[0.4px]";
+/* "The browser": product-page pieces (browser windows, segmented controls, finish pickers). */
 
 /** Browser window chrome. */
 export function Win({ url, right, children, className }: { url?: ReactNode; right?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <div className={cn("overflow-hidden rounded-2xl border border-[#DDE3E8] bg-white shadow-[0_30px_70px_rgba(20,33,43,0.14)]", className)}>
-      <div className="flex items-center gap-2 border-b border-[#E2E6EA] bg-fog px-3.5 py-2.5">
-        <span className="size-2.5 rounded-full bg-coral" />
-        <span className="size-2.5 rounded-full bg-[#CBD3D9]" />
-        <span className="size-2.5 rounded-full bg-[#CBD3D9]" />
-        {url && <span className={cn(code, "ml-2.5 max-w-[340px] flex-1 truncate rounded-md bg-white px-3 py-[5px] text-body")}>{url}</span>}
+    <div className={cn("overflow-hidden rounded-[22px] bg-white shadow-[0_30px_80px_-24px_rgba(20,33,43,0.28)] ring-1 ring-grey-200", className)}>
+      <div className="flex items-center gap-2 border-b border-grey-100 bg-grey-50 px-4 py-3">
+        <span className="size-3 rounded-full bg-grey-300" />
+        <span className="size-3 rounded-full bg-grey-300" />
+        <span className="size-3 rounded-full bg-grey-300" />
+        {url && (
+          <span className="mx-auto flex max-w-[360px] flex-1 items-center justify-center gap-1.5 truncate rounded-[8px] bg-white px-3 py-1 text-[12px] font-medium text-grey-500 ring-1 ring-grey-200">
+            <svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true" className="flex-none">
+              <rect x="5" y="10" width="14" height="10" rx="2" fill="#6E6E73" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#6E6E73" strokeWidth="2.4" />
+            </svg>
+            {url}
+          </span>
+        )}
         {right}
       </div>
       {children}
@@ -31,17 +30,37 @@ export function Win({ url, right, children, className }: { url?: ReactNode; righ
   );
 }
 
-function Chip({ on, onClick, children, className, style }: { on: boolean; onClick: () => void; children: ReactNode; className?: string; style?: React.CSSProperties }) {
+/** Apple-style segmented control. */
+export function Segmented<K extends string>({
+  value,
+  onChange,
+  options,
+  label,
+  className,
+}: {
+  value: K;
+  onChange: (k: K) => void;
+  options: readonly (readonly [K, string])[];
+  label: string;
+  className?: string;
+}) {
   return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={onClick}
-      style={style}
-      className={cn("min-h-[44px] cursor-pointer rounded-[10px] border-[1.5px] px-4 text-sm font-bold", className)}
-    >
-      {children}
-    </button>
+    <div className={cn("inline-flex flex-wrap gap-1 rounded-full bg-grey-100 p-1", className)} role="group" aria-label={label}>
+      {options.map(([k, t]) => (
+        <button
+          key={k}
+          type="button"
+          aria-pressed={value === k}
+          onClick={() => onChange(k)}
+          className={cn(
+            "min-h-10 cursor-pointer rounded-full border-none px-4 text-[14px] font-medium tracking-[-0.01em] transition-all",
+            value === k ? "bg-white text-navy shadow-[0_2px_8px_rgba(20,33,43,0.12)]" : "bg-transparent text-grey-500 hover:text-navy",
+          )}
+        >
+          {t}
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -54,89 +73,74 @@ export function PreviewBuilder() {
   const brandName = th.names[0];
 
   return (
-    <div className="flex flex-wrap items-start gap-6">
-      <div className="grid flex-[1_1_260px] gap-5 rounded-2xl border border-[#DDE3E8] bg-white p-[22px]">
-        <div>
-          <p className={cn(code, "m-0 mb-1 text-brand")}>TRY IT</p>
-          <p className="m-0 text-base font-extrabold">Preview a site for your business</p>
-        </div>
-        <div>
-          <p className="m-0 mb-2 text-[13px] font-bold text-body">1. Your business</p>
-          <div className="grid gap-1.5" role="group" aria-label="Business type">
-            {(
-              [
-                ["db", "I want direct bookings"],
-                ["pm", "I manage properties for landlords"],
-              ] as const
-            ).map(([k, t]) => (
-              <Chip key={k} on={type === k} onClick={() => setType(k)} className={cn("border-ink text-left", type === k ? "bg-ink text-white" : "bg-white text-ink")}>
-                {t}
-              </Chip>
-            ))}
-          </div>
-        </div>
-        <div>
-          <p className="m-0 mb-2 text-[13px] font-bold text-body">2. Your style</p>
-          <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Style">
-            {(Object.keys(themes) as ThemeKey[]).map((k) => (
-              <button
-                key={k}
-                type="button"
-                aria-pressed={theme === k}
-                onClick={() => setTheme(k)}
-                className={cn("min-h-16 cursor-pointer rounded-[10px] text-xs font-extrabold", theme === k ? "border-[3px] border-coral" : "border-[1.5px] border-line-strong")}
-                style={{ background: themes[k].bg, color: themes[k].fg }}
-              >
-                {themes[k].label}
-              </button>
-            ))}
-          </div>
-        </div>
-        <p className="m-0 text-xs leading-normal text-muted">A playful preview, not a template. Every site we build is designed for your brand.</p>
-      </div>
-
-      <Win url={`${brandName.toLowerCase().replace(/[^a-z]/g, "")}.co.uk`} className="min-w-0 flex-[999_1_640px]">
-        <div className="px-6 pt-5 pb-7" style={{ background: th.bg, color: th.fg }} aria-live="polite">
-          <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-lg font-extrabold tracking-[-0.4px]">{brandName}</span>
-            <span className="flex flex-wrap items-center gap-4 text-[13px] font-semibold">
+    <div>
+      <Win url={`${brandName.toLowerCase().replace(/[^a-z]/g, "")}.co.uk`} className="mx-auto max-w-[1040px]">
+        <div className="px-5 pt-5 pb-7 transition-colors duration-500 md:px-10 md:pt-7 md:pb-10" style={{ background: th.bg, color: th.fg }} aria-live="polite">
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-3">
+            <span className="text-[18px] font-semibold tracking-[-0.02em]">{brandName}</span>
+            <span className="flex flex-wrap items-center gap-5 text-[13px] font-medium">
               {(isDb ? ["Stays", "Local guide", "About"] : ["Portfolio", "For landlords", "About"]).map((n) => (
-                <span key={n}>{n}</span>
+                <span key={n} className="max-sm:hidden">
+                  {n}
+                </span>
               ))}
-              <span className="rounded-full px-3 py-[5px] font-extrabold" style={{ background: th.acc, color: th.accFg }}>
+              <span className="rounded-full px-3.5 py-1.5 font-semibold" style={{ background: th.acc, color: th.accFg }}>
                 {isDb ? "Book now" : "List your property"}
               </span>
             </span>
           </div>
-          <p className="m-0 mb-2 max-w-[520px] text-[28px] leading-[1.1] font-extrabold tracking-[-1px] md:text-[34px]">
+          <p className="m-0 mb-3 max-w-[600px] text-[30px] leading-[1.06] font-bold tracking-[-0.04em] md:text-[46px]">
             {isDb ? "Book direct. Best stays, no booking fees." : "We manage short lets that guests love and owners trust."}
           </p>
-          <p className="m-0 mb-[18px] max-w-[460px] text-sm opacity-85">
-            {isDb ? "Live availability, secure payment, a host who replies." : "Fully managed short lets for landlords. [Your city]."}
-          </p>
-          <div className="mb-5 flex max-w-[520px] flex-wrap gap-1.5 rounded-xl bg-white p-2">
+          <p className="m-0 mb-7 max-w-[460px] text-[15px] opacity-75">{isDb ? "Live availability, secure payment, a host who replies." : "Fully managed short lets for landlords. [Your city]."}</p>
+          <div className="mb-8 flex max-w-[600px] flex-wrap items-center gap-1 rounded-full bg-white p-1.5 shadow-[0_8px_24px_rgba(20,33,43,0.08)]">
             {["Check-in · 14 Nov", "Check-out · 17 Nov", "2 guests"].map((x) => (
-              <span key={x} className="flex-[1_1_100px] px-2.5 py-2 text-xs text-body">
+              <span key={x} className="flex-[1_1_100px] px-3 py-2 text-[12px] text-grey-500">
                 {x}
               </span>
             ))}
-            <span className="rounded-lg px-3.5 py-2 text-xs font-extrabold" style={{ background: th.acc, color: th.accFg }}>
+            <span className="rounded-full px-4 py-2 text-[12px] font-semibold" style={{ background: th.acc, color: th.accFg }}>
               {isDb ? "Check availability" : "Book a stay"}
             </span>
           </div>
-          <div className="grid grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-3 gap-3">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="overflow-hidden rounded-xl bg-white text-ink">
-                <div className="h-20" style={{ background: th.imgs[i - 1] }} />
-                <div className="p-2.5">
-                  <p className="m-0 mb-0.5 truncate text-[13px] font-extrabold">{th.names[i]}</p>
-                  <p className="m-0 truncate text-xs text-body">{isDb ? "from £[X] / night" : "Managed since [year]"}</p>
+              <div key={i} className="overflow-hidden rounded-[16px] bg-white text-navy">
+                <div className="h-20 transition-colors duration-500 md:h-32" style={{ background: th.imgs[i - 1] }} />
+                <div className="p-3">
+                  <p className="m-0 mb-0.5 truncate text-[13px] font-semibold">{th.names[i]}</p>
+                  <p className="m-0 truncate text-[12px] text-grey-500">{isDb ? "from £[X] / night" : "Managed since [year]"}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
       </Win>
+
+      {/* Controls under the "device", like choosing a finish. */}
+      <div className="mt-10 flex flex-col items-center gap-6 md:flex-row md:justify-center md:gap-12">
+        <Segmented
+          label="Business type"
+          value={type}
+          onChange={setType}
+          options={[
+            ["db", "Direct bookings"],
+            ["pm", "Property manager"],
+          ]}
+        />
+        <div className="flex items-center gap-4" role="group" aria-label="Style">
+          {(Object.keys(themes) as ThemeKey[]).map((k) => (
+            <button key={k} type="button" aria-pressed={theme === k} onClick={() => setTheme(k)} className="group flex cursor-pointer flex-col items-center gap-2 border-none bg-transparent p-0">
+              <span
+                className={cn("size-8 rounded-full ring-1 ring-grey-300 ring-offset-[3px] transition-all", theme === k ? "ring-2 ring-navy" : "group-hover:ring-grey-400")}
+                style={{ background: themes[k].bg }}
+              />
+              <span className={cn("text-[12px] font-medium", theme === k ? "text-navy" : "text-grey-500")}>{themes[k].label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className="m-0 mt-5 text-center text-[13px] text-grey-500">A playful preview, not a template. Every site we build is designed for your brand.</p>
     </div>
   );
 }
@@ -156,25 +160,17 @@ export function SyncDemo() {
     });
 
   return (
-    <div className="mx-auto max-w-[980px] rounded-[20px] border border-[#DDE3E8] bg-white p-6">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Booking comes from">
-          <span className="mr-1 self-center text-sm font-bold">Booking from:</span>
-          {(Object.keys(sources) as SourceKey[]).map((k) => {
-            const s = sources[k];
-            const on = source === k;
-            return (
-              <Chip key={k} on={on} onClick={() => setSource(k)} style={{ borderColor: s.c, background: on ? s.c : "#FFFFFF", color: on ? s.fg : "#14212B" }}>
-                {s.t}
-              </Chip>
-            );
-          })}
+    <div className="mx-auto max-w-[1000px] rounded-[32px] bg-white p-5 shadow-[0_30px_80px_-30px_rgba(20,33,43,0.2)] md:p-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="text-[14px] font-medium text-grey-500">Booking from</span>
+          <Segmented label="Booking comes from" value={source} onChange={setSource} options={(Object.keys(sources) as SourceKey[]).map((k) => [k, sources[k].t] as const)} />
         </div>
-        <Chip on={false} onClick={() => setBooked({})} className="border-line-strong bg-white text-ink">
+        <button type="button" onClick={() => setBooked({})} className="ui-btn ui-btn-secondary ui-btn-sm">
           Clear
-        </Chip>
+        </button>
       </div>
-      <div className="mb-[22px] grid grid-cols-7 gap-1 md:grid-cols-14" role="group" aria-label="November dates">
+      <div className="mb-7 grid grid-cols-7 gap-1.5 md:grid-cols-14" role="group" aria-label="November dates">
         {days.map((d) => {
           const b = booked[d];
           const s = b ? sources[b] : null;
@@ -185,8 +181,8 @@ export function SyncDemo() {
               onClick={() => toggle(d)}
               aria-label={`November ${d}${s ? `, booked on ${s.t}` : ", available"}`}
               aria-pressed={!!b}
-              className="min-h-12 cursor-pointer rounded-lg border-[1.5px] p-0 text-[13px] font-extrabold"
-              style={{ background: s ? s.c : "#FFFFFF", color: s ? s.fg : "#14212B", borderColor: s ? s.c : "#CDD3D8" }}
+              className="min-h-12 cursor-pointer rounded-[12px] border-none p-0 text-[14px] font-semibold transition-colors"
+              style={{ background: s ? s.c : "#F5F5F7", color: s ? s.fg : "#14212B" }}
             >
               {d}
             </button>
@@ -195,19 +191,22 @@ export function SyncDemo() {
       </div>
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3" aria-hidden="true">
         {["Airbnb calendar", "Booking.com calendar", "Your website calendar"].map((t) => (
-          <div key={t} className="rounded-[14px] border border-[#E2E6EA] p-3.5">
-            <div className="mb-2.5 flex items-center justify-between">
-              <span className="text-sm font-extrabold">{t}</span>
-              <span className={cn(code, "text-[10px] text-green")}>● SYNCED</span>
+          <div key={t} className="rounded-[20px] bg-grey-50 p-4">
+            <div className="mb-3 flex items-center justify-between">
+              <span className="text-[14px] font-semibold text-navy">{t}</span>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-grey-500">
+                <span className="size-1.5 rounded-full bg-navy" />
+                Synced
+              </span>
             </div>
-            <div className="grid grid-cols-7 gap-[3px]">
+            <div className="grid grid-cols-7 gap-1">
               {days.map((d) => {
                 const s = booked[d] ? sources[booked[d]] : null;
                 return (
                   <span
                     key={d}
-                    className="flex h-[26px] items-center justify-center rounded-[5px] text-[10px] font-extrabold"
-                    style={{ background: s ? s.c : "#F2F4F6", color: s ? s.fg : "#5F6B75" }}
+                    className="flex h-[26px] items-center justify-center rounded-[7px] text-[10px] font-semibold transition-colors"
+                    style={{ background: s ? s.c : "#FFFFFF", color: s ? s.fg : "#6E6E73" }}
                   >
                     {s ? s.i : d}
                   </span>
@@ -217,7 +216,7 @@ export function SyncDemo() {
           </div>
         ))}
       </div>
-      <p className="m-0 mt-3.5 text-center text-[13px] text-muted" aria-live="polite">
+      <p className="m-0 mt-5 text-center text-[13px] text-grey-500" aria-live="polite">
         {n} {n === 1 ? "night" : "nights"} booked · the same dates are blocked on every channel, so no double bookings. Illustration.
       </p>
     </div>
@@ -229,8 +228,8 @@ export function PlugBoard() {
   const [idx, setIdx] = useState(0);
   const cm = channelManagers[idx];
   return (
-    <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-[minmax(0,1fr)_140px_minmax(0,1fr)] md:gap-0">
-      <div className="grid gap-2.5">
+    <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-[minmax(0,0.9fr)_120px_minmax(0,1.1fr)] md:gap-0">
+      <div className="grid gap-1">
         {channelManagers.map((c, i) => {
           const on = idx === i;
           return (
@@ -240,32 +239,37 @@ export function PlugBoard() {
               aria-pressed={on}
               onClick={() => setIdx(i)}
               className={cn(
-                "flex min-h-[60px] cursor-pointer items-center justify-between gap-3 rounded-xl border-[1.5px] px-4 py-3 text-left",
-                on ? "border-ink bg-ink text-white" : "border-[#DDE3E8] bg-white text-ink",
+                "flex min-h-[60px] cursor-pointer items-center justify-between gap-3 rounded-[18px] border-none px-5 py-3 text-left transition-colors",
+                on ? "bg-navy text-white" : "bg-transparent text-navy hover:bg-grey-50",
               )}
             >
-              <span className="text-base font-extrabold">{c.n}</span>
-              <span className={cn(code, "text-[11px]")}>{c.tag}</span>
+              <span className="text-[17px] font-semibold tracking-[-0.015em]">{c.n}</span>
+              <span className={cn("text-[12px] font-medium", on ? "text-grey-400" : "text-grey-500")}>{c.tag}</span>
             </button>
           );
         })}
       </div>
       <div className="hidden h-full items-center justify-center md:flex" aria-hidden="true">
-        <div className="h-[3px] w-full bg-[repeating-linear-gradient(90deg,#F0595A_0_10px,transparent_10px_18px)]" />
+        <span className="size-2 rounded-full bg-pink" />
+        <div className="h-px flex-1 bg-[repeating-linear-gradient(90deg,#F0595A_0_6px,transparent_6px_12px)]" />
+        <span className="size-2 rounded-full bg-pink" />
       </div>
       <Win
         right={
           <>
-            <span className={cn(code, "ml-1 text-body")}>yourbrand.co.uk</span>
-            <span className={cn(code, "ml-auto text-[10px] text-green")}>● CONNECTED</span>
+            <span className="ml-2 text-[12px] font-medium text-grey-500">yourbrand.co.uk</span>
+            <span className="ml-auto inline-flex items-center gap-1.5 text-[11px] font-medium text-navy">
+              <span className="size-1.5 rounded-full bg-pink" />
+              Connected
+            </span>
           </>
         }
       >
-        <div className="p-6" aria-live="polite">
-          <p className={cn(code, "m-0 mb-2 text-brand")}>{cm.n}</p>
-          <p className="m-0 mb-3.5 text-lg leading-[1.4] font-extrabold">{cm.opt}</p>
-          <p className="m-0 text-[15px] leading-[1.6] text-body">
-            <strong className="text-ink">How we connect it:</strong> {cm.how}
+        <div className="p-7 md:p-8" aria-live="polite">
+          <p className="m-0 mb-3 text-[13px] font-semibold text-grey-500">{cm.n}</p>
+          <p className="m-0 mb-4 text-[21px] leading-[1.35] font-semibold tracking-[-0.02em] text-navy">{cm.opt}</p>
+          <p className="m-0 text-[15px] leading-[1.6] text-grey-500">
+            <strong className="font-semibold text-navy">How we connect it:</strong> {cm.how}
           </p>
         </div>
       </Win>
@@ -278,34 +282,29 @@ export function BuilderVsCustom() {
   const [mode, setMode] = useState<"builder" | "custom">("builder");
   return (
     <>
-      <div className="mt-16 mb-5 flex flex-wrap items-end justify-between gap-4">
-        <h3 className="m-0 text-[26px] font-extrabold tracking-[-0.8px] md:text-[30px]">Builder or custom? We’ll recommend honestly.</h3>
-        <div className="inline-flex gap-1 rounded-xl bg-fog p-1" role="group" aria-label="Compare options">
-          {(
-            [
-              ["builder", "Channel manager builder"],
-              ["custom", "Custom site via API"],
-            ] as const
-          ).map(([k, t]) => (
-            <button
-              key={k}
-              type="button"
-              aria-pressed={mode === k}
-              onClick={() => setMode(k)}
-              className={cn("min-h-[44px] cursor-pointer rounded-[9px] border-none px-4 text-sm font-bold text-ink", mode === k ? "bg-white shadow-sm" : "bg-transparent")}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
+      <div className="mt-24 mb-8 flex flex-wrap items-end justify-between gap-5">
+        <h3 className="m-0 max-w-[560px] text-[28px] leading-[1.15] font-semibold tracking-[-0.03em] text-navy md:text-[34px]">
+          Builder or custom? <span className="text-pink">We’ll recommend honestly.</span>
+        </h3>
+        <Segmented
+          label="Compare options"
+          value={mode}
+          onChange={setMode}
+          options={[
+            ["builder", "Channel manager builder"],
+            ["custom", "Custom site via API"],
+          ]}
+        />
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4" aria-live="polite">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-live="polite">
         {builderVsCustom[mode].map((b) => (
-          <div key={b.k} className="rounded-2xl border border-[#E2E6EA] p-5">
-            <p className={cn(code, "m-0 mb-2.5 text-muted")}>{b.k}</p>
-            <p className="m-0 mb-3 text-xl font-extrabold">{b.v}</p>
-            <div className="h-1.5 overflow-hidden rounded-[3px] bg-fog">
-              <div className="h-1.5 bg-coral transition-[width]" style={{ width: b.w }} />
+          <div key={b.k} className="flex min-h-[170px] flex-col justify-between rounded-[24px] bg-grey-50 p-6">
+            <p className="m-0 text-[13px] font-medium text-grey-500">{b.k}</p>
+            <div>
+              <p className="m-0 mb-4 text-[21px] leading-[1.25] font-semibold tracking-[-0.02em] text-navy">{b.v}</p>
+              <div className="h-1 overflow-hidden rounded-full bg-grey-200">
+                <div className="h-1 rounded-full bg-navy transition-[width] duration-500" style={{ width: b.w }} />
+              </div>
             </div>
           </div>
         ))}
@@ -322,27 +321,16 @@ export function CheckoutMock() {
     { k: "full" as const, t: "Pay in full", d: "£480 now" },
   ];
   return (
-    <Win
-      className="w-full max-w-[460px] justify-self-center"
-      right={
-        <>
-          <span className={cn(code, "ml-1 text-body")}>Secure checkout</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" className="ml-auto">
-            <rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="#1F6B45" strokeWidth="2" />
-            <path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#1F6B45" strokeWidth="2" />
-          </svg>
-        </>
-      }
-    >
-      <div className="grid gap-3.5 p-[22px]">
-        <div className="flex items-center gap-3">
-          <div className="size-16 flex-none rounded-[10px] bg-[#CFE1E2]" />
+    <Win className="w-full max-w-[460px] justify-self-center" url="Secure checkout">
+      <div className="grid gap-4 p-6">
+        <div className="flex items-center gap-3.5">
+          <div className="size-16 flex-none rounded-[14px] bg-grey-100" />
           <div>
-            <p className="m-0 text-[15px] font-extrabold">Harbour View Apartment</p>
-            <p className="m-0 text-[13px] text-muted">14–17 Nov · 3 nights · 2 guests</p>
+            <p className="m-0 text-[16px] font-semibold text-navy">Harbour View Apartment</p>
+            <p className="m-0 text-[13px] text-grey-500">14–17 Nov · 3 nights · 2 guests</p>
           </div>
         </div>
-        <div className="grid gap-1.5 border-y border-line-4 py-3 text-sm">
+        <div className="grid gap-2 border-y border-grey-100 py-4 text-[14px] text-grey-700">
           <div className="flex justify-between">
             <span>3 nights × £150</span>
             <span>£450</span>
@@ -351,12 +339,12 @@ export function CheckoutMock() {
             <span>Cleaning</span>
             <span>£30</span>
           </div>
-          <div className="flex justify-between font-extrabold">
+          <div className="flex justify-between font-semibold text-navy">
             <span>Total</span>
             <span>£480</span>
           </div>
         </div>
-        <div className="grid gap-1.5" role="radiogroup" aria-label="Payment option">
+        <div className="grid gap-2" role="radiogroup" aria-label="Payment option">
           {opts.map((o) => (
             <button
               key={o.k}
@@ -365,26 +353,26 @@ export function CheckoutMock() {
               aria-checked={pay === o.k}
               onClick={() => setPay(o.k)}
               className={cn(
-                "flex min-h-[52px] cursor-pointer items-center justify-between rounded-[10px] border-[1.5px] px-3.5 text-left text-sm text-ink",
-                pay === o.k ? "border-coral bg-coral-50" : "border-[#DDE3E8] bg-white",
+                "flex min-h-[56px] cursor-pointer items-center justify-between gap-3 rounded-[14px] border-none bg-white px-4 text-left text-[14px] text-navy transition-shadow",
+                pay === o.k ? "ring-2 ring-navy" : "ring-1 ring-grey-200",
               )}
             >
-              <span className="font-bold">{o.t}</span>
-              <span className="text-[13px] text-body">{o.d}</span>
+              <span className="font-semibold">{o.t}</span>
+              <span className="text-[13px] text-grey-500">{o.d}</span>
             </button>
           ))}
         </div>
-        <label className="flex items-center gap-2 text-[13px] font-bold">
+        <label className="flex items-center gap-3 text-[13px] font-medium text-navy">
           Discount code
-          <input type="text" placeholder="WELCOMEBACK" className="min-h-10 flex-1 rounded-lg border border-line-strong px-2.5 text-[13px]" />
+          <input type="text" placeholder="WELCOMEBACK" className="min-h-10 min-w-0 flex-1 rounded-[10px] border border-grey-200 px-3 text-[13px]" />
         </label>
-        <label className="flex items-start gap-2 text-xs text-body">
-          <input type="checkbox" className="mt-0.5 accent-coral" /> I accept the booking terms, cancellation policy and house rules
+        <label className="flex items-start gap-2 text-[12px] text-grey-500">
+          <input type="checkbox" className="mt-0.5 accent-[#14212B]" /> I accept the booking terms, cancellation policy and house rules
         </label>
-        <button type="button" className="btn btn-coral w-full">
+        <button type="button" className="ui-btn ui-btn-primary w-full">
           Pay {pay === "deposit" ? "£120" : "£480"} now
         </button>
-        <p className="m-0 text-center text-[11px] text-muted">Illustration. Options depend on your channel manager and payment provider.</p>
+        <p className="m-0 text-center text-[11px] text-grey-500">Illustration. Options depend on your channel manager and payment provider.</p>
       </div>
     </Win>
   );
@@ -396,11 +384,17 @@ export function BuildProgress() {
   const prog = `${Math.round(((step + 1) / buildSteps.length) * 100)}%`;
   const bs = buildSteps[step];
   return (
-    <>
-      <div className="mb-3.5 h-3 overflow-hidden rounded-md bg-fog">
-        <div className="h-3 rounded-md bg-coral transition-[width]" style={{ width: prog }} />
+    <div className="rounded-[32px] bg-grey-50 p-5 md:p-10">
+      <div className="mb-2 flex items-baseline justify-between text-[13px] font-medium text-grey-500">
+        <span>
+          Step {step + 1} of {buildSteps.length}
+        </span>
+        <span className="text-navy">{prog} built</span>
       </div>
-      <div className="mb-6 grid grid-cols-4 gap-1.5 md:grid-cols-8" role="tablist" aria-label="Build steps">
+      <div className="mb-6 h-1.5 overflow-hidden rounded-full bg-grey-200">
+        <div className="h-1.5 rounded-full bg-pink transition-[width] duration-500" style={{ width: prog }} />
+      </div>
+      <div className="mb-8 grid grid-cols-4 gap-1.5 md:grid-cols-8" role="tablist" aria-label="Build steps">
         {buildSteps.map((b, i) => {
           const on = i === step;
           const done = i < step;
@@ -412,29 +406,21 @@ export function BuildProgress() {
               aria-selected={on}
               onClick={() => setStep(i)}
               className={cn(
-                "min-h-14 cursor-pointer rounded-[10px] border-[1.5px] px-1 py-1.5 text-xs font-extrabold",
-                on ? "border-ink bg-ink text-white" : done ? "border-coral bg-coral-50 text-ink" : "border-[#DDE3E8] bg-white text-ink",
+                "min-h-14 cursor-pointer rounded-[14px] border-none px-1 py-2 text-[13px] font-semibold transition-colors",
+                on ? "bg-navy text-white" : done ? "bg-white text-navy" : "bg-transparent text-grey-400 hover:text-navy",
               )}
             >
               {String(i + 1).padStart(2, "0")}
-              <span className="block text-[11px] font-semibold max-md:hidden">{b.s}</span>
+              <span className="block text-[11px] font-medium max-md:hidden">{b.s}</span>
             </button>
           );
         })}
       </div>
-      <div className="overflow-hidden rounded-2xl border border-[#DDE3E8] bg-white">
-        <div className="flex items-center border-b border-[#E2E6EA] bg-fog px-3.5 py-2.5">
-          <span className={cn(code, "text-body")}>
-            step {step + 1} of {buildSteps.length}
-          </span>
-          <span className={cn(code, "ml-auto text-brand")}>{prog} built</span>
-        </div>
-        <div className="grid grid-cols-1 items-center gap-5 p-7 md:grid-cols-2" aria-live="polite">
-          <p className="m-0 text-[30px] font-extrabold tracking-[-0.8px]">{bs.h}</p>
-          <p className="m-0 text-base leading-[1.65] text-ink-copy">{bs.t}</p>
-        </div>
+      <div className="grid grid-cols-1 items-center gap-4 rounded-[24px] bg-white p-7 md:grid-cols-2 md:gap-10 md:p-10" aria-live="polite">
+        <p className="m-0 text-[30px] leading-[1.1] font-semibold tracking-[-0.035em] text-navy md:text-[38px]">{bs.h}</p>
+        <p className="m-0 text-[17px] leading-[1.6] text-grey-500">{bs.t}</p>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -445,10 +431,10 @@ export function FaqSearch() {
   const shown = q ? faq.filter((f) => `${f.q} ${f.a}`.toLowerCase().includes(q)) : faq;
   return (
     <>
-      <label className="mb-5 flex min-h-14 items-center gap-3 rounded-[14px] border-[1.5px] border-ink bg-white px-4">
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" fill="none" stroke="#14212B" strokeWidth="2" />
-          <path d="M16 16l5 5" stroke="#14212B" strokeWidth="2" strokeLinecap="round" />
+      <label className="mb-4 flex min-h-14 items-center gap-3 rounded-full bg-grey-100 px-5 transition-shadow focus-within:bg-white focus-within:ring-2 focus-within:ring-navy">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="#6E6E73" strokeWidth="2" />
+          <path d="M16 16l5 5" stroke="#6E6E73" strokeWidth="2" strokeLinecap="round" />
         </svg>
         <span className="sr-only-label">Search questions</span>
         <input
@@ -456,16 +442,16 @@ export function FaqSearch() {
           placeholder="Search: sync, payments, Airbnb, landlords…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="min-h-[52px] min-w-0 flex-1 border-none bg-transparent text-base outline-none"
+          className="min-h-[52px] min-w-0 flex-1 border-none bg-transparent text-[16px] text-navy outline-none placeholder:text-grey-500"
         />
       </label>
-      <p className={cn(code, "m-0 mb-3 text-muted")} aria-live="polite">
+      <p className="m-0 mb-4 px-5 text-[13px] text-grey-500" aria-live="polite">
         {shown.length} of {faq.length} questions
       </p>
       {shown.map((f) => (
-        <div key={f.q} className="border-t border-line py-[22px]">
-          <h3 className="m-0 mb-2 text-lg font-extrabold">{f.q}</h3>
-          <p className="m-0 text-[15px] leading-[1.65] text-body">{f.a}</p>
+        <div key={f.q} className="border-t border-grey-200 py-7">
+          <h3 className="m-0 mb-2 text-[18px] font-semibold tracking-[-0.015em] text-navy">{f.q}</h3>
+          <p className="m-0 text-[16px] leading-[1.65] text-grey-500">{f.a}</p>
         </div>
       ))}
     </>

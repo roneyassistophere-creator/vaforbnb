@@ -3,11 +3,47 @@ import type { FaqEntry } from "@/lib/seo";
 
 /** All copy for /services/direct-booking-websites. */
 
+/** Sticky product bar links: [section id, label]. */
+export const localNav = [
+  ["why", "Why"],
+  ["sync", "Sync"],
+  ["included", "Sites"],
+  ["channel-managers", "Connect"],
+  ["payments", "Payments"],
+  ["build", "Build"],
+  ["call", "Pricing"],
+  ["faq", "FAQ"],
+] as const;
+
 export type ThemeKey = "coastal" | "city" | "country";
 export const themes: Record<ThemeKey, { label: string; bg: string; fg: string; acc: string; accFg: string; imgs: string[]; names: string[] }> = {
-  coastal: { label: "Coastal", bg: "#EAF4F4", fg: "#0F2E33", acc: "#1F6F75", accFg: "#FFFFFF", imgs: ["#BFDCDD", "#A9CFD1", "#D6E8E2"], names: ["Harbour Stays", "Harbour View Apt", "Dune Cottage", "Lighthouse Loft"] },
-  city: { label: "City", bg: "#14212B", fg: "#FFFFFF", acc: "#F0595A", accFg: "#14212B", imgs: ["#46525C", "#5F6B75", "#3A4A56"], names: ["Canal & Co", "Canal Loft", "Market St Studio", "Mill Apartment"] },
-  country: { label: "Country", bg: "#F3EFE4", fg: "#2B3420", acc: "#4E6B2E", accFg: "#FFFFFF", imgs: ["#D8D2BC", "#C9D4B5", "#E6DCC6"], names: ["Meadow Lets", "Oak Barn", "Orchard Cottage", "Brook House"] },
+  coastal: {
+    label: "Coastal",
+    bg: "#F5F5F7",
+    fg: "#14212B",
+    acc: "#14212B",
+    accFg: "#FFFFFF",
+    imgs: ["#E2E2E6", "#D2D2D7", "#ECECEF"],
+    names: ["Harbour Stays", "Harbour View Apt", "Dune Cottage", "Lighthouse Loft"],
+  },
+  city: {
+    label: "City",
+    bg: "#14212B",
+    fg: "#FFFFFF",
+    acc: "#F0595A",
+    accFg: "#14212B",
+    imgs: ["#424245", "#6E6E73", "#2A3A46"],
+    names: ["Canal & Co", "Canal Loft", "Market St Studio", "Mill Apartment"],
+  },
+  country: {
+    label: "Country",
+    bg: "#FDECEC",
+    fg: "#14212B",
+    acc: "#F0595A",
+    accFg: "#14212B",
+    imgs: ["#F8D3D3", "#FBE3E3", "#F5F5F7"],
+    names: ["Meadow Lets", "Oak Barn", "Orchard Cottage", "Brook House"],
+  },
 };
 
 export const why = [
@@ -20,12 +56,12 @@ export const why = [
 
 export type SourceKey = "airbnb" | "booking" | "direct";
 export const sources: Record<SourceKey, { t: string; c: string; fg: string; i: string }> = {
-  airbnb: { t: "Airbnb", c: "#F0595A", fg: "#14212B", i: "A" },
+  airbnb: { t: "Airbnb", c: "#D2D2D7", fg: "#14212B", i: "A" },
   booking: { t: "Booking.com", c: "#14212B", fg: "#FFFFFF", i: "B" },
-  direct: { t: "Your website", c: "#1F6B45", fg: "#FFFFFF", i: "W" },
+  direct: { t: "Your website", c: "#F0595A", fg: "#14212B", i: "W" },
 };
 
-export const miniCal = ["#E2E6EA", "#E2E6EA", "#F0595A", "#F0595A", "#E2E6EA", "#E2E6EA", "#E2E6EA", "#E2E6EA", "#14212B", "#14212B", "#E2E6EA", "#E2E6EA", "#E2E6EA", "#E2E6EA"];
+export const miniCal = ["#E2E2E6", "#E2E2E6", "#F0595A", "#F0595A", "#E2E2E6", "#E2E2E6", "#E2E2E6", "#E2E2E6", "#14212B", "#14212B", "#E2E2E6", "#E2E2E6", "#E2E2E6", "#E2E2E6"];
 export const dbPages = ["Property pages", "Live calendar", "Booking and checkout", "Local area guide", "Discount codes", "FAQs"];
 export const pmPages = ["Portfolio", "For landlords", "Services and fees", "Case studies", "About and team", "Owner enquiry form"];
 
@@ -39,34 +75,44 @@ export const landlord = [
 ];
 
 export const blueprint = [
-  { t: "HERO · what we do + “List your property”", h: 64 },
-  { t: "SERVICES & FEES", h: 54 },
-  { t: "CASE STUDIES · real results", h: 72 },
-  { t: "HOW WE CARE FOR YOUR HOME", h: 54 },
-  { t: "COMPLIANCE", h: 44 },
-  { t: "OWNER ENQUIRY FORM", h: 64 },
+  { t: "Hero · what we do + “List your property”", h: 64 },
+  { t: "Services & fees", h: 54 },
+  { t: "Case studies · real results", h: 72 },
+  { t: "How we care for your home", h: 54 },
+  { t: "Compliance", h: 44 },
+  { t: "Owner enquiry form", h: 64 },
 ];
 
 export const channelManagers = [
-  { n: "Hostaway", tag: "BUILDER + API", opt: "Direct booking website builder, plus a public API.", how: "Hostaway’s builder, or a custom WordPress site using the API (for example via a connector plugin)." },
-  { n: "Uplisting", tag: "BUILT-IN SITE", opt: "Direct booking website with Stripe payments, deposits or balance payments, security deposits and discount codes.", how: "Uplisting’s website builder, or linked from your own branded site." },
-  { n: "Lodgify", tag: "BUILDER", opt: "Built-in website builder with a booking engine.", how: "Lodgify’s builder, styled to your brand." },
+  {
+    n: "Hostaway",
+    tag: "Builder + API",
+    opt: "Direct booking website builder, plus a public API.",
+    how: "Hostaway’s builder, or a custom WordPress site using the API (for example via a connector plugin).",
+  },
+  {
+    n: "Uplisting",
+    tag: "Built-in site",
+    opt: "Direct booking website with Stripe payments, deposits or balance payments, security deposits and discount codes.",
+    how: "Uplisting’s website builder, or linked from your own branded site.",
+  },
+  { n: "Lodgify", tag: "Builder", opt: "Built-in website builder with a booking engine.", how: "Lodgify’s builder, styled to your brand." },
   { n: "Tokeet", tag: "API", opt: "API and website tools.", how: "Connected via API to your site." },
-  { n: "Others", tag: "IF API", opt: "Guesty, Smoobu, Hospitable, OwnerRez and more: varies by plan.", how: "If your plan includes a booking engine or API, we can usually connect it." },
+  { n: "Others", tag: "If API", opt: "Guesty, Smoobu, Hospitable, OwnerRez and more: varies by plan.", how: "If your plan includes a booking engine or API, we can usually connect it." },
 ];
 
 export const builderVsCustom = {
   builder: [
-    { k: "SPEED TO LAUNCH", v: "Fastest", w: "95%" },
-    { k: "DESIGN FREEDOM", v: "Templates", w: "40%" },
-    { k: "SEO AND CONTENT", v: "Basic", w: "35%" },
-    { k: "BEST FOR", v: "A few properties, quick start", w: "60%" },
+    { k: "Speed to launch", v: "Fastest", w: "95%" },
+    { k: "Design freedom", v: "Templates", w: "40%" },
+    { k: "SEO and content", v: "Basic", w: "35%" },
+    { k: "Best for", v: "A few properties, quick start", w: "60%" },
   ],
   custom: [
-    { k: "SPEED TO LAUNCH", v: "Longer", w: "45%" },
-    { k: "DESIGN FREEDOM", v: "Fully branded", w: "100%" },
-    { k: "SEO AND CONTENT", v: "Full control", w: "100%" },
-    { k: "BEST FOR", v: "Growing brands, property managers", w: "90%" },
+    { k: "Speed to launch", v: "Longer", w: "45%" },
+    { k: "Design freedom", v: "Fully branded", w: "100%" },
+    { k: "SEO and content", v: "Full control", w: "100%" },
+    { k: "Best for", v: "Growing brands, property managers", w: "90%" },
   ],
 };
 
@@ -79,14 +125,14 @@ export const payPoints = [
 ];
 
 export const sitemap = [
-  { h: "Property pages", t: "Photos, amenities, rules, live calendar, “Book now”.", bg: "#FDECEC" },
+  { h: "Property pages", t: "Photos, amenities, rules, live calendar, “Book now”.", bg: "#FFFFFF" },
   { h: "Local area guides", t: "Attractions, transport, events: for guests and search.", bg: "#FFFFFF" },
   { h: "Reviews", t: "Real reviews with permission, or Google/Trustpilot.", bg: "#FFFFFF" },
-  { h: "For landlords", t: "Your sales page, if you manage properties.", bg: "#F7F3EC" },
+  { h: "For landlords", t: "Your sales page, if you manage properties.", bg: "#FFFFFF" },
   { h: "Guest info", t: "Pre-arrival details and your digital guidebook.", bg: "#FFFFFF" },
   { h: "Legal pages", t: "Privacy, cookies and booking terms.", bg: "#FFFFFF" },
-  { h: "SEO basics", t: "Titles, structured data, sitemap, speed, Search Console.", bg: "#EEF1F4" },
-  { h: "Analytics", t: "Visits, enquiries and bookings tracked.", bg: "#EEF1F4" },
+  { h: "SEO basics", t: "Titles, structured data, sitemap, speed, Search Console.", bg: "#FFFFFF" },
+  { h: "Analytics", t: "Visits, enquiries and bookings tracked.", bg: "#FFFFFF" },
 ];
 
 export const ukEssentials = [
@@ -115,12 +161,7 @@ export const buildSteps = [
   { s: "Aftercare", h: "Aftercare", t: "[X] weeks of support, then an optional care plan for updates and backups." },
 ];
 
-export const own = [
-  "Your domain, registered in your name",
-  "Your content and photos",
-  "Your guest data, in your accounts",
-  "No lock-in: if you leave, the site goes with you",
-];
+export const own = ["Your domain, registered in your name", "Your content and photos", "Your guest data, in your accounts", "No lock-in: if you leave, the site goes with you"];
 
 export const honest = [
   { b: "A website doesn’t bring bookings on its own.", t: "It needs promoting: Google, social media, repeat guests, partnerships." },
@@ -130,50 +171,42 @@ export const honest = [
 ];
 
 export const gallery = [
-  { t: "[Client brand]", cm: "[Hostaway]", bg: "#EAF4F4" },
-  { t: "[Client brand]", cm: "[Uplisting]", bg: "#F3EFE4" },
-  { t: "[Client brand]", cm: "[Lodgify]", bg: "#EEF1F4" },
+  { t: "[Client brand]", cm: "[Hostaway]", bg: "#F5F5F7" },
+  { t: "[Client brand]", cm: "[Uplisting]", bg: "#ECECEF" },
+  { t: "[Client brand]", cm: "[Lodgify]", bg: "#F5F5F7" },
 ];
 
 export const plans = [
-  { k: "BUILDER SET-UP", price: showPrice(prices.websiteOneOff), t: "Your channel manager’s website builder, set up, branded and connected.", dark: false },
-  { k: "CUSTOM SITE", price: showPrice(prices.grow), t: "A fully branded site connected by API, with landlord pages and SEO content.", dark: true },
-  { k: "CARE PLAN", price: `${showPrice(prices.websiteCare)}/mo`, t: "Updates, backups, small changes and checks after launch.", dark: false },
+  { k: "Builder set-up", price: showPrice(prices.websiteOneOff), t: "Your channel manager’s website builder, set up, branded and connected.", dark: false },
+  { k: "Custom site", price: showPrice(prices.grow), t: "A fully branded site connected by API, with landlord pages and SEO content.", dark: true },
+  { k: "Care plan", price: `${showPrice(prices.websiteCare)}/mo`, t: "Updates, backups, small changes and checks after launch.", dark: false },
 ];
 
 export const faq: FaqEntry[] = [
-  { q: "Do I need a direct booking website for my Airbnb?", a: "Not to start hosting, but it’s one of the best ways to reduce commission costs, build repeat guests and show you’re a real business. For property managers, it’s essential for winning landlords." },
+  {
+    q: "Do I need a direct booking website for my Airbnb?",
+    a: "Not to start hosting, but it’s one of the best ways to reduce commission costs, build repeat guests and show you’re a real business. For property managers, it’s essential for winning landlords.",
+  },
   { q: "Will a website get me bookings on its own?", a: "No. It needs promoting through Google, social media, repeat guests and partnerships. Most hosts use it alongside Airbnb and Booking.com." },
-  { q: "Can my website sync with Airbnb and Booking.com calendars?", a: "Yes, through your channel manager. When it offers a booking engine or API, a booking on any channel updates availability everywhere." },
-  { q: "Which channel managers can you connect?", a: "Hostaway, Uplisting, Lodgify and Tokeet, and others such as Guesty, Smoobu, Hospitable and OwnerRez where your plan includes a booking engine or API." },
+  {
+    q: "Can my website sync with Airbnb and Booking.com calendars?",
+    a: "Yes, through your channel manager. When it offers a booking engine or API, a booking on any channel updates availability everywhere.",
+  },
+  {
+    q: "Which channel managers can you connect?",
+    a: "Hostaway, Uplisting, Lodgify and Tokeet, and others such as Guesty, Smoobu, Hospitable and OwnerRez where your plan includes a booking engine or API.",
+  },
   { q: "How do guests pay?", a: "Usually by card through Stripe or your channel manager’s payment provider, with deposits, balances and security deposits where supported." },
-  { q: "Can I tell my Airbnb guests to book direct next time?", a: "Not through Airbnb’s messaging: its off-platform policy doesn’t allow it. Build direct bookings through Google, social media and your own repeat guests instead." },
-  { q: "What should a property management website include for landlords?", a: "A portfolio, a clear landlord page with services and fees, real case studies, how you look after properties, compliance, and an easy owner enquiry form." },
+  {
+    q: "Can I tell my Airbnb guests to book direct next time?",
+    a: "Not through Airbnb’s messaging: its off-platform policy doesn’t allow it. Build direct bookings through Google, social media and your own repeat guests instead.",
+  },
+  {
+    q: "What should a property management website include for landlords?",
+    a: "A portfolio, a clear landlord page with services and fees, real case studies, how you look after properties, compliance, and an easy owner enquiry form.",
+  },
   { q: "Do I own the website?", a: "[Yes. Your domain, content and data are yours.]" },
 ];
 
 export const sourcesNote =
   "Uplisting · Hostaway · WordPress.org HostAway Connector · Boostly Tokeet API docs · Google Hotel Center help · Airbnb off-platform policy (2799) · Airbnb service fees · ICO data protection fee.";
-
-/** "On this page" sidebar: [section id, label], in page order. */
-export const sidebarToc = [
-  ["why", "Why a website"],
-  ["sync", "Calendar sync"],
-  ["included", "Two kinds of site"],
-  ["landlord", "Landlord page"],
-  ["channel-managers", "Channel managers"],
-  ["payments", "Payments"],
-  ["sitemap", "What every site needs"],
-  ["uk-essentials", "UK must-haves"],
-  ["build", "Build timeline"],
-  ["own-it", "No lock-in"],
-  ["proof", "Sites we’ve built"],
-  ["call", "Grow package"],
-  ["faq", "FAQ"],
-] as const;
-
-export const sidebarCta = {
-  text: "A booking site you own, synced with your calendars.",
-  label: "Book a website call",
-  href: "#call",
-};
