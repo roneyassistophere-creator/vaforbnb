@@ -7,8 +7,10 @@ import type { FaqEntry } from "@/lib/seo";
 const INK = "#14212B";
 const CORAL = "#F0595A";
 const PINK = "#FDECEC";
-const GREEN = "#1F6B45";
-const GOLD = "#C9A227";
+const GREY = "#A1A1A6";
+const GREY_LIGHT = "#D2D2D7";
+const PINK_MID = "#F8A3A4";
+const CHARCOAL = "#424245";
 
 export const checklistHref = `mailto:${brand.contact.email}?subject=${encodeURIComponent("Send me the maintenance checklist")}`;
 
@@ -21,23 +23,56 @@ export const glance = [
 ];
 
 export const linenOptions = [
-  { t: "Linen hire", tag: "Busy city lets", how: "A company supplies hotel-style sets, collects the used ones and delivers fresh.", best: "Busy city lets with frequent turnovers.", watch: "Delivery windows, minimum orders, set sizes and coverage area." },
-  { t: "You own it, a laundry washes it", tag: "Your own style", how: "Your sets are collected, washed and returned.", best: "Hosts who want their own style and quality.", watch: "Turnaround time; you need enough sets in rotation." },
-  { t: "Cleaner washes on site", tag: "Larger homes", how: "The cleaner washes and dries as part of the turnover.", best: "Larger homes with a washer and dryer, or rural lets.", watch: "Drying time on same-day turnovers; agree the rate." },
+  {
+    t: "Linen hire",
+    tag: "Busy city lets",
+    how: "A company supplies hotel-style sets, collects the used ones and delivers fresh.",
+    best: "Busy city lets with frequent turnovers.",
+    watch: "Delivery windows, minimum orders, set sizes and coverage area.",
+  },
+  {
+    t: "You own it, a laundry washes it",
+    tag: "Your own style",
+    how: "Your sets are collected, washed and returned.",
+    best: "Hosts who want their own style and quality.",
+    watch: "Turnaround time; you need enough sets in rotation.",
+  },
+  {
+    t: "Cleaner washes on site",
+    tag: "Larger homes",
+    how: "The cleaner washes and dries as part of the turnover.",
+    best: "Larger homes with a washer and dryer, or rural lets.",
+    watch: "Drying time on same-day turnovers; agree the rate.",
+  },
 ];
 
 export const linenSets = [
   { t: "On the bed", bg: "#FFFFFF" },
-  { t: "In the wash", bg: "#F5F2EC" },
+  { t: "In the wash", bg: "#F5F5F7" },
   { t: "Spare", bg: PINK },
 ];
 
 export const areas = ["All", "London", "Manchester", "Birmingham", "National"] as const;
 
 export const companies = [
-  { n: "Airlinen", o: "On-demand linen and towels, toiletries and consumables, plus turnover cleaning. 90-minute delivery slots, 7 days a week; pay-as-you-go and same-day bookings.", where: "London · across the UK", tags: ["London", "National"] },
-  { n: "Laundryheap Linen", o: "Hotel-grade linen and towel rental, no deposit, from £15.95 + VAT per set. Next-day delivery in most areas, 8am–8pm windows; rental up to 14 days as standard.", where: "Greater London (inside the M25)", tags: ["London"] },
-  { n: "Love2Laundry", o: "Linen hire and laundering for hospitality and short lets. 24-hour turnaround, fixed or on-demand.", where: "London · Birmingham · Manchester · Liverpool · Nottingham · York · Coventry · Oxford · Preston", tags: ["London", "Birmingham", "Manchester"] },
+  {
+    n: "Airlinen",
+    o: "On-demand linen and towels, toiletries and consumables, plus turnover cleaning. 90-minute delivery slots, 7 days a week; pay-as-you-go and same-day bookings.",
+    where: "London · across the UK",
+    tags: ["London", "National"],
+  },
+  {
+    n: "Laundryheap Linen",
+    o: "Hotel-grade linen and towel rental, no deposit, from £15.95 + VAT per set. Next-day delivery in most areas, 8am–8pm windows; rental up to 14 days as standard.",
+    where: "Greater London (inside the M25)",
+    tags: ["London"],
+  },
+  {
+    n: "Love2Laundry",
+    o: "Linen hire and laundering for hospitality and short lets. 24-hour turnaround, fixed or on-demand.",
+    where: "London · Birmingham · Manchester · Liverpool · Nottingham · York · Coventry · Oxford · Preston",
+    tags: ["London", "Birmingham", "Manchester"],
+  },
   { n: "LinenBnB", o: "Linen rental subscription and turnover cleaning for short lets (founded 2016).", where: "London", tags: ["London"] },
   { n: "Blossom & Browne", o: "Commercial laundry and linen services for serviced apartments and hotels.", where: "Check coverage", tags: [] as string[] },
   { n: "Elis", o: "Large-scale hospitality linen hire and laundry.", where: "National · larger operators", tags: ["National"] },
@@ -56,10 +91,29 @@ export const laundrySteps = [
 export const hours = ["08", "09", "10", "11", "12", "13", "14", "15", "16", "17"];
 
 export const gantt = [
-  { who: "Guest", bars: [{ l: "0%", w: "33.3%", c: "#E2E6EA", fg: INK, t: "Checking out" }, { l: "77.8%", w: "22.2%", c: PINK, fg: INK, t: "Check-in 15:00" }] },
-  { who: "Linen company", bars: [{ l: "16.7%", w: "16.7%", c: CORAL, fg: INK, t: "Delivery 09:30–11:00" }, { l: "72.2%", w: "7%", c: CORAL, fg: INK, t: "Collect" }] },
-  { who: "Cleaner", bars: [{ l: "33.3%", w: "38.9%", c: INK, fg: "#FFFFFF", t: "Turnover 11:00–14:30 · photos" }] },
-  { who: brand.name, bars: [{ l: "5.5%", w: "9%", c: "#E3F3EA", fg: GREEN, t: "Confirm" }, { l: "34%", w: "9%", c: "#E3F3EA", fg: GREEN, t: "Counts" }, { l: "72.5%", w: "5%", c: "#E3F3EA", fg: GREEN, t: "✓" }] },
+  {
+    who: "Guest",
+    bars: [
+      { l: "0%", w: "33.3%", c: "#E2E2E6", fg: INK, t: "Checking out" },
+      { l: "77.8%", w: "22.2%", c: INK, fg: "#FFFFFF", t: "Check-in 15:00" },
+    ],
+  },
+  {
+    who: "Linen company",
+    bars: [
+      { l: "16.7%", w: "16.7%", c: CORAL, fg: "#FFFFFF", t: "Delivery" },
+      { l: "72.2%", w: "7%", c: CORAL, fg: "#FFFFFF", t: "Collect" },
+    ],
+  },
+  { who: "Cleaner", bars: [{ l: "33.3%", w: "38.9%", c: "#424245", fg: "#FFFFFF", t: "Turnover 11:00–14:30 · photos" }] },
+  {
+    who: brand.name,
+    bars: [
+      { l: "5.5%", w: "9%", c: PINK, fg: INK, t: "Confirm" },
+      { l: "34%", w: "9%", c: PINK, fg: INK, t: "Counts" },
+      { l: "72.5%", w: "5%", c: PINK, fg: INK, t: "✓" },
+    ],
+  },
 ];
 
 export const tradeSteps = [
@@ -86,10 +140,16 @@ export const tradeChecks = [
 ];
 
 export const triage = [
-  { lvl: "Urgent", tc: "#B8383A", c: CORAL, ex: "No heating or hot water in winter, a leak, no power, a lockout, security", aim: "Acknowledged in minutes during our hours; right person contacted straight away; guest kept updated." },
-  { lvl: "Before next check-in", tc: "#8A6A00", c: GOLD, ex: "Broken appliance, Wi-Fi down, blocked drain, faulty lock", aim: "Fixed before the next guest arrives, or the guest told in advance." },
-  { lvl: "Scheduled", tc: INK, c: INK, ex: "Painting, garden tidy, sealant, small wear and tear", aim: "Booked on empty days, so no guest is disturbed." },
-  { lvl: "Preventive", tc: GREEN, c: GREEN, ex: "Boiler service, gutters, deep clean, alarm tests", aim: "On a calendar, with reminders before they’re due." },
+  {
+    lvl: "Urgent",
+    tc: CORAL,
+    c: CORAL,
+    ex: "No heating or hot water in winter, a leak, no power, a lockout, security",
+    aim: "Acknowledged in minutes during our hours; right person contacted straight away; guest kept updated.",
+  },
+  { lvl: "Before next check-in", tc: INK, c: INK, ex: "Broken appliance, Wi-Fi down, blocked drain, faulty lock", aim: "Fixed before the next guest arrives, or the guest told in advance." },
+  { lvl: "Scheduled", tc: "#6E6E73", c: GREY, ex: "Painting, garden tidy, sealant, small wear and tear", aim: "Booked on empty days, so no guest is disturbed." },
+  { lvl: "Preventive", tc: "#6E6E73", c: GREY_LIGHT, ex: "Boiler service, gutters, deep clean, alarm tests", aim: "On a calendar, with reminders before they’re due." },
 ];
 
 export const jobs = [
@@ -101,22 +161,22 @@ export const jobs = [
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const year = MONTHS.map((m, i) => {
-  const marks = [GREEN];
-  if (i === 1 || i === 4 || i === 7 || i === 10) marks.unshift(INK);
+  const marks = [GREY_LIGHT];
+  if (i === 1 || i === 4 || i === 7 || i === 10) marks.unshift(GREY);
   if (i === 8) marks.unshift(CORAL);
-  if (i === 9) marks.unshift(GOLD);
-  if (i === 10) marks.unshift("#7D98A6");
-  if (i === 0) marks.unshift("#B8383A");
+  if (i === 9) marks.unshift(INK);
+  if (i === 10) marks.unshift(CHARCOAL);
+  if (i === 0) marks.unshift(PINK_MID);
   return { m, marks };
 });
 
 export const legend = [
   { c: CORAL, h: "Gas safety check", t: "annual, Gas Safe engineer" },
-  { c: GOLD, h: "Boiler service", t: "before winter" },
-  { c: INK, h: "Deep clean", t: "every 2–3 months" },
-  { c: GREEN, h: "Smoke and CO alarm tests", t: "monthly" },
-  { c: "#B8383A", h: "Fire risk assessment review", t: "yearly" },
-  { c: "#7D98A6", h: "Gutters", t: "autumn" },
+  { c: INK, h: "Boiler service", t: "before winter" },
+  { c: GREY, h: "Deep clean", t: "every 2–3 months" },
+  { c: GREY_LIGHT, h: "Smoke and CO alarm tests", t: "monthly" },
+  { c: PINK_MID, h: "Fire risk assessment review", t: "yearly" },
+  { c: CHARCOAL, h: "Gutters", t: "autumn" },
 ];
 
 export const lanes = [
@@ -155,32 +215,52 @@ export const faqCats = ["All", "Laundry", "Maintenance", "Payments"] as const;
 export type FaqCat = (typeof faqCats)[number];
 
 export const faq: (FaqEntry & { cat: Exclude<FaqCat, "All"> })[] = [
-  { cat: "Laundry", q: "Should I hire linen or wash it myself?", a: "Linen hire suits busy city lets with frequent turnovers. Owning your linen gives you control over quality; you then need a laundry, or a cleaner who washes, and enough sets in rotation." },
-  { cat: "Laundry", q: "Which companies do Airbnb linen hire in the UK?", a: "Hosts use companies such as Airlinen, Laundryheap Linen, Love2Laundry and LinenBnB, mostly in London and larger cities. Coverage and prices vary, so check your postcode. We work with whichever you choose." },
-  { cat: "Laundry", q: "How many sets of sheets does an Airbnb need?", a: "If you own your linen, at least three sets per bed: one on the bed, one in the wash, one spare. Keep spare towels for same-day turnovers." },
-  { cat: "Maintenance", q: "What happens if something breaks during a stay?", a: "During our hours we acknowledge the guest in minutes, contact your handyman or a suitable local trade, keep the guest updated and follow up until it’s fixed." },
-  { cat: "Maintenance", q: "Can you use my own handyman?", a: "Yes. We coordinate with the handyman you already use, and only look for someone new when they can’t help or the job needs a specialist." },
-  { cat: "Maintenance", q: "How do you find a new tradesperson?", a: "We shortlist local options, check reviews and required registrations (like Gas Safe for gas work), collect quotes and send you a comparison. You choose; we book and coordinate." },
-  { cat: "Maintenance", q: "Do I need a gas safety certificate for a holiday let?", a: "HSE guidance covers holiday accommodation and expects an annual gas safety check by a Gas Safe registered engineer, with the record displayed for stays under 28 days. We remind you before it’s due." },
+  {
+    cat: "Laundry",
+    q: "Should I hire linen or wash it myself?",
+    a: "Linen hire suits busy city lets with frequent turnovers. Owning your linen gives you control over quality; you then need a laundry, or a cleaner who washes, and enough sets in rotation.",
+  },
+  {
+    cat: "Laundry",
+    q: "Which companies do Airbnb linen hire in the UK?",
+    a: "Hosts use companies such as Airlinen, Laundryheap Linen, Love2Laundry and LinenBnB, mostly in London and larger cities. Coverage and prices vary, so check your postcode. We work with whichever you choose.",
+  },
+  {
+    cat: "Laundry",
+    q: "How many sets of sheets does an Airbnb need?",
+    a: "If you own your linen, at least three sets per bed: one on the bed, one in the wash, one spare. Keep spare towels for same-day turnovers.",
+  },
+  {
+    cat: "Maintenance",
+    q: "What happens if something breaks during a stay?",
+    a: "During our hours we acknowledge the guest in minutes, contact your handyman or a suitable local trade, keep the guest updated and follow up until it’s fixed.",
+  },
+  {
+    cat: "Maintenance",
+    q: "Can you use my own handyman?",
+    a: "Yes. We coordinate with the handyman you already use, and only look for someone new when they can’t help or the job needs a specialist.",
+  },
+  {
+    cat: "Maintenance",
+    q: "How do you find a new tradesperson?",
+    a: "We shortlist local options, check reviews and required registrations (like Gas Safe for gas work), collect quotes and send you a comparison. You choose; we book and coordinate.",
+  },
+  {
+    cat: "Maintenance",
+    q: "Do I need a gas safety certificate for a holiday let?",
+    a: "HSE guidance covers holiday accommodation and expects an annual gas safety check by a Gas Safe registered engineer, with the record displayed for stays under 28 days. We remind you before it’s due.",
+  },
   { cat: "Payments", q: "Who pays the tradesperson?", a: "You do, directly. We don’t take payment for trades or add a mark-up." },
 ];
 
-export const sources =
-  "Airlinen (KeyNest partner page) · Laundryheap Linen · Love2Laundry hospitality · LinenBnB profile · Airbnb Resource Centre, 5-step cleaning process · HSE, gas safety check records; who needs gas safety checks · Gas Safe Register.";
-
-/** "On this page" sidebar: [section id, label], in page order. */
-export const sidebarToc = [
-  ["glance", "At a glance"],
-  ["laundry", "Laundry and linen"],
-  ["maintenance", "Maintenance"],
+/** Sticky work-order nav: [section id, label]. */
+export const orderNav = [
+  ["laundry", "01 Laundry"],
+  ["maintenance", "02 Maintenance"],
   ["who-does-what", "Who does what"],
   ["process", "How it works"],
-  ["call", "Run package"],
   ["faq", "FAQ"],
 ] as const;
 
-export const sidebarCta = {
-  text: "Linen and repairs handled, without the chasing.",
-  label: "Book a call",
-  href: "#call",
-};
+export const sources =
+  "Airlinen (KeyNest partner page) · Laundryheap Linen · Love2Laundry hospitality · LinenBnB profile · Airbnb Resource Centre, 5-step cleaning process · HSE, gas safety check records; who needs gas safety checks · Gas Safe Register.";
