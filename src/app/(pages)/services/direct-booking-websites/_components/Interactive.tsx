@@ -1,10 +1,50 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { buildSteps, builderVsCustom, channelManagers, faq, sources, themes, type SourceKey, type ThemeKey } from "../content";
+import { useActiveSection } from "@/components/service/ServiceToc";
+import { buildSteps, builderVsCustom, channelManagers, faq, localNav, sources, themes, type SourceKey, type ThemeKey } from "../content";
 
 /* "The browser": product-page pieces (browser windows, segmented controls, finish pickers). */
+
+/** The page's own navigation: a product bar pinned while you scroll, marking the section you're in. */
+export function ProductBar() {
+  const [ids] = useState<string[]>(() => localNav.map(([id]) => id));
+  const active = useActiveSection(ids);
+  const row = useRef<HTMLDivElement>(null);
+  // On narrow screens the links scroll sideways: keep the current one in view (without moving the page).
+  useEffect(() => {
+    const box = row.current;
+    const link = box?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!box || !link || box.scrollWidth <= box.clientWidth) return;
+    box.scrollTo({ left: link.offsetLeft - (box.clientWidth - link.offsetWidth) / 2, behavior: "smooth" });
+  }, [active]);
+  return (
+    <nav aria-label="On this page" className="sticky top-0 z-20 border-b border-grey-200 bg-white/80 backdrop-blur-xl">
+      <div className="wrap flex h-[52px] items-center gap-4 lg:gap-6">
+        <span className="hidden flex-none text-[17px] font-semibold tracking-[-0.02em] text-navy md:inline">Direct booking websites</span>
+        <div ref={row} className="relative -mx-1 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto px-1 md:justify-end lg:gap-2 [&::-webkit-scrollbar]:hidden">
+          {localNav.map(([id, label]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={active === id ? "location" : undefined}
+              className={cn(
+                "flex-none rounded-full px-3 py-1.5 text-[13px] font-medium whitespace-nowrap no-underline transition-colors",
+                active === id ? "bg-navy text-white" : "text-grey-500 hover:text-navy",
+              )}
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+        <a href="#call" className="ui-btn ui-btn-pink ui-btn-sm hidden min-h-[30px] flex-none px-3.5 text-[12px] sm:inline-flex">
+          Book a call
+        </a>
+      </div>
+    </nav>
+  );
+}
 
 /** Browser window chrome. */
 export function Win({ url, right, children, className }: { url?: ReactNode; right?: ReactNode; children: ReactNode; className?: string }) {

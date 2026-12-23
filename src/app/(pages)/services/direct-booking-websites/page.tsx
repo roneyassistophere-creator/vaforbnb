@@ -6,8 +6,8 @@ import { cn } from "@/lib/cn";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { reviewedBy } from "@/components/service/ServiceBlocks";
-import { BuildProgress, BuilderVsCustom, CheckoutMock, FaqSearch, PlugBoard, PreviewBuilder, SyncDemo, Win } from "./_components/Interactive";
-import { blueprint, dbPages, gallery, honest, landlord, localNav, miniCal, own, payPoints, plans, pmPages, rightWay, sitemap, sourcesNote, ukEssentials, why } from "./content";
+import { BuildProgress, BuilderVsCustom, CheckoutMock, FaqSearch, PlugBoard, PreviewBuilder, ProductBar, SyncDemo, Win } from "./_components/Interactive";
+import { blueprint, dbPages, gallery, honest, landlord, miniCal, own, payPoints, plans, pmPages, rightWay, sitemap, sourcesNote, ukEssentials, why } from "./content";
 import { seo } from "./seo";
 
 /*
@@ -45,21 +45,7 @@ export default function DirectBookingWebsitesPage() {
   return (
     <>
       {/* PRODUCT BAR: this page's own navigation, pinned while you scroll. */}
-      <nav aria-label="On this page" className="sticky top-0 z-20 border-b border-grey-200 bg-white/80 backdrop-blur-xl">
-        <div className="wrap flex h-[52px] items-center gap-6">
-          <span className="text-[17px] font-semibold tracking-[-0.02em] text-navy">Direct booking websites</span>
-          <div className="ml-auto hidden items-center gap-6 lg:flex">
-            {localNav.map(([id, label]) => (
-              <a key={id} href={`#${id}`} className="text-[13px] font-medium text-grey-500 no-underline transition-colors hover:text-navy">
-                {label}
-              </a>
-            ))}
-          </div>
-          <a href="#call" className="ui-btn ui-btn-pink ui-btn-sm ml-auto hidden min-h-[30px] px-3.5 text-[12px] sm:inline-flex lg:ml-0">
-            Book a call
-          </a>
-        </div>
-      </nav>
+      <ProductBar />
 
       {/* HERO */}
       <section className="overflow-hidden bg-white">
