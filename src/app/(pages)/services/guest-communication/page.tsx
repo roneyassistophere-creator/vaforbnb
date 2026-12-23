@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { brand } from "@/config/brand";
 import { isToolLive, toolBySlug } from "@/content/tools/catalog";
 import { toolPath as hostingToolPath, toolSlug as hostingToolSlug } from "@/content/tools/hostingTimeId";
@@ -8,45 +9,51 @@ import { cn } from "@/lib/cn";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { MailtoForm } from "@/components/ui/MailtoForm";
 import { SmartLink } from "@/components/ui/SmartLink";
-import {
-  FaqGrid,
-  Kicker,
-  PackageCta,
-  ProofGrid,
-  RelatedLinks,
-  reviewedBy,
-  SectionHead,
-} from "@/components/service/ServiceBlocks";
+import { FaqGrid, PackageCta, ProofGrid, RelatedLinks, reviewedBy } from "@/components/service/ServiceBlocks";
+import { Composer } from "./_components/Composer";
 import { HardMoments } from "./_components/HardMoments";
-import {
-  channels,
-  compare,
-  faq,
-  glance,
-  hero,
-  inbox,
-  journey,
-  packageCta,
-  proof,
-  related,
-  rules,
-  sidebarCta,
-  sidebarToc,
-  sources,
-  speed,
-  steps,
-} from "./content";
+import { channels, compare, faq, glance, hero, inbox, journey, packageCta, proof, related, rules, sources, speed, steps } from "./content";
 import { seo } from "./seo";
-import { ServiceTocLayout } from "@/components/service/ServiceToc";
+
+/*
+ * Theme: "The conversation". The page reads like a messaging app: the hero is an inbox,
+ * the guest journey is a thread with timestamps, cards take a speech-bubble shape (one
+ * tighter corner), and a composer floats at the bottom as the call to action.
+ */
 
 const HOURS = Array.from({ length: 24 }, (_, i) => i >= 8 && i < 20);
+const sec = "py-20 md:py-[120px]";
+/** Speech-bubble corners: the page's signature shape. */
+const bubbleIn = "rounded-[28px_28px_28px_8px]";
+const bubbleOut = "rounded-[28px_28px_8px_28px]";
 
-function Highlight({ children, n }: { children: React.ReactNode; n: string }) {
+function Head({ label, title, lead, center = true, className }: { label?: string; title: ReactNode; lead?: ReactNode; center?: boolean; className?: string }) {
+  return (
+    <div className={cn("mb-14 md:mb-16", center && "mx-auto max-w-[820px] text-center", className)}>
+      {label && <p className="ui-eyebrow">{label}</p>}
+      <h2 className="ui-h2">{title}</h2>
+      {lead && <p className={cn("ui-lead mt-5 max-w-[640px]", center && "mx-auto")}>{lead}</p>}
+    </div>
+  );
+}
+
+const A = ({ children }: { children: ReactNode }) => <span className="ui-accent">{children}</span>;
+
+function Highlight({ children, n }: { children: ReactNode; n: string }) {
   return (
     <>
-      <span className="rounded bg-coral-50 px-1 py-0.5">{children}</span>{" "}
-      <sup className="text-[11px] font-extrabold text-brand">{n}</sup>
+      <span className="rounded-[6px] bg-[#FDECEC] px-1 py-0.5">{children}</span> <sup className="text-[11px] font-semibold text-pink">{n}</sup>
     </>
+  );
+}
+
+function Typing() {
+  return (
+    <span className="inline-flex items-center gap-1 self-start rounded-[18px_18px_18px_6px] bg-grey-100 px-4 py-3.5" aria-hidden="true">
+      {[0, 150, 300].map((d) => (
+        <span key={d} className="size-1.5 animate-pulse rounded-full bg-grey-400" style={{ animationDelay: `${d}ms` }} />
+      ))}
+    </span>
   );
 }
 
@@ -55,540 +62,571 @@ export default function GuestCommunicationPage() {
     <>
       {/* HERO + INBOX */}
       <section className="overflow-hidden bg-white">
-        <div className="wrap pt-10 text-center md:pt-[72px]">
+        <div className="wrap pt-14 text-center md:pt-20">
           <div className="mb-8 flex justify-center">
             <Breadcrumbs seo={seo} />
           </div>
-          <Kicker>{hero.kicker}</Kicker>
-          <h1 className="mx-auto mb-6 max-w-[900px] text-[42px] leading-[1.04] font-extrabold tracking-[-2.4px] md:text-[62px]">
-            {hero.title}
-          </h1>
-          <p className="mx-auto mb-8 max-w-[760px] text-[19px] leading-[1.65] text-ink-copy">
-            Our team replies to your guests on Airbnb, Booking.com, Vrbo, WhatsApp and email, written as you. General
-            questions in <strong className="text-ink">under 5 minutes</strong>; questions that need research in{" "}
-            <strong className="text-ink">10 to 15 minutes</strong>.
+          <p className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-grey-50 px-4 py-2 text-[14px] font-medium text-grey-700">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-pink opacity-60" />
+              <span className="relative inline-flex size-2 rounded-full bg-pink" />
+            </span>
+            {hero.kicker}
           </p>
-          <div className="mb-16 flex flex-wrap justify-center gap-3">
-            <SmartLink href={brand.links.bookCall} className="btn btn-ink">
+          <h1 className="ui-h1 mx-auto max-w-[980px]">
+            Airbnb guest communication, <A>handled from enquiry to review</A>
+          </h1>
+          <p className="ui-lead mx-auto mt-7 max-w-[720px]">
+            Our team replies to your guests on Airbnb, Booking.com, Vrbo, WhatsApp and email, written as you. General questions in <strong className="font-semibold text-navy">under 5 minutes</strong>;
+            questions that need research in <strong className="font-semibold text-navy">10 to 15 minutes</strong>.
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <SmartLink href={brand.links.bookCall} className="ui-btn ui-btn-primary">
               {hero.primary}
             </SmartLink>
-            <a href="#templates" className="btn btn-outline border-[1.5px] border-[#D5DADF]">
+            <a href="#templates" className="ui-btn ui-btn-secondary">
               {hero.secondary}
             </a>
             {isToolLive(messagesToolSlug) && (
-              <SmartLink href={messagesToolPath} className="btn btn-outline border-[1.5px] border-[#D5DADF]" data-messages-link="hero">
+              <SmartLink href={messagesToolPath} className="ui-btn ui-btn-secondary" data-messages-link="hero">
                 Try our message templates
               </SmartLink>
             )}
-            {isToolLive(hostingToolSlug) && (
-              <SmartLink href={hostingToolPath} className="w-full text-center text-sm font-bold text-ink underline underline-offset-2" data-hosting-link>
-                How many hours do your guest messages take? (free tool) →
-              </SmartLink>
-            )}
           </div>
+          {isToolLive(hostingToolSlug) && (
+            <SmartLink href={hostingToolPath} className="ui-link mt-6 inline-flex text-[15px]" data-hosting-link>
+              How many hours do your guest messages take? (free tool)
+            </SmartLink>
+          )}
 
-          <div className="mx-auto box-border max-w-[980px] rounded-t-[28px] bg-sand px-4 pt-4 md:px-7 md:pt-7">
-            <div className="flex min-h-[380px] overflow-hidden rounded-t-[18px] bg-white text-left">
-              <div className="hidden w-[260px] flex-none border-r border-line-4 py-[18px] md:block">
-                <p className="mx-[18px] mt-0 mb-3 text-xs font-extrabold tracking-[1px] text-muted">INBOX · ALL CHANNELS</p>
+          <div className="mx-auto mt-16 box-border max-w-[1040px] rounded-t-[36px] bg-grey-50 px-3 pt-3 md:mt-20 md:px-6 md:pt-6">
+            <div className="flex min-h-[420px] overflow-hidden rounded-t-[26px] bg-white text-left shadow-[0_-20px_60px_-30px_rgba(20,33,43,0.25)]">
+              <div className="hidden w-[280px] flex-none border-r border-grey-100 bg-grey-50/60 py-5 md:block">
+                <p className="mx-5 mt-0 mb-4 text-[13px] font-semibold text-navy">
+                  Inbox <span className="font-normal text-grey-500">· all channels</span>
+                </p>
                 {inbox.map((m) => (
-                  <div key={m.n} className={cn("flex items-center gap-2.5 px-[18px] py-3", m.active ? "bg-[#FDF3F3]" : "bg-white")}>
-                    <span className="flex size-9 flex-none items-center justify-center rounded-full bg-[#E9EDF0] text-[13px] font-extrabold">
+                  <div key={m.n} className={cn("mx-2 flex items-center gap-3 rounded-[16px] px-3 py-3", m.active ? "bg-navy text-white" : "text-navy")}>
+                    <span className={cn("flex size-10 flex-none items-center justify-center rounded-full text-[13px] font-semibold", m.active ? "bg-pink text-navy" : "bg-grey-200 text-navy")}>
                       {m.i}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="flex justify-between text-sm font-bold">
+                      <span className="flex justify-between text-[14px] font-semibold">
                         {m.n}
-                        <span className="text-[11px] font-bold text-muted">{m.ch}</span>
+                        <span className={cn("text-[11px] font-medium", m.active ? "text-grey-400" : "text-grey-500")}>{m.ch}</span>
                       </span>
-                      <span className="block truncate text-[13px] text-muted">{m.p}</span>
+                      <span className={cn("block truncate text-[13px]", m.active ? "text-grey-300" : "text-grey-500")}>{m.p}</span>
                     </span>
                   </div>
                 ))}
               </div>
-              <div className="flex min-w-0 flex-1 flex-col gap-3.5 px-4 py-[22px] md:px-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line-4 pb-3.5">
-                  <span className="text-[15px] font-extrabold">Sarah · Canal-view flat · 3 nights</span>
-                  <span className="rounded-full bg-green-100 px-2.5 py-[5px] text-xs font-bold text-green">Replied in 3 min</span>
+              <div className="flex min-w-0 flex-1 flex-col gap-3 px-4 py-5 md:px-8 md:py-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-grey-100 pb-4">
+                  <span className="text-[15px] font-semibold text-navy">Sarah · Canal-view flat · 3 nights</span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-grey-100 px-3 py-1 text-[12px] font-medium text-navy">
+                    <span className="size-1.5 rounded-full bg-pink" />
+                    Replied in 3 min
+                  </span>
                 </div>
                 <Bubble side="guest" time="14:02">
                   Hi! What’s the nearest station, and how do we get there from the flat?
                 </Bubble>
                 <Bubble side="team" time="14:05 · Reservations Team">
-                  Hi Sarah, great question! The nearest station is [Station], a [X]-minute walk. Turn left out of the
-                  front door, then right onto [Street]. Here’s the route: [map link]
+                  Hi Sarah, great question! The nearest station is [Station], a [X]-minute walk. Turn left out of the front door, then right onto [Street]. Here’s the route: [map link]
                 </Bubble>
                 <Bubble side="guest" time="14:06">
                   Perfect, thank you so much!
                 </Bubble>
+                <Typing />
               </div>
             </div>
           </div>
-          <p className="mt-2.5 mb-0 text-xs text-muted">Illustration. Replace with a real anonymised chat screenshot.</p>
+          <p className="mt-3 mb-0 text-[12px] text-grey-500">Illustration. Replace with a real anonymised chat screenshot.</p>
         </div>
       </section>
 
-      <ServiceTocLayout items={sidebarToc} cta={sidebarCta}>
-        {/* AT A GLANCE */}
-        <section id="glance" className="bg-ink text-white">
-          <div className="wrap grid grid-cols-1 items-start gap-8 py-[72px] md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] md:gap-12">
-            <div>
-              <h2 className="m-0 mb-3 text-[32px] font-extrabold tracking-[-1px]">At a glance</h2>
-              <p className="m-0 text-base leading-[1.6] text-mist">Exactly what you get. No 24/7 claims, no vague promises.</p>
-            </div>
-            <dl className="m-0 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
-              {glance.map((g) => (
-                <div key={g.k} className="border-t border-night-4 py-4">
-                  <dt className="mb-1.5 text-xs font-extrabold tracking-[1px] text-coral-200 uppercase">{g.k}</dt>
-                  <dd className="m-0 text-base leading-normal text-white">{g.v}</dd>
-                </div>
-              ))}
-            </dl>
+      {/* AT A GLANCE */}
+      <section id="glance" className="ui-dark">
+        <div className="wrap grid grid-cols-1 items-start gap-10 py-20 md:py-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:gap-16">
+          <div>
+            <p className="ui-eyebrow">At a glance</p>
+            <h2 className="ui-h2 text-[clamp(30px,3.4vw,44px)]">
+              Exactly <A>what you get.</A>
+            </h2>
+            <p className="ui-lead mt-5">No round-the-clock claims, no vague promises.</p>
           </div>
-        </section>
+          <dl className="m-0 grid grid-cols-1 gap-x-12 sm:grid-cols-2">
+            {glance.map((g) => (
+              <div key={g.k} className="border-t border-white/10 py-5">
+                <dt className="mb-1.5 text-[13px] font-medium text-grey-400">{g.k}</dt>
+                <dd className="m-0 text-[17px] leading-normal font-medium text-white">{g.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
-        {/* WHY: bento */}
-        <section id="why" className="sec">
-          <div className="wrap">
-            <SectionHead
-              kicker="Why it matters"
-              title="Fast replies feed your ranking, your reviews and your rates"
-              lead="What the platforms and guests say, with sources."
-            />
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
-              <div className="flex min-h-[340px] flex-col justify-between gap-7 rounded-[22px] bg-ink p-9 text-white md:col-span-2 md:row-span-2">
-                <span className="text-[13px] font-bold text-coral-200">Vrbo Built to Stay Report, July 2026</span>
-                <div>
-                  <div className="text-[80px] leading-[0.9] font-extrabold tracking-[-5px] md:text-[104px]">79%</div>
-                  <p className="m-0 mt-[18px] max-w-[420px] text-xl leading-[1.45] font-semibold">
-                    of travellers name a host who responds quickly when something goes wrong as a top quality signal.
+      {/* WHY: bento of sourced figures */}
+      <section id="why" className={sec}>
+        <div className="wrap">
+          <Head
+            label="Why it matters"
+            title={
+              <>
+                Fast replies feed your ranking, <A>your reviews and your rates</A>
+              </>
+            }
+            lead="What the platforms and guests say, with sources."
+          />
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
+            <div className={cn("ui-dark flex min-h-[360px] flex-col justify-between gap-8 p-9 md:col-span-2 md:row-span-2 md:p-11", bubbleIn)}>
+              <span className="text-[13px] font-medium text-grey-400">Vrbo Built to Stay Report, July 2026</span>
+              <div>
+                <div className="text-[96px] leading-[0.9] font-bold tracking-[-0.06em] text-pink md:text-[128px]">79%</div>
+                <p className="m-0 mt-6 max-w-[420px] text-[21px] leading-[1.4] font-medium tracking-[-0.015em]">
+                  of travellers name a host who responds quickly when something goes wrong as a top quality signal.
+                </p>
+              </div>
+            </div>
+            <Stat big="56%" className={cn("bg-pink text-navy", bubbleOut)} textCls="text-navy/80">
+              expect a reply within an hour if something goes wrong during their stay.
+            </Stat>
+            <Stat big="81%" className={cn("bg-grey-50", bubbleIn)}>
+              would pay more for stronger trust signals, like timely communication.
+            </Stat>
+            <Stat big="90%" className={cn("bg-grey-50", bubbleOut)}>
+              response rate needed for Airbnb Superhost, within 24 hours, over 365 days.
+            </Stat>
+            <Stat big="24h" className={cn("bg-grey-50", bubbleIn)}>
+              After this, Vrbo counts it as “no response”; requests may auto-decline.
+            </Stat>
+            <div className={cn("flex flex-wrap items-center gap-6 bg-grey-50 p-8 md:col-span-2", bubbleOut)}>
+              <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" className="flex-none">
+                <path d="M4 5h16v11H9l-5 4V5z" fill="none" stroke="#14212B" strokeWidth="1.6" strokeLinejoin="round" />
+                <path d="M8 10h8M8 13h5" stroke="#F0595A" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
+              <p className="m-0 flex-[1_1_260px] text-[16px] leading-[1.55] text-grey-500">
+                <strong className="font-semibold text-navy">Airbnb ranks on responsiveness.</strong> It lists “your response times to inquiries” among its search factors, and Communication is one of
+                six category ratings on your listing.
+              </p>
+            </div>
+            <div className={cn("flex flex-wrap items-center gap-6 bg-grey-50 p-8 md:col-span-2", bubbleIn)}>
+              <div className="text-[44px] leading-none font-bold tracking-[-0.045em] text-navy">12h</div>
+              <p className="m-0 flex-[1_1_260px] text-[16px] leading-[1.55] text-grey-500">Vrbo recommends replying within 12 hours, with an 85%+ response rate.</p>
+            </div>
+          </div>
+          <p className="mt-6 mb-0 text-[13px] leading-normal text-grey-500">
+            Sources: Vrbo Built to Stay Report (July 2026); Hostfully, Airbnb Superhost criteria (2026); Vrbo Help, responsiveness metrics; Airbnb, How search works.
+          </p>
+        </div>
+      </section>
+
+      {/* MEASURE: 24h bar */}
+      <section id="measure" className={cn(sec, "bg-grey-50")}>
+        <div className="wrap">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <p className="ui-eyebrow">How Airbnb measures you</p>
+              <h2 className="ui-h2">
+                Two numbers, <A>measured differently</A>
+              </h2>
+              <p className="ui-lead mt-5">
+                A host with a full-time job can keep a 100% response rate and still show “responds within a few hours”. We reply in minutes during the day, so your response time stays fast as well as
+                your rate.
+              </p>
+            </div>
+            <div className="grid gap-3">
+              {[
+                { h: "Response rate", t: "Share of new enquiries and booking requests answered within 24 hours, over the past 365 days.", hurt: "missing the 24-hour window, even once." },
+                { h: "Response time", t: "How quickly you typically reply, shown to guests on your listing.", hurt: "replies left for the evening or next day." },
+              ].map((c, i) => (
+                <div key={c.h} className={cn("bg-white p-7", i ? bubbleOut : bubbleIn)}>
+                  <h3 className="ui-h3 mb-2">{c.h}</h3>
+                  <p className="m-0 mb-3 text-[15px] leading-[1.55] text-grey-500">{c.t}</p>
+                  <p className="m-0 text-[14px] font-semibold text-navy">
+                    <span className="text-pink">Hurt by:</span> {c.hurt}
                   </p>
                 </div>
-              </div>
-              <Stat big="56%" className="bg-coral text-ink" textCls="font-semibold">
-                expect a reply within an hour if something goes wrong during their stay.
-              </Stat>
-              <Stat big="81%" className="bg-sand">
-                would pay more for stronger trust signals, like timely communication.
-              </Stat>
-              <Stat big="90%" className="border-[1.5px] border-line">
-                response rate needed for Airbnb Superhost, within 24 hours, over 365 days.
-              </Stat>
-              <Stat big="24h" className="border-[1.5px] border-line">
-                After this, Vrbo counts it as “no response”; requests may auto-decline.
-              </Stat>
-              <div className="flex flex-wrap items-center gap-6 rounded-[22px] bg-coral-50 p-7 md:col-span-2">
-                <svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true" className="flex-none">
-                  <path d="M4 5h16v11H9l-5 4V5z" fill="none" stroke="#14212B" strokeWidth="1.8" strokeLinejoin="round" />
-                  <path d="M8 10h8M8 13h5" stroke="#B8383A" strokeWidth="1.8" strokeLinecap="round" />
-                </svg>
-                <p className="m-0 flex-[1_1_260px] text-base leading-[1.55] text-ink-hover">
-                  <strong className="text-ink">Airbnb ranks on responsiveness.</strong> It lists “your response times to
-                  inquiries” among its search factors, and Communication is one of six category ratings on your listing.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-6 rounded-[22px] bg-[#F5F6F7] p-7 md:col-span-2">
-                <div className="text-[40px] font-extrabold tracking-[-1.5px]">12h</div>
-                <p className="m-0 flex-[1_1_260px] text-[15px] leading-[1.55] text-ink-copy">
-                  Vrbo recommends replying within 12 hours, with an 85%+ response rate.
-                </p>
-              </div>
+              ))}
             </div>
-            <p className="mt-[18px] mb-0 text-[13px] leading-normal text-muted">
-              Sources: Vrbo Built to Stay Report (July 2026); Hostfully, Airbnb Superhost criteria (2026); Vrbo Help,
-              responsiveness metrics; Airbnb, How search works.
+          </div>
+          <div className="mt-16 rounded-[32px] bg-white px-6 pt-8 pb-7 md:px-10">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <span className="text-[17px] font-semibold tracking-[-0.015em] text-navy">Your guests’ day, covered</span>
+              <span className="flex flex-wrap gap-5 text-[13px] font-medium text-grey-500">
+                <span className="flex items-center gap-2">
+                  <span className="size-3 rounded-full bg-pink" />
+                  Our team live, 8am–8pm
+                </span>
+                <span className="flex items-center gap-2">
+                  <span className="size-3 rounded-full bg-grey-200" />
+                  Scheduled messages and guidebook
+                </span>
+              </span>
+            </div>
+            <div className="grid grid-cols-[repeat(24,minmax(0,1fr))] gap-[3px]" aria-hidden="true">
+              {HOURS.map((live, i) => (
+                <div key={i} className={cn("h-12 rounded-[6px]", live ? "bg-pink" : "bg-grey-200")} />
+              ))}
+            </div>
+            <div className="mt-3 flex justify-between text-[12px] font-medium text-grey-500">
+              <span>00:00</span>
+              <span>08:00</span>
+              <span>12:00</span>
+              <span>20:00</span>
+              <span>24:00</span>
+            </div>
+            <p className="m-0 mt-5 text-[14px] leading-[1.55] text-grey-500">
+              Messages after 8pm are answered first thing the next working morning. Your guidebook gives guests 999 and the gas emergency line at any hour.
             </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* MEASURE: 24h bar */}
-        <section id="measure" className="sec bg-sand">
-          <div className="wrap">
-            <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-12">
-              <div>
-                <Kicker className="bg-white">How Airbnb measures you</Kicker>
-                <h2 className="h2">Two numbers, measured differently</h2>
-                <p className="lead">
-                  A host with a full-time job can keep a 100% response rate and still show “responds within a few hours”.
-                  We reply in minutes during the day, so your response time stays fast as well as your rate.
-                </p>
-              </div>
-              <div className="grid gap-4">
-                {[
-                  { h: "Response rate", t: "Share of new enquiries and booking requests answered within 24 hours, over the past 365 days.", hurt: "missing the 24-hour window, even once." },
-                  { h: "Response time", t: "How quickly you typically reply, shown to guests on your listing.", hurt: "replies left for the evening or next day." },
-                ].map((c) => (
-                  <div key={c.h} className="rounded-[18px] bg-white p-[26px]">
-                    <h3 className="m-0 mb-2 text-[19px] font-extrabold">{c.h}</h3>
-                    <p className="m-0 mb-2.5 text-[15px] leading-[1.55] text-ink-copy">{c.t}</p>
-                    <p className="m-0 text-sm font-bold text-brand-deep">Hurt by: {c.hurt}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="mt-14 rounded-[20px] bg-white px-5 pt-7 pb-[22px] md:px-7">
-              <div className="mb-[18px] flex flex-wrap items-center justify-between gap-3">
-                <span className="text-base font-extrabold">Your guests’ day, covered</span>
-                <span className="flex flex-wrap gap-[18px] text-[13px] font-semibold text-ink-copy">
-                  <span className="flex items-center gap-1.5">
-                    <span className="size-3.5 rounded bg-coral" />
-                    Our team live, 8am–8pm
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <span className="size-3.5 rounded bg-[#CBD3D9]" />
-                    Scheduled messages and guidebook
-                  </span>
-                </span>
-              </div>
-              <div className="grid grid-cols-[repeat(24,minmax(0,1fr))] gap-[3px]" aria-hidden="true">
-                {HOURS.map((live, i) => (
-                  <div key={i} className={cn("h-11 rounded-[5px]", live ? "bg-coral" : "bg-[#CBD3D9]")} />
-                ))}
-              </div>
-              <div className="mt-2 flex justify-between text-xs font-bold text-muted">
-                <span>00:00</span>
-                <span>08:00</span>
-                <span>12:00</span>
-                <span>20:00</span>
-                <span>24:00</span>
-              </div>
-              <p className="m-0 mt-4 text-sm leading-[1.55] text-ink-copy">
-                Messages after 8pm are answered first thing the next working morning. Your guidebook gives guests 999 and
-                the gas emergency line at any hour.
-              </p>
-            </div>
+      {/* JOURNEY: a thread */}
+      <section id="journey" className={sec}>
+        <div className="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
+          <div className="lg:sticky lg:top-12">
+            <p className="ui-eyebrow">The guest journey</p>
+            <h2 className="ui-h2">
+              Every stage, <A>handled</A>
+            </h2>
+            <p className="ui-lead mt-5">We run the whole conversation, so guests always know what’s next.</p>
+            <p className="m-0 mt-8 border-l-2 border-pink pl-5 text-[15px] leading-[1.6] text-grey-500">
+              Every message is written as you and signed off: <strong className="font-semibold text-navy">“Warm regards, Reservations Team, [Your Company Name]”</strong>.
+            </p>
           </div>
-        </section>
-
-        {/* JOURNEY */}
-        <section id="journey" className="sec">
-          <div className="wrap grid grid-cols-1 items-start gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.5fr)] md:gap-12">
-            <div>
-              <Kicker>The guest journey</Kicker>
-              <h2 className="h2">Every stage, handled</h2>
-              <p className="lead mb-6">We run the whole conversation, so guests always know what’s next.</p>
-              <p className="m-0 rounded-[14px] bg-sand px-5 py-[18px] text-[15px] leading-[1.6] text-ink-copy">
-                Every message is written as you and signed off:{" "}
-                <strong className="text-ink">“Warm regards, Reservations Team, [Your Company Name]”</strong>.
-              </p>
-            </div>
-            <ol className="relative m-0 list-none p-0">
-              <div className="absolute top-7 bottom-7 left-[21px] w-0.5 bg-[#F0D3D3] md:left-[27px]" aria-hidden="true" />
-              {journey.map((j, i) => (
-                <li
-                  key={j.h}
-                  className="relative grid grid-cols-[44px_minmax(0,1fr)] items-start gap-5 pb-7 md:grid-cols-[56px_minmax(0,1fr)_auto]"
-                >
-                  <span className="box-border flex size-11 items-center justify-center rounded-full border-2 border-coral bg-white text-lg font-extrabold md:size-14">
-                    {i + 1}
+          <ol className="m-0 grid list-none gap-5 rounded-[36px] bg-grey-50 p-4 md:p-8">
+            {journey.map((j, i) => {
+              const out = i % 2 === 1;
+              return (
+                <li key={j.h} className={cn("flex flex-col", out ? "items-end" : "items-start")}>
+                  <span className="mb-1.5 px-2 text-[12px] font-medium text-grey-500">
+                    {String(i + 1).padStart(2, "0")} · {j.when}
                   </span>
-                  <div className="pt-1.5">
-                    <h3 className="m-0 mb-1.5 text-[19px] font-extrabold">{j.h}</h3>
-                    <p className="m-0 text-[15px] leading-[1.55] text-body">{j.t}</p>
+                  <div className={cn("max-w-[88%] px-6 py-5", out ? cn(bubbleOut, "bg-navy text-white") : cn(bubbleIn, "bg-white text-navy"))}>
+                    <h3 className="m-0 mb-1 text-[18px] font-semibold tracking-[-0.015em]">{j.h}</h3>
+                    <p className={cn("m-0 text-[15px] leading-[1.55]", out ? "text-grey-300" : "text-grey-500")}>{j.t}</p>
                   </div>
-                  <span className="col-start-2 mt-2 justify-self-start rounded-full bg-[#F5F6F7] px-3 py-[7px] text-[13px] font-bold whitespace-nowrap md:col-start-auto">
-                    {j.when}
-                  </span>
                 </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
 
-        {/* STANDARDS */}
-        <section id="standards" className="sec border-y border-line-4 bg-[#FAFAFB]">
-          <div className="wrap">
-            <SectionHead
-              kicker="Our response standards"
-              title="Exactly how fast, by type of message"
-              lead="During our hours: 8am to 8pm UK time, Monday to Saturday."
-            />
-            <div className="grid gap-3.5">
-              {speed.map((s) => (
-                <div
-                  key={s.h}
-                  className="grid grid-cols-1 items-center gap-x-8 gap-y-4 rounded-[18px] border border-line bg-white px-7 py-6 md:grid-cols-2"
-                >
-                  <div>
-                    <h3 className="m-0 mb-1.5 text-lg font-extrabold">{s.h}</h3>
-                    <p className="m-0 text-sm leading-normal text-body">{s.ex}</p>
+      {/* STANDARDS */}
+      <section id="standards" className={cn(sec, "bg-grey-50")}>
+        <div className="wrap">
+          <Head
+            label="Our response standards"
+            title={
+              <>
+                Exactly how fast, <A>by type of message</A>
+              </>
+            }
+            lead="During our hours: 8am to 8pm UK time, Monday to Saturday."
+          />
+          <div className="grid gap-3">
+            {speed.map((s, i) => (
+              <div key={s.h} className={cn("grid grid-cols-1 items-center gap-x-10 gap-y-5 bg-white px-7 py-7 md:grid-cols-2 md:px-9", i % 2 ? bubbleOut : bubbleIn)}>
+                <div>
+                  <h3 className="ui-h3 mb-1.5 text-[19px]">{s.h}</h3>
+                  <p className="m-0 text-[14px] leading-normal text-grey-500">{s.ex}</p>
+                </div>
+                <div>
+                  <div className="mb-3 flex items-baseline justify-between gap-3">
+                    <span className="text-[21px] font-semibold tracking-[-0.02em] text-navy">{s.time}</span>
+                    <span className="text-right text-[13px] text-grey-500">{s.note}</span>
                   </div>
-                  <div>
-                    <div className="mb-2 flex items-baseline justify-between gap-3">
-                      <span className="text-xl font-extrabold">{s.time}</span>
-                      <span className="text-right text-[13px] text-muted">{s.note}</span>
-                    </div>
-                    <div className="h-2.5 overflow-hidden rounded-[5px] bg-fog-2">
-                      <div className="h-2.5 rounded-[5px]" style={{ background: s.c, width: s.w }} />
-                    </div>
+                  <div className="h-1.5 overflow-hidden rounded-full bg-grey-100">
+                    <div className="h-1.5 rounded-full" style={{ background: s.c, width: s.w }} />
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* RESEARCH */}
-        <section id="research" className="sec">
-          <div className="wrap">
-            <SectionHead
-              kicker="Behind a 10-minute reply"
-              title="How we answer a question that needs research"
-              lead="A guest asks: “What’s the nearest station, and how do we get there?”"
-            />
-            <ol className="m-0 mb-12 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 md:grid-cols-5">
-              {steps.map((s, i) => (
-                <li
-                  key={s.h}
-                  className={cn(
-                    "rounded-[18px] p-[22px]",
-                    s.tone === "dark" ? "bg-ink text-white" : s.tone === "soft" ? "bg-coral-50" : "bg-[#F5F6F7]",
-                  )}
-                >
-                  <div className="mb-3.5 flex items-center gap-2.5">
-                    <span className="text-[13px] font-extrabold opacity-80">STEP {i + 1}</span>
-                    <span className="h-[1.5px] flex-1 bg-current opacity-25" />
-                  </div>
-                  <h3 className="m-0 mb-2 text-lg font-extrabold">{s.h}</h3>
-                  <p className="m-0 text-sm leading-[1.55]">{s.t}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="mx-auto max-w-[640px] rounded-3xl bg-sand p-7">
-              <p className="m-0 mb-3.5 text-xs font-extrabold tracking-[1px] text-muted">THE REPLY THE GUEST GETS</p>
-              <div className="rounded-[18px_18px_18px_6px] bg-white px-[22px] py-5 text-[15px] leading-[1.7]">
-                <p className="m-0 mb-2.5">Hi Sarah,</p>
-                <p className="m-0 mb-2.5">
-                  Great question! The nearest station is [Station Name], about a [X]-minute walk. Turn left out of the
-                  front door, then right onto [Street]. Here’s the route on Google Maps: [link]
-                </p>
-                <p className="m-0 mb-2.5">If you’d rather not walk, the number [X] bus stops just outside and takes about [X] minutes.</p>
-                <p className="m-0 mb-2.5">Have a lovely evening!</p>
-                <p className="m-0">
-                  Warm regards,
-                  <br />
-                  Reservations Team, [Your Company Name]
-                </p>
               </div>
-            </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* CHANNELS */}
-        <section id="channels" className="bg-ink text-white">
-          <div className="wrap sec grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12">
-            <div>
-              <h2 className="h2 text-white">Every channel, one consistent voice</h2>
-              <p className="lead text-mist">
-                One tone, one sign-off and one set of facts, so a guest booking direct gets the same experience as an
-                Airbnb guest.
+      {/* RESEARCH */}
+      <section id="research" className={sec}>
+        <div className="wrap">
+          <Head
+            label="Behind a 10-minute reply"
+            title={
+              <>
+                How we answer a question <A>that needs research</A>
+              </>
+            }
+            lead="A guest asks: “What’s the nearest station, and how do we get there?”"
+          />
+          <ol className="m-0 mb-14 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-5">
+            {steps.map((s, i) => (
+              <li key={s.h} className={cn("flex min-h-[220px] flex-col justify-between rounded-[28px] p-6", s.tone === "dark" ? "ui-dark" : s.tone === "soft" ? "bg-[#FDECEC]" : "bg-grey-50")}>
+                <span className={cn("text-[13px] font-medium", s.tone === "dark" ? "text-pink" : "text-grey-500")}>Step {i + 1}</span>
+                <div>
+                  <h3 className={cn("m-0 mb-2 text-[18px] font-semibold tracking-[-0.015em]", s.tone === "dark" ? "text-white" : "text-navy")}>{s.h}</h3>
+                  <p className={cn("m-0 text-[14px] leading-[1.55]", s.tone === "dark" ? "text-grey-400" : "text-grey-500")}>{s.t}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="mx-auto max-w-[660px]">
+            <p className="m-0 mb-4 text-center text-[13px] font-medium text-grey-500">The reply the guest gets</p>
+            <div className={cn("bg-grey-50 px-7 py-6 text-[16px] leading-[1.7] text-navy", bubbleIn)}>
+              <p className="m-0 mb-3">Hi Sarah,</p>
+              <p className="m-0 mb-3">
+                Great question! The nearest station is [Station Name], about a [X]-minute walk. Turn left out of the front door, then right onto [Street]. Here’s the route on Google Maps: [link]
+              </p>
+              <p className="m-0 mb-3">If you’d rather not walk, the number [X] bus stops just outside and takes about [X] minutes.</p>
+              <p className="m-0 mb-3">Have a lovely evening!</p>
+              <p className="m-0">
+                Warm regards,
+                <br />
+                Reservations Team, [Your Company Name]
               </p>
             </div>
-            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[18px] bg-night-4 sm:grid-cols-2">
-              {channels.map((c) => (
-                <div key={c.n} className="bg-ink p-[22px]">
-                  <h3 className="m-0 mb-1.5 text-[17px] font-extrabold text-white">{c.n}</h3>
-                  <p className="m-0 text-sm leading-normal text-mist">{c.t}</p>
-                </div>
-              ))}
-            </div>
+            <p className="m-0 mt-2 px-2 text-[12px] text-grey-500">Delivered · 14:12</p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* TEMPLATES */}
-        <section id="templates" className="bg-coral text-ink">
-          <div className="wrap grid grid-cols-1 items-center gap-8 py-[72px] md:grid-cols-2 md:gap-12">
+      {/* CHANNELS */}
+      <section id="channels" className={cn(sec, "ui-dark")}>
+        <div className="wrap grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p className="ui-eyebrow">Channels</p>
+            <h2 className="ui-h2">
+              Every channel, <A>one consistent voice</A>
+            </h2>
+            <p className="ui-lead mt-5">One tone, one sign-off and one set of facts, so a guest booking direct gets the same experience as an Airbnb guest.</p>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {channels.map((c, i) => (
+              <div key={c.n} className={cn("bg-white/[0.06] p-6", i % 2 ? bubbleOut : bubbleIn)}>
+                <h3 className="m-0 mb-1.5 text-[17px] font-semibold text-white">{c.n}</h3>
+                <p className="m-0 text-[14px] leading-normal text-grey-400">{c.t}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TEMPLATES */}
+      <section id="templates" className={cn(sec, "bg-grey-50")}>
+        <div className="wrap">
+          <div className="grid grid-cols-1 items-center gap-10 rounded-[40px] bg-white p-7 md:p-14 lg:grid-cols-2 lg:gap-16">
             <div>
-              <p className="m-0 mb-3 text-[13px] font-extrabold tracking-[1.4px]">FREE DOWNLOAD</p>
-              <h2 className="m-0 mb-3.5 text-[32px] leading-[1.1] font-extrabold tracking-[-1.4px] md:text-[40px]">
-                The 10 messages our team uses, free
+              <p className="ui-eyebrow">Free download</p>
+              <h2 className="ui-h2 text-[clamp(30px,3.6vw,46px)]">
+                The 10 messages our team uses, <A>free</A>
               </h2>
-              <p className="m-0 text-[17px] leading-[1.6] font-medium">
-                Booking confirmation, two pre-arrival messages, check-in (with address, Google Maps and what3words),
-                first-morning check, check-out, review request, plus 3 bonus replies. Editable Word file.
+              <p className="ui-lead mt-5">
+                Booking confirmation, two pre-arrival messages, check-in (with address, Google Maps and what3words), first-morning check, check-out, review request, plus 3 bonus replies. Editable Word
+                file.
               </p>
             </div>
-            <div className="rounded-[20px] bg-white p-7">
+            <div className={cn("bg-grey-50 p-7 md:p-8", bubbleOut)}>
               <MailtoForm
                 ariaLabel="Download the message templates"
                 subject="Send me the guest message templates"
-                className="grid gap-3.5"
-                fieldClassName="field rounded-[10px]"
+                className="grid gap-4"
+                fieldClassName="field rounded-[14px] border-grey-200"
                 fields={[
                   { name: "name", label: "First name", type: "text" },
                   { name: "email", label: "Email", type: "email", required: true },
                 ]}
                 submitLabel="Send me the templates"
-                submitClassName="btn btn-ink w-full"
+                submitClassName="ui-btn ui-btn-primary w-full"
               />
-              {isToolLive(messagesToolSlug) ? (
-                <SmartLink href={messagesToolPath} className="mt-3.5 block text-center text-sm font-bold text-ink" data-messages-link="templates">
-                  Generate a message for your property
-                </SmartLink>
-              ) : (
-                <SmartLink href={related[0].href} className="mt-3.5 block text-center text-sm font-bold text-ink">
-                  Or try the free guest message generator
-                </SmartLink>
-              )}
-              {isToolLive(guideToolSlug) && (
-                <SmartLink href={guideToolPath} className="mt-1 block text-center text-sm font-bold text-ink" data-guide-link>
-                  Build a welcome guide that answers questions before they&apos;re asked
-                </SmartLink>
-              )}
-              {isToolLive(registerSlug) && (
-                <SmartLink href={toolBySlug(registerSlug)!.href!} className="mt-1 block text-center text-sm font-bold text-ink">
-                  Keep your guest register with the free builder
-                </SmartLink>
-              )}
-            </div>
-          </div>
-        </section>
-
-        {/* PROOF */}
-        <section id="proof" className="sec">
-          <div className="wrap">
-            <SectionHead
-              kicker="Proof"
-              title="Our response numbers, with screenshots"
-              lead="Real client accounts, shared with permission, updated every quarter."
-            />
-            <ProofGrid items={proof} />
-          </div>
-        </section>
-
-        {/* HARD MOMENTS */}
-        <section id="hard-moments" className="sec bg-sand">
-          <div className="wrap">
-            <HardMoments />
-          </div>
-        </section>
-
-        {/* GREAT MESSAGE */}
-        <section id="great-message" className="sec">
-          <div className="wrap">
-            <SectionHead kicker="Free to use" title="What makes a great guest message" lead="The rules our team follows on every reply." />
-            <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12">
-              <div className="rounded-3xl bg-[#F5F6F7] p-6 md:p-8">
-                <div className="rounded-[18px] bg-white p-6 text-base leading-[1.7]">
-                  <p className="m-0 mb-2.5">
-                    <Highlight n="1">Hi Tom,</Highlight>
-                  </p>
-                  <p className="m-0 mb-2.5">
-                    <Highlight n="2">I hope the drive down went well!</Highlight>
-                  </p>
-                  <p className="m-0 mb-2.5">
-                    <Highlight n="3">Yes, there’s free parking for one car</Highlight> in bay{" "}
-                    <Highlight n="4">14, behind the building</Highlight>. Here’s a photo of the entrance: [link]
-                  </p>
-                  <p className="m-0">
-                    <Highlight n="5">
-                      Warm regards,
-                      <br />
-                      Reservations Team, [Your Company Name]
-                    </Highlight>
-                  </p>
-                </div>
+              <div className="mt-5 grid gap-2 border-t border-grey-200 pt-5">
+                {isToolLive(messagesToolSlug) ? (
+                  <SmartLink href={messagesToolPath} className="ui-link text-[14px]" data-messages-link="templates">
+                    Generate a message for your property
+                  </SmartLink>
+                ) : (
+                  <SmartLink href={related[0].href} className="ui-link text-[14px]">
+                    Or try the free guest message generator
+                  </SmartLink>
+                )}
+                {isToolLive(guideToolSlug) && (
+                  <SmartLink href={guideToolPath} className="ui-link text-[14px]" data-guide-link>
+                    Build a welcome guide that answers questions before they&apos;re asked
+                  </SmartLink>
+                )}
+                {isToolLive(registerSlug) && (
+                  <SmartLink href={toolBySlug(registerSlug)!.href!} className="ui-link text-[14px]">
+                    Keep your guest register with the free builder
+                  </SmartLink>
+                )}
               </div>
-              <ol className="m-0 grid list-none gap-1 p-0">
-                {rules.map((r, i) => (
-                  <li key={i} className="grid grid-cols-[34px_minmax(0,1fr)] gap-3 border-b border-line-4 py-3">
-                    <span className="text-[15px] font-extrabold text-brand">{r.n}</span>
-                    <span className="text-[15px] leading-[1.55] text-ink-copy">
-                      <strong className="text-ink">{r.b}</strong> {r.t}
-                    </span>
-                  </li>
-                ))}
-              </ol>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* COMPARISON */}
-        <section id="comparison" className="sec border-t border-line-4 bg-[#FAFAFB]">
-          <div className="wrap">
-            <SectionHead title="Doing it yourself vs. a VA team vs. a management company" />
-            <div className="overflow-x-auto rounded-[20px] border border-line bg-white">
-              <table className="w-full min-w-[760px] border-collapse text-[15px] leading-normal">
-                <thead>
-                  <tr className="border-b border-line">
-                    <th className="w-[22%] px-5 py-[18px]">
-                      <span className="sr-only-label">Compare</span>
+      {/* PROOF */}
+      <section id="proof" className={sec}>
+        <div className="wrap">
+          <Head
+            label="Proof"
+            title={
+              <>
+                Our response numbers, <A>with screenshots</A>
+              </>
+            }
+            lead="Real client accounts, shared with permission, updated every quarter."
+          />
+          <ProofGrid items={proof} />
+        </div>
+      </section>
+
+      {/* HARD MOMENTS */}
+      <section id="hard-moments" className={cn(sec, "bg-grey-50")}>
+        <div className="wrap">
+          <HardMoments />
+        </div>
+      </section>
+
+      {/* GREAT MESSAGE */}
+      <section id="great-message" className={sec}>
+        <div className="wrap">
+          <Head
+            label="Free to use"
+            title={
+              <>
+                What makes a <A>great guest message</A>
+              </>
+            }
+            lead="The rules our team follows on every reply."
+          />
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div className="rounded-[36px] bg-grey-50 p-5 md:p-10">
+              <div className={cn("bg-white p-7 text-[17px] leading-[1.75] text-navy", bubbleIn)}>
+                <p className="m-0 mb-3">
+                  <Highlight n="1">Hi Tom,</Highlight>
+                </p>
+                <p className="m-0 mb-3">
+                  <Highlight n="2">I hope the drive down went well!</Highlight>
+                </p>
+                <p className="m-0 mb-3">
+                  <Highlight n="3">Yes, there’s free parking for one car</Highlight> in bay <Highlight n="4">14, behind the building</Highlight>. Here’s a photo of the entrance: [link]
+                </p>
+                <p className="m-0">
+                  <Highlight n="5">
+                    Warm regards,
+                    <br />
+                    Reservations Team, [Your Company Name]
+                  </Highlight>
+                </p>
+              </div>
+            </div>
+            <ol className="m-0 grid list-none p-0">
+              {rules.map((r, i) => (
+                <li key={i} className="grid grid-cols-[36px_minmax(0,1fr)] gap-3 border-b border-grey-200 py-4">
+                  <span className="text-[16px] font-semibold text-pink">{r.n}</span>
+                  <span className="text-[16px] leading-[1.55] text-grey-500">
+                    <strong className="font-semibold text-navy">{r.b}</strong> {r.t}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* COMPARISON */}
+      <section id="comparison" className={cn(sec, "bg-grey-50")}>
+        <div className="wrap">
+          <Head
+            label="Compare"
+            title={
+              <>
+                Doing it yourself vs. a VA team <A>vs. a management company</A>
+              </>
+            }
+          />
+          <div className="overflow-x-auto rounded-[28px] bg-white">
+            <table className="w-full min-w-[760px] border-collapse text-[15px] leading-normal">
+              <thead>
+                <tr>
+                  <th className="w-[22%] px-6 py-5">
+                    <span className="sr-only-label">Compare</span>
+                  </th>
+                  <th className="px-6 py-5 text-left text-[14px] font-medium text-grey-500">{compare.cols[0]}</th>
+                  <th className="bg-navy px-6 py-5 text-left text-[15px] font-semibold text-white">{compare.cols[1]}</th>
+                  <th className="px-6 py-5 text-left text-[14px] font-medium text-grey-500">{compare.cols[2]}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {compare.rows.map((r) => (
+                  <tr key={r.k} className="border-t border-grey-100">
+                    <th scope="row" className="px-6 py-5 text-left align-top font-semibold text-navy">
+                      {r.k}
                     </th>
-                    <th className="px-5 py-[18px] text-left text-sm text-muted">{compare.cols[0]}</th>
-                    <th className="bg-ink px-5 py-[18px] text-left text-[15px] text-white">{compare.cols[1]}</th>
-                    <th className="px-5 py-[18px] text-left text-sm text-muted">{compare.cols[2]}</th>
+                    <td className="px-6 py-5 align-top text-grey-500">{r.diy}</td>
+                    <td className="bg-grey-50 px-6 py-5 align-top font-semibold text-navy">{r.va}</td>
+                    <td className="px-6 py-5 align-top text-grey-500">{r.mc}</td>
                   </tr>
-                </thead>
-                <tbody>
-                  {compare.rows.map((r) => (
-                    <tr key={r.k} className="border-b border-line last:border-b-0">
-                      <th scope="row" className="px-5 py-[18px] text-left align-top font-extrabold">
-                        {r.k}
-                      </th>
-                      <td className="px-5 py-[18px] align-top text-body">{r.diy}</td>
-                      <td className="bg-[#FDF3F3] px-5 py-[18px] align-top font-bold">{r.va}</td>
-                      <td className="px-5 py-[18px] align-top text-body">{r.mc}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <PackageCta title={packageCta.title} text={packageCta.text} />
+      <PackageCta title={packageCta.title} text={packageCta.text} />
 
-        {/* FAQ */}
-        <section id="faq" className="sec">
-          <div className="wrap">
-            <SectionHead kicker="FAQ" title="Questions hosts ask about guest messaging" />
-            <FaqGrid items={faq} />
-          </div>
-        </section>
+      {/* FAQ */}
+      <section id="faq" className={sec}>
+        <div className="wrap">
+          <Head
+            label="FAQ"
+            title={
+              <>
+                Questions hosts ask <A>about guest messaging</A>
+              </>
+            }
+          />
+          <FaqGrid items={faq} />
+        </div>
+      </section>
 
-        <RelatedLinks
-          items={related}
-          sources={
-            <p className="m-0">
-              <strong className="text-ink-copy">Sources:</strong> {sources} {reviewedBy("November 2026")}
-            </p>
-          }
-        />
-      </ServiceTocLayout>
+      <RelatedLinks
+        items={related}
+        sources={
+          <p className="m-0">
+            <strong className="font-semibold text-navy">Sources:</strong> {sources} {reviewedBy("November 2026")}
+          </p>
+        }
+      />
+
+      <Composer />
     </>
   );
 }
 
-function Bubble({ side, time, children }: { side: "guest" | "team"; time: string; children: React.ReactNode }) {
+function Bubble({ side, time, children }: { side: "guest" | "team"; time: string; children: ReactNode }) {
   const team = side === "team";
   return (
     <div
       className={cn(
         "max-w-[78%] px-4 py-3 text-[15px] leading-normal",
-        team ? "self-end rounded-[16px_16px_4px_16px] bg-ink text-white" : "self-start rounded-[16px_16px_16px_4px] bg-fog-2",
+        team ? "self-end rounded-[20px_20px_6px_20px] bg-navy text-white" : "self-start rounded-[20px_20px_20px_6px] bg-grey-100 text-navy",
       )}
     >
       {children}
-      <span className={cn("mt-1.5 block text-[11px]", team ? "text-[#AEB9C2]" : "text-muted")}>{time}</span>
+      <span className={cn("mt-1.5 block text-[11px]", team ? "text-grey-400" : "text-grey-500")}>{time}</span>
     </div>
   );
 }
 
-function Stat({
-  big,
-  className,
-  textCls,
-  children,
-}: {
-  big: string;
-  className?: string;
-  textCls?: string;
-  children: React.ReactNode;
-}) {
+function Stat({ big, className, textCls, children }: { big: string; className?: string; textCls?: string; children: ReactNode }) {
   return (
-    <div className={cn("rounded-[22px] p-7", className)}>
-      <div className="text-[52px] leading-none font-extrabold tracking-[-2px]">{big}</div>
-      <p className={cn("m-0 mt-3 text-[15px] leading-normal", textCls ?? "text-ink-copy")}>{children}</p>
+    <div className={cn("flex min-h-[200px] flex-col justify-between p-8", className)}>
+      <div className="text-[56px] leading-none font-bold tracking-[-0.05em]">{big}</div>
+      <p className={cn("m-0 mt-5 text-[15px] leading-normal", textCls ?? "text-grey-500")}>{children}</p>
     </div>
   );
 }

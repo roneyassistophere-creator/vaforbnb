@@ -10,7 +10,7 @@ import type { RelatedLink } from "@/components/service/ServiceBlocks";
 const price = showPrice(prices.run);
 
 export const hero = {
-  kicker: `Answering guests now · 8am–8pm UK, Mon–Sat`,
+  kicker: `Answering guests 8am–8pm UK, Mon–Sat`,
   title: "Airbnb guest communication, handled from enquiry to review",
   primary: "Book a 20-minute call",
   secondary: "Get the free message templates",
@@ -48,7 +48,7 @@ export const speed = [
   { h: "General", ex: "Check-in time, Wi-Fi password, parking, “is there a hairdryer?”", time: "Under 5 minutes", note: "", w: "12%", c: "#F0595A" },
   { h: "Situational (needs research)", ex: "Nearest station, restaurants, late-night shops, taxis, local events", time: "10 to 15 minutes", note: "", w: "34%", c: "#F0595A" },
   { h: "Problem during the stay", ex: "Heating off, key safe won’t open, something broken", time: "Under 5 min to acknowledge", note: "then a plan and the right person", w: "12%", c: "#14212B" },
-  { h: "Booking and special requests", ex: "Early check-in, extra guests, pets, discounts", time: "Checked against your rules", note: "confirmed with you if outside them", w: "100%", c: "#CBD3D9" },
+  { h: "Booking and special requests", ex: "Early check-in, extra guests, pets, discounts", time: "Checked against your rules", note: "confirmed with you if outside them", w: "100%", c: "#D2D2D7" },
 ];
 
 export const steps = [
@@ -76,10 +76,30 @@ export const proof = [
 ];
 
 export const cases = [
-  { t: "Locked out after a late arrival", s: "A guest arrived at [time] and the key safe code wasn’t working.", a: "We acknowledged them within [X] minutes, checked the code against the lock app, sent photo-guided steps and arranged the backup key with [the host or a local contact].", o: "Guest inside within [X] minutes; review mentioned “[quote]”." },
-  { t: "Heating failure in winter", s: "Guests reported no heating on a cold evening.", a: "We walked them through the boiler reset and pressure check, booked the engineer for the next morning and offered portable heaters as a goodwill gesture.", o: "Problem fixed by [time]; guest left [X] stars." },
-  { t: "A party booking request", s: "A local guest with no reviews asked about bringing “a few friends” on a Saturday.", a: "We spotted the red flags, politely restated the maximum guests and no-events rule, and declined in line with the host’s policy.", o: "No disruption to the neighbours, and no damage." },
-  { t: "A guest demanding a refund", s: "A guest asked for a partial refund over a minor issue and hinted at a bad review.", a: "We stayed calm and factual, offered a fair fix, and guided it through Airbnb’s Resolution Centre rather than paying off-platform.", o: "Resolved through the platform; review [outcome]." },
+  {
+    t: "Locked out after a late arrival",
+    s: "A guest arrived at [time] and the key safe code wasn’t working.",
+    a: "We acknowledged them within [X] minutes, checked the code against the lock app, sent photo-guided steps and arranged the backup key with [the host or a local contact].",
+    o: "Guest inside within [X] minutes; review mentioned “[quote]”.",
+  },
+  {
+    t: "Heating failure in winter",
+    s: "Guests reported no heating on a cold evening.",
+    a: "We walked them through the boiler reset and pressure check, booked the engineer for the next morning and offered portable heaters as a goodwill gesture.",
+    o: "Problem fixed by [time]; guest left [X] stars.",
+  },
+  {
+    t: "A party booking request",
+    s: "A local guest with no reviews asked about bringing “a few friends” on a Saturday.",
+    a: "We spotted the red flags, politely restated the maximum guests and no-events rule, and declined in line with the host’s policy.",
+    o: "No disruption to the neighbours, and no damage.",
+  },
+  {
+    t: "A guest demanding a refund",
+    s: "A guest asked for a partial refund over a minor issue and hinted at a bad review.",
+    a: "We stayed calm and factual, offered a fair fix, and guided it through Airbnb’s Resolution Centre rather than paying off-platform.",
+    o: "Resolved through the platform; review [outcome].",
+  },
 ];
 
 export const rules = [
@@ -109,13 +129,22 @@ export const packageCta = {
 };
 
 export const faq: FaqEntry[] = [
-  { q: "How fast should I reply to Airbnb guests?", a: "Airbnb counts replies within 24 hours towards your response rate, and Superhosts need 90%+. Guests expect faster: 56% expect a reply within an hour if something goes wrong (Vrbo, 2026). We reply to general questions in under 5 minutes during our hours." },
+  {
+    q: "How fast should I reply to Airbnb guests?",
+    a: "Airbnb counts replies within 24 hours towards your response rate, and Superhosts need 90%+. Guests expect faster: 56% expect a reply within an hour if something goes wrong (Vrbo, 2026). We reply to general questions in under 5 minutes during our hours.",
+  },
   { q: "Does response time affect my Airbnb ranking?", a: "Yes. Airbnb lists response times and acceptance rate among its search ranking factors, alongside price, quality and popularity." },
-  { q: "What hours do you cover?", a: `8am to 8pm UK time, ${brand.hours.days[0]} to ${brand.hours.days[brand.hours.days.length - 1]}. Later messages are answered first thing the next working morning; scheduled messages and your guidebook cover the evening.` },
+  {
+    q: "What hours do you cover?",
+    a: `8am to 8pm UK time, ${brand.hours.days[0]} to ${brand.hours.days[brand.hours.days.length - 1]}. Later messages are answered first thing the next working morning; scheduled messages and your guidebook cover the evening.`,
+  },
   { q: "Will guests know it isn’t me replying?", a: "No. We write in your name and tone, using a style guide we agree with you, signed from your reservations team." },
   { q: "Do you need my Airbnb password?", a: "No. We join as a co-host with only the permissions you choose, or work through your channel manager." },
   { q: "Which platforms do you cover?", a: "Airbnb, Booking.com, Vrbo, other booking sites through your channel manager, and direct bookings on WhatsApp and email." },
-  { q: "What happens in an emergency?", a: "During our hours we acknowledge it in under 5 minutes and contact the right person straight away. Your guidebook gives guests 999 and the gas emergency line at any hour." },
+  {
+    q: "What happens in an emergency?",
+    a: "During our hours we acknowledge it in under 5 minutes and contact the right person straight away. Your guidebook gives guests 999 and the gas emergency line at any hour.",
+  },
   { q: "Can you handle reviews too?", a: "Yes. We request reviews, reply to every review in your voice and flag unfair ones for you, as part of the Run package." },
 ];
 
@@ -128,26 +157,3 @@ export const related: RelatedLink[] = [
 
 export const sources =
   "Airbnb, How search works on Airbnb · Airbnb Help, Response rate · Hostfully, Airbnb Superhost requirements 2026 · Vrbo Help, Responsiveness metrics · Vrbo / Expedia Group, Built to Stay Report, July 2026 · Airbnb off-platform policy · Enso Connect, Response times in hospitality (industry estimate).";
-
-/** "On this page" sidebar: [section id, label], in page order. */
-export const sidebarToc = [
-  ["glance", "At a glance"],
-  ["why", "Why speed matters"],
-  ["measure", "How we measure"],
-  ["journey", "Every stage"],
-  ["standards", "Response times"],
-  ["research", "Research questions"],
-  ["channels", "Channels"],
-  ["templates", "Free templates"],
-  ["proof", "Proof"],
-  ["hard-moments", "Hard moments"],
-  ["great-message", "Great messages"],
-  ["comparison", "DIY vs VA vs agency"],
-  ["faq", "FAQ"],
-] as const;
-
-export const sidebarCta = {
-  text: "Every guest message answered, day and night.",
-  label: "Book a call",
-  href: "#call",
-};
