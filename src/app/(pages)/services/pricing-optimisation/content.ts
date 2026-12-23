@@ -26,7 +26,7 @@ export const calendar = (() => {
 
 export const receipts = {
   occupancy: {
-    label: "CHASING OCCUPANCY",
+    label: "Chasing occupancy",
     sub: "26 nights · 87% occupancy · 13 turnovers",
     rows: [
       { k: "Booking revenue (26 × £85)", v: "£2,210" },
@@ -37,7 +37,7 @@ export const receipts = {
     keep: "£1,152",
   },
   profit: {
-    label: "PRICING FOR PROFIT",
+    label: "Pricing for profit",
     sub: "21 nights · 70% occupancy · 7 turnovers",
     rows: [
       { k: "Booking revenue (21 × £110)", v: "£2,310" },
@@ -57,10 +57,11 @@ export const kpis = [
   { k: "Typical stay", v: "4 nights", r: "Steady all year" },
 ];
 
+/** UK season bands (PriceLabs UK report): occupancy range lo–hi in %. */
 export const seasons = [
-  { k: "PEAK · JUL–AUG", t: "68–70% occupancy · £149–£152 a night · booked 37–38 days ahead", dark: true },
-  { k: "SPRING AND SEPTEMBER", t: "58–62% occupancy · £131–£138 a night", dark: false, kc: "text-brand" },
-  { k: "OFF-PEAK · NOV–MAR", t: "41–49% occupancy · £125–£140 a night · shortest booking windows", dark: false, kc: "text-body" },
+  { k: "Off-peak", m: "Nov–Mar", lo: 41, hi: 49, t: "£125–£140 a night · shortest booking windows" },
+  { k: "Spring and September", m: "Apr–Jun, Sep", lo: 58, hi: 62, t: "£131–£138 a night" },
+  { k: "Peak", m: "Jul–Aug", lo: 68, hi: 70, t: "£149–£152 a night · booked 37–38 days ahead" },
 ];
 
 export const toolVsHuman = [
@@ -93,26 +94,16 @@ export const overrides = [
   { d: "18 Mar", c: "Hold", r: "Tool dropped price, but 9 of 11 competitors are full" },
 ];
 
-export const weHandle = [
-  "Daily price moves within your agreed minimum and maximum",
-  "Orphan and gap-night adjustments",
-  "Small event premiums on agreed dates",
-  "Fixing errors and sync issues",
-];
+export const weHandle = ["Daily price moves within your agreed minimum and maximum", "Orphan and gap-night adjustments", "Small event premiums on agreed dates", "Fixing errors and sync issues"];
 
-export const weAsk = [
-  "Changing your minimum, base or maximum price",
-  "New or bigger discounts",
-  "Changes to minimum stay or check-in rules",
-  "Any override outside your agreed range",
-];
+export const weAsk = ["Changing your minimum, base or maximum price", "New or bigger discounts", "Changes to minimum stay or check-in rules", "Any override outside your agreed range"];
 
 export const events = [
-  { k: "LIVE", t: "Stadium and arena concerts, football and rugby" },
-  { k: "RACING", t: "Cheltenham, the Grand National, Royal Ascot, local courses" },
-  { k: "SEASONAL", t: "Festivals, Christmas markets, New Year’s Eve" },
-  { k: "BUSINESS", t: "Graduations, conferences, exhibitions, trade shows" },
-  { k: "HOLIDAYS", t: "School holidays and bank holidays" },
+  { k: "Live", t: "Stadium and arena concerts, football and rugby" },
+  { k: "Racing", t: "Cheltenham, the Grand National, Royal Ascot, local courses" },
+  { k: "Seasonal", t: "Festivals, Christmas markets, New Year’s Eve" },
+  { k: "Business", t: "Graduations, conferences, exhibitions, trade shows" },
+  { k: "Holidays", t: "School holidays and bank holidays" },
 ];
 
 export type TipCat = "SETTINGS" | "CALENDAR" | "DISCOUNTS" | "MARKET";
@@ -125,7 +116,11 @@ export const tipFilters: { label: string; cat: TipCat | null }[] = [
 ];
 
 export const tips: { cat: TipCat; h: string; t: string }[] = [
-  { cat: "SETTINGS", h: "Set your minimum from your costs, not a guess.", t: "Add up cleaning, laundry, utilities and the platform fee per night and per stay. PriceLabs advises covering costs with your minimum price, not your base." },
+  {
+    cat: "SETTINGS",
+    h: "Set your minimum from your costs, not a guess.",
+    t: "Add up cleaning, laundry, utilities and the platform fee per night and per stay. PriceLabs advises covering costs with your minimum price, not your base.",
+  },
   { cat: "SETTINGS", h: "Reprice for the 15.5% host fee.", t: "If your prices haven’t changed since the switch, your payout has dropped." },
   { cat: "MARKET", h: "Before you drop your price, check the market.", t: "If similar listings are also empty, it’s a quiet period and a cut won’t help much." },
   { cat: "SETTINGS", h: "Change price in steps of 5% to 10%.", t: "Then wait a couple of weeks, as PriceLabs recommends, so you can see what worked." },
@@ -192,40 +187,49 @@ export const packageCta = {
 };
 
 export const faq: FaqEntry[] = [
-  { q: "How much should I charge for my Airbnb?", a: "Start from comparable listings in your area (same size, type and standard), then adjust for what makes yours better or worse, your reviews and your costs. Your minimum should cover costs after Airbnb’s 15.5% fee; a pricing tool then moves the price with demand." },
-  { q: "Is PriceLabs worth it?", a: "For most hosts, yes: it updates prices daily using market data. But results depend on its settings, especially base and minimum prices, and it can’t judge your property’s quality or see an event before bookings show it." },
+  {
+    q: "How much should I charge for my Airbnb?",
+    a: "Start from comparable listings in your area (same size, type and standard), then adjust for what makes yours better or worse, your reviews and your costs. Your minimum should cover costs after Airbnb’s 15.5% fee; a pricing tool then moves the price with demand.",
+  },
+  {
+    q: "Is PriceLabs worth it?",
+    a: "For most hosts, yes: it updates prices daily using market data. But results depend on its settings, especially base and minimum prices, and it can’t judge your property’s quality or see an event before bookings show it.",
+  },
   { q: "Why is my pricing tool setting prices so low?", a: "Usually a minimum that’s too low, last-minute discounts that are too aggressive, or comparison listings that aren’t really like yours." },
   { q: "Should I use Airbnb Smart Pricing?", a: "It’s a simple, free start within a minimum and maximum you set, but it only prices Airbnb and gives limited control." },
-  { q: "What is a good occupancy rate for an Airbnb in the UK?", a: "About 56% on average in the 12 months to January 2026 (PriceLabs), from 41% in January to 70% in August. Profit matters more than occupancy." },
-  { q: "Should I lower my price if I have no bookings?", a: "Not straight away. Check whether similar listings are also empty, whether your listing is strong, and whether settings are blocking bookings. Then change price in small steps." },
+  {
+    q: "What is a good occupancy rate for an Airbnb in the UK?",
+    a: "About 56% on average in the 12 months to January 2026 (PriceLabs), from 41% in January to 70% in August. Profit matters more than occupancy.",
+  },
+  {
+    q: "Should I lower my price if I have no bookings?",
+    a: "Not straight away. Check whether similar listings are also empty, whether your listing is strong, and whether settings are blocking bookings. Then change price in small steps.",
+  },
   { q: "How do I price for events near me?", a: "Add a premium and a minimum stay as soon as the event is announced, then review weekly." },
-  { q: "Do you change prices without asking me?", a: "Day-to-day changes stay within the range you agree. Changes to your minimum, base or maximum, new discounts and rule changes always come to you first." },
+  {
+    q: "Do you change prices without asking me?",
+    a: "Day-to-day changes stay within the range you agree. Changes to your minimum, base or maximum, new discounts and rule changes always come to you first.",
+  },
   { q: "Do I need to pay for a pricing tool?", a: "Usually, yes. We work with your tool or help you choose one; the subscription is separate from our fee." },
-  { q: "What is Airbnb pricing optimization?", a: "The same as pricing optimisation (UK spelling): setting and adjusting prices to earn the most profit from your calendar, not just the most bookings." },
+  {
+    q: "What is Airbnb pricing optimization?",
+    a: "The same as pricing optimisation (UK spelling): setting and adjusting prices to earn the most profit from your calendar, not just the most bookings.",
+  },
 ];
 
-export const sources =
-  "Airbnb, Simplifying Airbnb service fees · Airbnb Help, Smart Pricing; pricing rule-sets; weekly and monthly discounts · PriceLabs, base price guide; customisations list; UK market report · Key Data UK Spring 2026 Index (Property Reporter) · Wheelhouse, RevPAR vs occupancy · SmartOrder, Booking.com Genius discount stacking.";
-
-/** "On this page" sidebar: [section id, label], in page order. */
-export const sidebarToc = [
-  ["fee-change", "Airbnb fee change"],
-  ["profit", "Profit vs occupancy"],
-  ["uk-market", "UK market"],
+/** Sticky chart-axis nav: [section id, label]. */
+export const axis = [
+  ["fee-change", "Fee"],
+  ["profit", "Profit"],
+  ["uk-market", "Market"],
   ["tool-vs-human", "Tool vs human"],
-  ["how", "How we set prices"],
+  ["how", "Method"],
   ["events", "Events"],
-  ["tips", "12 pricing tips"],
-  ["value", "Value for money"],
-  ["included", "What’s included"],
-  ["proof", "Proof"],
-  ["review", "Free pricing review"],
-  ["call", "Run package"],
+  ["tips", "Tips"],
+  ["included", "Included"],
+  ["review", "Free review"],
   ["faq", "FAQ"],
 ] as const;
 
-export const sidebarCta = {
-  text: "Prices reviewed and updated every month.",
-  label: "Free pricing review",
-  href: "#review",
-};
+export const sources =
+  "Airbnb, Simplifying Airbnb service fees · Airbnb Help, Smart Pricing; pricing rule-sets; weekly and monthly discounts · PriceLabs, base price guide; customisations list; UK market report · Key Data UK Spring 2026 Index (Property Reporter) · Wheelhouse, RevPAR vs occupancy · SmartOrder, Booking.com Genius discount stacking.";
