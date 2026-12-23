@@ -154,7 +154,8 @@ export function buildMenu(resources: Resource[], packs: Pack[], settings: Pick<R
         chip: formats[r.format].chip,
         format: r.format,
         href: resourcePath(r.slug),
-        badge: isNew(r, today) ? "New" : updatedBadge(r, today, settings.updatedDays),
+        // The menu stays calm: only "New" (everyday resources show just "Free"); "Updated" shows on the cards and pages.
+        badge: isNew(r, today) ? "New" : null,
         column: r.menuColumn!,
         order: r.menuOrder,
       })),

@@ -25,6 +25,7 @@ import { countFor, downloadTypes, imageSize } from "../../src/lib/resources/file
 import { cleanContent, cleanSettings, downloadName, extFor, publish, publishProblems } from "../../src/lib/resources/logic";
 import { resourceFromRow, fileFromRow } from "../../src/lib/resources/rows";
 import { londonToday } from "../../src/lib/tools/figures";
+import { newUntilFor } from "../../src/lib/resources/newTag";
 import { record as cleaning } from "../../src/lib/resources/docs/cleaningChecklist.record";
 import { record as safety } from "../../src/lib/resources/docs/ukSafetyChecklist.record";
 import { record as inventory } from "../../src/lib/resources/docs/inventoryChecklist.record";
@@ -159,7 +160,7 @@ async function main() {
     const content = cleanContent({ ...rec.content, changelog, ...(rulesSnapshot.length ? { rulesSnapshot } : {}), linkedSnapshot });
     await db
       .update(resources)
-      .set({ title: rec.title, job: rec.job, format: rec.format, menuColumn: rec.menuColumn, menuOrder: rec.menuOrder, featured: rec.featured, content, lastUpdated: changelog[0].date, updatedAt: new Date(), updatedBy: WHO })
+      .set({ title: rec.title, job: rec.job, format: rec.format, menuColumn: rec.menuColumn, menuOrder: rec.menuOrder, featured: rec.featured, content, lastUpdated: changelog[0].date, ...(row.publishedAt ? { newUntil: newUntilFor(slug, row.publishedAt.toISOString()) } : {}), updatedAt: new Date(), updatedBy: WHO })
       .where(eq(resources.id, row.id));
     await db.insert(auditLog).values({ userEmail: WHO, action: "edit", entity: "resource", entityId: row.id, summary: `Applied “${rec.title}” from resources/${slug}: ${log.join("; ")}` });
     let status = row.status;
@@ -173,7 +174,7 @@ async function main() {
       const [st] = await db.select().from(figures).where(eq(figures.key, settingsKey));
       const settings = cleanSettings(st?.value && typeof st.value === "object" && "json" in st.value ? st.value.json : null, defaultSettings);
       const pub = publish(r, new Date().toISOString(), settings.newDays);
-      await db.update(resources).set({ status: "published", publishedAt: new Date(pub.publishedAt!), newUntil: pub.newUntil, lastUpdated: pub.lastUpdated, updatedAt: new Date(), updatedBy: WHO }).where(eq(resources.id, row.id));
+      await db.update(resources).set({ status: "published", publishedAt: new Date(pub.publishedAt!), newUntil: newUntilFor(slug, pub.publishedAt), lastUpdated: pub.lastUpdated, updatedAt: new Date(), updatedBy: WHO }).where(eq(resources.id, row.id));
       await db.insert(auditLog).values({ userEmail: WHO, action: "publish", entity: "resource", entityId: row.id, summary: `“${rec.title}”: ${row.status} → published` });
       status = "published";
     }

@@ -59,9 +59,12 @@ test("live: the page, the files with no sign-up, the menu (Checklists, 1st), the
   expect(html).not.toMatch(/<meta name="robots" content="noindex/);
   await page.goto("/free-resources");
   await expect(page.locator(`[data-resource-card='${SLUG}'] a`)).toHaveAttribute("href", `/free-resources/${SLUG}`);
-  await expect(page.locator(`[data-resource-card='${SLUG}'] [data-new-badge]`)).toBeVisible();
+  // An everyday resource: "Free" only, no "New" tag (see src/lib/resources/newTag.ts).
+  await expect(page.locator(`[data-resource-card='${SLUG}'] [data-new-badge]`)).toHaveCount(0);
   await page.locator("[data-resources-button]").click();
   await expect(page.locator("#resources-menu [data-menu-column='checklists'] li").first().locator("a")).toHaveAttribute("href", `/free-resources/${SLUG}`);
+  await expect(page.locator(`#resources-menu [data-menu-item='${SLUG}'] [data-menu-badge]`)).toHaveCount(0);
+  await expect(page.locator("#resources-menu [data-menu-item='uk-host-guidebook'] [data-menu-badge]")).toHaveText("New");
   await page.goto(`/free-resources/${SLUG}`);
   const dl = page.waitForEvent("download");
   await page.locator("[data-download-box] [data-download='PDF']").click();

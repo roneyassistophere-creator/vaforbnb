@@ -162,6 +162,10 @@ describe("5. menu", () => {
     expect(m.columns.flatMap((x) => x.items).some((i) => i.slug === none.slug)).toBe(false);
     expect(m.columns[0].items[0]).toMatchObject({ chip: "PDF", badge: "New" });
   });
+  it("the menu shows only “New”, never “Updated” (everyday resources show just “Free”)", () => {
+    const updated = res({ menuColumn: "checklists", newUntil: null, publishedAt: "2026-11-01T09:00:00Z", lastUpdated: "2027-01-02" });
+    expect(buildMenu([updated], [], defaultSettings, "2027-01-05").columns[0].items[0].badge).toBeNull();
+  });
   it("the seed puts the brief's items in each column in order", () => {
     const col = (c: MenuColumn) => resourceSeed.filter((r) => r.column === c).sort((x, y) => menuOrderFor(x.slug) - menuOrderFor(y.slug)).map((r) => r.title);
     expect(col("checklists")).toEqual(["Cleaning checklist", "UK safety checklist", "Inventory checklist", "Maintenance checklist", "UK compliance checklist"]);
