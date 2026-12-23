@@ -12,7 +12,7 @@ import { gi } from "../guide";
 import type { GuideBlock, GuideSection } from "../types";
 
 export const slug = "check-in-check-out-guide";
-export const version = "1.1";
+export const version = "1.2";
 export const site = brand.domain;
 export const title = "Check-in and check-out guide";
 export const subtitle = "A workbook for UK holiday lets";

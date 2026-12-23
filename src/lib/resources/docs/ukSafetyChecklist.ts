@@ -12,7 +12,7 @@ import type { Doc, Measure } from "@/lib/tools/print-layout";
 import { BOTTOM, C, M, Sheet, T, W, type Badge, type Task } from "../print/template";
 
 export const slug = "uk-safety-checklist";
-export const version = "1.1";
+export const version = "1.2";
 export const site = brand.domain;
 export const checkedOn = "28 November 2026";
 export const navy: [number, number, number] = [20, 33, 43];
@@ -232,7 +232,7 @@ export function layout(measure: Measure): Doc {
   y = Math.max(ya, ys) + 6;
   // Make it yours, with a QR code to the compliance checker.
   const ph = 54;
-  s.add({ k: "rect", x, y, w: W, h: ph, fill: [232, 238, 243], r: 8 });
+  s.add({ k: "rect", x, y, w: W, h: ph, fill: [236, 236, 239], r: 8 });
   s.add({ k: "rect", x: x + 7, y: y + 5, w: 44, h: 44, fill: C.white, r: 3 });
   s.add({ k: "qr", x: x + 9, y: y + 7, size: 40, modules: qrModules(checkerUrl), color: C.ink });
   s.add({ k: "text", x: x + 62, y: y + 16, text: makeItYours.title, font: "helvetica", style: "bold", size: T.h, color: C.ink });

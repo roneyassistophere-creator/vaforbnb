@@ -27,7 +27,7 @@ export const record = {
     { file: "preview-sop-template.png", alt: "SOP starter pack: blank SOP template" },
     { file: "preview-start-here.png", alt: "SOP starter pack: start here routine" },
   ],
-  changelogNote: "first version",
+  changelogNote: "Colours now match the VA for BnB brand: navy, pink and greys.",
   content: {
     h1: "Airbnb SOP starter pack: ready-made SOPs for the whole guest journey",
     shortAnswer:

@@ -8,7 +8,7 @@ import { splitPlaceholders } from "../templates";
 import * as gr from "./guestRegisterTemplate";
 
 const navy: RGB = [20, 33, 43];
-const tint: RGB = [232, 238, 243];
+const tint: RGB = [236, 236, 239];
 
 const qrModules = (text: string) => {
   const q = QRCode.create(text, { errorCorrectionLevel: "M" });
@@ -142,7 +142,7 @@ const boxLines = (text: string): Run[][] => {
   for (const p of splitPlaceholders(text)) {
     p.text.split("\n").forEach((seg, i) => {
       if (i > 0) lines.push([]);
-      if (seg) lines[lines.length - 1].push(p.placeholder ? { text: seg, bold: true, color: NAVY, shade: "E8EEF3" } : { text: seg });
+      if (seg) lines[lines.length - 1].push(p.placeholder ? { text: seg, bold: true, color: NAVY, shade: "ECECEF" } : { text: seg });
     });
   }
   return lines;
@@ -168,7 +168,7 @@ export function registerDocx(): Uint8Array {
     ...gr.cards.flatMap((c): Block[] => [
       { k: "p", style: "Heading1", runs: [{ text: `${c.number}. ${c.title}` }] },
       { k: "p", style: "Small", runs: [{ text: `${c.kind === "reply" ? "Use when" : "Where to use it"}: `, bold: true }, { text: c.when }] },
-      { k: "box", fill: "F7F3EC", lines: boxLines(c.text) },
+      { k: "box", fill: "F5F5F7", lines: boxLines(c.text) },
     ]),
     { k: "p", style: "Heading1", runs: [{ text: gr.keeping.title }] },
     ...list(gr.keeping.items),

@@ -17,15 +17,15 @@ export const record = {
   menuOrder: 2,
   featured: false,
   files: [
-    { file: "vaforbnb-uk-safety-checklist-v1-1.pdf", label: "PDF", version: "1.1" },
-    { file: "vaforbnb-uk-safety-checklist-v1-1.docx", label: "Word", version: "1.1" },
-    { file: "vaforbnb-uk-safety-checklist-v1-1.xlsx", label: "Excel", version: "1.1" },
+    { file: "vaforbnb-uk-safety-checklist-v1-2.pdf", label: "PDF", version: "1.2" },
+    { file: "vaforbnb-uk-safety-checklist-v1-2.docx", label: "Word", version: "1.2" },
+    { file: "vaforbnb-uk-safety-checklist-v1-2.xlsx", label: "Excel", version: "1.2" },
   ],
   previews: [
     { file: "preview-page-1.png", alt: "UK safety checklist for holiday lets page 1 preview" },
     { file: "preview-page-3.png", alt: "UK safety checklist for holiday lets page 3 preview" },
   ],
-  changelogNote: "Web addresses in the files now use vaforbnb.com.",
+  changelogNote: "Colours now match the VA for BnB brand: navy, pink and greys.",
   content: {
     h1: "UK safety checklist for Airbnb and holiday lets",
     shortAnswer:

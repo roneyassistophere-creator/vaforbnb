@@ -16,7 +16,7 @@ import * as hg from "./ukHostGuidebook";
 
 const coral: RGB = C.coral;
 const TINT: RGB = [253, 236, 236];
-const violet: RGB = [91, 63, 160];
+const violet: RGB = [20, 33, 43];
 /** Body text size for chapters (11pt reads comfortably in print). */
 const BODY = 11;
 const BLH = BODY * 1.34;
@@ -309,7 +309,7 @@ export function launchPlanDocx(): Uint8Array {
     title: "My launch plan",
     header: "Free resource · Get more bookings",
     footer: `${hg.site} · UK host guidebook · v${hg.version} · General guidance, not legal, tax or financial advice.`,
-    accent: "B8383A",
+    accent: "14212B",
     blocks: [
       { k: "p", style: "Title", runs: [{ text: "My launch plan" }] },
       { k: "p", style: "Small", runs: [{ text: `From our UK host guidebook: ${hg.site}/free-resources/${hg.slug}` }] },

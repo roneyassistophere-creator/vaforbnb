@@ -9,11 +9,11 @@ import type { Doc, Measure } from "@/lib/tools/print-layout";
 import { BOTTOM, C, M, Sheet, T, W, type Section, type Task } from "../print/template";
 
 export const slug = "cleaning-checklist";
-export const version = "1.3";
+export const version = "1.4";
 export const site = brand.domain;
 export const generatorUrl = `https://www.${site}/free-tools/cleaning-checklist-generator`;
 export const generatorLabel = `${site}/free-tools/cleaning-checklist-generator`;
-export const violet: [number, number, number] = [91, 63, 160];
+export const violet: [number, number, number] = [20, 33, 43];
 
 export const title = "Airbnb cleaning checklist";
 export const subtitle = "Turnover checklist for UK holiday lets and short lets";
@@ -281,7 +281,7 @@ export function layout(measure: Measure): Doc {
 
   // "Make it yours" panel with the QR code.
   const ph = 74;
-  s.add({ k: "rect", x, y, w: W, h: ph, fill: [240, 236, 248], r: 8 });
+  s.add({ k: "rect", x, y, w: W, h: ph, fill: [245, 245, 247], r: 8 });
   const qr = qrModules();
   s.add({ k: "rect", x: x + 10, y: y + 8, w: 58, h: 58, fill: C.white, r: 3 });
   s.add({ k: "qr", x: x + 13, y: y + 11, size: 52, modules: qr, color: C.ink });

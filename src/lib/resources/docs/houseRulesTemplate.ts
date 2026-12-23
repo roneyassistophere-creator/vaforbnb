@@ -9,7 +9,7 @@ import { brand } from "@/config/brand";
 import type { TemplateExtra, TemplateMessage } from "../types";
 
 export const slug = "house-rules-template";
-export const version = "1.1";
+export const version = "1.2";
 export const site = brand.domain;
 export const title = "House rules template";
 export const subtitle = "Friendly, reasonable house rules for UK holiday lets";

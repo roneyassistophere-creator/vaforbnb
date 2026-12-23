@@ -67,7 +67,7 @@ export function sheetQuickStart(measure: Measure, q: QuickStart): Doc {
       const chip = sheetTabKinds[t.kind];
       const chipW = measure.width(chip, "helvetica", "bold", T.tiny) + 10;
       const auto = t.kind === "auto";
-      s.add({ k: "rect", x: cx + cw - 9 - chipW, y: y + 6, w: chipW, h: 12, fill: auto ? q.tint : t.kind === "fill" ? ([255, 244, 214] as RGB) : t.kind === "edit" ? C.white : C.cream, ...(t.kind === "edit" ? { stroke: C.line, lineWidth: 0.7 } : {}), r: 6 });
+      s.add({ k: "rect", x: cx + cw - 9 - chipW, y: y + 6, w: chipW, h: 12, fill: auto ? q.tint : t.kind === "fill" ? ([253, 236, 236] as RGB) : t.kind === "edit" ? C.white : C.cream, ...(t.kind === "edit" ? { stroke: C.line, lineWidth: 0.7 } : {}), r: 6 });
       s.add({ k: "text", x: cx + cw - 9 - chipW / 2, y: y + 14.4, text: chip, font: "helvetica", style: "bold", size: T.tiny, color: auto ? q.accent : C.ink, align: "center" });
       jobLines[j].forEach((l, k) => s.add({ k: "text", x: cx + 9, y: y + 28 + k * 10, text: l, font: "helvetica", style: "normal", size: T.small, color: C.body }));
     });

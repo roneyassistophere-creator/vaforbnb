@@ -102,7 +102,7 @@ test("downloads with no sign-up: the workbook (v1.1, byte for byte the file in t
   dl = page.waitForEvent("download");
   await box.locator("[data-download='PDF quick start']").click();
   file = await dl;
-  expect(file.suggestedFilename()).toBe("vaforbnb-certificate-and-renewal-log-quick-start-v1-0.pdf");
+  expect(file.suggestedFilename()).toBe("vaforbnb-certificate-and-renewal-log-quick-start-v1-1.pdf");
   await expect(page.locator("[data-email-signup]")).toHaveCount(0);
 });
 

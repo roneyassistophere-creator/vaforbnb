@@ -9,7 +9,7 @@ import * as cl from "./certificateLog";
 
 /** Stay legal navy, and a light navy tint. */
 export const navy: RGB = [20, 33, 43];
-export const navyTint: RGB = [232, 238, 243];
+export const navyTint: RGB = [236, 236, 239];
 
 export function quickStartLayout(measure: Measure, updated: string): Doc {
   return sheetQuickStart(measure, {

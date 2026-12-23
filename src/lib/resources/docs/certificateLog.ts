@@ -15,7 +15,7 @@ export const slug = "certificate-and-renewal-log";
 /** The workbook's version. */
 export const version = "1.1";
 /** The quick start's own version (unchanged when the workbook moved to v1.1). */
-export const quickStartVersion = "1.0";
+export const quickStartVersion = "1.1";
 export const site = brand.domain;
 export const title = "Certificate and renewal log";
 const tag = (x: string) => x.replace(".", "-");

@@ -3,7 +3,7 @@ import { makeDocx, type Block, type Run } from "../print/office";
 import { makeWorkbook, S, type Cell } from "../print/workbook";
 import * as inv from "./inventoryChecklist";
 
-const ACCENT = "5B3FA0";
+const ACCENT = "14212B";
 const marker: Record<string, string> = { star: "TURNOVER CHECK", camera: "PHOTO", shield: "SAFETY" };
 const box: Run = { text: "☐  ", font: "Segoe UI Symbol", size: 12 };
 
@@ -28,7 +28,7 @@ export function inventoryDocx(): Uint8Array {
     { k: "p", runs: [{ text: "[TURNOVER CHECK]", bold: true, color: ACCENT }, { text: " = check at every turnover    " }, { text: "[PHOTO]", bold: true, color: ACCENT }, { text: " = photograph it    " }, { text: "[SAFETY]", bold: true, color: ACCENT }, { text: " = safety item" }] },
     { k: "p", style: "Small", runs: [{ text: inv.photoRule }] },
     ...inv.sections.flatMap((sec): Block[] => [
-      { k: "p", style: "Heading1", runs: [{ text: sec.title }, ...(sec.note ? [{ text: `   ${sec.note}`, color: "5F6B75", size: 9 }] : [])] },
+      { k: "p", style: "Heading1", runs: [{ text: sec.title }, ...(sec.note ? [{ text: `   ${sec.note}`, color: "6E6E73", size: 9 }] : [])] },
       { k: "table", widths: [4300, 950, 1050, 1100, 850, 1650], head: ["Item", ...inv.columns], rows: [...sec.items, null, null].map((it) => [itemCell(it), "", "", "", "", ""]) },
       ...(sec.after ? [{ k: "p" as const, style: "Small" as const, runs: [{ text: sec.after }] }] : []),
     ]),

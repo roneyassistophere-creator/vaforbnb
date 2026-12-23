@@ -20,7 +20,7 @@ export function complianceDocx(): Uint8Array {
     { k: "p", runs: [{ text: "MUST DO", bold: true, color: NAVY }, { text: " = law now · " }, { text: "CHECK YOUR CONTRACT", bold: true, color: NAVY }, { text: " = depends on your mortgage, lease or agreement · " }, { text: "COMING", bold: true, color: NAVY }, { text: " = announced, not in force yet (with its date) · " }, { text: "IF IT APPLIES", bold: true, color: NAVY }, { text: " = only for some properties · " }, { text: "ADVISED", bold: true, color: NAVY }, { text: " = strongly recommended, not law" }] },
     { k: "p", runs: [{ text: uc.codeNote }] },
     { k: "p", runs: [{ text: `Rules last checked: ${uc.rulesChecked}`, bold: true }] },
-    { k: "p", runs: [{ text: uc.warning, bold: true, color: "B8383A" }] },
+    { k: "p", runs: [{ text: uc.warning, bold: true, color: "14212B" }] },
     ...uc.sections.flatMap((sec): Block[] => [
       ...(sec === uc.england ? [{ k: "p" as const, runs: [{ text: uc.nationIntro, bold: true }] }] : []),
       { k: "p", style: "Heading1", runs: [{ text: sec.title }] },

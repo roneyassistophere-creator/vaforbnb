@@ -17,8 +17,8 @@ export const site = brand.domain;
 export const title = "Monthly finance sheet";
 export const workbookFile = "vaforbnb-short-let-finance-sheet-v1-2.xlsx";
 /** The quick start's own version (it reached v1.1 before the workbook did). */
-export const quickStartVersion = "1.1";
-export const quickStartFile = "vaforbnb-short-let-finance-sheet-quick-start-v1-1.pdf";
+export const quickStartVersion = "1.2";
+export const quickStartFile = "vaforbnb-short-let-finance-sheet-quick-start-v1-2.pdf";
 
 export const takeaways = [
   "Enter bookings and costs; the sheet works out profit, occupancy and nightly rate for you.",

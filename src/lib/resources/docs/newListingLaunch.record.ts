@@ -22,7 +22,7 @@ export const record = {
     { file: "preview-page-1.png", alt: "New listing launch checklist page 1 preview" },
     { file: "preview-page-2.png", alt: "New listing launch checklist page 2 preview" },
   ],
-  changelogNote: "first version",
+  changelogNote: "Colours now match the VA for BnB brand: navy, pink and greys.",
   content: {
     h1: "New Airbnb listing launch checklist: before, on and after launch day",
     shortAnswer:

@@ -44,7 +44,7 @@ async function login(page: Page) {
 }
 
 const H1 = "Airbnb damage and incident report form for UK hosts";
-const FILES = [["PDF", "vaforbnb-damage-incident-report-v1-0.pdf", "%PDF"], ["Word", "vaforbnb-damage-incident-report-v1-0.docx", "PK"], ["Excel", "vaforbnb-damage-incident-report-v1-0.xlsx", "PK"]] as const;
+const FILES = [["PDF", "vaforbnb-damage-incident-report-v1-1.pdf", "%PDF"], ["Word", "vaforbnb-damage-incident-report-v1-1.docx", "PK"], ["Excel", "vaforbnb-damage-incident-report-v1-1.xlsx", "PK"]] as const;
 
 test("while it's a draft, visitors can't see it: page 404s, the hub card is \"coming soon\" with no link", async ({ page, request }) => {
   test.skip(status === "published", "Already published");

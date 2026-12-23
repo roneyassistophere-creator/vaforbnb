@@ -12,7 +12,7 @@ import type { Doc, Measure, RGB } from "@/lib/tools/print-layout";
 import { C, M, Overflow, Sheet, T, W, type Section, type Task } from "../print/template";
 
 export const slug = "photo-shoot-prep-checklist";
-export const version = "1.0";
+export const version = "1.1";
 export const site = brand.domain;
 export const title = "Photo shoot prep checklist";
 export const subtitle = "Get your short let ready for listing photos";

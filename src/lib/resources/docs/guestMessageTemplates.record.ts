@@ -15,15 +15,15 @@ export const record = {
   menuOrder: 1,
   featured: false,
   files: [
-    { file: "vaforbnb-guest-message-templates-v1-1.docx", label: "Word", version: "1.1" },
-    { file: "vaforbnb-guest-message-templates-v1-1.txt", label: "Plain text", version: "1.1" },
-    { file: "vaforbnb-guest-message-templates-v1-1.pdf", label: "PDF", version: "1.1" },
+    { file: "vaforbnb-guest-message-templates-v1-2.docx", label: "Word", version: "1.2" },
+    { file: "vaforbnb-guest-message-templates-v1-2.txt", label: "Plain text", version: "1.2" },
+    { file: "vaforbnb-guest-message-templates-v1-2.pdf", label: "PDF", version: "1.2" },
   ],
   previews: [
     { file: "preview-page-1.png", alt: "Guest message templates page 1 preview" },
     { file: "preview-page-5.png", alt: "Guest message templates check-in instructions page preview" },
   ],
-  changelogNote: "Web addresses in the files now use vaforbnb.com.",
+  changelogNote: "Colours now match the VA for BnB brand: navy, pink and greys.",
   content: {
     h1: "Airbnb message templates: 10 guest messages from booking to review",
     shortAnswer:

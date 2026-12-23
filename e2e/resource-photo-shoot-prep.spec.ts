@@ -42,7 +42,7 @@ async function login(page: Page) {
 }
 
 const H1 = "Airbnb photo shoot checklist: get your short let ready for listing photos";
-const FILES = [["PDF", "vaforbnb-photo-shoot-prep-checklist-v1-0.pdf", "%PDF"], ["Word", "vaforbnb-photo-shoot-prep-checklist-v1-0.docx", "PK"], ["Excel", "vaforbnb-photo-shoot-prep-checklist-v1-0.xlsx", "PK"]] as const;
+const FILES = [["PDF", "vaforbnb-photo-shoot-prep-checklist-v1-1.pdf", "%PDF"], ["Word", "vaforbnb-photo-shoot-prep-checklist-v1-1.docx", "PK"], ["Excel", "vaforbnb-photo-shoot-prep-checklist-v1-1.xlsx", "PK"]] as const;
 
 test("while it's a draft, visitors can't see it: page 404s, the hub card is \"coming soon\" with no link", async ({ page, request }) => {
   test.skip(status === "published", "Already published");

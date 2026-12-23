@@ -19,17 +19,17 @@ export const record = {
   /** Stored content the files are built from (the record keeps a fingerprint; the admin area flags changes). */
   linkedFigures: [EMERGENCY_KEY],
   files: [
-    { file: "vaforbnb-welcome-book-template-a5-v1-1.docx", label: "Editable A5 booklet", version: "1.1" },
-    { file: "vaforbnb-welcome-book-template-a4-v1-1.docx", label: "Editable A4", version: "1.1" },
-    { file: "vaforbnb-welcome-book-template-v1-1.txt", label: "Plain text", version: "1.1" },
-    { file: "vaforbnb-welcome-book-template-v1-1.pdf", label: "PDF guide", version: "1.1" },
+    { file: "vaforbnb-welcome-book-template-a5-v1-2.docx", label: "Editable A5 booklet", version: "1.2" },
+    { file: "vaforbnb-welcome-book-template-a4-v1-2.docx", label: "Editable A4", version: "1.2" },
+    { file: "vaforbnb-welcome-book-template-v1-2.txt", label: "Plain text", version: "1.2" },
+    { file: "vaforbnb-welcome-book-template-v1-2.pdf", label: "PDF guide", version: "1.2" },
   ],
   previews: [
     { file: "preview-booklet.png", alt: "Welcome book template emergency page preview" },
     { file: "preview-page-1.png", alt: "Welcome book template page 1 preview" },
     { file: "preview-page-6.png", alt: "Welcome book template printable cards preview" },
   ],
-  changelogNote: "Web addresses in the files now use vaforbnb.com.",
+  changelogNote: "Colours now match the VA for BnB brand: navy, pink and greys.",
   content: {
     h1: "Airbnb welcome book template for UK holiday lets",
     shortAnswer:

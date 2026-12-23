@@ -15,7 +15,7 @@ import { C, M, Overflow, Sheet, T, W, type Section, type Task } from "../print/t
 import { pricingSteps, reviewAdvice } from "./ukHostGuidebook";
 
 export const slug = "new-listing-launch-checklist";
-export const version = "1.0";
+export const version = "1.1";
 export const site = brand.domain;
 export const title = "New listing launch checklist";
 export const subtitle = "Everything to check before, on and after launch day";

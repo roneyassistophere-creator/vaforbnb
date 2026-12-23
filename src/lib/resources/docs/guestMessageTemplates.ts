@@ -8,7 +8,7 @@ import { brand } from "@/config/brand";
 import type { TemplateMessage } from "../types";
 
 export const slug = "guest-message-templates";
-export const version = "1.1";
+export const version = "1.2";
 export const site = brand.domain;
 export const title = "Guest message templates";
 export const subtitle = "10 scheduled messages and 5 ready replies for UK holiday lets";

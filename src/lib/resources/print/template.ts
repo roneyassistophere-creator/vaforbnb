@@ -8,11 +8,11 @@ import { PAGE, type Doc, type Item, type Measure, type Page, type RGB } from "@/
 
 export const C = {
   ink: [20, 33, 43] as RGB,
-  body: [70, 82, 92] as RGB,
-  muted: [95, 107, 117] as RGB,
-  line: [214, 208, 197] as RGB,
-  hair: [232, 227, 218] as RGB,
-  cream: [247, 243, 236] as RGB,
+  body: [66, 66, 69] as RGB,
+  muted: [110, 110, 115] as RGB,
+  line: [210, 210, 215] as RGB,
+  hair: [226, 226, 230] as RGB,
+  cream: [245, 245, 247] as RGB,
   coral: [240, 89, 90] as RGB,
   white: [255, 255, 255] as RGB,
 };
@@ -110,7 +110,7 @@ export class Sheet {
     const w = this.measure.width(text, "helvetica", "bold", size) + 8;
     const h = size + 5;
     if (kind === "law") this.add({ k: "rect", x, y, w, h, fill: C.ink, r: 2 });
-    else this.add({ k: "rect", x, y, w, h, stroke: kind === "scot" ? C.ink : [150, 158, 165], lineWidth: kind === "scot" ? 0.9 : 0.7, r: 2 });
+    else this.add({ k: "rect", x, y, w, h, stroke: kind === "scot" ? C.ink : [161, 161, 166], lineWidth: kind === "scot" ? 0.9 : 0.7, r: 2 });
     this.add({ k: "text", x: x + 4, y: y + size + 1.6, text, font: "helvetica", style: "bold", size, color: kind === "law" ? C.white : kind === "scot" ? C.ink : C.muted });
     return w;
   }

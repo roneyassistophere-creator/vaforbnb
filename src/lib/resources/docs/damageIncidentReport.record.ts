@@ -23,7 +23,7 @@ export const record = {
     { file: "preview-page-2.png", alt: "Damage and incident report form: what to do when something happens" },
     { file: "preview-page-3.png", alt: "Damage and incident report form: the incident log" },
   ],
-  changelogNote: "first version",
+  changelogNote: "Colours now match the VA for BnB brand: navy, pink and greys.",
   content: {
     h1: "Airbnb damage and incident report form for UK hosts",
     shortAnswer:

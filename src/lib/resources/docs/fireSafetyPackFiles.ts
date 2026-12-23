@@ -442,7 +442,7 @@ const small = (text: string): Block => ({ k: "p", style: "Small", runs: [{ text 
 const h1 = (text: string): Block => ({ k: "p", style: "Heading1", runs: [{ text }] });
 const blankRows = (n: number, cols: number) => Array.from({ length: n }, () => Array.from({ length: cols }, () => ""));
 const tickRows = (list: string[]) => list.map((r) => [r, "☐", "☐", "☐", ""]);
-const shadeRuns = (text: string): Run[] => text.split(/(\{[^}]+\})/).filter(Boolean).map((p) => (p.startsWith("{") ? { text: `[${p.slice(1, -1)}]`, shade: "FFF2CC", bold: true } : { text: p }));
+const shadeRuns = (text: string): Run[] => text.split(/(\{[^}]+\})/).filter(Boolean).map((p) => (p.startsWith("{") ? { text: `[${p.slice(1, -1)}]`, shade: "FDECEC", bold: true } : { text: p }));
 
 export function fraDocx(): Uint8Array {
   const blocks: Block[] = [
@@ -462,7 +462,7 @@ export function fraDocx(): Uint8Array {
     { k: "table", widths: [4800, 700, 700, 700, 2964], head: ["Check", "Yes", "No", "N/A", "Notes"], rows: tickRows(fp.fraManagement) },
     h1(`Section ${fp.fraSections[5]}`),
     { k: "p", runs: [{ text: fp.fraArrangements }] },
-    { k: "box", fill: "F7F3EC", lines: [[{ text: " " }], [{ text: " " }], [{ text: " " }], [{ text: " " }], [{ text: " " }], [{ text: " " }]] },
+    { k: "box", fill: "F5F5F7", lines: [[{ text: " " }], [{ text: " " }], [{ text: " " }], [{ text: " " }], [{ text: " " }], [{ text: " " }]] },
     h1(`Section ${fp.fraSections[6]}`),
     { k: "table", widths: [3400, 1700, 1500, 1500, 1764], head: fp.fraActionColumns, rows: blankRows(8, 5) },
     h1(`Section ${fp.fraSections[7]}`),
@@ -478,7 +478,7 @@ export function noticeDocx(): Uint8Array {
     { k: "p", style: "Title", runs: [{ text: fp.noticeTitle, size: 36 }] },
     ...fp.noticeSteps.map((st, i): Block => ({ k: "p", runs: [{ text: `${i + 1}. `, bold: true, size: 18 }, ...shadeRuns(st).map((r) => ({ ...r, size: 18, bold: true }))], spacingAfter: 160 })),
     { k: "box", fill: "FFFFFF", lines: [[{ text: fp.noticeBox, bold: true, size: 16 }]] },
-    { k: "box", fill: "F7F3EC", lines: [shadeRuns(`Flats (optional): ${fp.noticeFlatsBox}`).map((r) => ({ ...r, size: 12 }))] },
+    { k: "box", fill: "F5F5F7", lines: [shadeRuns(`Flats (optional): ${fp.noticeFlatsBox}`).map((r) => ({ ...r, size: 12 }))] },
     { k: "p", runs: shadeRuns(fp.noticeFooter).map((r) => ({ ...r, size: 12 })) },
     small("Replace each highlighted [placeholder], then delete any line that doesn't apply (the flats lines are for flats only). Print in large, high-contrast type."),
     small(fp.disclaimer),
@@ -489,7 +489,7 @@ export function noticeDocx(): Uint8Array {
 export function escapeDocx(): Uint8Array {
   const blocks: Block[] = [
     { k: "p", style: "Title", runs: [{ text: "Fire escape plan" }] },
-    { k: "box", fill: "F7F3EC", lines: [[{ text: fp.escapeInstructions }]] },
+    { k: "box", fill: "F5F5F7", lines: [[{ text: fp.escapeInstructions }]] },
     { k: "table", widths: [3288, 3288, 3288], head: fp.escapeFields, rows: [["", "", ""]] },
     { k: "p", runs: [{ text: "Key: ", bold: true }, { text: fp.escapeKey.join(" · ") }] },
     small("For a ready-made 5mm grid, print the PDF version. Or draw or paste a floor plan in each box below."),
@@ -504,7 +504,7 @@ export function furnitureDocx(): Uint8Array {
     { k: "p", style: "Title", runs: [{ text: "Furniture label check" }] },
     { k: "p", runs: [{ text: fp.furnitureIntro }] },
     { k: "table", widths: [1800, 2600, 1700, 2164, 1600], head: fp.furnitureColumns, rows: blankRows(20, 5) },
-    { k: "box", fill: "F7F3EC", lines: [[{ text: fp.furnitureNote }]] },
+    { k: "box", fill: "F5F5F7", lines: [[{ text: fp.furnitureNote }]] },
     small(fp.disclaimer),
   ];
   return makeDocx({ title: "Furniture label check", header: "Free resource · Stay legal", footer, blocks, accent: ACCENT });

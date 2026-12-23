@@ -3,7 +3,7 @@ import { makeDocx, type Block } from "../print/office";
 import { makeWorkbook, S, type Cell } from "../print/workbook";
 import * as mc from "./maintenanceChecklist";
 
-const ACCENT = "5B3FA0";
+const ACCENT = "14212B";
 const marker: Record<string, string> = { shield: "SAFETY", calendar: "DUE DATE", camera: "PHOTO" };
 
 export const howToSteps = [
@@ -38,7 +38,7 @@ export function maintenanceDocx(): Uint8Array {
     { k: "p", style: "Heading1", runs: [{ text: mc.contactsTitle }] },
     { k: "table", widths: [2400, 2100, 1500, 1900, 1900], head: mc.contactsColumns, rows: mc.contactsRows.map((r) => [r, "", "", "", ""]) },
     { k: "p", style: "Heading2", runs: [{ text: "Where things are" }] },
-    ...mc.whereThings.map((w): Block => ({ k: "p", runs: [{ text: `${w}  ` }, { text: "_".repeat(50), color: "B9C1C8" }] })),
+    ...mc.whereThings.map((w): Block => ({ k: "p", runs: [{ text: `${w}  ` }, { text: "_".repeat(50), color: "A1A1A6" }] })),
     { k: "p", style: "Heading1", runs: [{ text: "Sign-off" }] },
     { k: "table", widths: [3266, 3266, 3268], head: mc.signOffFields, rows: [["", "", ""]] },
     { k: "p", style: "Heading1", runs: [{ text: mc.makeItYours.title }] },

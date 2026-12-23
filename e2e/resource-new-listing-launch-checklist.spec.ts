@@ -42,7 +42,7 @@ async function login(page: Page) {
 }
 
 const H1 = "New Airbnb listing launch checklist: before, on and after launch day";
-const FILES = [["PDF", "vaforbnb-new-listing-launch-checklist-v1-0.pdf", "%PDF"], ["Word", "vaforbnb-new-listing-launch-checklist-v1-0.docx", "PK"], ["Excel", "vaforbnb-new-listing-launch-checklist-v1-0.xlsx", "PK"]] as const;
+const FILES = [["PDF", "vaforbnb-new-listing-launch-checklist-v1-1.pdf", "%PDF"], ["Word", "vaforbnb-new-listing-launch-checklist-v1-1.docx", "PK"], ["Excel", "vaforbnb-new-listing-launch-checklist-v1-1.xlsx", "PK"]] as const;
 
 test("while it's a draft, visitors can't see it: page 404s, the hub card is \"coming soon\" with no link", async ({ page, request }) => {
   test.skip(status === "published", "Already published");

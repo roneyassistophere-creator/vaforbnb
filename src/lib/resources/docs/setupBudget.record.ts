@@ -27,7 +27,7 @@ export const record = {
     { file: "tab-settings.png", alt: "Set-up and furnishing budget Settings tab, with rooms, beds, guests and contingency" },
     { file: "tab-start-here.png", alt: "Set-up and furnishing budget Start here tab, with how to use it" },
   ],
-  changelogNote: "first version",
+  changelogNote: "Colours now match the VA for BnB brand: navy, pink and greys.",
   content: {
     h1: "Airbnb set-up budget: what to buy and what it costs, room by room",
     shortAnswer:

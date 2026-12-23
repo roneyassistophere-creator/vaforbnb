@@ -14,7 +14,7 @@ import { formatDate } from "@/lib/tools/figures";
 import { C, M, Sheet, T, W } from "../print/template";
 
 export const slug = "uk-short-let-compliance-checklist";
-export const version = "1.1";
+export const version = "1.2";
 export const site = brand.domain;
 export const navy: RGB = [20, 33, 43];
 
@@ -167,7 +167,7 @@ const TEXT_X = 16;
 const STATUS_X = 262;
 const CODE_X = 380;
 const DONE_X = 470;
-const GREY: RGB = [150, 158, 165];
+const GREY: RGB = [161, 161, 166];
 const CORAL: RGB = [240, 89, 90];
 
 /** A status badge; returns its width. MUST DO filled navy; CHECK YOUR CONTRACT navy outline; COMING coral outline; IF IT APPLIES grey outline; ADVISED grey outline, italic. */
@@ -287,7 +287,7 @@ export function layout(measure: Measure): Doc {
   signOffFields.forEach((f, i) => (ys = Math.max(ys, s.field(x + i * (sw + 10), y - 6, sw, f, 1, 12))));
   y = ys + 2;
   const ph = 40;
-  s.add({ k: "rect", x, y, w: W, h: ph, fill: [232, 238, 243], r: 8 });
+  s.add({ k: "rect", x, y, w: W, h: ph, fill: [236, 236, 239], r: 8 });
   s.add({ k: "rect", x: x + 4, y: y + 3, w: 34, h: 34, fill: C.white, r: 3 });
   s.add({ k: "qr", x: x + 6, y: y + 5, size: 30, modules: qrModules(checkerUrl), color: C.ink });
   s.add({ k: "text", x: x + 46, y: y + 15, text: makeItYours.title, font: "helvetica", style: "bold", size: T.h - 1, color: C.ink });

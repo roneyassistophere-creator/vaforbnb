@@ -8,8 +8,8 @@ import { splitPlaceholders } from "../templates";
 import type { TemplateMessage } from "../types";
 import * as gm from "./guestMessageTemplates";
 
-const violet: RGB = [91, 63, 160];
-const TINT: RGB = [228, 222, 244];
+const violet: RGB = [20, 33, 43];
+const TINT: RGB = [253, 236, 236];
 const MSG = 10.5;
 const MLH = 13.8;
 
@@ -115,7 +115,7 @@ export function layout(measure: Measure): Doc {
   });
   y = ly + 22 + maxH * 8.6 + 14;
   const tipH = 46;
-  s.add({ k: "rect", x, y, w: W, h: tipH, fill: [240, 236, 248], r: 6 });
+  s.add({ k: "rect", x, y, w: W, h: tipH, fill: [245, 245, 247], r: 6 });
   s.text(x + 12, y + 6, W - 24, gm.copyTip, { size: T.body, bold: true });
   s.text(x + 12, y + 24, W - 24, gm.pdfNote, { size: T.small, color: C.body });
   y += tipH + 6;
@@ -150,7 +150,7 @@ export function layout(measure: Measure): Doc {
   // Make it yours and the disclaimer.
   if (y + 90 > BOTTOM) y = s.newPage();
   const ph = 56;
-  s.add({ k: "rect", x, y, w: W, h: ph, fill: [240, 236, 248], r: 8 });
+  s.add({ k: "rect", x, y, w: W, h: ph, fill: [245, 245, 247], r: 8 });
   s.add({ k: "rect", x: x + 6, y: y + 6, w: 44, h: 44, fill: C.white, r: 3 });
   s.add({ k: "qr", x: x + 8, y: y + 8, size: 40, modules: qrModules(gm.generatorUrl), color: C.ink });
   s.add({ k: "text", x: x + 60, y: y + 20, text: gm.makeItYours.title, font: "helvetica", style: "bold", size: T.h, color: violet });
@@ -164,9 +164,9 @@ export function layout(measure: Measure): Doc {
 
 /* ---- Word ------------------------------------------------------------------------------ */
 
-const ACCENT = "5B3FA0";
+const ACCENT = "14212B";
 /** A message line with placeholders bold and highlighted. */
-const richRuns = (line: string): Run[] => splitPlaceholders(line).map((p) => (p.placeholder ? { text: p.text, bold: true, color: "14212B", shade: "E4DEF4" } : { text: p.text }));
+const richRuns = (line: string): Run[] => splitPlaceholders(line).map((p) => (p.placeholder ? { text: p.text, bold: true, color: "14212B", shade: "FDECEC" } : { text: p.text }));
 
 /** Message lines as Word runs; a placeholder that spans lines stays bold and highlighted on every line. */
 function boxLines(text: string): Run[][] {
@@ -174,7 +174,7 @@ function boxLines(text: string): Run[][] {
   for (const p of splitPlaceholders(text)) {
     p.text.split("\n").forEach((seg, i) => {
       if (i > 0) lines.push([]);
-      if (seg) lines[lines.length - 1].push(p.placeholder ? { text: seg, bold: true, color: "14212B", shade: "E4DEF4" } : { text: seg });
+      if (seg) lines[lines.length - 1].push(p.placeholder ? { text: seg, bold: true, color: "14212B", shade: "FDECEC" } : { text: seg });
     });
   }
   return lines;
@@ -186,8 +186,8 @@ export function templatesDocx(): Uint8Array {
     { k: "p", runs: [{ text: m.kind === "message" ? "When to send: " : "Use when: ", bold: true }, { text: m.when }] },
     ...(m.purpose ? [{ k: "p" as const, runs: [{ text: "Purpose: ", bold: true }, { text: m.purpose }] }] : []),
     ...(m.subject ? [{ k: "p" as const, runs: [{ text: "Email subject: ", bold: true }, ...richRuns(m.subject)] }] : []),
-    ...(m.important ? [{ k: "p" as const, runs: [{ text: "Important: ", bold: true, color: "B8383A" }, { text: m.important, color: "B8383A" }] }] : []),
-    { k: "box", fill: "F7F3EC", lines: boxLines(m.text) },
+    ...(m.important ? [{ k: "p" as const, runs: [{ text: "Important: ", bold: true, color: "14212B" }, { text: m.important, color: "14212B" }] }] : []),
+    { k: "box", fill: "F5F5F7", lines: boxLines(m.text) },
     ...(m.tip ? [{ k: "p" as const, runs: [{ text: "Host tip: ", bold: true, color: ACCENT }, { text: m.tip }] }] : []),
   ];
   const timeline = gm.messages.filter((m) => m.kind === "message").sort((a, b) => a.order - b.order);

@@ -14,9 +14,9 @@ import { BOTTOM, C, M, Sheet, T, W } from "../print/template";
 import { splitPlaceholders } from "../templates";
 import * as wb from "./welcomeBookTemplate";
 
-const violet: RGB = [91, 63, 160];
-const TINT: RGB = [228, 222, 244];
-const TIP: RGB = [238, 242, 246];
+const violet: RGB = [20, 33, 43];
+const TINT: RGB = [253, 236, 236];
+const TIP: RGB = [245, 245, 247];
 const MSG = 9;
 const MLH = 11.8;
 
@@ -136,7 +136,7 @@ export function layout(measure: Measure, e: Emergency = wb.storedEmergency): Doc
   });
   y += 12;
   const ph = 56;
-  s.add({ k: "rect", x, y, w: W, h: ph, fill: [240, 236, 248], r: 8 });
+  s.add({ k: "rect", x, y, w: W, h: ph, fill: [245, 245, 247], r: 8 });
   s.add({ k: "rect", x: x + 6, y: y + 6, w: 44, h: 44, fill: C.white, r: 3 });
   s.add({ k: "qr", x: x + 8, y: y + 8, size: 40, modules: qrModules(wb.builderUrl), color: C.ink });
   s.add({ k: "text", x: x + 62, y: y + 22, text: wb.makeItYours.title, font: "helvetica", style: "bold", size: T.h, color: C.ink });
@@ -195,7 +195,7 @@ export function bookletPreview(measure: Measure, e: Emergency = wb.storedEmergen
   const pw = PAGE.A5.w;
   const ph = PAGE.A5.h;
   const items: Item[] = [
-    { k: "rect", x: 0, y: 0, w: pw * 2, h: ph, fill: [236, 232, 225] },
+    { k: "rect", x: 0, y: 0, w: pw * 2, h: ph, fill: [236, 236, 239] },
     { k: "rect", x: 10, y: 10, w: pw - 10, h: ph - 20, fill: C.white },
     { k: "rect", x: pw, y: 10, w: pw - 10, h: ph - 20, fill: C.white },
     { k: "line", x1: pw, y1: 10, x2: pw, y2: ph - 10, color: C.line, width: 1 },
@@ -221,10 +221,10 @@ export function bookletPreview(measure: Measure, e: Emergency = wb.storedEmergen
 
 /* ---- Word: the A5 booklet and the A4 version --------------------------------------------- */
 
-const VIOLET = "5B3FA0";
-const MUTED = "5F6B75";
+const VIOLET = "14212B";
+const MUTED = "6E6E73";
 /** One paragraph per line, placeholders bold on a tint (readable in black and white). */
-const lineRuns = (line: string, size?: number): Run[] => splitPlaceholders(line).map((p) => (p.placeholder ? { text: p.text, bold: true, color: "14212B", shade: "E4DEF4", size } : { text: p.text, size }));
+const lineRuns = (line: string, size?: number): Run[] => splitPlaceholders(line).map((p) => (p.placeholder ? { text: p.text, bold: true, color: "14212B", shade: "FDECEC", size } : { text: p.text, size }));
 const textBlocks = (text: string, size?: number): Block[] => text.split("\n").map((l) => ({ k: "p", runs: lineRuns(l, size), spacingAfter: 80 }));
 const heading = (t: string): Block => ({ k: "p", style: "Heading1", runs: [{ text: t }] });
 const small = (t: string, bold = false): Block => ({ k: "p", style: "Small", runs: [{ text: t, bold }] });
@@ -241,7 +241,7 @@ function bookletBlocks(e: Emergency, page: "A5" | "A4"): Block[] {
     small("These notes are for you, not your guests."),
     { k: "p", style: "Heading2", runs: [{ text: "How to use" }] },
     ...wb.pdfHowTo.map((h, i): Block => ({ k: "p", runs: [{ text: `${i + 1}. `, bold: true }, { text: h }] })),
-    { k: "p", runs: [{ text: wb.codesWarning, bold: true, color: "B8383A" }, { text: " Send them privately in your arrival message." }] },
+    { k: "p", runs: [{ text: wb.codesWarning, bold: true, color: "14212B" }, { text: " Send them privately in your arrival message." }] },
     { k: "p", style: "Heading2", runs: [{ text: "Tips by section" }] },
     ...tips.map((x): Block => ({ k: "p", runs: [{ text: `${x.n}. ${x.title}: `, bold: true }, { text: x.tip }] })),
     { k: "p", style: "Heading2", runs: [{ text: "Make it work" }] },
@@ -279,7 +279,7 @@ function bookletBlocks(e: Emergency, page: "A5" | "A4"): Block[] {
     { k: "p", spacingAfter: 240, runs: [{ text: wb.wifiCard.title, bold: true, size: 26 }] },
     { k: "p", spacingAfter: 200, runs: [{ text: `${wb.wifiCard.network}: `, bold: true, size: 16 }, ...lineRuns("{Wi-Fi Name}", 16)] },
     { k: "p", spacingAfter: 320, runs: [{ text: `${wb.wifiCard.password}: `, bold: true, size: 16 }, ...lineRuns("{Wi-Fi Password}", 16)] },
-    { k: "box", fill: "F7F3EC", lines: [[{ text: wb.wifiCard.qrBox, color: MUTED }], [{ text: " " }], [{ text: " " }], [{ text: " " }]] },
+    { k: "box", fill: "F5F5F7", lines: [[{ text: wb.wifiCard.qrBox, color: MUTED }], [{ text: " " }], [{ text: " " }], [{ text: " " }]] },
     small(wb.wifiCard.note),
   );
   return blocks;

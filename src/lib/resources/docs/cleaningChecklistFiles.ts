@@ -2,16 +2,16 @@
 import { makeDocx, makeXlsx, type Block, type Run } from "../print/office";
 import * as cc from "./cleaningChecklist";
 
-const ACCENT = "5B3FA0";
+const ACCENT = "14212B";
 const tag: Record<string, string> = { camera: "PHOTO", shield: "SAFETY", star: "GUESTS NOTICE" };
 const box: Run = { text: "☐  ", font: "Segoe UI Symbol", size: 12 };
 
 const taskLine = (t: { text: string; icon?: string }): Block => ({ k: "p", spacingAfter: 40, runs: [box, ...(t.icon ? [{ text: `${tag[t.icon]}  `, bold: true, color: ACCENT, size: 7 }] : []), { text: t.text }] });
-const heading = (title: string, note?: string): Block => ({ k: "p", style: "Heading1", runs: [{ text: title }, ...(note ? [{ text: `   ${note}`, bold: false, color: "5F6B75", size: 9 }] : [])] });
+const heading = (title: string, note?: string): Block => ({ k: "p", style: "Heading1", runs: [{ text: title }, ...(note ? [{ text: `   ${note}`, bold: false, color: "6E6E73", size: 9 }] : [])] });
 const section = (s: { title: string; note?: string; tasks: { text: string; icon?: string }[] }): Block[] => [heading(s.title, s.note), ...s.tasks.map(taskLine)];
 const writeLine = (label: string): Block[] => [
   { k: "p", style: "Heading2", runs: [{ text: label }] },
-  { k: "p", runs: [{ text: "_".repeat(86), color: "B9C1C8" }] },
+  { k: "p", runs: [{ text: "_".repeat(86), color: "A1A1A6" }] },
 ];
 
 export function checklistDocx(): Uint8Array {

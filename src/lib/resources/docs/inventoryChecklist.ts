@@ -11,9 +11,9 @@ import type { Doc, Measure } from "@/lib/tools/print-layout";
 import { BOTTOM, C, M, Sheet, T, W, type Task } from "../print/template";
 
 export const slug = "inventory-checklist";
-export const version = "1.1";
+export const version = "1.2";
 export const site = brand.domain;
-export const violet: [number, number, number] = [91, 63, 160];
+export const violet: [number, number, number] = [20, 33, 43];
 
 export const title = "Airbnb inventory checklist";
 export const subtitle = "Room-by-room inventory and condition record for UK holiday lets";
@@ -275,7 +275,7 @@ export function layout(measure: Measure, o: { lenient?: boolean } = {}): Doc {
   y = s.table(x, y, [50, 52, 82, 60, 48, 72, 56, 48, 55], reportColumns, Array.from({ length: reportRowsCount }, () => ["", "", "", "", "", "", "", "", ""]), { writeIn: [0, 1, 2, 3, 4, 5, 6, 7, 8], size: T.small, minRow: 15 });
   const tl = measure.lines(reportTip, "helvetica", "normal", T.small + 0.5, W - 20);
   const th = tl.length * 11 + 8;
-  s.add({ k: "rect", x, y: y - 4, w: W, h: th, fill: [240, 236, 248], r: 5 });
+  s.add({ k: "rect", x, y: y - 4, w: W, h: th, fill: [245, 245, 247], r: 5 });
   s.text(x + 10, y - 2, W - 20, reportTip, { size: T.small + 0.5 });
   y += th + 4;
   y = s.heading(x, y, W, { title: signOffTitle });
@@ -287,7 +287,7 @@ export function layout(measure: Measure, o: { lenient?: boolean } = {}): Doc {
   }
   y += 4;
   const ph2 = 50;
-  s.add({ k: "rect", x, y, w: W, h: ph2, fill: [240, 236, 248], r: 8 });
+  s.add({ k: "rect", x, y, w: W, h: ph2, fill: [245, 245, 247], r: 8 });
   s.add({ k: "rect", x: x + 6, y: y + 4, w: 42, h: 42, fill: C.white, r: 3 });
   s.add({ k: "qr", x: x + 8, y: y + 6, size: 38, modules: qrModules(linenUrl), color: C.ink });
   s.add({ k: "text", x: x + 58, y: y + 16, text: makeItYours.title, font: "helvetica", style: "bold", size: T.h, color: violet });

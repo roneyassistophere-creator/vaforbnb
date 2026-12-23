@@ -11,11 +11,11 @@ import type { TemplateExtra, TemplateMessage } from "../types";
 import { steps as guideSteps } from "./checkInCheckOutGuide";
 
 export const slug = "damage-incident-report";
-export const version = "1.0";
+export const version = "1.1";
 export const site = brand.domain;
 export const title = "Damage and incident report form";
 export const subtitle = "Record damage and incidents at your short let, with the evidence you'll need";
-export const violet: RGB = [91, 63, 160];
+export const violet: RGB = [20, 33, 43];
 export const toolSlug = "guest-message-generator";
 export const toolPath = `/free-tools/${toolSlug}`;
 export const toolUrl = `https://www.${site}${toolPath}`;

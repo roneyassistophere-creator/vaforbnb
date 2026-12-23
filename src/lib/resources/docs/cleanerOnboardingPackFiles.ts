@@ -12,9 +12,9 @@ import { makeZip } from "../zip";
 import { allSteps } from "../packs/plan";
 import * as cp from "./cleanerOnboardingPack";
 
-const violet: RGB = [91, 63, 160];
-const tint: RGB = [240, 236, 248];
-const VIOLET = "5B3FA0";
+const violet: RGB = [20, 33, 43];
+const tint: RGB = [245, 245, 247];
+const VIOLET = "14212B";
 const footerNote = "Free to use for your own properties. Please don't resell.";
 const qr = (text: string) => {
   const q = QRCode.create(text, { errorCorrectionLevel: "M" });
@@ -205,7 +205,7 @@ const doc = (title: string, sub: string, blocks: Block[]) => makeDocx({ title, h
 
 export const briefDocx = () =>
   doc(cp.items[0].title, "Fill it in once, give your cleaner a copy, and update it when anything changes.", [
-    { k: "p", runs: [{ text: cp.briefNote, bold: true, color: "B8383A" }] },
+    { k: "p", runs: [{ text: cp.briefNote, bold: true, color: "14212B" }] },
     ...cp.briefSections.flatMap((sec): Block[] => [h1(sec.title), { k: "table", widths: [4200, 5664], head: ["Detail", "Your answer"], rows: sec.fields.map((f) => [f, ""]) }]),
   ]);
 
@@ -244,7 +244,7 @@ export const reportDocx = () =>
     h1("Report at the end of the clean"),
     ...tickList(cp.reportEnd),
     h1("How to report"),
-    { k: "box", fill: "F7F3EC", lines: msgRuns(cp.reportHow) },
+    { k: "box", fill: "F5F5F7", lines: msgRuns(cp.reportHow) },
     { k: "p", runs: [{ text: "Host contact: ______________________________", bold: true }] },
   ]);
 

@@ -16,7 +16,7 @@ import { resource, tool } from "./newListingLaunch";
 import { moneySteps } from "./ukHostGuidebook";
 
 export const slug = "tax-year-records-checklist";
-export const version = "1.0";
+export const version = "1.1";
 export const site = brand.domain;
 export const title = "Tax year records checklist";
 export const subtitle = "What to record, keep and check for each UK tax year (6 April to 5 April)";

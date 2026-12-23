@@ -66,7 +66,7 @@ test("signed-in preview: Rules Hub date, 5 tools, sources from the cards, the hu
   const dl = page.waitForEvent("download");
   await page.locator("[data-download-box] [data-download='PDF']").click();
   const file = await dl;
-  expect(file.suggestedFilename()).toBe("vaforbnb-uk-short-let-compliance-checklist-v1-1.pdf");
+  expect(file.suggestedFilename()).toBe("vaforbnb-uk-short-let-compliance-checklist-v1-2.pdf");
   expect(readFileSync(await file.path(), "latin1").startsWith("%PDF")).toBe(true);
   const html = await page.content();
   expect(html).not.toMatch(/VERIFY/);

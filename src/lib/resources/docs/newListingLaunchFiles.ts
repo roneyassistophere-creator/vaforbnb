@@ -2,7 +2,7 @@
 import { makeDocx, makeXlsx, type Block, type Run } from "../print/office";
 import * as nl from "./newListingLaunch";
 
-const ACCENT = "B8383A";
+const ACCENT = "14212B";
 const tag: Record<string, string> = { shield: "LEGAL OR SAFETY", camera: "PHOTOS", calendar: "CALENDAR" };
 const box: Run = { text: "☐  ", font: "Segoe UI Symbol", size: 12 };
 const taskLine = (t: { text: string; icon?: string }): Block => ({ k: "p", spacingAfter: 40, runs: [box, ...(t.icon ? [{ text: `${tag[t.icon]}  `, bold: true, color: ACCENT, size: 7 }] : []), { text: t.text }] });

@@ -3,7 +3,7 @@ import { makeDocx, type Block } from "../print/office";
 import { makeWorkbook } from "../print/workbook";
 import * as la from "./listingAudit";
 
-const ACCENT = "B8383A";
+const ACCENT = "14212B";
 const empty = (n: number) => Array.from({ length: n }, () => "");
 
 export function auditDocx(): Uint8Array {

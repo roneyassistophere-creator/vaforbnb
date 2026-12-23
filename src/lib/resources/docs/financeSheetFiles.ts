@@ -6,8 +6,8 @@ import type { Doc, Measure, RGB } from "@/lib/tools/print-layout";
 import { sheetQuickStart } from "../print/sheetQuickStart";
 import * as fs from "./financeSheet";
 
-export const green: RGB = [31, 107, 69];
-export const greenTint: RGB = [227, 243, 234];
+export const green: RGB = [20, 33, 43];
+export const greenTint: RGB = [245, 245, 247];
 
 export function layout(measure: Measure, updated: string): Doc {
   return sheetQuickStart(measure, {

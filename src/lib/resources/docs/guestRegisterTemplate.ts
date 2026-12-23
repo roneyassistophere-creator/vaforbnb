@@ -13,7 +13,7 @@ import type { Figures } from "@/lib/tools/figures";
 import type { TemplateExtra, TemplateMessage } from "../types";
 
 export const slug = "guest-register-template-printable";
-export const version = "1.0";
+export const version = "1.1";
 export const site = brand.domain;
 export const title = "Guest register template";
 export const subtitle = "A printable guest record for UK holiday lets and short lets";

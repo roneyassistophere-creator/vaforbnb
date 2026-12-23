@@ -8,7 +8,7 @@ import { brand } from "@/config/brand";
 import type { SheetBlock, SheetTab } from "../types";
 
 export const slug = "setup-and-furnishing-budget";
-export const version = "1.0";
+export const version = "1.1";
 export const site = brand.domain;
 export const title = "Set-up and furnishing budget";
 const v = version.replace(".", "-");

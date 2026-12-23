@@ -11,9 +11,9 @@ import type { Doc, Measure } from "@/lib/tools/print-layout";
 import { C, M, Sheet, T, W, type IconKey } from "../print/template";
 
 export const slug = "maintenance-checklist";
-export const version = "1.1";
+export const version = "1.2";
 export const site = brand.domain;
-export const violet: [number, number, number] = [91, 63, 160];
+export const violet: [number, number, number] = [20, 33, 43];
 
 export const title = "Holiday let maintenance checklist";
 export const subtitle = "What to check and when, for UK holiday lets and short lets";
@@ -266,7 +266,7 @@ export function layout(measure: Measure): Doc {
   y += kh + 6;
   const tl = measure.lines(tip, "helvetica", "normal", T.small + 0.5, W - 20);
   const th = tl.length * 11 + 8;
-  s.add({ k: "rect", x, y, w: W, h: th, fill: [240, 236, 248], r: 5 });
+  s.add({ k: "rect", x, y, w: W, h: th, fill: [245, 245, 247], r: 5 });
   s.text(x + 10, y + 2, W - 20, tip, { size: T.small + 0.5 });
   y += th + 10;
   y = section(y, sections[0]);
@@ -304,7 +304,7 @@ export function layout(measure: Measure): Doc {
   y = s.table(x, y, [128, 104, 74, 104, W - 410], contactsColumns, contactsRows.map((r) => [r, "", "", "", ""]), { ...tbl, writeIn: [1, 2, 3, 4] });
   const ph = 38;
   y -= 4;
-  s.add({ k: "rect", x, y, w: W, h: ph, fill: [240, 236, 248], r: 8 });
+  s.add({ k: "rect", x, y, w: W, h: ph, fill: [245, 245, 247], r: 8 });
   s.add({ k: "rect", x: x + 4, y: y + 3, w: 32, h: 32, fill: C.white, r: 3 });
   s.add({ k: "qr", x: x + 5.5, y: y + 4.5, size: 29, modules: qrModules(remindersUrl), color: C.ink });
   s.add({ k: "text", x: x + 44, y: y + 15, text: makeItYours.title, font: "helvetica", style: "bold", size: T.h - 1, color: violet });

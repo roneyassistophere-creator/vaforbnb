@@ -32,7 +32,7 @@ export const record = {
     { file: "preview-risk-assessment.png", alt: "Fire risk assessment template preview" },
     { file: "preview-log-book.png", alt: "Fire safety log book preview" },
   ],
-  changelogNote: "Web addresses in the files now use vaforbnb.com.",
+  changelogNote: "Colours now match the VA for BnB brand: navy, pink and greys.",
   content: {
     h1: "Fire safety pack for holiday lets: risk assessment template, notices and log book",
     shortAnswer:

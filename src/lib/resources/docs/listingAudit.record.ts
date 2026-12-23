@@ -23,7 +23,7 @@ export const record = {
     { file: "preview-page-2.png", alt: "Listing audit checklist page 2 preview" },
     { file: "preview-page-3.png", alt: "Listing audit checklist page 3 preview" },
   ],
-  changelogNote: "first version",
+  changelogNote: "Colours now match the VA for BnB brand: navy, pink and greys.",
   content: {
     h1: "Airbnb listing audit checklist: is your listing ready for guests and AI search?",
     shortAnswer:

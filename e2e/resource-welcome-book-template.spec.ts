@@ -106,10 +106,10 @@ test("downloads with no sign-up: A5 booklet, A4, plain text and PDF guide", asyn
   await page.goto(`/free-resources/preview/${id}`);
   const box = page.locator("[data-download-box]");
   for (const [label, name, check] of [
-    ["Editable A5 booklet", "vaforbnb-welcome-book-template-a5-v1-1.docx", "PK"],
-    ["Editable A4", "vaforbnb-welcome-book-template-a4-v1-1.docx", "PK"],
-    ["Plain text", "vaforbnb-welcome-book-template-v1-1.txt", "1. WELCOME"],
-    ["PDF guide", "vaforbnb-welcome-book-template-v1-1.pdf", "%PDF"],
+    ["Editable A5 booklet", "vaforbnb-welcome-book-template-a5-v1-2.docx", "PK"],
+    ["Editable A4", "vaforbnb-welcome-book-template-a4-v1-2.docx", "PK"],
+    ["Plain text", "vaforbnb-welcome-book-template-v1-2.txt", "1. WELCOME"],
+    ["PDF guide", "vaforbnb-welcome-book-template-v1-2.pdf", "%PDF"],
   ]) {
     const dl = page.waitForEvent("download");
     await box.locator(`[data-download='${label}']`).click();

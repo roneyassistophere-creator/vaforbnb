@@ -11,7 +11,7 @@ import * as cc from "./cleaningChecklist";
 import { toCleaner } from "./damageIncidentReport";
 
 export const slug = "cleaner-onboarding-pack";
-export const version = "1.1";
+export const version = "1.2";
 export const site = brand.domain;
 export const title = "Cleaner onboarding pack";
 export const subtitle = "Brief, agree, train and track a new short-let cleaner";

@@ -17,7 +17,7 @@ import { numbersChecked, safetyImportant, safetyText } from "../emergency";
 import type { TemplateExtra, TemplateMessage } from "../types";
 
 export const slug = "welcome-book-template";
-export const version = "1.1";
+export const version = "1.2";
 export const site = brand.domain;
 export const title = "Welcome book template";
 export const subtitle = "12 sections for UK holiday lets, with starter text";

@@ -26,7 +26,7 @@ export const record = {
     { file: "preview-page-3.png", alt: "Guest register template: two guest check-in cards" },
     { file: "preview-page-1.png", alt: "Guest register template: what to record and how to keep it" },
   ],
-  changelogNote: "first version",
+  changelogNote: "Colours now match the VA for BnB brand: navy, pink and greys.",
   content: {
     h1: "Guest register template for UK holiday lets",
     shortAnswer: `This free guest register template helps UK holiday let hosts keep the guest record the law asks for: full name, nationality and arrival date for every guest aged ${gr.minAge} or over, plus passport details and next destination for guests who aren't British, Irish or Commonwealth citizens. Print the register, hand out check-in cards, or use the Excel version. No sign-up needed.`,

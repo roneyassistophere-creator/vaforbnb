@@ -11,8 +11,8 @@ import { C, M, Sheet, T, W } from "../print/template";
 import { findCard } from "../rulesLink";
 import * as cg from "./checkInCheckOutGuide";
 
-const violet: RGB = [91, 63, 160];
-const TAKE: RGB = [240, 236, 248];
+const violet: RGB = [20, 33, 43];
+const TAKE: RGB = [245, 245, 247];
 
 const qrModules = (text: string) => {
   const q = QRCode.create(text, { errorCorrectionLevel: "M" });
@@ -157,7 +157,7 @@ export function layout(measure: Measure): Doc {
 
 /* ---- The editable "My check-in plan" ------------------------------------------------------ */
 
-const VIOLET = "5B3FA0";
+const VIOLET = "14212B";
 
 export function planDocx(): Uint8Array {
   const blocks: Block[] = [

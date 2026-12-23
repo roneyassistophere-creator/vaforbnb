@@ -55,7 +55,7 @@ test("signed-in preview: 4 pages, three files, the safety note link, two tools, 
   await expect(page.locator("h1")).toHaveText("Airbnb inventory checklist for UK holiday lets");
   await expect(page.locator("[data-resource-meta]")).toContainText("4 pages");
   const box = page.locator("[data-download-box]");
-  for (const [label, name, magic] of [["PDF", "vaforbnb-inventory-checklist-v1-1.pdf", "%PDF"], ["Word", "vaforbnb-inventory-checklist-v1-1.docx", "PK"], ["Excel", "vaforbnb-inventory-checklist-v1-1.xlsx", "PK"]]) {
+  for (const [label, name, magic] of [["PDF", "vaforbnb-inventory-checklist-v1-2.pdf", "%PDF"], ["Word", "vaforbnb-inventory-checklist-v1-2.docx", "PK"], ["Excel", "vaforbnb-inventory-checklist-v1-2.xlsx", "PK"]]) {
     const dl = page.waitForEvent("download");
     await box.locator(`[data-download='${label}']`).click();
     const file = await dl;

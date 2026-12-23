@@ -12,7 +12,7 @@ import type { PackNation, PackPlan, PackStep, ResourcePack } from "../types";
 import { safetyText } from "./cleaningChecklist";
 
 export const slug = "fire-safety-pack";
-export const version = "1.1";
+export const version = "1.2";
 export const site = brand.domain;
 export const title = "Fire safety pack for holiday lets";
 /** When the GOV.UK guidance was last checked for this pack. */

@@ -8,7 +8,7 @@ import { splitPlaceholders } from "../templates";
 import * as dr from "./damageIncidentReport";
 
 const accent = dr.violet;
-const tint: [number, number, number] = [240, 236, 248];
+const tint: [number, number, number] = [245, 245, 247];
 
 const qrModules = (text: string) => {
   const q = QRCode.create(text, { errorCorrectionLevel: "M" });
@@ -144,13 +144,13 @@ export function layout(measure: Measure): Doc {
 
 /* ---- Word ------------------------------------------------------------------------------ */
 
-const VIOLET = "5B3FA0";
+const VIOLET = "14212B";
 const boxLines = (text: string): Run[][] => {
   const lines: Run[][] = [[]];
   for (const p of splitPlaceholders(text)) {
     p.text.split("\n").forEach((seg, i) => {
       if (i > 0) lines.push([]);
-      if (seg) lines[lines.length - 1].push(p.placeholder ? { text: seg, bold: true, color: VIOLET, shade: "F0ECF8" } : { text: seg });
+      if (seg) lines[lines.length - 1].push(p.placeholder ? { text: seg, bold: true, color: VIOLET, shade: "F5F5F7" } : { text: seg });
     });
   }
   return lines;
@@ -190,7 +190,7 @@ export function reportDocx(): Uint8Array {
     ...dr.cards.flatMap((c): Block[] => [
       { k: "p", style: "Heading2", runs: [{ text: c.kind === "reply" ? `Reply: ${c.title}` : `${c.number}. ${c.title}` }] },
       { k: "p", style: "Small", runs: [{ text: c.kind === "reply" ? "Use when: " : "When to send: ", bold: true }, { text: c.when }] },
-      { k: "box", fill: "F7F3EC", lines: boxLines(c.text) },
+      { k: "box", fill: "F5F5F7", lines: boxLines(c.text) },
     ]),
     { k: "p", style: "Heading1", runs: [{ text: dr.mistakes.title }] },
     ...list(dr.mistakes.items, true),

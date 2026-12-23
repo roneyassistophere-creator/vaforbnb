@@ -103,7 +103,7 @@ test("downloads with no sign-up: Word, plain text pack and PDF guide", async ({ 
   await login(page);
   await page.goto(`/free-resources/preview/${id}`);
   const box = page.locator("[data-download-box]");
-  for (const [label, name, check] of [["Word", "vaforbnb-guest-message-templates-v1-1.docx", "PK"], ["Plain text", "vaforbnb-guest-message-templates-v1-1.txt", "GUEST MESSAGE TEMPLATES"], ["PDF", "vaforbnb-guest-message-templates-v1-1.pdf", "%PDF"]]) {
+  for (const [label, name, check] of [["Word", "vaforbnb-guest-message-templates-v1-2.docx", "PK"], ["Plain text", "vaforbnb-guest-message-templates-v1-2.txt", "GUEST MESSAGE TEMPLATES"], ["PDF", "vaforbnb-guest-message-templates-v1-2.pdf", "%PDF"]]) {
     const dl = page.waitForEvent("download");
     await box.locator(`[data-download='${label}']`).click();
     const file = await dl;

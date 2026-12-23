@@ -13,9 +13,9 @@ export const labelText = (badges: Badge[]) => badges.map((b) => `${badgeText[b.k
 const itemLine = (it: us.Item): Block => ({
   k: "p",
   spacingAfter: 50,
-  runs: [box, ...(it.icon ? [{ text: `${iconTag[it.icon]}  `, bold: true, color: "5F6B75", size: 7 }] : []), { text: it.text }, { text: `   ${labelText(it.badges)}`, bold: true, color: NAVY, size: 7.5 }],
+  runs: [box, ...(it.icon ? [{ text: `${iconTag[it.icon]}  `, bold: true, color: "6E6E73", size: 7 }] : []), { text: it.text }, { text: `   ${labelText(it.badges)}`, bold: true, color: NAVY, size: 7.5 }],
 });
-const section = (sec: us.Sec, note?: string): Block[] => [{ k: "p", style: "Heading1", runs: [{ text: sec.title }, ...(note ? [{ text: `   ${note}`, color: "5F6B75", size: 9 }] : [])] }, ...sec.items.map(itemLine)];
+const section = (sec: us.Sec, note?: string): Block[] => [{ k: "p", style: "Heading1", runs: [{ text: sec.title }, ...(note ? [{ text: `   ${note}`, color: "6E6E73", size: 9 }] : [])] }, ...sec.items.map(itemLine)];
 
 export function safetyDocx(): Uint8Array {
   const blocks: Block[] = [
@@ -24,7 +24,7 @@ export function safetyDocx(): Uint8Array {
     { k: "table", widths: [1900, 3100, 1300, 1800, 1700], head: us.fields, rows: [us.fields.map(() => "")] },
     { k: "p", style: "Small", runs: [{ text: "Labels:  ", bold: true }, { text: "LAW", bold: true, color: NAVY }, { text: " = a legal requirement    " }, { text: "SCOTLAND LICENCE", bold: true, color: NAVY }, { text: " = a condition of Scotland’s short-term let licence    " }, { text: "GOOD PRACTICE", bold: true, color: NAVY }, { text: " = recommended, not a legal requirement" }] },
     { k: "p", style: "Small", runs: [{ text: "TURNOVER CHECK", bold: true }, { text: " = check at every turnover    " }, { text: "DUE DATE", bold: true }, { text: " = has a due date (record it in the dates log)" }] },
-    { k: "p", runs: [{ text: us.warning, bold: true, color: "B8383A" }] },
+    { k: "p", runs: [{ text: us.warning, bold: true, color: "14212B" }] },
     ...section(us.fire),
     ...section(us.gas),
     ...section(us.electrical),
@@ -36,7 +36,7 @@ export function safetyDocx(): Uint8Array {
     { k: "p", style: "Heading1", runs: [{ text: us.logTitle }] },
     { k: "table", widths: [2900, 2300, 1300, 1300, 2000], head: us.logColumns, rows: us.logRows.map(([c, l]) => [c, l, "", "", ""]) },
     { k: "p", style: "Heading1", runs: [{ text: us.actionsTitle }] },
-    ...us.actionFields.flatMap((f): Block[] => [{ k: "p", style: "Heading2", runs: [{ text: f }] }, { k: "p", runs: [{ text: "_".repeat(86), color: "B9C1C8" }] }]),
+    ...us.actionFields.flatMap((f): Block[] => [{ k: "p", style: "Heading2", runs: [{ text: f }] }, { k: "p", runs: [{ text: "_".repeat(86), color: "A1A1A6" }] }]),
     { k: "p", style: "Heading1", runs: [{ text: us.signOffTitle }] },
     { k: "table", widths: [2450, 2450, 2450, 2450], head: us.signOffFields, rows: [us.signOffFields.map(() => "")] },
     { k: "p", style: "Heading1", runs: [{ text: us.makeItYours.title }] },

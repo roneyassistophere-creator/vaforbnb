@@ -65,15 +65,15 @@ export const record = {
   /** The apply script stores Rules Hub fingerprints for these anchors. */
   trackRules: true,
   files: [
-    { file: "vaforbnb-uk-short-let-compliance-checklist-v1-1.pdf", label: "PDF", version: "1.1" },
-    { file: "vaforbnb-uk-short-let-compliance-checklist-v1-1.docx", label: "Word", version: "1.1" },
-    { file: "vaforbnb-uk-short-let-compliance-checklist-v1-1.xlsx", label: "Excel", version: "1.1" },
+    { file: "vaforbnb-uk-short-let-compliance-checklist-v1-2.pdf", label: "PDF", version: "1.2" },
+    { file: "vaforbnb-uk-short-let-compliance-checklist-v1-2.docx", label: "Word", version: "1.2" },
+    { file: "vaforbnb-uk-short-let-compliance-checklist-v1-2.xlsx", label: "Excel", version: "1.2" },
   ],
   previews: [
     { file: "preview-page-1.png", alt: "UK compliance checklist for short lets page 1 preview" },
     { file: "preview-page-2.png", alt: "UK compliance checklist for short lets page 2 preview" },
   ],
-  changelogNote: `first version (rules checked ${rulesChecked})`,
+  changelogNote: "Colours now match the VA for BnB brand: navy, pink and greys.",
   content: {
     h1: "UK compliance checklist for Airbnb and short lets",
     shortAnswer:

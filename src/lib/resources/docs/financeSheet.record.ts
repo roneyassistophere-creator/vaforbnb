@@ -34,7 +34,7 @@ export const record = {
     { file: "tab-regular-costs.png", alt: "Monthly finance sheet Regular costs tab, with example monthly costs" },
     { file: "tab-blocked-nights.png", alt: "Monthly finance sheet Blocked nights tab, with an example owner stay" },
   ],
-  changelogNote: "Cleaning and laundry costs on This month now include laundry in Google Sheets too (the formula is now two sums; Excel’s results are unchanged). Tested in Google Sheets.",
+  changelogNote: "The quick start PDF now uses the VA for BnB brand colours: navy, pink and greys. The workbook is unchanged.",
   content: {
     h1: "Free Airbnb spreadsheet template: track income, costs and profit every month",
     shortAnswer:

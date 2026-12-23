@@ -20,7 +20,7 @@ import { after as photoAfter } from "./photoShootPrep";
 import { listingAdvice as G } from "./ukHostGuidebook";
 
 export const slug = "listing-audit-checklist";
-export const version = "1.0";
+export const version = "1.1";
 export const site = brand.domain;
 export const title = "Listing audit checklist";
 export const subtitle = "Check your listing is ready for guests and AI search";

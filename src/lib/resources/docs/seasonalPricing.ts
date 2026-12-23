@@ -13,7 +13,7 @@ import type { SheetBlock, SheetTab } from "../types";
 import { pricingLevers } from "./ukHostGuidebook";
 
 export const slug = "seasonal-pricing-planner";
-export const version = "1.1";
+export const version = "1.2";
 export const site = brand.domain;
 export const title = "Seasonal pricing and events planner";
 const v = version.replace(".", "-");

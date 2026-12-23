@@ -14,7 +14,7 @@ import { keepMonths, minAge } from "./guestRegisterTemplate";
 import { messages as guestMessages } from "./guestMessageTemplates";
 
 export const slug = "sop-starter-pack";
-export const version = "1.0";
+export const version = "1.1";
 export const site = brand.domain;
 export const title = "SOP starter pack";
 export const pageUrl = `https://www.${site}/free-resources/${slug}`;

@@ -32,7 +32,7 @@ export const record = {
     { file: "tab-events.png", alt: "Seasonal pricing planner Events tab, with one example event, its nights, price change and minimum stay" },
     { file: "tab-bank-holidays.png", alt: "Seasonal pricing planner Bank holidays tab: UK bank holidays for 2026 and 2027 from GOV.UK, by nation" },
   ],
-  changelogNote: "The Summary’s lowest price, highest price and longest minimum stay now show in Microsoft Excel, and the Calendar headings fit their columns.",
+  changelogNote: "Colours now match the VA for BnB brand: navy, pink and greys.",
   content: {
     h1: "Airbnb seasonal pricing planner: a price for every night of the year",
     shortAnswer:

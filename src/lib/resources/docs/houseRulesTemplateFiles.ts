@@ -8,7 +8,7 @@ import { splitPlaceholders } from "../templates";
 import * as hr from "./houseRulesTemplate";
 
 const navy: RGB = [20, 33, 43];
-const TINT: RGB = [228, 222, 244];
+const TINT: RGB = [253, 236, 236];
 const MSG = 10.5;
 const MLH = 13.8;
 
@@ -90,7 +90,7 @@ export function layout(measure: Measure): Doc {
   });
   y += 6;
   const ph = 44;
-  s.add({ k: "rect", x, y, w: W, h: ph, fill: [232, 238, 243], r: 8 });
+  s.add({ k: "rect", x, y, w: W, h: ph, fill: [236, 236, 239], r: 8 });
   s.add({ k: "rect", x: x + 5, y: y + 4, w: 36, h: 36, fill: C.white, r: 3 });
   s.add({ k: "qr", x: x + 7, y: y + 6, size: 32, modules: qrModules(hr.generatorUrl), color: C.ink });
   s.add({ k: "text", x: x + 50, y: y + 17, text: hr.makeItYours.title, font: "helvetica", style: "bold", size: T.h - 1, color: C.ink });
@@ -137,12 +137,12 @@ const boxLines = (text: string): Run[][] => {
   for (const p of splitPlaceholders(text)) {
     p.text.split("\n").forEach((seg, i) => {
       if (i > 0) lines.push([]);
-      if (seg) lines[lines.length - 1].push(p.placeholder ? { text: seg, bold: true, color: NAVY, shade: "E4DEF4" } : { text: seg });
+      if (seg) lines[lines.length - 1].push(p.placeholder ? { text: seg, bold: true, color: NAVY, shade: "FDECEC" } : { text: seg });
     });
   }
   return lines;
 };
-const bigRuns = (text: string, size: number, bold = false): Run[] => splitPlaceholders(text).map((p) => (p.placeholder ? { text: p.text, bold: true, size, color: NAVY, shade: "E4DEF4" } : { text: p.text, size, bold }));
+const bigRuns = (text: string, size: number, bold = false): Run[] => splitPlaceholders(text).map((p) => (p.placeholder ? { text: p.text, bold: true, size, color: NAVY, shade: "FDECEC" } : { text: p.text, size, bold }));
 
 export function houseRulesDocx(): Uint8Array {
   const list = (items: string[], numbered = false): Block[] => items.map((t, i) => ({ k: "p", runs: [{ text: numbered ? `${i + 1}. ` : "• ", bold: numbered }, { text: t }] }));
@@ -155,20 +155,20 @@ export function houseRulesDocx(): Uint8Array {
     { k: "p", runs: [{ text: hr.step1.intro }] },
     { k: "table", widths: [2300, 2500, 5000], head: hr.step1.columns, rows: hr.step1.rows },
     { k: "p", style: "Heading1", runs: [{ text: "Full version: for your welcome book or digital guide" }] },
-    { k: "box", fill: "F7F3EC", lines: boxLines(hr.fullVersion) },
+    { k: "box", fill: "F5F5F7", lines: boxLines(hr.fullVersion) },
     { k: "p", style: "Heading1", runs: [{ text: "Short version: for your listing's additional rules" }] },
-    { k: "box", fill: "F7F3EC", lines: boxLines(hr.shortVersion) },
+    { k: "box", fill: "F5F5F7", lines: boxLines(hr.shortVersion) },
     { k: "pagebreak" },
     // The sign, on its own page in large type, with your details typed in.
     { k: "p", spacingAfter: 240, runs: bigRuns(hr.sign.title, 30, true) },
-    { k: "p", spacingAfter: 360, runs: [{ text: hr.sign.intro, size: 14, color: "46525C" }] },
+    { k: "p", spacingAfter: 360, runs: [{ text: hr.sign.intro, size: 14, color: "424245" }] },
     ...hr.sign.rules.map((r): Block => ({ k: "p", spacingAfter: 200, runs: [{ text: "•  ", size: 17, bold: true }, ...bigRuns(r.text, 17)] })),
-    { k: "box", fill: "F7F3EC", lines: [bigRuns(hr.sign.footer, 13)] },
+    { k: "box", fill: "F5F5F7", lines: [bigRuns(hr.sign.footer, 13)] },
     { k: "p", spacingAfter: 0, runs: bigRuns(hr.sign.signOff, 14, true) },
     { k: "pagebreak" },
     { k: "p", style: "Heading1", runs: [{ text: hr.exampleTitle }] },
     { k: "p", style: "Small", runs: [{ text: hr.exampleLabel, bold: true }] },
-    { k: "box", fill: "F7F3EC", lines: boxLines(hr.exampleText) },
+    { k: "box", fill: "F5F5F7", lines: boxLines(hr.exampleText) },
     { k: "p", style: "Heading1", runs: [{ text: hr.reasonable.title }] },
     { k: "p", runs: [{ text: hr.reasonable.intro }] },
     { k: "table", widths: [2000, 3900, 3900], head: hr.reasonable.columns, rows: hr.reasonable.rows },

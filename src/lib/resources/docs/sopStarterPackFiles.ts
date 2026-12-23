@@ -12,9 +12,9 @@ import { makeZip } from "../zip";
 import { allSteps } from "../packs/plan";
 import * as sp from "./sopStarterPack";
 
-const violet: RGB = [91, 63, 160];
-const tint: RGB = [240, 236, 248];
-const VIOLET = "5B3FA0";
+const violet: RGB = [20, 33, 43];
+const tint: RGB = [245, 245, 247];
+const VIOLET = "14212B";
 const footerNote = "Free to use for your own properties. Please don't resell.";
 const qr = (text: string) => {
   const q = QRCode.create(text, { errorCorrectionLevel: "M" });
@@ -182,7 +182,7 @@ const wordDoc = (title: string, blocks: Block[]) => makeDocx({ title, header: "F
 export function sopDocx(item: sp.Item): Uint8Array {
   const sop = item.sop!;
   return wordDoc(item.title, [
-    { k: "box", fill: "F0ECF8", lines: [[{ text: sop.purpose, bold: true }]] },
+    { k: "box", fill: "F5F5F7", lines: [[{ text: sop.purpose, bold: true }]] },
     { k: "table", widths: [3288, 3288, 3288], head: ["When", "Who", "What you need"], rows: [[sop.when, sop.who, sop.need.join(", ")]] },
     h1("Steps"),
     ...sop.steps.map((st, i) => tick(st, i + 1)),

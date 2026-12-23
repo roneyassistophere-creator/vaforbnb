@@ -80,7 +80,7 @@ test("downloads with no sign-up: the zip matches What's inside; each item downlo
   const dl = page.waitForEvent("download");
   await page.locator("[data-download-box] [data-download='ZIP']").click();
   const file = await dl;
-  expect(file.suggestedFilename()).toBe("vaforbnb-sop-starter-pack-v1-0.zip");
+  expect(file.suggestedFilename()).toBe("vaforbnb-sop-starter-pack-v1-1.zip");
   const names = zipNames(new Uint8Array(readFileSync(await file.path())));
   expect(names).toHaveLength(16);
   expect(names[0]).toBe("00-start-here.pdf");
@@ -88,7 +88,7 @@ test("downloads with no sign-up: the zip matches What's inside; each item downlo
   rows.forEach((t, i) => expect(names[i + 1].startsWith(t.slice(0, 2))).toBe(true));
   const one = page.waitForEvent("download");
   await page.locator("[data-inside-row='g'] [data-download]").last().click();
-  expect((await one).suggestedFilename()).toBe("vaforbnb-sop-tracker-v1-0.xlsx");
+  expect((await one).suggestedFilename()).toBe("vaforbnb-sop-tracker-v1-1.xlsx");
   await expect(page.locator("[data-related-service]")).toHaveAttribute("href", "/services/systemise-your-business");
   const html = await page.content();
   expect(html.match(/"@type":"Question"/g)).toHaveLength(6);
