@@ -43,25 +43,26 @@ export const sheetGrids: Record<SheetTab, { label: string; cols: string; head: s
   },
 };
 
+/** Statement "pages": [section id, label], in page order. */
 export const toc = [
   ["s1", "Payouts aren’t profit"],
   ["s2", "What goes in"],
   ["s3", "Sample report"],
   ["s4", "Extra checks"],
-  ["s5", "Break-even calculator"],
+  ["s5", "Break-even"],
   ["s6", "UK changes"],
   ["s7", "How it works"],
   ["s8", "What you receive"],
-  ["s9", "Honest expectations"],
+  ["s9", "Honest"],
 ] as const;
 
 /** The free sheet's example month (November 2026, "This month" totals). */
 export const fall = [
   { t: "Guest payments", l: "0%", w: "100%", c: "#14212B", v: "£2,330.00", tc: "#14212B", fw: 700 },
-  { t: "Platform and payment fees", l: "90.9%", w: "9.1%", c: "#F0595A", v: "(£212.05)", tc: "#B8383A", fw: 500 },
-  { t: "Net income", l: "0%", w: "90.9%", c: "#46525C", v: "£2,117.95", tc: "#14212B", fw: 700 },
-  { t: "Costs (all)", l: "45.4%", w: "45.5%", c: "#F0595A", v: "(£1,060.00)", tc: "#B8383A", fw: 500 },
-  { t: "Profit this month", l: "0%", w: "45.4%", c: "#1F6B45", v: "£1,057.95", tc: "#1F6B45", fw: 800 },
+  { t: "Platform and payment fees", l: "90.9%", w: "9.1%", c: "#F8A3A4", v: "(£212.05)", tc: "#F0595A", fw: 500 },
+  { t: "Net income", l: "0%", w: "90.9%", c: "#6E6E73", v: "£2,117.95", tc: "#14212B", fw: 700 },
+  { t: "Costs (all)", l: "45.4%", w: "45.5%", c: "#F8A3A4", v: "(£1,060.00)", tc: "#F0595A", fw: 500 },
+  { t: "Profit this month", l: "0%", w: "45.4%", c: "#F0595A", v: "£1,057.95", tc: "#14212B", fw: 800 },
 ];
 
 export const incomeFields = [
@@ -74,7 +75,19 @@ export const incomeFields = [
 ];
 
 export const varCosts = ["Cleaning (each turnover)", "Laundry and linen", "Consumables", "Maintenance and repairs", "Furnishing and replacements", "Marketing"];
-export const fixCosts = ["Mortgage or rent", "Electricity", "Gas", "Water", "Council tax or business rates", "Broadband and TV", "Insurance", "Software", "Management or VA fees", "Licences", "Accountancy"];
+export const fixCosts = [
+  "Mortgage or rent",
+  "Electricity",
+  "Gas",
+  "Water",
+  "Council tax or business rates",
+  "Broadband and TV",
+  "Insurance",
+  "Software",
+  "Management or VA fees",
+  "Licences",
+  "Accountancy",
+];
 
 export type Report = {
   t: string;
@@ -165,17 +178,36 @@ export const checks = [
 ];
 
 export const changes = [
-  { d: "6 April 2025", h: "Furnished holiday lettings tax rules abolished", t: "Mortgage interest on residential lets now gets basic-rate relief only; capital allowances on new spending replaced by replacement of domestic items relief. (1 April 2025 for companies.)", s: "HMRC Property Income Manual, PIM4165", dot: "#F0595A" },
-  { d: "6 April 2026", h: "Making Tax Digital starts above £50,000", t: "Landlords with qualifying income over £50,000 keep digital records and send quarterly updates.", s: "GOV.UK, MTD for Income Tax", dot: "#14212B" },
+  {
+    d: "6 April 2025",
+    h: "Furnished holiday lettings tax rules abolished",
+    t: "Mortgage interest on residential lets now gets basic-rate relief only; capital allowances on new spending replaced by replacement of domestic items relief. (1 April 2025 for companies.)",
+    s: "HMRC Property Income Manual, PIM4165",
+    dot: "#F0595A",
+  },
+  {
+    d: "6 April 2026",
+    h: "Making Tax Digital starts above £50,000",
+    t: "Landlords with qualifying income over £50,000 keep digital records and send quarterly updates.",
+    s: "GOV.UK, MTD for Income Tax",
+    dot: "#14212B",
+  },
   { d: "2026", h: "Airbnb moves hosts to a single 15.5% fee", t: "Commission now comes out of your payout; prices may need reviewing.", s: "Airbnb Resource Centre", dot: "#14212B" },
   { d: "6 April 2027", h: "Making Tax Digital extends above £30,000", t: "More hosts brought in. Monthly digital records make it far easier.", s: "GOV.UK, MTD for Income Tax", dot: "#F0595A" },
-  { d: "Ongoing", h: "Business rates or council tax", t: "In England, a self-catering let is rated for business rates only if available 140+ days a year and actually let 70+. Wales: 252 and 182 days.", s: "VisitBritain, Business rates", dot: "#FFFFFF", tool: "holiday-let-business-rates-checker" },
+  {
+    d: "Ongoing",
+    h: "Business rates or council tax",
+    t: "In England, a self-catering let is rated for business rates only if available 140+ days a year and actually let 70+. Wales: 252 and 182 days.",
+    s: "VisitBritain, Business rates",
+    dot: "#FFFFFF",
+    tool: "holiday-let-business-rates-checker",
+  },
 ] as { d: string; h: string; t: string; s: string; dot: string; /** Tool slug linked once live. */ tool?: string }[];
 
 export const cycle = [
-  { when: "All month", h: "Access", t: "Read-only reports and a shared receipts folder. No bank logins.", bg: "#F2F4F6", fg: "#14212B" },
-  { when: "All month", h: "Collect", t: "Bookings, payouts and every cost from cleaners, laundry, trades and bills.", bg: "#F2F4F6", fg: "#14212B" },
-  { when: "Month end", h: "Categorise", t: "Each item against the right property and category; payouts reconciled.", bg: "#F7F3EC", fg: "#14212B" },
+  { when: "All month", h: "Access", t: "Read-only reports and a shared receipts folder. No bank logins.", bg: "#F5F5F7", fg: "#14212B" },
+  { when: "All month", h: "Collect", t: "Bookings, payouts and every cost from cleaners, laundry, trades and bills.", bg: "#F5F5F7", fg: "#14212B" },
+  { when: "Month end", h: "Categorise", t: "Each item against the right property and category; payouts reconciled.", bg: "#ECECEF", fg: "#14212B" },
   { when: "By [5th] working day", h: "Report", t: "Your monthly report and updated sheet.", bg: "#FDECEC", fg: "#14212B" },
   { when: "Same week", h: "Review", t: "Notes on anything unusual, plus [3] suggestions.", bg: "#14212B", fg: "#FFFFFF" },
 ];
@@ -219,13 +251,25 @@ export const packageCta = {
 };
 
 export const faq: FaqEntry[] = [
-  { q: "How much does my Airbnb really make after costs?", a: "Take your booking value, subtract platform commissions and payment fees, then subtract every cost: cleaning, laundry, maintenance and fixed bills like mortgage or rent, utilities, council tax, broadband and insurance. What’s left is your profit before tax. Our free sheet does the maths." },
-  { q: "What expenses should I track?", a: "Variable costs per stay (cleaning, laundry, consumables, repairs) and fixed monthly costs (mortgage or rent, electricity, gas, water, council tax or business rates, broadband, insurance, software and management fees). Keep receipts for all of them." },
+  {
+    q: "How much does my Airbnb really make after costs?",
+    a: "Take your booking value, subtract platform commissions and payment fees, then subtract every cost: cleaning, laundry, maintenance and fixed bills like mortgage or rent, utilities, council tax, broadband and insurance. What’s left is your profit before tax. Our free sheet does the maths.",
+  },
+  {
+    q: "What expenses should I track?",
+    a: "Variable costs per stay (cleaning, laundry, consumables, repairs) and fixed monthly costs (mortgage or rent, electricity, gas, water, council tax or business rates, broadband, insurance, software and management fees). Keep receipts for all of them.",
+  },
   { q: "Is the finance sheet really free?", a: "Yes. Download it, use it in Excel and adapt it. It handles up to five properties out of the box, and there’s no sign-up." },
   { q: "Do you need my bank login?", a: "No. We work from platform and channel manager reports, plus statements and receipts you share with us." },
   { q: "Are you accountants?", a: "No. We prepare clean, categorised monthly records and reports that make your accountant’s job easier. Always take tax advice from a qualified adviser." },
-  { q: "What changed for holiday let tax in 2025?", a: "The furnished holiday lettings tax rules were abolished from 6 April 2025 (1 April for companies). One effect: mortgage interest on residential lets now gets basic-rate relief only. Ask your accountant how it affects you." },
-  { q: "Does Making Tax Digital apply to me?", a: "From 6 April 2026, landlords with qualifying income over £50,000 must keep digital records and send quarterly updates; from 6 April 2027, over £30,000." },
+  {
+    q: "What changed for holiday let tax in 2025?",
+    a: "The furnished holiday lettings tax rules were abolished from 6 April 2025 (1 April for companies). One effect: mortgage interest on residential lets now gets basic-rate relief only. Ask your accountant how it affects you.",
+  },
+  {
+    q: "Does Making Tax Digital apply to me?",
+    a: "From 6 April 2026, landlords with qualifying income over £50,000 must keep digital records and send quarterly updates; from 6 April 2027, over £30,000.",
+  },
   { q: "When do I get my report?", a: "By the [5th] working day of the following month." },
 ];
 
