@@ -1,0 +1,7 @@
+# Netlify settings. Build command, publish folder etc. stay in the Netlify UI.
+
+[build.environment]
+  # Netlify fails the build when an env var's value shows up in the build output.
+  # The admin username isn't a secret, and a value like "admin" matches every /admin
+  # route, so leave it out of the scan. The password is still scanned.
+  SECRETS_SCAN_OMIT_KEYS = "ADMIN_LOGIN_USERNAME"
