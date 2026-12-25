@@ -11,6 +11,13 @@ export default defineConfig({
   dialect: "postgresql",
   schema: "./src/db/schema.ts",
   out: "./drizzle",
-  dbCredentials: { url: process.env.DATABASE_URL ?? "" },
+  // Migrations need a direct (unpooled) connection, so prefer Netlify DB's unpooled URL.
+  dbCredentials: {
+    url:
+      process.env.DATABASE_URL ||
+      process.env.NETLIFY_DATABASE_URL_UNPOOLED ||
+      process.env.NETLIFY_DATABASE_URL ||
+      "",
+  },
   strict: true,
 });

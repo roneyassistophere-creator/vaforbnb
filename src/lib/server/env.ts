@@ -10,8 +10,18 @@ function required(name: string): string {
   return value;
 }
 
+/**
+ * DATABASE_URL wins; otherwise Netlify DB's NETLIFY_DATABASE_URL, which Netlify
+ * sets on its own once a database is attached to the site.
+ */
 export function getDatabaseUrl() {
-  return required("DATABASE_URL");
+  const url = process.env.DATABASE_URL || process.env.NETLIFY_DATABASE_URL;
+  if (!url) {
+    throw new Error(
+      "Missing environment variable DATABASE_URL (or NETLIFY_DATABASE_URL). Copy .env.example to .env.",
+    );
+  }
+  return url;
 }
 
 export function getStorageConfig() {
